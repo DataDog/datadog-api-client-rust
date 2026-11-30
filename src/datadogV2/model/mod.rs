@@ -12698,6 +12698,8 @@ pub mod model_product_analytics_sankey_node_type;
 pub use self::model_product_analytics_sankey_node_type::ProductAnalyticsSankeyNodeType;
 pub mod model_product_analytics_sankey_response_type;
 pub use self::model_product_analytics_sankey_response_type::ProductAnalyticsSankeyResponseType;
+pub mod model_product_analytics_sankey_response_meta;
+pub use self::model_product_analytics_sankey_response_meta::ProductAnalyticsSankeyResponseMeta;
 pub mod model_query_event_filtered_users_request;
 pub use self::model_query_event_filtered_users_request::QueryEventFilteredUsersRequest;
 pub mod model_query_event_filtered_users_request_data;

@@ -6,7 +6,8 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Attributes of a journey funnel response.
+/// Attributes of a journey funnel response. `end_to_end_elapsed_time` is omitted when no entity converts, for
+/// example for a one-step funnel or when conversion is 0.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -16,13 +17,15 @@ pub struct ProductAnalyticsJourneyFunnelResponseAttributes {
     pub end_to_end_conversion_rate: f64,
     /// Elapsed time statistics (min/max/avg in milliseconds).
     #[serde(rename = "end_to_end_elapsed_time")]
-    pub end_to_end_elapsed_time: crate::datadogV2::model::ProductAnalyticsElapsedTime,
+    pub end_to_end_elapsed_time: Option<crate::datadogV2::model::ProductAnalyticsElapsedTime>,
     /// The funnel steps, in the order given by the search expression.
     #[serde(rename = "funnel_steps")]
     pub funnel_steps: Vec<crate::datadogV2::model::ProductAnalyticsJourneyFunnelStep>,
-    /// Number of entities that entered the funnel.
+    /// Number of entities that entered the funnel. The service does not return this field. Use the `value` of
+    /// the first entry in `funnel_steps` only when the query counts the joined entity. For rates or other
+    /// aggregates, run a separate entity-count query to get the number of entrants.
     #[serde(rename = "initial_count")]
-    pub initial_count: i64,
+    pub initial_count: Option<i64>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -33,18 +36,29 @@ pub struct ProductAnalyticsJourneyFunnelResponseAttributes {
 impl ProductAnalyticsJourneyFunnelResponseAttributes {
     pub fn new(
         end_to_end_conversion_rate: f64,
-        end_to_end_elapsed_time: crate::datadogV2::model::ProductAnalyticsElapsedTime,
         funnel_steps: Vec<crate::datadogV2::model::ProductAnalyticsJourneyFunnelStep>,
-        initial_count: i64,
     ) -> ProductAnalyticsJourneyFunnelResponseAttributes {
         ProductAnalyticsJourneyFunnelResponseAttributes {
             end_to_end_conversion_rate,
-            end_to_end_elapsed_time,
+            end_to_end_elapsed_time: None,
             funnel_steps,
-            initial_count,
+            initial_count: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn end_to_end_elapsed_time(
+        mut self,
+        value: crate::datadogV2::model::ProductAnalyticsElapsedTime,
+    ) -> Self {
+        self.end_to_end_elapsed_time = Some(value);
+        self
+    }
+
+    pub fn initial_count(mut self, value: i64) -> Self {
+        self.initial_count = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -94,6 +108,9 @@ impl<'de> Deserialize<'de> for ProductAnalyticsJourneyFunnelResponseAttributes {
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "end_to_end_elapsed_time" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             end_to_end_elapsed_time =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -102,6 +119,9 @@ impl<'de> Deserialize<'de> for ProductAnalyticsJourneyFunnelResponseAttributes {
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "initial_count" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             initial_count =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -114,12 +134,8 @@ impl<'de> Deserialize<'de> for ProductAnalyticsJourneyFunnelResponseAttributes {
                 }
                 let end_to_end_conversion_rate = end_to_end_conversion_rate
                     .ok_or_else(|| M::Error::missing_field("end_to_end_conversion_rate"))?;
-                let end_to_end_elapsed_time = end_to_end_elapsed_time
-                    .ok_or_else(|| M::Error::missing_field("end_to_end_elapsed_time"))?;
                 let funnel_steps =
                     funnel_steps.ok_or_else(|| M::Error::missing_field("funnel_steps"))?;
-                let initial_count =
-                    initial_count.ok_or_else(|| M::Error::missing_field("initial_count"))?;
 
                 let content = ProductAnalyticsJourneyFunnelResponseAttributes {
                     end_to_end_conversion_rate,
