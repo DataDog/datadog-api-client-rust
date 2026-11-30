@@ -35,6 +35,12 @@ pub struct BudgetAttributes {
     /// The list of monthly budget entries.
     #[serde(rename = "entries")]
     pub entries: Option<Vec<crate::datadogV2::model::BudgetWithEntriesDataAttributesEntriesItems>>,
+    /// The identifier of the budget to update, as an alternative to `data.id`.
+    /// Omit both identifiers to create a new budget.
+    /// Only used in requests; the response returns the identifier in `data.id`.
+    /// If both are provided, `data.attributes.id` takes precedence.
+    #[serde(rename = "id")]
+    pub id: Option<String>,
     /// The cost query used to track against the budget.
     #[serde(rename = "metrics_query")]
     pub metrics_query: Option<String>,
@@ -77,6 +83,7 @@ impl BudgetAttributes {
             created_by: None,
             end_month: None,
             entries: None,
+            id: None,
             metrics_query: None,
             name: None,
             org_id: None,
@@ -130,6 +137,11 @@ impl BudgetAttributes {
         value: Vec<crate::datadogV2::model::BudgetWithEntriesDataAttributesEntriesItems>,
     ) -> Self {
         self.entries = Some(value);
+        self
+    }
+
+    pub fn id(mut self, value: String) -> Self {
+        self.id = Some(value);
         self
     }
 
@@ -216,6 +228,7 @@ impl<'de> Deserialize<'de> for BudgetAttributes {
                 let mut entries: Option<
                     Vec<crate::datadogV2::model::BudgetWithEntriesDataAttributesEntriesItems>,
                 > = None;
+                let mut id: Option<String> = None;
                 let mut metrics_query: Option<String> = None;
                 let mut name: Option<String> = None;
                 let mut org_id: Option<i64> = None;
@@ -281,6 +294,12 @@ impl<'de> Deserialize<'de> for BudgetAttributes {
                                 continue;
                             }
                             entries = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "metrics_query" => {
                             if v.is_null() {
@@ -350,6 +369,7 @@ impl<'de> Deserialize<'de> for BudgetAttributes {
                     created_by,
                     end_month,
                     entries,
+                    id,
                     metrics_query,
                     name,
                     org_id,
