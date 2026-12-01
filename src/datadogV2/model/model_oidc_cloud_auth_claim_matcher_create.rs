@@ -6,7 +6,8 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Claim condition for creating a provider or persona mapping. A token claim must match at least one configured value.
+/// Claim condition for creating a provider, persona mapping, or intake mapping. A token claim must
+/// match at least one configured value.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]

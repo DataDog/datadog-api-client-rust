@@ -44,6 +44,12 @@ pub struct OIDCCloudAuthProviderAttributesResponse {
     /// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
     #[serde(rename = "required_claims")]
     pub required_claims: Option<Vec<crate::datadogV2::model::OIDCCloudAuthClaimMatcher>>,
+    /// Time the configuration was last updated.
+    #[serde(rename = "updated_at")]
+    pub updated_at: Option<chrono::DateTime<chrono::Utc>>,
+    /// UUID of the user who last updated the configuration.
+    #[serde(rename = "updated_by")]
+    pub updated_by: Option<uuid::Uuid>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -65,6 +71,8 @@ impl OIDCCloudAuthProviderAttributesResponse {
             org_uuid_source: None,
             provider_name: None,
             required_claims: None,
+            updated_at: None,
+            updated_by: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -134,6 +142,16 @@ impl OIDCCloudAuthProviderAttributesResponse {
         self
     }
 
+    pub fn updated_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.updated_at = Some(value);
+        self
+    }
+
+    pub fn updated_by(mut self, value: uuid::Uuid) -> Self {
+        self.updated_by = Some(value);
+        self
+    }
+
     pub fn additional_properties(
         mut self,
         value: std::collections::BTreeMap<String, serde_json::Value>,
@@ -183,6 +201,8 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthProviderAttributesResponse {
                 let mut required_claims: Option<
                     Vec<crate::datadogV2::model::OIDCCloudAuthClaimMatcher>,
                 > = None;
+                let mut updated_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut updated_by: Option<uuid::Uuid> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -279,6 +299,18 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthProviderAttributesResponse {
                             required_claims =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "updated_at" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            updated_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "updated_by" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            updated_by = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -299,6 +331,8 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthProviderAttributesResponse {
                     org_uuid_source,
                     provider_name,
                     required_claims,
+                    updated_at,
+                    updated_by,
                     additional_properties,
                     _unparsed,
                 };
