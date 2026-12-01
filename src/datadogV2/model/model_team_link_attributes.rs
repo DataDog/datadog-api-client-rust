@@ -6,12 +6,12 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Team link attributes
+/// Team link attributes. A team can have at most 15 links.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamLinkAttributes {
-    /// The link's label
+    /// The link's label. Can't be blank.
     #[serde(rename = "label")]
     pub label: String,
     /// The link's position, used to sort links for the team
@@ -20,7 +20,7 @@ pub struct TeamLinkAttributes {
     /// ID of the team the link is associated with
     #[serde(rename = "team_id")]
     pub team_id: Option<String>,
-    /// The URL for the link
+    /// The URL for the link. Must use the `http`, `https`, `ftp`, or `ftps` scheme.
     #[serde(rename = "url")]
     pub url: String,
     #[serde(flatten)]
