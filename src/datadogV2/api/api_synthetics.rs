@@ -16,7 +16,7 @@ use std::io::Write;
 pub struct GetSyntheticsBrowserTestResultOptionalParams {
     /// The event ID used to look up the result in the event store.
     pub event_id: Option<String>,
-    /// Timestamp in seconds to look up the result.
+    /// The exact result event timestamp in Unix milliseconds. Omit if unknown.
     pub timestamp: Option<i64>,
 }
 
@@ -26,7 +26,7 @@ impl GetSyntheticsBrowserTestResultOptionalParams {
         self.event_id = Some(value);
         self
     }
-    /// Timestamp in seconds to look up the result.
+    /// The exact result event timestamp in Unix milliseconds. Omit if unknown.
     pub fn timestamp(mut self, value: i64) -> Self {
         self.timestamp = Some(value);
         self
@@ -39,7 +39,7 @@ impl GetSyntheticsBrowserTestResultOptionalParams {
 pub struct GetSyntheticsTestResultOptionalParams {
     /// The event ID used to look up the result in the event store.
     pub event_id: Option<String>,
-    /// Timestamp in seconds to look up the result.
+    /// The exact result event timestamp in Unix milliseconds. Omit if unknown.
     pub timestamp: Option<i64>,
 }
 
@@ -49,7 +49,7 @@ impl GetSyntheticsTestResultOptionalParams {
         self.event_id = Some(value);
         self
     }
-    /// Timestamp in seconds to look up the result.
+    /// The exact result event timestamp in Unix milliseconds. Omit if unknown.
     pub fn timestamp(mut self, value: i64) -> Self {
         self.timestamp = Some(value);
         self
@@ -2399,7 +2399,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get a specific full result from a given Synthetic browser test.
+    /// Get the full result of a Synthetic browser test.
+    /// For browser tests, `GetSyntheticsTestResult` returns the same result.
     pub async fn get_synthetics_browser_test_result(
         &self,
         public_id: String,
@@ -2426,7 +2427,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get a specific full result from a given Synthetic browser test.
+    /// Get the full result of a Synthetic browser test.
+    /// For browser tests, `GetSyntheticsTestResult` returns the same result.
     pub async fn get_synthetics_browser_test_result_with_http_info(
         &self,
         public_id: String,
@@ -2968,7 +2970,13 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get a specific full result from a given Synthetic test.
+    /// Get the full result of a Synthetic test, including API and browser tests, by test public ID and result ID.
+    /// Keep result IDs as strings. Leave the optional `timestamp` unset unless you know the exact result event time
+    /// in Unix milliseconds.
+    ///
+    /// To inspect what ran, follow `data.relationships.test` to the test resource in `included`, when present.
+    /// Its `attributes.config` and `attributes.options` reflect run overrides and may differ from the current test.
+    /// `attributes.version` identifies the saved test version when available.
     pub async fn get_synthetics_test_result(
         &self,
         public_id: String,
@@ -2995,7 +3003,13 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get a specific full result from a given Synthetic test.
+    /// Get the full result of a Synthetic test, including API and browser tests, by test public ID and result ID.
+    /// Keep result IDs as strings. Leave the optional `timestamp` unset unless you know the exact result event time
+    /// in Unix milliseconds.
+    ///
+    /// To inspect what ran, follow `data.relationships.test` to the test resource in `included`, when present.
+    /// Its `attributes.config` and `attributes.options` reflect run overrides and may differ from the current test.
+    /// `attributes.version` identifies the saved test version when available.
     pub async fn get_synthetics_test_result_with_http_info(
         &self,
         public_id: String,
@@ -3666,7 +3680,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get the latest result summaries for a given Synthetic browser test.
+    /// Get the latest result summaries for a Synthetic browser test.
+    /// For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.
     /// To filter tests across your organization by monitor status, state, or tags, use
     /// the Search Synthetic tests with filters endpoint.
     pub async fn list_synthetics_browser_test_latest_results(
@@ -3694,7 +3709,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get the latest result summaries for a given Synthetic browser test.
+    /// Get the latest result summaries for a Synthetic browser test.
+    /// For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.
     /// To filter tests across your organization by monitor status, state, or tags, use
     /// the Search Synthetic tests with filters endpoint.
     pub async fn list_synthetics_browser_test_latest_results_with_http_info(
@@ -3940,7 +3956,12 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get the latest result summaries for a given Synthetic test.
+    /// Get the latest run summaries for a Synthetic test, including API and browser tests.
+    /// If you know the test public ID and result ID, fetch that run directly with `GetSyntheticsTestResult`.
+    ///
+    /// To find a failed run without a result ID, use `status=failed` with bounded `from_ts` and `to_ts` values
+    /// in Unix milliseconds. For an unresolved alert, treat nearby failures as candidates only.
+    /// Pass the selected summary's `id` as `result_id` to `GetSyntheticsTestResult`.
     /// To filter tests across your organization by monitor status, state, or tags, use
     /// the Search Synthetic tests with filters endpoint.
     pub async fn list_synthetics_test_latest_results(
@@ -3968,7 +3989,12 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get the latest result summaries for a given Synthetic test.
+    /// Get the latest run summaries for a Synthetic test, including API and browser tests.
+    /// If you know the test public ID and result ID, fetch that run directly with `GetSyntheticsTestResult`.
+    ///
+    /// To find a failed run without a result ID, use `status=failed` with bounded `from_ts` and `to_ts` values
+    /// in Unix milliseconds. For an unresolved alert, treat nearby failures as candidates only.
+    /// Pass the selected summary's `id` as `result_id` to `GetSyntheticsTestResult`.
     /// To filter tests across your organization by monitor status, state, or tags, use
     /// the Search Synthetic tests with filters endpoint.
     pub async fn list_synthetics_test_latest_results_with_http_info(
