@@ -12,8 +12,8 @@ use datadog_api_client::datadogV2::model::CaseResourceType;
 async fn main() {
     let body = CaseInsightsRequest::new(CaseInsightsData::new(
         CaseInsightsAttributes::new(vec![CaseInsight::new(
-            "/monitors/12345?q=total".to_string(),
-            "12345".to_string(),
+            "/security/signals?event=AQAAAYvzExampleSignalId".to_string(),
+            "AQAAAYvzExampleSignalId".to_string(),
             CaseInsightType::SECURITY_SIGNAL,
         )]),
         CaseResourceType::CASE,
