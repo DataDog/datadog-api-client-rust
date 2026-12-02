@@ -17,6 +17,9 @@ pub struct GCPUsageCostConfigPostRequestAttributes {
     /// The Google Cloud bucket name used to store the Usage Cost export.
     #[serde(rename = "bucket_name")]
     pub bucket_name: String,
+    /// The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
+    #[serde(rename = "cud_metadata_config")]
+    pub cud_metadata_config: Option<crate::datadogV2::model::GCPCudMetadataConfig>,
     /// The export dataset name used for the Google Cloud Usage Cost report.
     #[serde(rename = "export_dataset_name")]
     pub export_dataset_name: String,
@@ -47,6 +50,7 @@ impl GCPUsageCostConfigPostRequestAttributes {
         GCPUsageCostConfigPostRequestAttributes {
             billing_account_id,
             bucket_name,
+            cud_metadata_config: None,
             export_dataset_name,
             export_prefix: None,
             export_project_name,
@@ -54,6 +58,14 @@ impl GCPUsageCostConfigPostRequestAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn cud_metadata_config(
+        mut self,
+        value: crate::datadogV2::model::GCPCudMetadataConfig,
+    ) -> Self {
+        self.cud_metadata_config = Some(value);
+        self
     }
 
     pub fn export_prefix(mut self, value: String) -> Self {
@@ -89,6 +101,8 @@ impl<'de> Deserialize<'de> for GCPUsageCostConfigPostRequestAttributes {
             {
                 let mut billing_account_id: Option<String> = None;
                 let mut bucket_name: Option<String> = None;
+                let mut cud_metadata_config: Option<crate::datadogV2::model::GCPCudMetadataConfig> =
+                    None;
                 let mut export_dataset_name: Option<String> = None;
                 let mut export_prefix: Option<String> = None;
                 let mut export_project_name: Option<String> = None;
@@ -107,6 +121,13 @@ impl<'de> Deserialize<'de> for GCPUsageCostConfigPostRequestAttributes {
                         }
                         "bucket_name" => {
                             bucket_name =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "cud_metadata_config" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            cud_metadata_config =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "export_dataset_name" => {
@@ -149,6 +170,7 @@ impl<'de> Deserialize<'de> for GCPUsageCostConfigPostRequestAttributes {
                 let content = GCPUsageCostConfigPostRequestAttributes {
                     billing_account_id,
                     bucket_name,
+                    cud_metadata_config,
                     export_dataset_name,
                     export_prefix,
                     export_project_name,

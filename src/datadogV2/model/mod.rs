@@ -3494,6 +3494,8 @@ pub mod model_gcp_usage_cost_config_patch_data;
 pub use self::model_gcp_usage_cost_config_patch_data::GCPUsageCostConfigPatchData;
 pub mod model_gcp_usage_cost_config_patch_request_attributes;
 pub use self::model_gcp_usage_cost_config_patch_request_attributes::GCPUsageCostConfigPatchRequestAttributes;
+pub mod model_gcp_cud_metadata_config_patch;
+pub use self::model_gcp_cud_metadata_config_patch::GCPCudMetadataConfigPatch;
 pub mod model_gcp_usage_cost_config_patch_request_type;
 pub use self::model_gcp_usage_cost_config_patch_request_type::GCPUsageCostConfigPatchRequestType;
 pub mod model_oci_configs_response;
