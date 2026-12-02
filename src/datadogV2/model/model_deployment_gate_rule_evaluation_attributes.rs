@@ -52,6 +52,9 @@ pub struct DeploymentGateRuleEvaluationAttributes {
     /// Rule name.
     #[serde(rename = "name")]
     pub name: String,
+    /// Primary tag used to scope the rule evaluation. Omitted when unset.
+    #[serde(rename = "primary_tag")]
+    pub primary_tag: Option<String>,
     /// Reason for the rule result.
     #[serde(rename = "reason")]
     pub reason: String,
@@ -120,6 +123,7 @@ impl DeploymentGateRuleEvaluationAttributes {
             gate_id,
             identifier,
             name,
+            primary_tag: None,
             reason,
             rule_id,
             service,
@@ -130,6 +134,11 @@ impl DeploymentGateRuleEvaluationAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn primary_tag(mut self, value: String) -> Self {
+        self.primary_tag = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -173,6 +182,7 @@ impl<'de> Deserialize<'de> for DeploymentGateRuleEvaluationAttributes {
                 let mut gate_id: Option<Option<uuid::Uuid>> = None;
                 let mut identifier: Option<String> = None;
                 let mut name: Option<String> = None;
+                let mut primary_tag: Option<String> = None;
                 let mut reason: Option<String> = None;
                 let mut rule_id: Option<Option<uuid::Uuid>> = None;
                 let mut service: Option<String> = None;
@@ -230,6 +240,13 @@ impl<'de> Deserialize<'de> for DeploymentGateRuleEvaluationAttributes {
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "primary_tag" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            primary_tag =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "reason" => {
                             reason = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -314,6 +331,7 @@ impl<'de> Deserialize<'de> for DeploymentGateRuleEvaluationAttributes {
                     gate_id,
                     identifier,
                     name,
+                    primary_tag,
                     reason,
                     rule_id,
                     service,
