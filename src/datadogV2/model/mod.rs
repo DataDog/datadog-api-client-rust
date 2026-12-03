@@ -14506,6 +14506,8 @@ pub mod model_security_entity_config_risks;
 pub use self::model_security_entity_config_risks::SecurityEntityConfigRisks;
 pub mod model_security_entity_metadata;
 pub use self::model_security_entity_metadata::SecurityEntityMetadata;
+pub mod model_security_entity_identity_attributes;
+pub use self::model_security_entity_identity_attributes::SecurityEntityIdentityAttributes;
 pub mod model_security_entity_risk_score_attributes_severity;
 pub use self::model_security_entity_risk_score_attributes_severity::SecurityEntityRiskScoreAttributesSeverity;
 pub mod model_security_entity_risk_score_type;
