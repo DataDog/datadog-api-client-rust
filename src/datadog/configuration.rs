@@ -1250,6 +1250,17 @@ impl Default for Configuration {
             ("v2.create_scorecard_outcomes_batch".to_owned(), false),
             ("v2.get_entity_risk_score".to_owned(), false),
             ("v2.list_entity_risk_scores".to_owned(), false),
+            ("v2.create_security_ia_c_custom_rule".to_owned(), false),
+            ("v2.delete_security_ia_c_custom_rule".to_owned(), false),
+            ("v2.get_security_ia_c_custom_rule".to_owned(), false),
+            (
+                "v2.list_security_ia_c_custom_rule_revisions".to_owned(),
+                false,
+            ),
+            ("v2.list_security_ia_c_custom_rules".to_owned(), false),
+            ("v2.publish_security_ia_c_custom_rule".to_owned(), false),
+            ("v2.update_security_ia_c_custom_rule".to_owned(), false),
+            ("v2.validate_security_ia_c_custom_rule".to_owned(), false),
             ("v2.add_stix_threat_intel".to_owned(), false),
             (
                 "v2.add_security_agent_outreach_policy_domain".to_owned(),
