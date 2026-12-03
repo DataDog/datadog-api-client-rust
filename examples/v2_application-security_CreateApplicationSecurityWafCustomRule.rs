@@ -14,9 +14,13 @@ use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleCondit
 use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleCreateAttributes;
 use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleCreateData;
 use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleCreateRequest;
+use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleOutput;
+use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleOutputAttribute;
+use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRulePolicy;
 use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleScope;
 use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleTags;
 use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleTagsCategory;
+use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleTransformer;
 use datadog_api_client::datadogV2::model::ApplicationSecurityWafCustomRuleType;
 use std::collections::BTreeMap;
 
@@ -57,15 +61,38 @@ async fn main() {
                     ).additional_properties(BTreeMap::from([])),
                 )
                     .action(
-                        ApplicationSecurityWafCustomRuleAction::new()
-                            .action(ApplicationSecurityWafCustomRuleActionAction::BLOCK_REQUEST)
-                            .parameters(
-                                ApplicationSecurityWafCustomRuleActionParameters::new()
-                                    .location("/blocking".to_string())
-                                    .status_code(403),
-                            ),
+                        ApplicationSecurityWafCustomRuleAction::new(
+                            ApplicationSecurityWafCustomRuleActionAction::BLOCK_REQUEST,
+                        ).parameters(
+                            ApplicationSecurityWafCustomRuleActionParameters::new()
+                                .location("/blocking".to_string())
+                                .status_code(403),
+                        ),
+                    )
+                    .expire_at_seconds(1767225600)
+                    .output(
+                        ApplicationSecurityWafCustomRuleOutput::new()
+                            .attributes(
+                                vec![
+                                    ApplicationSecurityWafCustomRuleOutputAttribute::new(
+                                        "custom.business_logic.login_method".to_string(),
+                                    )
+                                        .address("server.request.headers.no_cookies".to_string())
+                                        .key_path(vec![])
+                                        .transformers(vec![])
+                                ],
+                            )
+                            .event(true)
+                            .keep(true),
                     )
                     .path_glob("/api/search/*".to_string())
+                    .policies(
+                        vec![
+                            ApplicationSecurityWafCustomRulePolicy::new("recommended".to_string())
+                                .blocking(false)
+                                .enabled(true)
+                        ],
+                    )
                     .scope(
                         vec![
                             ApplicationSecurityWafCustomRuleScope::new(
@@ -73,7 +100,8 @@ async fn main() {
                                 "billing-service".to_string(),
                             )
                         ],
-                    ),
+                    )
+                    .transformers(vec![ApplicationSecurityWafCustomRuleTransformer::LOWERCASE]),
                 ApplicationSecurityWafCustomRuleType::CUSTOM_RULE,
             ),
         );

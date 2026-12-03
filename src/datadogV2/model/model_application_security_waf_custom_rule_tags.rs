@@ -12,7 +12,8 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityWafCustomRuleTags {
-    /// The category of the WAF Rule, can be either `business_logic`, `attack_attempt` or `security_response`.
+    /// The category of the WAF rule: `business_logic`, `attack_attempt`, `security_response`, or `api_security`.
+    /// A `business_logic` rule cannot be blocking.
     #[serde(rename = "category")]
     pub category: crate::datadogV2::model::ApplicationSecurityWafCustomRuleTagsCategory,
     /// The type of the WAF rule, associated with the category will form the security activity.

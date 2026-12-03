@@ -27,11 +27,14 @@ pub struct ApplicationSecurityWafCustomRuleConditionParameters {
     /// Regex to use with the condition. Only used with match_regex and !match_regex operator.
     #[serde(rename = "regex")]
     pub regex: Option<String>,
-    /// The type of the value to compare against. Only used with the equals and !equals operator.
+    /// The type of the value to compare against. Used only with the `equals`, `!equals`, `greater_than`, and
+    /// `lower_than` operators. The `greater_than` and `lower_than` operators accept only `signed`, `unsigned`, and
+    /// `float`.
     #[serde(rename = "type")]
     pub type_:
         Option<crate::datadogV2::model::ApplicationSecurityWafCustomRuleConditionParametersType>,
     /// Store the captured value in the specified tag name. Only used with the capture_data operator.
+    /// With the `equals`, `!equals`, `greater_than`, and `lower_than` operators, the value to compare against.
     #[serde(rename = "value")]
     pub value: Option<String>,
     #[serde(flatten)]

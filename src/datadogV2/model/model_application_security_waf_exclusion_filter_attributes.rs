@@ -11,6 +11,10 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityWafExclusionFilterAttributes {
+    /// Conditions on the request that must all match for the exclusion filter to apply, in addition to `path_glob` and `ip_list`.
+    #[serde(rename = "conditions")]
+    pub conditions:
+        Option<Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterCondition>>,
     /// A description for the exclusion filter.
     #[serde(rename = "description")]
     pub description: Option<String>,
@@ -20,13 +24,19 @@ pub struct ApplicationSecurityWafExclusionFilterAttributes {
     /// The event query matched by the legacy exclusion filter. Cannot be created nor updated.
     #[serde(rename = "event_query")]
     pub event_query: Option<String>,
+    /// Request inputs excluded from the evaluation of the targeted WAF rules.
+    #[serde(rename = "inputs")]
+    pub inputs: Option<Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterInput>>,
     /// The client IP addresses matched by the exclusion filter (CIDR notation is supported).
     #[serde(rename = "ip_list")]
     pub ip_list: Option<Vec<String>>,
     /// Extra information about the exclusion filter.
     #[serde(rename = "metadata")]
     pub metadata: Option<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterMetadata>,
-    /// The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+    /// The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the
+    /// requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+    /// A `monitor` exclusion filter can match only on `ip_list`: it cannot have `path_glob`, `parameters`,
+    /// `rules_target`, `conditions`, or `inputs`.
     #[serde(rename = "on_match")]
     pub on_match: Option<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterOnMatch>,
     /// A list of parameters matched by the exclusion filter in the HTTP query string and HTTP request body. Nested parameters can be matched by joining fields with a dot character.
@@ -55,9 +65,11 @@ pub struct ApplicationSecurityWafExclusionFilterAttributes {
 impl ApplicationSecurityWafExclusionFilterAttributes {
     pub fn new() -> ApplicationSecurityWafExclusionFilterAttributes {
         ApplicationSecurityWafExclusionFilterAttributes {
+            conditions: None,
             description: None,
             enabled: None,
             event_query: None,
+            inputs: None,
             ip_list: None,
             metadata: None,
             on_match: None,
@@ -69,6 +81,14 @@ impl ApplicationSecurityWafExclusionFilterAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn conditions(
+        mut self,
+        value: Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterCondition>,
+    ) -> Self {
+        self.conditions = Some(value);
+        self
     }
 
     pub fn description(mut self, value: String) -> Self {
@@ -83,6 +103,14 @@ impl ApplicationSecurityWafExclusionFilterAttributes {
 
     pub fn event_query(mut self, value: String) -> Self {
         self.event_query = Some(value);
+        self
+    }
+
+    pub fn inputs(
+        mut self,
+        value: Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterInput>,
+    ) -> Self {
+        self.inputs = Some(value);
         self
     }
 
@@ -170,9 +198,15 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut conditions: Option<
+                    Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterCondition>,
+                > = None;
                 let mut description: Option<String> = None;
                 let mut enabled: Option<bool> = None;
                 let mut event_query: Option<String> = None;
+                let mut inputs: Option<
+                    Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterInput>,
+                > = None;
                 let mut ip_list: Option<Vec<String>> = None;
                 let mut metadata: Option<
                     crate::datadogV2::model::ApplicationSecurityWafExclusionFilterMetadata,
@@ -197,6 +231,12 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "conditions" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            conditions = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "description" => {
                             if v.is_null() {
                                 continue;
@@ -216,6 +256,12 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterAttributes {
                             }
                             event_query =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "inputs" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            inputs = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "ip_list" => {
                             if v.is_null() {
@@ -284,9 +330,11 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterAttributes {
                 }
 
                 let content = ApplicationSecurityWafExclusionFilterAttributes {
+                    conditions,
                     description,
                     enabled,
                     event_query,
+                    inputs,
                     ip_list,
                     metadata,
                     on_match,

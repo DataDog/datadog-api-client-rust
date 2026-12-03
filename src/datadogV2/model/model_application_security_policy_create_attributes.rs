@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityPolicyCreateAttributes {
-    /// When creating a new policy, clone the policy indicated by this identifier.
+    /// When creating a new policy, clone the policy indicated by this identifier. The new policy copies the base policy's protection presets. For a custom base policy, it also copies the description, version, and rule overrides. Fields sent in the request override the copied values. The base policy's scope is not copied. An unknown identifier returns a `404` error.
     #[serde(rename = "basedOn")]
     pub based_on: String,
     /// Description of the WAF policy.
@@ -24,9 +24,10 @@ pub struct ApplicationSecurityPolicyCreateAttributes {
     /// The name of the WAF policy.
     #[serde(rename = "name")]
     pub name: String,
-    /// Presets enabled on this policy.
+    /// Presets enabled on this policy. Unknown presets are ignored.
     #[serde(rename = "protectionPresets")]
-    pub protection_presets: Option<Vec<String>>,
+    pub protection_presets:
+        Option<Vec<crate::datadogV2::model::ApplicationSecurityPolicyProtectionPreset>>,
     /// Rule overrides applied by the policy.
     #[serde(rename = "rules")]
     pub rules: Option<Vec<crate::datadogV2::model::ApplicationSecurityPolicyRuleOverride>>,
@@ -76,7 +77,10 @@ impl ApplicationSecurityPolicyCreateAttributes {
     }
 
     #[allow(deprecated)]
-    pub fn protection_presets(mut self, value: Vec<String>) -> Self {
+    pub fn protection_presets(
+        mut self,
+        value: Vec<crate::datadogV2::model::ApplicationSecurityPolicyProtectionPreset>,
+    ) -> Self {
         self.protection_presets = Some(value);
         self
     }
@@ -144,7 +148,9 @@ impl<'de> Deserialize<'de> for ApplicationSecurityPolicyCreateAttributes {
                 let mut description: Option<String> = None;
                 let mut is_default: Option<bool> = None;
                 let mut name: Option<String> = None;
-                let mut protection_presets: Option<Vec<String>> = None;
+                let mut protection_presets: Option<
+                    Vec<crate::datadogV2::model::ApplicationSecurityPolicyProtectionPreset>,
+                > = None;
                 let mut rules: Option<
                     Vec<crate::datadogV2::model::ApplicationSecurityPolicyRuleOverride>,
                 > = None;
