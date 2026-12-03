@@ -11,13 +11,13 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamHierarchyLinkTeamAttributes {
-    /// The team's avatar
+    /// The team's avatar, a single grapheme of at most 64 bytes.
     #[serde(rename = "avatar", default, with = "::serde_with::rust::double_option")]
     pub avatar: Option<Option<String>>,
     /// The team's banner
     #[serde(rename = "banner")]
     pub banner: Option<i64>,
-    /// The team's handle
+    /// The team's handle. Limited to 195 bytes.
     #[serde(rename = "handle")]
     pub handle: String,
     /// Whether the team is managed
@@ -29,7 +29,7 @@ pub struct TeamHierarchyLinkTeamAttributes {
     /// The number of links for the team
     #[serde(rename = "link_count")]
     pub link_count: Option<i64>,
-    /// The team's name
+    /// The team's name. Can't be blank.
     #[serde(rename = "name")]
     pub name: String,
     /// The team's summary

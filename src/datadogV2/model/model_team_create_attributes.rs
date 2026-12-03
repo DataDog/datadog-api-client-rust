@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamCreateAttributes {
-    /// Unicode representation of the avatar for the team, limited to a single grapheme
+    /// Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
     #[serde(rename = "avatar", default, with = "::serde_with::rust::double_option")]
     pub avatar: Option<Option<String>>,
     /// Banner selection for the team
@@ -20,16 +20,16 @@ pub struct TeamCreateAttributes {
     /// Free-form markdown description/content for the team's homepage
     #[serde(rename = "description")]
     pub description: Option<String>,
-    /// The team's identifier
+    /// The team's identifier. Limited to 195 bytes.
     #[serde(rename = "handle")]
     pub handle: String,
-    /// Collection of hidden modules for the team
+    /// Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
     #[serde(rename = "hidden_modules")]
     pub hidden_modules: Option<Vec<String>>,
-    /// The name of the team
+    /// The name of the team. Can't be blank.
     #[serde(rename = "name")]
     pub name: String,
-    /// Collection of visible modules for the team
+    /// Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
     #[serde(rename = "visible_modules")]
     pub visible_modules: Option<Vec<String>>,
     #[serde(flatten)]
