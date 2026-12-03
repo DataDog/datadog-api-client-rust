@@ -4228,6 +4228,8 @@ pub mod model_deployment_gate_rule_evaluation_configuration;
 pub use self::model_deployment_gate_rule_evaluation_configuration::DeploymentGateRuleEvaluationConfiguration;
 pub mod model_deployment_gate_rule_failures;
 pub use self::model_deployment_gate_rule_failures::DeploymentGateRuleFailures;
+pub mod model_deployment_gate_rule_failure_evidence;
+pub use self::model_deployment_gate_rule_failure_evidence::DeploymentGateRuleFailureEvidence;
 pub mod model_deployment_gate_rule_failure_monitor;
 pub use self::model_deployment_gate_rule_failure_monitor::DeploymentGateRuleFailureMonitor;
 pub mod model_deployment_gate_rule_failure_narrative;

@@ -14,12 +14,18 @@ pub struct DeploymentGatesRuleResponse {
     /// Whether this rule was evaluated in dry-run mode.
     #[serde(rename = "dry_run")]
     pub dry_run: Option<bool>,
+    /// Supporting evidence items for a Bits Deployment Analysis rule failure.
+    #[serde(rename = "evidence")]
+    pub evidence: Option<Vec<crate::datadogV2::model::DeploymentGateRuleFailureEvidence>>,
     /// The name of the rule.
     #[serde(rename = "name")]
     pub name: Option<String>,
     /// The reason for the rule result, if applicable.
     #[serde(rename = "reason")]
     pub reason: Option<String>,
+    /// Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+    #[serde(rename = "relevant_signals")]
+    pub relevant_signals: Option<Vec<String>>,
     /// The recorded result of a gate or rule evaluation.
     /// - `in_progress`: The evaluation is still running.
     /// - `pass`: All rules passed successfully.
@@ -39,8 +45,10 @@ impl DeploymentGatesRuleResponse {
     pub fn new() -> DeploymentGatesRuleResponse {
         DeploymentGatesRuleResponse {
             dry_run: None,
+            evidence: None,
             name: None,
             reason: None,
+            relevant_signals: None,
             status: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -52,6 +60,14 @@ impl DeploymentGatesRuleResponse {
         self
     }
 
+    pub fn evidence(
+        mut self,
+        value: Vec<crate::datadogV2::model::DeploymentGateRuleFailureEvidence>,
+    ) -> Self {
+        self.evidence = Some(value);
+        self
+    }
+
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
@@ -59,6 +75,11 @@ impl DeploymentGatesRuleResponse {
 
     pub fn reason(mut self, value: String) -> Self {
         self.reason = Some(value);
+        self
+    }
+
+    pub fn relevant_signals(mut self, value: Vec<String>) -> Self {
+        self.relevant_signals = Some(value);
         self
     }
 
@@ -103,8 +124,12 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                 M: MapAccess<'a>,
             {
                 let mut dry_run: Option<bool> = None;
+                let mut evidence: Option<
+                    Vec<crate::datadogV2::model::DeploymentGateRuleFailureEvidence>,
+                > = None;
                 let mut name: Option<String> = None;
                 let mut reason: Option<String> = None;
+                let mut relevant_signals: Option<Vec<String>> = None;
                 let mut status: Option<crate::datadogV2::model::DeploymentGatesEvaluationResultResponseAttributesGateStatus> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -120,6 +145,12 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                             }
                             dry_run = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "evidence" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            evidence = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "name" => {
                             if v.is_null() {
                                 continue;
@@ -131,6 +162,13 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                                 continue;
                             }
                             reason = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "relevant_signals" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            relevant_signals =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "status" => {
                             if v.is_null() {
@@ -156,8 +194,10 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
 
                 let content = DeploymentGatesRuleResponse {
                     dry_run,
+                    evidence,
                     name,
                     reason,
+                    relevant_signals,
                     status,
                     additional_properties,
                     _unparsed,
