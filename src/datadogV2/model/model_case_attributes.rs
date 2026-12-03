@@ -38,6 +38,9 @@ pub struct CaseAttributes {
     /// Description
     #[serde(rename = "description")]
     pub description: Option<String>,
+    /// Insights attached to the work item.
+    #[serde(rename = "insights")]
+    pub insights: Option<Vec<crate::datadogV2::model::CaseInsight>>,
     /// Jira issue attached to work item
     #[serde(
         rename = "jira_issue",
@@ -102,6 +105,7 @@ impl CaseAttributes {
             created_at: None,
             custom_attributes: None,
             description: None,
+            insights: None,
             jira_issue: None,
             key: None,
             modified_at: None,
@@ -154,6 +158,12 @@ impl CaseAttributes {
     #[allow(deprecated)]
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn insights(mut self, value: Vec<crate::datadogV2::model::CaseInsight>) -> Self {
+        self.insights = Some(value);
         self
     }
 
@@ -269,6 +279,7 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                     >,
                 > = None;
                 let mut description: Option<String> = None;
+                let mut insights: Option<Vec<crate::datadogV2::model::CaseInsight>> = None;
                 let mut jira_issue: Option<Option<crate::datadogV2::model::JiraIssue>> = None;
                 let mut key: Option<String> = None;
                 let mut modified_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
@@ -322,6 +333,12 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                             }
                             description =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "insights" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            insights = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "jira_issue" => {
                             jira_issue = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -438,6 +455,7 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                     created_at,
                     custom_attributes,
                     description,
+                    insights,
                     jira_issue,
                     key,
                     modified_at,

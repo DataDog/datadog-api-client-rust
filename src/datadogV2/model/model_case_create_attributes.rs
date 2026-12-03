@@ -18,6 +18,9 @@ pub struct CaseCreateAttributes {
     /// Description
     #[serde(rename = "description")]
     pub description: Option<String>,
+    /// Insights attached to the work item when it is created.
+    #[serde(rename = "insights")]
+    pub insights: Option<Vec<crate::datadogV2::model::CaseInsight>>,
     /// Work item priority
     #[serde(rename = "priority")]
     pub priority: Option<crate::datadogV2::model::CasePriority>,
@@ -42,6 +45,7 @@ impl CaseCreateAttributes {
         CaseCreateAttributes {
             custom_attributes: None,
             description: None,
+            insights: None,
             priority: None,
             status_name: None,
             title,
@@ -61,6 +65,11 @@ impl CaseCreateAttributes {
 
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
+        self
+    }
+
+    pub fn insights(mut self, value: Vec<crate::datadogV2::model::CaseInsight>) -> Self {
+        self.insights = Some(value);
         self
     }
 
@@ -107,6 +116,7 @@ impl<'de> Deserialize<'de> for CaseCreateAttributes {
                     >,
                 > = None;
                 let mut description: Option<String> = None;
+                let mut insights: Option<Vec<crate::datadogV2::model::CaseInsight>> = None;
                 let mut priority: Option<crate::datadogV2::model::CasePriority> = None;
                 let mut status_name: Option<String> = None;
                 let mut title: Option<String> = None;
@@ -132,6 +142,12 @@ impl<'de> Deserialize<'de> for CaseCreateAttributes {
                             }
                             description =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "insights" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            insights = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "priority" => {
                             if v.is_null() {
@@ -175,6 +191,7 @@ impl<'de> Deserialize<'de> for CaseCreateAttributes {
                 let content = CaseCreateAttributes {
                     custom_attributes,
                     description,
+                    insights,
                     priority,
                     status_name,
                     title,
