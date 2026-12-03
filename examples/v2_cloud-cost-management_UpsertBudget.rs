@@ -41,6 +41,7 @@ async fn main() {
                             .tag_filters(vec![
                                 BudgetWithEntriesDataAttributesEntriesItemsTagFiltersItems::new(),
                             ])])
+                        .id("00000000-0a0a-0a0a-aaa0-00000000000a".to_string())
                         .metrics_query("aws.cost.amortized{service:ec2} by {service}".to_string())
                         .name("my budget".to_string())
                         .org_id(123)
