@@ -12,7 +12,8 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ProductAnalyticsJourneyFunnelResponseData {
-    /// Attributes of a journey funnel response.
+    /// Attributes of a journey funnel response. `end_to_end_elapsed_time` is omitted when no entity converts, for
+    /// example for a one-step funnel or when conversion is 0.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::ProductAnalyticsJourneyFunnelResponseAttributes,
     /// Identifier of this result.

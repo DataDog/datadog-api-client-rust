@@ -15,6 +15,9 @@ pub struct ProductAnalyticsSankeyResponse {
     /// nodes of every column and the links that carry sessions between them.
     #[serde(rename = "data")]
     pub data: crate::datadogV2::model::ProductAnalyticsSankeyResponseData,
+    /// Metadata for a Sankey diagram response.
+    #[serde(rename = "meta")]
+    pub meta: Option<crate::datadogV2::model::ProductAnalyticsSankeyResponseMeta>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -28,9 +31,18 @@ impl ProductAnalyticsSankeyResponse {
     ) -> ProductAnalyticsSankeyResponse {
         ProductAnalyticsSankeyResponse {
             data,
+            meta: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn meta(
+        mut self,
+        value: crate::datadogV2::model::ProductAnalyticsSankeyResponseMeta,
+    ) -> Self {
+        self.meta = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -61,6 +73,8 @@ impl<'de> Deserialize<'de> for ProductAnalyticsSankeyResponse {
             {
                 let mut data: Option<crate::datadogV2::model::ProductAnalyticsSankeyResponseData> =
                     None;
+                let mut meta: Option<crate::datadogV2::model::ProductAnalyticsSankeyResponseMeta> =
+                    None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -71,6 +85,12 @@ impl<'de> Deserialize<'de> for ProductAnalyticsSankeyResponse {
                     match k.as_str() {
                         "data" => {
                             data = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "meta" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            meta = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
@@ -83,6 +103,7 @@ impl<'de> Deserialize<'de> for ProductAnalyticsSankeyResponse {
 
                 let content = ProductAnalyticsSankeyResponse {
                     data,
+                    meta,
                     additional_properties,
                     _unparsed,
                 };
