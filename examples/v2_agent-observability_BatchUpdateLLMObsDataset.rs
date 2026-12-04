@@ -40,8 +40,7 @@ async fn main() {
         "9f64e5c7-dc5a-45c8-a17c-1b85f0bec97d".to_string(),
         LLMObsDatasetType::DATASETS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.batch_update_llm_obs_dataset", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api
         .batch_update_llm_obs_dataset("project_id".to_string(), "dataset_id".to_string(), body)

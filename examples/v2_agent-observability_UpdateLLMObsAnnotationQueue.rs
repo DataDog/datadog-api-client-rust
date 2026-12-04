@@ -39,8 +39,7 @@ async fn main() {
                 .reviewer_emails(vec!["reviewer@example.com".to_string()]),
             LLMObsAnnotationQueueType::QUEUES,
         ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.update_llm_obs_annotation_queue", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api
         .update_llm_obs_annotation_queue("queue_id".to_string(), body)

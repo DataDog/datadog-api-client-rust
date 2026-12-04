@@ -4,8 +4,7 @@ use datadog_api_client::datadogV2::api_agent_observability::AgentObservabilityAP
 
 #[tokio::main]
 async fn main() {
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.list_llm_obs_experiment_events_v2", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api
         .list_llm_obs_experiment_events_v2("experiment_id".to_string())

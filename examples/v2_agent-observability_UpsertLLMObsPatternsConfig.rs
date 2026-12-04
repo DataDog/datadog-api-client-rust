@@ -25,8 +25,7 @@ async fn main() {
         .template("".to_string()),
         LLMObsPatternsConfigType::TOPIC_DISCOVERY_CONFIGS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.upsert_llm_obs_patterns_config", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api.upsert_llm_obs_patterns_config(body).await;
     if let Ok(value) = resp {

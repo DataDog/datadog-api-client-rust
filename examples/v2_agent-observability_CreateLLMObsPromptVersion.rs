@@ -26,8 +26,7 @@ async fn main() {
         .labels(vec![LLMObsPromptVersionLabel::PRODUCTION]),
         LLMObsPromptVersionType::PROMPT_TEMPLATE_VERSIONS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.create_llm_obs_prompt_version", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api
         .create_llm_obs_prompt_version("prompt_id".to_string(), body)

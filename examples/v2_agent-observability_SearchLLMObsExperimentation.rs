@@ -27,8 +27,7 @@ async fn main() {
             .page(LLMObsExperimentationCursorPage::new().limit(100)),
             LLMObsExperimentationType::EXPERIMENTATION,
         ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.search_llm_obs_experimentation", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api.search_llm_obs_experimentation(body).await;
     if let Ok(value) = resp {
