@@ -143,6 +143,8 @@ lazy_static! {
 
 #[tokio::main]
 async fn main() {
+    // Feature, generated-test and binary-parameter paths are relative to the repository root.
+    env::set_current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/..")).unwrap();
     env_logger::init();
     let record_mode = env::var("RECORD")
         .unwrap_or("false".to_string())

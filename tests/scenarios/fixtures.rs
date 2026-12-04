@@ -1,5 +1,5 @@
 use crate::{
-    scenarios::function_mappings::{collect_function_calls, initialize_api_instance, ApiInstances},
+    scenarios::package_mappings::{collect_function_calls, initialize_api_instance, ApiInstances},
     GIVEN_MAP, UNDO_MAP,
 };
 use chrono::{DateTime, Duration, Months, SecondsFormat, Utc};
@@ -9,7 +9,7 @@ use cucumber::{
     gherkin::{Feature, Rule, Scenario},
     given, then, when, World,
 };
-use datadog_api_client::datadog::{APIKey, Configuration};
+use datadog_api_client_core::datadog::{APIKey, Configuration};
 use flate2::{
     write::{GzEncoder, ZlibEncoder},
     Compression,
@@ -583,7 +583,7 @@ pub async fn before_scenario(
         .to_string();
 
     let mut prefix = "Test".to_string();
-    let mut cassette_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let mut cassette_dir = PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/.."));
     cassette_dir.push(format!(
         "tests/scenarios/cassettes/v{}/{}",
         world.api_version,
@@ -941,11 +941,9 @@ pub fn given_resource_in_system(
             operation_id.to_case(Case::Snake)
         );
 
-        if world.config.is_unstable_operation(&unstable_operation_id) {
-            world
-                .config
-                .set_unstable_operation_enabled(&unstable_operation_id, true);
-        }
+        world
+            .config
+            .set_unstable_operation_enabled(&unstable_operation_id, true);
 
         initialize_api_instance(world, api_name);
 
@@ -1578,11 +1576,9 @@ fn build_undo(
                     .unwrap()
                     .to_case(Case::Snake)
             );
-            if world.config.is_unstable_operation(&unstable_operation_id) {
-                world
-                    .config
-                    .set_unstable_operation_enabled(&unstable_operation_id, true);
-            }
+            world
+                .config
+                .set_unstable_operation_enabled(&unstable_operation_id, true);
             initialize_api_instance(world, undo_operation.tag.clone().unwrap());
 
             let params = undo.get("parameters").unwrap().as_array().unwrap();
