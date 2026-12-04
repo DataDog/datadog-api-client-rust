@@ -16,11 +16,7 @@ async fn main() {
         valid_ticket_creation_rule_data_id.clone(),
         TicketCreationRuleType::TICKET_CREATION_RULES,
     )]);
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled(
-        "v2.reorder_security_findings_automation_ticket_creation_rules",
-        true,
-    );
+    let configuration = datadog::Configuration::new();
     let api = SecurityMonitoringAPI::with_config(configuration);
     let resp = api
         .reorder_security_findings_automation_ticket_creation_rules(body)
