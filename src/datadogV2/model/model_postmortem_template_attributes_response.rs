@@ -19,8 +19,8 @@ pub struct PostmortemTemplateAttributesResponse {
     #[serde(rename = "content")]
     pub content: String,
     /// When the template was created.
-    #[serde(rename = "createdAt")]
-    pub created_at: chrono::DateTime<chrono::Utc>,
+    #[serde(rename = "created")]
+    pub created: chrono::DateTime<chrono::Utc>,
     /// Settings for a postmortem template stored in Google Docs. Required when `location` is `google_docs`.
     #[serde(rename = "google_docs_postmortem_settings")]
     pub google_docs_postmortem_settings:
@@ -33,8 +33,8 @@ pub struct PostmortemTemplateAttributesResponse {
     #[serde(rename = "location")]
     pub location: crate::datadogV2::model::PostmortemTemplateLocation,
     /// When the template was last modified.
-    #[serde(rename = "modifiedAt")]
-    pub modified_at: chrono::DateTime<chrono::Utc>,
+    #[serde(rename = "modified")]
+    pub modified: chrono::DateTime<chrono::Utc>,
     /// The name of the template.
     #[serde(rename = "name")]
     pub name: String,
@@ -48,20 +48,20 @@ pub struct PostmortemTemplateAttributesResponse {
 impl PostmortemTemplateAttributesResponse {
     pub fn new(
         content: String,
-        created_at: chrono::DateTime<chrono::Utc>,
+        created: chrono::DateTime<chrono::Utc>,
         is_default: Option<chrono::DateTime<chrono::Utc>>,
         location: crate::datadogV2::model::PostmortemTemplateLocation,
-        modified_at: chrono::DateTime<chrono::Utc>,
+        modified: chrono::DateTime<chrono::Utc>,
         name: String,
     ) -> PostmortemTemplateAttributesResponse {
         PostmortemTemplateAttributesResponse {
             confluence_postmortem_settings: None,
             content,
-            created_at,
+            created,
             google_docs_postmortem_settings: None,
             is_default,
             location,
-            modified_at,
+            modified,
             name,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -114,14 +114,14 @@ impl<'de> Deserialize<'de> for PostmortemTemplateAttributesResponse {
                     crate::datadogV2::model::ConfluencePostmortemSettings,
                 > = None;
                 let mut content: Option<String> = None;
-                let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut created: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut google_docs_postmortem_settings: Option<
                     crate::datadogV2::model::GoogleDocsPostmortemSettings,
                 > = None;
                 let mut is_default: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut location: Option<crate::datadogV2::model::PostmortemTemplateLocation> =
                     None;
-                let mut modified_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut modified: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut name: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -141,8 +141,8 @@ impl<'de> Deserialize<'de> for PostmortemTemplateAttributesResponse {
                         "content" => {
                             content = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
-                        "createdAt" => {
-                            created_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        "created" => {
+                            created = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "google_docs_postmortem_settings" => {
                             if v.is_null() {
@@ -165,9 +165,8 @@ impl<'de> Deserialize<'de> for PostmortemTemplateAttributesResponse {
                                 }
                             }
                         }
-                        "modifiedAt" => {
-                            modified_at =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        "modified" => {
+                            modified = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -180,21 +179,20 @@ impl<'de> Deserialize<'de> for PostmortemTemplateAttributesResponse {
                     }
                 }
                 let content = content.ok_or_else(|| M::Error::missing_field("content"))?;
-                let created_at = created_at.ok_or_else(|| M::Error::missing_field("created_at"))?;
+                let created = created.ok_or_else(|| M::Error::missing_field("created"))?;
                 let is_default = is_default.ok_or_else(|| M::Error::missing_field("is_default"))?;
                 let location = location.ok_or_else(|| M::Error::missing_field("location"))?;
-                let modified_at =
-                    modified_at.ok_or_else(|| M::Error::missing_field("modified_at"))?;
+                let modified = modified.ok_or_else(|| M::Error::missing_field("modified"))?;
                 let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
 
                 let content = PostmortemTemplateAttributesResponse {
                     confluence_postmortem_settings,
                     content,
-                    created_at,
+                    created,
                     google_docs_postmortem_settings,
                     is_default,
                     location,
-                    modified_at,
+                    modified,
                     name,
                     additional_properties,
                     _unparsed,
