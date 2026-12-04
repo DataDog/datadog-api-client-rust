@@ -6,8 +6,9 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Counts of the group's open findings. The counts include every finding in the group, including findings that
-/// don't match `filter[query]`.
+/// The group's findings: their counts and the query that selects them. The counts are of the group's open
+/// findings or, for a closed group with no open findings, of its auto-closed findings. The counts include every
+/// finding in the group, including findings that don't match `filter[query]`.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -16,7 +17,17 @@ pub struct RemediationGroupFindings {
     /// level, including levels with a count of zero.
     #[serde(rename = "by_severity")]
     pub by_severity: crate::datadogV2::model::RemediationGroupFindingsBySeverity,
-    /// Number of open findings in the group.
+    /// Query that selects exactly the findings that the counts cover, to use with the
+    /// [search security findings endpoint](<https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings>).
+    /// It contains the grouping definition's search, the `@finding_type` it covers, and one exact term for each
+    /// field that identifies the group, such as `repository_id`, `ecosystem`, and `package_name` for
+    /// `package_update`. It searches for `@status:auto_closed` findings when the counts are of auto-closed
+    /// findings. For `cloudvm.image_update`, it matches findings with no `@git.repository_id` when
+    /// `repository_id` is `unknown`, and matches `grouping_location` against `@code_location.filename`, or
+    /// against `@container_image.repository` for findings with no file.
+    #[serde(rename = "query")]
+    pub query: String,
+    /// Number of findings in the group that the counts cover.
     #[serde(rename = "total")]
     pub total: i64,
     #[serde(flatten)]
@@ -29,10 +40,12 @@ pub struct RemediationGroupFindings {
 impl RemediationGroupFindings {
     pub fn new(
         by_severity: crate::datadogV2::model::RemediationGroupFindingsBySeverity,
+        query: String,
         total: i64,
     ) -> RemediationGroupFindings {
         RemediationGroupFindings {
             by_severity,
+            query,
             total,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -68,6 +81,7 @@ impl<'de> Deserialize<'de> for RemediationGroupFindings {
                 let mut by_severity: Option<
                     crate::datadogV2::model::RemediationGroupFindingsBySeverity,
                 > = None;
+                let mut query: Option<String> = None;
                 let mut total: Option<i64> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -81,6 +95,9 @@ impl<'de> Deserialize<'de> for RemediationGroupFindings {
                             by_severity =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "query" => {
+                            query = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "total" => {
                             total = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -93,10 +110,12 @@ impl<'de> Deserialize<'de> for RemediationGroupFindings {
                 }
                 let by_severity =
                     by_severity.ok_or_else(|| M::Error::missing_field("by_severity"))?;
+                let query = query.ok_or_else(|| M::Error::missing_field("query"))?;
                 let total = total.ok_or_else(|| M::Error::missing_field("total"))?;
 
                 let content = RemediationGroupFindings {
                     by_severity,
+                    query,
                     total,
                     additional_properties,
                     _unparsed,
