@@ -82,6 +82,14 @@ Each crate is versioned on its own, with its version in the first `version =` li
 
 The code on this branch is generated: don't edit it by hand. Changes to the APIs come from Datadog's OpenAPI specifications, and generated pull requests are opened against this branch by internal tooling. Changes to the branch's tooling (pre-commit hooks, CI and the scripts under `scripts/`) are welcome as pull requests.
 
+### Running the BDD scenarios
+
+The scenarios under `tests/scenarios/features`, their test server under `tests/scenarios/generated-test` and `tests/scenarios/package_mappings.rs` are written by generation. The runner in `tests/` is the crate `datadog-api-client-scenarios`, which depends on every package. With those files present, run the scenarios against the test server:
+
+```sh
+DD_USE_GENERATED_TESTS=true ./run-tests.sh
+```
+
 ## License
 
 [Apache License, v2.0](LICENSE)
