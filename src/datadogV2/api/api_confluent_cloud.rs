@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateConfluentAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum CreateConfluentAccountError {
 #[serde(untagged)]
 pub enum CreateConfluentResourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum CreateConfluentResourceError {
 #[serde(untagged)]
 pub enum DeleteConfluentAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum DeleteConfluentAccountError {
 #[serde(untagged)]
 pub enum DeleteConfluentResourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +51,7 @@ pub enum DeleteConfluentResourceError {
 #[serde(untagged)]
 pub enum GetConfluentAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +60,7 @@ pub enum GetConfluentAccountError {
 #[serde(untagged)]
 pub enum GetConfluentResourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +69,7 @@ pub enum GetConfluentResourceError {
 #[serde(untagged)]
 pub enum ListConfluentAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -71,6 +78,7 @@ pub enum ListConfluentAccountError {
 #[serde(untagged)]
 pub enum ListConfluentResourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -79,6 +87,7 @@ pub enum ListConfluentResourceError {
 #[serde(untagged)]
 pub enum UpdateConfluentAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -87,6 +96,7 @@ pub enum UpdateConfluentAccountError {
 #[serde(untagged)]
 pub enum UpdateConfluentResourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

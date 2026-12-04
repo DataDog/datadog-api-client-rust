@@ -110,7 +110,6 @@ impl ListRUMOperationsOptionalParams {
 #[serde(untagged)]
 pub enum CreateRUMOperationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -119,7 +118,6 @@ pub enum CreateRUMOperationError {
 #[serde(untagged)]
 pub enum CreateRUMOperationStrongLinkError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -128,7 +126,6 @@ pub enum CreateRUMOperationStrongLinkError {
 #[serde(untagged)]
 pub enum DeleteRUMOperationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -137,7 +134,6 @@ pub enum DeleteRUMOperationError {
 #[serde(untagged)]
 pub enum DeleteRUMOperationStrongLinkError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -146,7 +142,6 @@ pub enum DeleteRUMOperationStrongLinkError {
 #[serde(untagged)]
 pub enum GetRUMOperationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -155,7 +150,6 @@ pub enum GetRUMOperationError {
 #[serde(untagged)]
 pub enum GetRUMOperationByNameError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -164,7 +158,6 @@ pub enum GetRUMOperationByNameError {
 #[serde(untagged)]
 pub enum ListRUMOperationStrongLinksError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -173,7 +166,6 @@ pub enum ListRUMOperationStrongLinksError {
 #[serde(untagged)]
 pub enum ListRUMOperationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -182,7 +174,6 @@ pub enum ListRUMOperationsError {
 #[serde(untagged)]
 pub enum UpdateRUMOperationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -191,7 +182,6 @@ pub enum UpdateRUMOperationError {
 #[serde(untagged)]
 pub enum UpdateRUMOperationStrongLinkError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

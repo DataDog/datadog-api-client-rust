@@ -73,7 +73,6 @@ impl UpdateOpenAPIOptionalParams {
 #[serde(untagged)]
 pub enum CreateOpenAPIError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -82,7 +81,6 @@ pub enum CreateOpenAPIError {
 #[serde(untagged)]
 pub enum DeleteOpenAPIError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -91,7 +89,6 @@ pub enum DeleteOpenAPIError {
 #[serde(untagged)]
 pub enum GetOpenAPIError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -100,7 +97,6 @@ pub enum GetOpenAPIError {
 #[serde(untagged)]
 pub enum ListAPIsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -109,7 +105,6 @@ pub enum ListAPIsError {
 #[serde(untagged)]
 pub enum UpdateOpenAPIError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

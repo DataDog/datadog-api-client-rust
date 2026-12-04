@@ -89,6 +89,7 @@ impl ListTablesOptionalParams {
 #[serde(untagged)]
 pub enum BatchRowsQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -97,6 +98,7 @@ pub enum BatchRowsQueryError {
 #[serde(untagged)]
 pub enum CreateReferenceTableError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -105,6 +107,7 @@ pub enum CreateReferenceTableError {
 #[serde(untagged)]
 pub enum CreateReferenceTableUploadError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,6 +116,7 @@ pub enum CreateReferenceTableUploadError {
 #[serde(untagged)]
 pub enum DeleteRowsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -121,6 +125,7 @@ pub enum DeleteRowsError {
 #[serde(untagged)]
 pub enum DeleteTableError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -129,6 +134,7 @@ pub enum DeleteTableError {
 #[serde(untagged)]
 pub enum GetRowsByIDError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -137,6 +143,7 @@ pub enum GetRowsByIDError {
 #[serde(untagged)]
 pub enum GetTableError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -145,6 +152,7 @@ pub enum GetTableError {
 #[serde(untagged)]
 pub enum ListReferenceTableRowsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -153,6 +161,7 @@ pub enum ListReferenceTableRowsError {
 #[serde(untagged)]
 pub enum ListTablesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -161,6 +170,7 @@ pub enum ListTablesError {
 #[serde(untagged)]
 pub enum UpdateReferenceTableError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -169,6 +179,7 @@ pub enum UpdateReferenceTableError {
 #[serde(untagged)]
 pub enum UpsertRowsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

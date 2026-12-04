@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateOpsgenieAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum CreateOpsgenieAccountError {
 #[serde(untagged)]
 pub enum CreateOpsgenieServiceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum CreateOpsgenieServiceError {
 #[serde(untagged)]
 pub enum DeleteOpsgenieAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum DeleteOpsgenieAccountError {
 #[serde(untagged)]
 pub enum DeleteOpsgenieServiceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +51,7 @@ pub enum DeleteOpsgenieServiceError {
 #[serde(untagged)]
 pub enum GetOpsgenieServiceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +60,7 @@ pub enum GetOpsgenieServiceError {
 #[serde(untagged)]
 pub enum ListOpsgenieAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +69,7 @@ pub enum ListOpsgenieAccountsError {
 #[serde(untagged)]
 pub enum ListOpsgenieServicesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -80,6 +87,7 @@ pub enum UpdateOpsgenieAccountError {
 #[serde(untagged)]
 pub enum UpdateOpsgenieServiceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

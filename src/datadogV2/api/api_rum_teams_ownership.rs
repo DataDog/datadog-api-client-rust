@@ -89,6 +89,7 @@ impl ListTeamsOwnershipRulesOptionalParams {
 #[serde(untagged)]
 pub enum CreateTeamsOwnershipMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -106,6 +107,7 @@ pub enum CreateTeamsOwnershipMappingsBatchError {
 #[serde(untagged)]
 pub enum DeleteTeamsOwnershipMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -114,6 +116,7 @@ pub enum DeleteTeamsOwnershipMappingError {
 #[serde(untagged)]
 pub enum GetTeamsOwnershipMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -122,6 +125,7 @@ pub enum GetTeamsOwnershipMappingError {
 #[serde(untagged)]
 pub enum ListTeamsOwnershipMappingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -130,6 +134,7 @@ pub enum ListTeamsOwnershipMappingsError {
 #[serde(untagged)]
 pub enum ListTeamsOwnershipRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

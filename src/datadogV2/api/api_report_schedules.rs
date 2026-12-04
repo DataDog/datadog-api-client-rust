@@ -60,7 +60,6 @@ impl ListReportSchedulesOptionalParams {
 #[serde(untagged)]
 pub enum CreateReportScheduleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -69,7 +68,6 @@ pub enum CreateReportScheduleError {
 #[serde(untagged)]
 pub enum DeleteReportScheduleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -78,7 +76,6 @@ pub enum DeleteReportScheduleError {
 #[serde(untagged)]
 pub enum GetReportScheduleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -87,7 +84,6 @@ pub enum GetReportScheduleError {
 #[serde(untagged)]
 pub enum GetReportSchedulesForResourceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -96,7 +92,6 @@ pub enum GetReportSchedulesForResourceError {
 #[serde(untagged)]
 pub enum ListDatasetReportSchedulesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -105,7 +100,6 @@ pub enum ListDatasetReportSchedulesError {
 #[serde(untagged)]
 pub enum ListReportSchedulesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -114,7 +108,6 @@ pub enum ListReportSchedulesError {
 #[serde(untagged)]
 pub enum PatchReportScheduleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -123,7 +116,6 @@ pub enum PatchReportScheduleError {
 #[serde(untagged)]
 pub enum PrintReportError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -132,7 +124,6 @@ pub enum PrintReportError {
 #[serde(untagged)]
 pub enum ToggleReportScheduleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

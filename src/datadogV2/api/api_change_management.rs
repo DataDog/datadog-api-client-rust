@@ -16,7 +16,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateChangeRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -25,7 +24,6 @@ pub enum CreateChangeRequestError {
 #[serde(untagged)]
 pub enum CreateChangeRequestBranchError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -34,7 +32,6 @@ pub enum CreateChangeRequestBranchError {
 #[serde(untagged)]
 pub enum DeleteChangeRequestDecisionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -43,7 +40,6 @@ pub enum DeleteChangeRequestDecisionError {
 #[serde(untagged)]
 pub enum GetChangeRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -52,7 +48,6 @@ pub enum GetChangeRequestError {
 #[serde(untagged)]
 pub enum UpdateChangeRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -61,7 +56,6 @@ pub enum UpdateChangeRequestError {
 #[serde(untagged)]
 pub enum UpdateChangeRequestDecisionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateCloudflareAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum CreateCloudflareAccountError {
 #[serde(untagged)]
 pub enum DeleteCloudflareAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum DeleteCloudflareAccountError {
 #[serde(untagged)]
 pub enum GetCloudflareAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum GetCloudflareAccountError {
 #[serde(untagged)]
 pub enum ListCloudflareAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +51,7 @@ pub enum ListCloudflareAccountsError {
 #[serde(untagged)]
 pub enum UpdateCloudflareAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

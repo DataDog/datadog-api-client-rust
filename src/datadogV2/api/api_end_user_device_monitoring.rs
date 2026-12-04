@@ -47,7 +47,6 @@ impl GetEUDMDevicesOptionalParams {
 #[serde(untagged)]
 pub enum GetEUDMDeviceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,7 +55,6 @@ pub enum GetEUDMDeviceError {
 #[serde(untagged)]
 pub enum GetEUDMDevicesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

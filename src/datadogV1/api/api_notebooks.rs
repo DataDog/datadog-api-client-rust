@@ -96,6 +96,7 @@ impl ListNotebooksOptionalParams {
 #[serde(untagged)]
 pub enum CreateNotebookError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,6 +105,7 @@ pub enum CreateNotebookError {
 #[serde(untagged)]
 pub enum DeleteNotebookError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -112,6 +114,7 @@ pub enum DeleteNotebookError {
 #[serde(untagged)]
 pub enum GetNotebookError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -120,6 +123,7 @@ pub enum GetNotebookError {
 #[serde(untagged)]
 pub enum ListNotebooksError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -128,6 +132,7 @@ pub enum ListNotebooksError {
 #[serde(untagged)]
 pub enum UpdateNotebookError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

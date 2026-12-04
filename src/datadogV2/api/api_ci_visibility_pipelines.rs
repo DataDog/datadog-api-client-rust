@@ -82,6 +82,7 @@ impl SearchCIAppPipelineEventsOptionalParams {
 #[serde(untagged)]
 pub enum AggregateCIAppPipelineEventsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -98,6 +99,7 @@ pub enum CreateCIAppPipelineEventError {
 #[serde(untagged)]
 pub enum ListCIAppPipelineEventsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -106,6 +108,7 @@ pub enum ListCIAppPipelineEventsError {
 #[serde(untagged)]
 pub enum SearchCIAppPipelineEventsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

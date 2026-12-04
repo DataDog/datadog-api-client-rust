@@ -359,7 +359,6 @@ impl ListScorecardsOptionalParams {
 #[serde(untagged)]
 pub enum CreateScorecardCampaignError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -368,6 +367,7 @@ pub enum CreateScorecardCampaignError {
 #[serde(untagged)]
 pub enum CreateScorecardOutcomesBatchError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -376,6 +376,7 @@ pub enum CreateScorecardOutcomesBatchError {
 #[serde(untagged)]
 pub enum CreateScorecardRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -384,7 +385,6 @@ pub enum CreateScorecardRuleError {
 #[serde(untagged)]
 pub enum DeleteScorecardCampaignError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -393,6 +393,7 @@ pub enum DeleteScorecardCampaignError {
 #[serde(untagged)]
 pub enum DeleteScorecardRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -401,7 +402,6 @@ pub enum DeleteScorecardRuleError {
 #[serde(untagged)]
 pub enum GetScorecardCampaignError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -410,7 +410,6 @@ pub enum GetScorecardCampaignError {
 #[serde(untagged)]
 pub enum ListScorecardCampaignsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -419,6 +418,7 @@ pub enum ListScorecardCampaignsError {
 #[serde(untagged)]
 pub enum ListScorecardOutcomesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -427,6 +427,7 @@ pub enum ListScorecardOutcomesError {
 #[serde(untagged)]
 pub enum ListScorecardRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -435,6 +436,7 @@ pub enum ListScorecardRulesError {
 #[serde(untagged)]
 pub enum ListScorecardScoresError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -443,7 +445,6 @@ pub enum ListScorecardScoresError {
 #[serde(untagged)]
 pub enum ListScorecardsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -452,7 +453,6 @@ pub enum ListScorecardsError {
 #[serde(untagged)]
 pub enum UpdateScorecardCampaignError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -461,6 +461,7 @@ pub enum UpdateScorecardCampaignError {
 #[serde(untagged)]
 pub enum UpdateScorecardOutcomesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -469,6 +470,7 @@ pub enum UpdateScorecardOutcomesError {
 #[serde(untagged)]
 pub enum UpdateScorecardRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -54,6 +54,7 @@ impl ListWorkflowsWebhookHandlesOptionalParams {
 #[serde(untagged)]
 pub enum CreateTenantBasedHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -62,6 +63,7 @@ pub enum CreateTenantBasedHandleError {
 #[serde(untagged)]
 pub enum CreateWorkflowsWebhookHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -70,6 +72,7 @@ pub enum CreateWorkflowsWebhookHandleError {
 #[serde(untagged)]
 pub enum DeleteMSTeamsUserBindingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -78,6 +81,7 @@ pub enum DeleteMSTeamsUserBindingError {
 #[serde(untagged)]
 pub enum DeleteTenantBasedHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,6 +90,7 @@ pub enum DeleteTenantBasedHandleError {
 #[serde(untagged)]
 pub enum DeleteWorkflowsWebhookHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -94,6 +99,7 @@ pub enum DeleteWorkflowsWebhookHandleError {
 #[serde(untagged)]
 pub enum GetChannelByNameError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -102,6 +108,7 @@ pub enum GetChannelByNameError {
 #[serde(untagged)]
 pub enum GetTenantBasedHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -110,6 +117,7 @@ pub enum GetTenantBasedHandleError {
 #[serde(untagged)]
 pub enum GetWorkflowsWebhookHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -118,6 +126,7 @@ pub enum GetWorkflowsWebhookHandleError {
 #[serde(untagged)]
 pub enum ListTenantBasedHandlesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -126,6 +135,7 @@ pub enum ListTenantBasedHandlesError {
 #[serde(untagged)]
 pub enum ListWorkflowsWebhookHandlesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -134,6 +144,7 @@ pub enum ListWorkflowsWebhookHandlesError {
 #[serde(untagged)]
 pub enum UpdateTenantBasedHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -142,6 +153,7 @@ pub enum UpdateTenantBasedHandleError {
 #[serde(untagged)]
 pub enum UpdateWorkflowsWebhookHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

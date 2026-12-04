@@ -80,7 +80,6 @@ impl ListEntityRiskScoresOptionalParams {
 #[serde(untagged)]
 pub enum GetEntityRiskScoreError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -89,7 +88,6 @@ pub enum GetEntityRiskScoreError {
 #[serde(untagged)]
 pub enum ListEntityRiskScoresError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

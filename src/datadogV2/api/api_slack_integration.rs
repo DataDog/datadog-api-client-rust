@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum ListSlackUserBindingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum ListCIAppGitHubAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum ListCIAppGitHubAccountsError {
 #[serde(untagged)]
 pub enum UpdateCIAppGitHubAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -17,6 +17,7 @@ pub enum CreateLogsIndexError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
     LogsAPILimitReachedResponse(crate::datadogV1::model::LogsAPILimitReachedResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -26,6 +27,7 @@ pub enum CreateLogsIndexError {
 pub enum DeleteLogsIndexError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -35,6 +37,7 @@ pub enum DeleteLogsIndexError {
 pub enum GetLogsIndexError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -43,6 +46,7 @@ pub enum GetLogsIndexError {
 #[serde(untagged)]
 pub enum GetLogsIndexOrderError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -51,6 +55,7 @@ pub enum GetLogsIndexOrderError {
 #[serde(untagged)]
 pub enum ListLogIndexesError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -69,6 +74,7 @@ pub enum UpdateLogsIndexError {
 pub enum UpdateLogsIndexOrderError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

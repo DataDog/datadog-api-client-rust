@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateWebhooksIntegrationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum CreateWebhooksIntegrationError {
 #[serde(untagged)]
 pub enum CreateWebhooksIntegrationCustomVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum CreateWebhooksIntegrationCustomVariableError {
 #[serde(untagged)]
 pub enum DeleteWebhooksIntegrationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum DeleteWebhooksIntegrationError {
 #[serde(untagged)]
 pub enum DeleteWebhooksIntegrationCustomVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +51,7 @@ pub enum DeleteWebhooksIntegrationCustomVariableError {
 #[serde(untagged)]
 pub enum GetWebhooksIntegrationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +60,7 @@ pub enum GetWebhooksIntegrationError {
 #[serde(untagged)]
 pub enum GetWebhooksIntegrationCustomVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +69,7 @@ pub enum GetWebhooksIntegrationCustomVariableError {
 #[serde(untagged)]
 pub enum UpdateWebhooksIntegrationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -71,6 +78,7 @@ pub enum UpdateWebhooksIntegrationError {
 #[serde(untagged)]
 pub enum UpdateWebhooksIntegrationCustomVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

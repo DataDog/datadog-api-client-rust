@@ -25,6 +25,7 @@ pub enum CreateWebIntegrationAccountError {
 #[serde(untagged)]
 pub enum DeleteWebIntegrationAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -33,6 +34,7 @@ pub enum DeleteWebIntegrationAccountError {
 #[serde(untagged)]
 pub enum GetWebIntegrationAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -41,6 +43,7 @@ pub enum GetWebIntegrationAccountError {
 #[serde(untagged)]
 pub enum ListWebIntegrationAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

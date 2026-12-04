@@ -652,6 +652,7 @@ impl UploadCustomCostsFileOptionalParams {
 #[serde(untagged)]
 pub enum CreateCostAWSCURConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -660,6 +661,7 @@ pub enum CreateCostAWSCURConfigError {
 #[serde(untagged)]
 pub enum CreateCostAzureUCConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -668,6 +670,7 @@ pub enum CreateCostAzureUCConfigsError {
 #[serde(untagged)]
 pub enum CreateCostGCPUsageCostConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -675,7 +678,7 @@ pub enum CreateCostGCPUsageCostConfigError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateCustomAllocationRuleError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -683,7 +686,7 @@ pub enum CreateCustomAllocationRuleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateTagPipelinesRulesetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -692,7 +695,6 @@ pub enum CreateTagPipelinesRulesetError {
 #[serde(untagged)]
 pub enum CreateUnitCostError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -700,7 +702,7 @@ pub enum CreateUnitCostError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteBudgetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -709,6 +711,7 @@ pub enum DeleteBudgetError {
 #[serde(untagged)]
 pub enum DeleteCostAWSCURConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -717,6 +720,7 @@ pub enum DeleteCostAWSCURConfigError {
 #[serde(untagged)]
 pub enum DeleteCostAzureUCConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -725,6 +729,7 @@ pub enum DeleteCostAzureUCConfigError {
 #[serde(untagged)]
 pub enum DeleteCostGCPUsageCostConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -733,6 +738,7 @@ pub enum DeleteCostGCPUsageCostConfigError {
 #[serde(untagged)]
 pub enum DeleteCostTagDescriptionByKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -740,7 +746,7 @@ pub enum DeleteCostTagDescriptionByKeyError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteCustomAllocationRuleError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -749,7 +755,6 @@ pub enum DeleteCustomAllocationRuleError {
 #[serde(untagged)]
 pub enum DeleteCustomCostsFileError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -758,6 +763,7 @@ pub enum DeleteCustomCostsFileError {
 #[serde(untagged)]
 pub enum DeleteCustomForecastError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -765,7 +771,7 @@ pub enum DeleteCustomForecastError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteTagPipelinesRulesetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -774,7 +780,6 @@ pub enum DeleteTagPipelinesRulesetError {
 #[serde(untagged)]
 pub enum DeleteUnitCostError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -783,6 +788,7 @@ pub enum DeleteUnitCostError {
 #[serde(untagged)]
 pub enum GenerateCostTagDescriptionByKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -791,7 +797,6 @@ pub enum GenerateCostTagDescriptionByKeyError {
 #[serde(untagged)]
 pub enum GetBudgetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -800,7 +805,6 @@ pub enum GetBudgetError {
 #[serde(untagged)]
 pub enum GetCommitmentsCommitmentListError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -809,7 +813,6 @@ pub enum GetCommitmentsCommitmentListError {
 #[serde(untagged)]
 pub enum GetCommitmentsCoverageScalarError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -818,7 +821,6 @@ pub enum GetCommitmentsCoverageScalarError {
 #[serde(untagged)]
 pub enum GetCommitmentsCoverageTimeseriesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -827,7 +829,6 @@ pub enum GetCommitmentsCoverageTimeseriesError {
 #[serde(untagged)]
 pub enum GetCommitmentsOnDemandHotspotsScalarError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -836,7 +837,6 @@ pub enum GetCommitmentsOnDemandHotspotsScalarError {
 #[serde(untagged)]
 pub enum GetCommitmentsSavingsScalarError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -845,7 +845,6 @@ pub enum GetCommitmentsSavingsScalarError {
 #[serde(untagged)]
 pub enum GetCommitmentsSavingsTimeseriesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -854,7 +853,6 @@ pub enum GetCommitmentsSavingsTimeseriesError {
 #[serde(untagged)]
 pub enum GetCommitmentsUtilizationScalarError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -863,7 +861,6 @@ pub enum GetCommitmentsUtilizationScalarError {
 #[serde(untagged)]
 pub enum GetCommitmentsUtilizationTimeseriesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -871,7 +868,7 @@ pub enum GetCommitmentsUtilizationTimeseriesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetCostAWSCURConfigError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -880,6 +877,7 @@ pub enum GetCostAWSCURConfigError {
 #[serde(untagged)]
 pub enum GetCostAccountFiltersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -888,6 +886,7 @@ pub enum GetCostAccountFiltersError {
 #[serde(untagged)]
 pub enum GetCostAnomalyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -895,7 +894,7 @@ pub enum GetCostAnomalyError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetCostAzureUCConfigError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -903,7 +902,7 @@ pub enum GetCostAzureUCConfigError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetCostGCPUsageCostConfigError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -912,6 +911,7 @@ pub enum GetCostGCPUsageCostConfigError {
 #[serde(untagged)]
 pub enum GetCostTagDescriptionByKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -920,7 +920,6 @@ pub enum GetCostTagDescriptionByKeyError {
 #[serde(untagged)]
 pub enum GetCostTagKeyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -929,6 +928,7 @@ pub enum GetCostTagKeyError {
 #[serde(untagged)]
 pub enum GetCostTagMetadataCurrencyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -936,7 +936,7 @@ pub enum GetCostTagMetadataCurrencyError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetCustomAllocationRuleError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -945,7 +945,6 @@ pub enum GetCustomAllocationRuleError {
 #[serde(untagged)]
 pub enum GetCustomCostsFileError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -954,6 +953,7 @@ pub enum GetCustomCostsFileError {
 #[serde(untagged)]
 pub enum GetCustomForecastError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -961,7 +961,7 @@ pub enum GetCustomForecastError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetTagPipelinesRulesetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -970,7 +970,6 @@ pub enum GetTagPipelinesRulesetError {
 #[serde(untagged)]
 pub enum GetUnitCostError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -978,7 +977,7 @@ pub enum GetUnitCostError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListBudgetsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -987,6 +986,7 @@ pub enum ListBudgetsError {
 #[serde(untagged)]
 pub enum ListCostAWSCURConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -995,6 +995,7 @@ pub enum ListCostAWSCURConfigsError {
 #[serde(untagged)]
 pub enum ListCostAnomaliesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1003,6 +1004,7 @@ pub enum ListCostAnomaliesError {
 #[serde(untagged)]
 pub enum ListCostAzureUCConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1020,6 +1022,7 @@ pub enum ListCostCloudAccountsV2Error {
 #[serde(untagged)]
 pub enum ListCostGCPUsageCostConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1028,6 +1031,7 @@ pub enum ListCostGCPUsageCostConfigsError {
 #[serde(untagged)]
 pub enum ListCostOCIConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1036,6 +1040,7 @@ pub enum ListCostOCIConfigsError {
 #[serde(untagged)]
 pub enum ListCostTagDescriptionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1044,6 +1049,7 @@ pub enum ListCostTagDescriptionsError {
 #[serde(untagged)]
 pub enum ListCostTagKeySourcesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1052,7 +1058,6 @@ pub enum ListCostTagKeySourcesError {
 #[serde(untagged)]
 pub enum ListCostTagKeysError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1061,6 +1066,7 @@ pub enum ListCostTagKeysError {
 #[serde(untagged)]
 pub enum ListCostTagMetadataError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1069,6 +1075,7 @@ pub enum ListCostTagMetadataError {
 #[serde(untagged)]
 pub enum ListCostTagMetadataMetricsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1077,6 +1084,7 @@ pub enum ListCostTagMetadataMetricsError {
 #[serde(untagged)]
 pub enum ListCostTagMetadataMonthsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1085,6 +1093,7 @@ pub enum ListCostTagMetadataMonthsError {
 #[serde(untagged)]
 pub enum ListCostTagMetadataOrchestratorsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1093,7 +1102,6 @@ pub enum ListCostTagMetadataOrchestratorsError {
 #[serde(untagged)]
 pub enum ListCostTagsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1101,7 +1109,7 @@ pub enum ListCostTagsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListCustomAllocationRulesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1109,7 +1117,7 @@ pub enum ListCustomAllocationRulesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListCustomAllocationRulesStatusError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1118,7 +1126,6 @@ pub enum ListCustomAllocationRulesStatusError {
 #[serde(untagged)]
 pub enum ListCustomCostsFilesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1126,7 +1133,7 @@ pub enum ListCustomCostsFilesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListTagPipelinesRulesetsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1134,7 +1141,7 @@ pub enum ListTagPipelinesRulesetsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListTagPipelinesRulesetsStatusError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1143,7 +1150,6 @@ pub enum ListTagPipelinesRulesetsStatusError {
 #[serde(untagged)]
 pub enum ListUnitCostsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1151,7 +1157,7 @@ pub enum ListUnitCostsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ReorderCustomAllocationRulesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1159,7 +1165,7 @@ pub enum ReorderCustomAllocationRulesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ReorderTagPipelinesRulesetsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1168,7 +1174,6 @@ pub enum ReorderTagPipelinesRulesetsError {
 #[serde(untagged)]
 pub enum SearchCostRecommendationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1177,6 +1182,7 @@ pub enum SearchCostRecommendationsError {
 #[serde(untagged)]
 pub enum UpdateCostAWSCURConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1185,6 +1191,7 @@ pub enum UpdateCostAWSCURConfigError {
 #[serde(untagged)]
 pub enum UpdateCostAccountFiltersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1193,6 +1200,7 @@ pub enum UpdateCostAccountFiltersError {
 #[serde(untagged)]
 pub enum UpdateCostAzureUCConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1201,6 +1209,7 @@ pub enum UpdateCostAzureUCConfigsError {
 #[serde(untagged)]
 pub enum UpdateCostGCPUsageCostConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1208,7 +1217,7 @@ pub enum UpdateCostGCPUsageCostConfigError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateCustomAllocationRuleError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1217,7 +1226,6 @@ pub enum UpdateCustomAllocationRuleError {
 #[serde(untagged)]
 pub enum UpdateCustomCostsFileError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1225,7 +1233,7 @@ pub enum UpdateCustomCostsFileError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateTagPipelinesRulesetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1234,7 +1242,6 @@ pub enum UpdateTagPipelinesRulesetError {
 #[serde(untagged)]
 pub enum UpdateUnitCostError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1243,7 +1250,6 @@ pub enum UpdateUnitCostError {
 #[serde(untagged)]
 pub enum UploadCustomCostsFileError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1252,6 +1258,7 @@ pub enum UploadCustomCostsFileError {
 #[serde(untagged)]
 pub enum UpsertBudgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1260,6 +1267,7 @@ pub enum UpsertBudgetError {
 #[serde(untagged)]
 pub enum UpsertCostTagDescriptionByKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1268,6 +1276,7 @@ pub enum UpsertCostTagDescriptionByKeyError {
 #[serde(untagged)]
 pub enum UpsertCustomForecastError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1275,7 +1284,7 @@ pub enum UpsertCustomForecastError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ValidateBudgetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1283,7 +1292,7 @@ pub enum ValidateBudgetError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ValidateCsvBudgetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1291,7 +1300,7 @@ pub enum ValidateCsvBudgetError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ValidateQueryError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

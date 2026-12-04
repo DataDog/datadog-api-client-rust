@@ -449,6 +449,7 @@ impl SubmitMetricsOptionalParams {
 #[serde(untagged)]
 pub enum CreateDerivedMetricError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -457,7 +458,6 @@ pub enum CreateDerivedMetricError {
 #[serde(untagged)]
 pub enum CreateHistoricalMetricsConfigurationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -466,6 +466,7 @@ pub enum CreateHistoricalMetricsConfigurationError {
 #[serde(untagged)]
 pub enum CreateTagConfigurationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -490,6 +491,7 @@ pub enum CreateTagIndexingRuleExemptionError {
 #[serde(untagged)]
 pub enum DeleteDerivedMetricError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -498,7 +500,6 @@ pub enum DeleteDerivedMetricError {
 #[serde(untagged)]
 pub enum DeleteHistoricalMetricsConfigurationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -507,6 +508,7 @@ pub enum DeleteHistoricalMetricsConfigurationError {
 #[serde(untagged)]
 pub enum DeleteTagConfigurationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -531,6 +533,7 @@ pub enum DeleteTagIndexingRuleExemptionError {
 #[serde(untagged)]
 pub enum EstimateMetricsOutputSeriesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -539,6 +542,7 @@ pub enum EstimateMetricsOutputSeriesError {
 #[serde(untagged)]
 pub enum GetDerivedMetricError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -547,7 +551,6 @@ pub enum GetDerivedMetricError {
 #[serde(untagged)]
 pub enum GetHistoricalMetricsConfigurationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -580,6 +583,7 @@ pub enum GetTagIndexingRuleExemptionError {
 #[serde(untagged)]
 pub enum ListActiveMetricConfigurationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -588,6 +592,7 @@ pub enum ListActiveMetricConfigurationsError {
 #[serde(untagged)]
 pub enum ListMetricAssetsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -596,6 +601,7 @@ pub enum ListMetricAssetsError {
 #[serde(untagged)]
 pub enum ListTagConfigurationByNameError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -604,6 +610,7 @@ pub enum ListTagConfigurationByNameError {
 #[serde(untagged)]
 pub enum ListTagConfigurationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -636,6 +643,7 @@ pub enum ListTagIndexingRulesForMetricError {
 #[serde(untagged)]
 pub enum ListTagsByMetricNameError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -644,6 +652,7 @@ pub enum ListTagsByMetricNameError {
 #[serde(untagged)]
 pub enum ListVolumesByMetricNameError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -652,6 +661,7 @@ pub enum ListVolumesByMetricNameError {
 #[serde(untagged)]
 pub enum QueryScalarDataError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -660,6 +670,7 @@ pub enum QueryScalarDataError {
 #[serde(untagged)]
 pub enum QueryTimeseriesDataError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -676,6 +687,7 @@ pub enum ReorderTagIndexingRulesError {
 #[serde(untagged)]
 pub enum SubmitMetricsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -684,6 +696,7 @@ pub enum SubmitMetricsError {
 #[serde(untagged)]
 pub enum UpdateDerivedMetricError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -692,6 +705,7 @@ pub enum UpdateDerivedMetricError {
 #[serde(untagged)]
 pub enum UpdateTagConfigurationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

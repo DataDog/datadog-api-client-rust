@@ -87,7 +87,6 @@ impl ListCustomRuleRevisionsOptionalParams {
 #[serde(untagged)]
 pub enum CreateAiCustomRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -96,7 +95,6 @@ pub enum CreateAiCustomRuleError {
 #[serde(untagged)]
 pub enum CreateAiCustomRuleRevisionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -105,7 +103,6 @@ pub enum CreateAiCustomRuleRevisionError {
 #[serde(untagged)]
 pub enum CreateAiCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -114,7 +111,6 @@ pub enum CreateAiCustomRulesetError {
 #[serde(untagged)]
 pub enum CreateAiMemoryViolationResultError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -123,7 +119,6 @@ pub enum CreateAiMemoryViolationResultError {
 #[serde(untagged)]
 pub enum CreateCustomRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -132,7 +127,6 @@ pub enum CreateCustomRuleError {
 #[serde(untagged)]
 pub enum CreateCustomRuleRevisionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -141,7 +135,6 @@ pub enum CreateCustomRuleRevisionError {
 #[serde(untagged)]
 pub enum CreateCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -149,7 +142,7 @@ pub enum CreateCustomRulesetError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateSCAResolveVulnerableSymbolsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -157,7 +150,7 @@ pub enum CreateSCAResolveVulnerableSymbolsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateSCAResultError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -166,7 +159,6 @@ pub enum CreateSCAResultError {
 #[serde(untagged)]
 pub enum CreateSCAScanError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -175,7 +167,6 @@ pub enum CreateSCAScanError {
 #[serde(untagged)]
 pub enum DeleteAiCustomRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -184,7 +175,6 @@ pub enum DeleteAiCustomRuleError {
 #[serde(untagged)]
 pub enum DeleteAiCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -193,7 +183,6 @@ pub enum DeleteAiCustomRulesetError {
 #[serde(untagged)]
 pub enum DeleteAiMemoryViolationResultError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -202,7 +191,6 @@ pub enum DeleteAiMemoryViolationResultError {
 #[serde(untagged)]
 pub enum DeleteCustomRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -211,7 +199,6 @@ pub enum DeleteCustomRuleError {
 #[serde(untagged)]
 pub enum DeleteCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -220,7 +207,6 @@ pub enum DeleteCustomRulesetError {
 #[serde(untagged)]
 pub enum GetAiCustomRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -229,7 +215,6 @@ pub enum GetAiCustomRuleError {
 #[serde(untagged)]
 pub enum GetAiCustomRuleRevisionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -238,7 +223,6 @@ pub enum GetAiCustomRuleRevisionError {
 #[serde(untagged)]
 pub enum GetAiCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -247,7 +231,6 @@ pub enum GetAiCustomRulesetError {
 #[serde(untagged)]
 pub enum GetCustomRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -256,7 +239,6 @@ pub enum GetCustomRuleError {
 #[serde(untagged)]
 pub enum GetCustomRuleRevisionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -265,7 +247,6 @@ pub enum GetCustomRuleRevisionError {
 #[serde(untagged)]
 pub enum GetCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -274,7 +255,6 @@ pub enum GetCustomRulesetError {
 #[serde(untagged)]
 pub enum GetSCAScanError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -283,7 +263,6 @@ pub enum GetSCAScanError {
 #[serde(untagged)]
 pub enum ListAiCustomRuleRevisionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -292,7 +271,6 @@ pub enum ListAiCustomRuleRevisionsError {
 #[serde(untagged)]
 pub enum ListAiCustomRulesetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -301,7 +279,6 @@ pub enum ListAiCustomRulesetsError {
 #[serde(untagged)]
 pub enum ListAiMemoryViolationResultsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -310,7 +287,6 @@ pub enum ListAiMemoryViolationResultsError {
 #[serde(untagged)]
 pub enum ListAiPromptsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -327,7 +303,6 @@ pub enum ListCustomRuleRevisionsError {
 #[serde(untagged)]
 pub enum ListCustomRulesetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -335,7 +310,7 @@ pub enum ListCustomRulesetsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListSCALicensesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -344,7 +319,6 @@ pub enum ListSCALicensesError {
 #[serde(untagged)]
 pub enum RevertCustomRuleRevisionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -353,7 +327,6 @@ pub enum RevertCustomRuleRevisionError {
 #[serde(untagged)]
 pub enum UpdateAiCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -362,7 +335,6 @@ pub enum UpdateAiCustomRulesetError {
 #[serde(untagged)]
 pub enum UpdateCustomRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

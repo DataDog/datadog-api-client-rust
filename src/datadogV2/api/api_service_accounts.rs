@@ -149,6 +149,7 @@ impl ListServiceAccountApplicationKeysOptionalParams {
 #[serde(untagged)]
 pub enum CreateServiceAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -157,6 +158,7 @@ pub enum CreateServiceAccountError {
 #[serde(untagged)]
 pub enum CreateServiceAccountAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -165,6 +167,7 @@ pub enum CreateServiceAccountAccessTokenError {
 #[serde(untagged)]
 pub enum CreateServiceAccountApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -173,6 +176,7 @@ pub enum CreateServiceAccountApplicationKeyError {
 #[serde(untagged)]
 pub enum DeleteServiceAccountApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -181,6 +185,7 @@ pub enum DeleteServiceAccountApplicationKeyError {
 #[serde(untagged)]
 pub enum GetServiceAccountAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -189,6 +194,7 @@ pub enum GetServiceAccountAccessTokenError {
 #[serde(untagged)]
 pub enum GetServiceAccountApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -197,6 +203,7 @@ pub enum GetServiceAccountApplicationKeyError {
 #[serde(untagged)]
 pub enum ListServiceAccountAccessTokensError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -205,6 +212,7 @@ pub enum ListServiceAccountAccessTokensError {
 #[serde(untagged)]
 pub enum ListServiceAccountApplicationKeysError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -213,6 +221,7 @@ pub enum ListServiceAccountApplicationKeysError {
 #[serde(untagged)]
 pub enum RevokeServiceAccountAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -221,6 +230,7 @@ pub enum RevokeServiceAccountAccessTokenError {
 #[serde(untagged)]
 pub enum UpdateServiceAccountAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -229,6 +239,7 @@ pub enum UpdateServiceAccountAccessTokenError {
 #[serde(untagged)]
 pub enum UpdateServiceAccountApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

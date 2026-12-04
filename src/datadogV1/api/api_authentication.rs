@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum ValidateError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

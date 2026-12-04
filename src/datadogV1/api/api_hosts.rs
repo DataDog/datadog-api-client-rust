@@ -126,6 +126,7 @@ impl ListHostsOptionalParams {
 #[serde(untagged)]
 pub enum GetHostTotalsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -134,6 +135,7 @@ pub enum GetHostTotalsError {
 #[serde(untagged)]
 pub enum ListHostsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -142,6 +144,7 @@ pub enum ListHostsError {
 #[serde(untagged)]
 pub enum MuteHostError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -150,6 +153,7 @@ pub enum MuteHostError {
 #[serde(untagged)]
 pub enum UnmuteHostError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

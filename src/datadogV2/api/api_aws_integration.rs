@@ -34,6 +34,7 @@ impl ListAWSAccountsOptionalParams {
 #[serde(untagged)]
 pub enum CreateAWSAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -42,6 +43,7 @@ pub enum CreateAWSAccountError {
 #[serde(untagged)]
 pub enum CreateAWSAccountCCMConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -50,6 +52,7 @@ pub enum CreateAWSAccountCCMConfigError {
 #[serde(untagged)]
 pub enum CreateAWSEventBridgeSourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -58,6 +61,7 @@ pub enum CreateAWSEventBridgeSourceError {
 #[serde(untagged)]
 pub enum CreateNewAWSExternalIDError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -66,6 +70,7 @@ pub enum CreateNewAWSExternalIDError {
 #[serde(untagged)]
 pub enum DeleteAWSAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -74,6 +79,7 @@ pub enum DeleteAWSAccountError {
 #[serde(untagged)]
 pub enum DeleteAWSAccountCCMConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -82,6 +88,7 @@ pub enum DeleteAWSAccountCCMConfigError {
 #[serde(untagged)]
 pub enum DeleteAWSEventBridgeSourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -90,6 +97,7 @@ pub enum DeleteAWSEventBridgeSourceError {
 #[serde(untagged)]
 pub enum GetAWSAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -98,6 +106,7 @@ pub enum GetAWSAccountError {
 #[serde(untagged)]
 pub enum GetAWSAccountCCMConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -105,7 +114,7 @@ pub enum GetAWSAccountCCMConfigError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAWSIntegrationIAMPermissionsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,7 +122,7 @@ pub enum GetAWSIntegrationIAMPermissionsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAWSIntegrationIAMPermissionsResourceCollectionError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -121,7 +130,7 @@ pub enum GetAWSIntegrationIAMPermissionsResourceCollectionError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAWSIntegrationIAMPermissionsStandardError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -130,6 +139,7 @@ pub enum GetAWSIntegrationIAMPermissionsStandardError {
 #[serde(untagged)]
 pub enum GetAWSMetricNameFilterPreviewError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -138,6 +148,7 @@ pub enum GetAWSMetricNameFilterPreviewError {
 #[serde(untagged)]
 pub enum ListAWSAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -146,6 +157,7 @@ pub enum ListAWSAccountsError {
 #[serde(untagged)]
 pub enum ListAWSEventBridgeSourcesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -154,6 +166,7 @@ pub enum ListAWSEventBridgeSourcesError {
 #[serde(untagged)]
 pub enum ListAWSNamespacesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -171,6 +184,7 @@ pub enum PreviewAWSMetricNameFilterError {
 #[serde(untagged)]
 pub enum UpdateAWSAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -179,6 +193,7 @@ pub enum UpdateAWSAccountError {
 #[serde(untagged)]
 pub enum UpdateAWSAccountCCMConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

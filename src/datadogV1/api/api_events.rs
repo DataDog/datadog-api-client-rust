@@ -74,6 +74,7 @@ impl ListEventsOptionalParams {
 #[serde(untagged)]
 pub enum CreateEventError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -82,6 +83,7 @@ pub enum CreateEventError {
 #[serde(untagged)]
 pub enum GetEventError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -90,6 +92,7 @@ pub enum GetEventError {
 #[serde(untagged)]
 pub enum ListEventsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

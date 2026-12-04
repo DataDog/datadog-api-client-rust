@@ -59,6 +59,7 @@ impl GetDataDeletionRequestsOptionalParams {
 #[serde(untagged)]
 pub enum CancelDataDeletionRequestError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -67,6 +68,7 @@ pub enum CancelDataDeletionRequestError {
 #[serde(untagged)]
 pub enum CreateDataDeletionRequestError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -75,6 +77,7 @@ pub enum CreateDataDeletionRequestError {
 #[serde(untagged)]
 pub enum GetDataDeletionRequestsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -31,6 +31,7 @@ impl SearchFlakyTestsOptionalParams {
 #[serde(untagged)]
 pub enum DeleteTestOptimizationServiceSettingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +40,7 @@ pub enum DeleteTestOptimizationServiceSettingsError {
 #[serde(untagged)]
 pub enum GetFlakyTestsManagementPoliciesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +49,7 @@ pub enum GetFlakyTestsManagementPoliciesError {
 #[serde(untagged)]
 pub enum GetTestOptimizationServiceSettingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +58,7 @@ pub enum GetTestOptimizationServiceSettingsError {
 #[serde(untagged)]
 pub enum SearchFlakyTestsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +67,7 @@ pub enum SearchFlakyTestsError {
 #[serde(untagged)]
 pub enum UpdateFlakyTestsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -71,6 +76,7 @@ pub enum UpdateFlakyTestsError {
 #[serde(untagged)]
 pub enum UpdateFlakyTestsManagementPoliciesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -79,6 +85,7 @@ pub enum UpdateFlakyTestsManagementPoliciesError {
 #[serde(untagged)]
 pub enum UpdateTestOptimizationServiceSettingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

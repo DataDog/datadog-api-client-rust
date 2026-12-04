@@ -16,7 +16,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateJiraIssueTemplateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -25,7 +24,6 @@ pub enum CreateJiraIssueTemplateError {
 #[serde(untagged)]
 pub enum DeleteJiraAccountError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -33,7 +31,7 @@ pub enum DeleteJiraAccountError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteJiraIssueTemplateError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -42,7 +40,6 @@ pub enum DeleteJiraIssueTemplateError {
 #[serde(untagged)]
 pub enum GetJiraIssueTemplateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -51,7 +48,6 @@ pub enum GetJiraIssueTemplateError {
 #[serde(untagged)]
 pub enum ListJiraAccountsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -59,7 +55,7 @@ pub enum ListJiraAccountsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListJiraIssueTemplatesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -68,7 +64,6 @@ pub enum ListJiraIssueTemplatesError {
 #[serde(untagged)]
 pub enum UpdateJiraIssueTemplateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

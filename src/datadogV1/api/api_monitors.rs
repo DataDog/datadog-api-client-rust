@@ -251,6 +251,7 @@ impl SearchMonitorsOptionalParams {
 pub enum CheckCanDeleteMonitorError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
     CheckCanDeleteMonitorResponse(crate::datadogV1::model::CheckCanDeleteMonitorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -259,6 +260,7 @@ pub enum CheckCanDeleteMonitorError {
 #[serde(untagged)]
 pub enum CreateMonitorError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -267,6 +269,7 @@ pub enum CreateMonitorError {
 #[serde(untagged)]
 pub enum DeleteMonitorError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -275,6 +278,7 @@ pub enum DeleteMonitorError {
 #[serde(untagged)]
 pub enum GetMonitorError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -283,6 +287,7 @@ pub enum GetMonitorError {
 #[serde(untagged)]
 pub enum ListMonitorsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -291,6 +296,7 @@ pub enum ListMonitorsError {
 #[serde(untagged)]
 pub enum SearchMonitorGroupsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -299,6 +305,7 @@ pub enum SearchMonitorGroupsError {
 #[serde(untagged)]
 pub enum SearchMonitorsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -307,6 +314,7 @@ pub enum SearchMonitorsError {
 #[serde(untagged)]
 pub enum UpdateMonitorError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -315,6 +323,7 @@ pub enum UpdateMonitorError {
 #[serde(untagged)]
 pub enum ValidateExistingMonitorError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -323,6 +332,7 @@ pub enum ValidateExistingMonitorError {
 #[serde(untagged)]
 pub enum ValidateMonitorError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

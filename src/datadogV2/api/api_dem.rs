@@ -96,7 +96,6 @@ impl SearchJourneysOptionalParams {
 #[serde(untagged)]
 pub enum BatchGetJourneysByTestSuiteIDsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,7 +103,7 @@ pub enum BatchGetJourneysByTestSuiteIDsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateJourneyError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,7 +112,6 @@ pub enum CreateJourneyError {
 #[serde(untagged)]
 pub enum CreateJourneyVariantError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -122,7 +120,6 @@ pub enum CreateJourneyVariantError {
 #[serde(untagged)]
 pub enum CreateTestSuiteForJourneyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -131,7 +128,6 @@ pub enum CreateTestSuiteForJourneyError {
 #[serde(untagged)]
 pub enum DeleteIgnoredInferredJourneyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -140,7 +136,6 @@ pub enum DeleteIgnoredInferredJourneyError {
 #[serde(untagged)]
 pub enum DeleteJourneyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -149,7 +144,6 @@ pub enum DeleteJourneyError {
 #[serde(untagged)]
 pub enum DeleteJourneyVariantError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -158,7 +152,6 @@ pub enum DeleteJourneyVariantError {
 #[serde(untagged)]
 pub enum GetJourneyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -167,7 +160,6 @@ pub enum GetJourneyError {
 #[serde(untagged)]
 pub enum GetJourneyRecommendedTestsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -176,7 +168,6 @@ pub enum GetJourneyRecommendedTestsError {
 #[serde(untagged)]
 pub enum IgnoreInferredJourneyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -185,7 +176,6 @@ pub enum IgnoreInferredJourneyError {
 #[serde(untagged)]
 pub enum SearchInferredJourneysError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -194,7 +184,6 @@ pub enum SearchInferredJourneysError {
 #[serde(untagged)]
 pub enum SearchJourneysError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -203,7 +192,6 @@ pub enum SearchJourneysError {
 #[serde(untagged)]
 pub enum UpdateJourneyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -212,7 +200,6 @@ pub enum UpdateJourneyError {
 #[serde(untagged)]
 pub enum UpdateJourneyVariantError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

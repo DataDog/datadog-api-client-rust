@@ -309,6 +309,7 @@ impl ListDeploymentRuleEvaluationsOptionalParams {
 pub enum CreateDeploymentGateError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -319,6 +320,7 @@ pub enum CreateDeploymentGateError {
 pub enum CreateDeploymentRuleError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -330,6 +332,7 @@ pub enum DeleteDeploymentGateError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDGatesNotFoundResponse(crate::datadogV2::model::HTTPCDGatesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -341,6 +344,7 @@ pub enum DeleteDeploymentRuleError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDGatesNotFoundResponse(crate::datadogV2::model::HTTPCDGatesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -352,6 +356,7 @@ pub enum GetDeploymentGateError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDGatesNotFoundResponse(crate::datadogV2::model::HTTPCDGatesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -362,6 +367,7 @@ pub enum GetDeploymentGateError {
 pub enum GetDeploymentGateRulesError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -373,6 +379,7 @@ pub enum GetDeploymentGatesEvaluationResultError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDGatesNotFoundResponse(crate::datadogV2::model::HTTPCDGatesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -384,6 +391,7 @@ pub enum GetDeploymentRuleError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDRulesNotFoundResponse(crate::datadogV2::model::HTTPCDRulesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -403,6 +411,7 @@ pub enum ListDeploymentGateEvaluationsError {
 pub enum ListDeploymentGatesError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -423,6 +432,7 @@ pub enum TriggerDeploymentGatesEvaluationError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDGatesNotFoundResponse(crate::datadogV2::model::HTTPCDGatesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -434,6 +444,7 @@ pub enum UpdateDeploymentGateError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDGatesNotFoundResponse(crate::datadogV2::model::HTTPCDGatesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }
@@ -445,6 +456,7 @@ pub enum UpdateDeploymentRuleError {
     HTTPCDGatesBadRequestResponse(crate::datadogV2::model::HTTPCDGatesBadRequestResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     HTTPCDRulesNotFoundResponse(crate::datadogV2::model::HTTPCDRulesNotFoundResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
     UnknownValue(serde_json::Value),
 }

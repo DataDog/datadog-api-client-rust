@@ -32,6 +32,7 @@ impl GetSloStatusOptionalParams {
 #[serde(untagged)]
 pub enum CreateSLOReportJobError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -40,6 +41,7 @@ pub enum CreateSLOReportJobError {
 #[serde(untagged)]
 pub enum GetSLOReportError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -48,6 +50,7 @@ pub enum GetSLOReportError {
 #[serde(untagged)]
 pub enum GetSLOReportJobStatusError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,7 +59,6 @@ pub enum GetSLOReportJobStatusError {
 #[serde(untagged)]
 pub enum GetSloStatusError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

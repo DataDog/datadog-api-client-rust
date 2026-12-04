@@ -11,7 +11,6 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum ListSharedDashboardsByDashboardIdError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

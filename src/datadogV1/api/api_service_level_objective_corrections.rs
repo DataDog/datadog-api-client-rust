@@ -40,6 +40,7 @@ impl ListSLOCorrectionOptionalParams {
 #[serde(untagged)]
 pub enum CreateSLOCorrectionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -48,6 +49,7 @@ pub enum CreateSLOCorrectionError {
 #[serde(untagged)]
 pub enum DeleteSLOCorrectionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,6 +58,7 @@ pub enum DeleteSLOCorrectionError {
 #[serde(untagged)]
 pub enum GetSLOCorrectionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -64,6 +67,7 @@ pub enum GetSLOCorrectionError {
 #[serde(untagged)]
 pub enum ListSLOCorrectionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -72,6 +76,7 @@ pub enum ListSLOCorrectionError {
 #[serde(untagged)]
 pub enum UpdateSLOCorrectionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

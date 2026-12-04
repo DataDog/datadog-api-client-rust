@@ -79,6 +79,7 @@ impl ListUsersOptionalParams {
 #[serde(untagged)]
 pub enum AnonymizeUsersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -87,6 +88,7 @@ pub enum AnonymizeUsersError {
 #[serde(untagged)]
 pub enum CreateUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -95,6 +97,7 @@ pub enum CreateUserError {
 #[serde(untagged)]
 pub enum DeleteUserInvitationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -103,6 +106,7 @@ pub enum DeleteUserInvitationsError {
 #[serde(untagged)]
 pub enum DisableUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -111,6 +115,7 @@ pub enum DisableUserError {
 #[serde(untagged)]
 pub enum GetCurrentUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -119,6 +124,7 @@ pub enum GetCurrentUserError {
 #[serde(untagged)]
 pub enum GetInvitationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -127,6 +133,7 @@ pub enum GetInvitationError {
 #[serde(untagged)]
 pub enum GetUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -135,6 +142,7 @@ pub enum GetUserError {
 #[serde(untagged)]
 pub enum GetUserIdentityProvidersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -143,6 +151,7 @@ pub enum GetUserIdentityProvidersError {
 #[serde(untagged)]
 pub enum ListUserOrganizationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -151,6 +160,7 @@ pub enum ListUserOrganizationsError {
 #[serde(untagged)]
 pub enum ListUserPermissionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -159,6 +169,7 @@ pub enum ListUserPermissionsError {
 #[serde(untagged)]
 pub enum ListUsersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -167,6 +178,7 @@ pub enum ListUsersError {
 #[serde(untagged)]
 pub enum SendInvitationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -175,6 +187,7 @@ pub enum SendInvitationsError {
 #[serde(untagged)]
 pub enum UpdateCurrentUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -183,6 +196,7 @@ pub enum UpdateCurrentUserError {
 #[serde(untagged)]
 pub enum UpdateUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -191,6 +205,7 @@ pub enum UpdateUserError {
 #[serde(untagged)]
 pub enum UpdateUserIdentityProvidersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

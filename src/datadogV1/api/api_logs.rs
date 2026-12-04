@@ -39,6 +39,7 @@ impl SubmitLogOptionalParams {
 pub enum ListLogsError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,7 +48,7 @@ pub enum ListLogsError {
 #[serde(untagged)]
 pub enum SubmitLogError {
     HTTPLogError(crate::datadogV1::model::HTTPLogError),
-    APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -16,7 +16,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CancelArchiveSearchError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -25,7 +24,6 @@ pub enum CancelArchiveSearchError {
 #[serde(untagged)]
 pub enum CreateArchiveSearchError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -34,7 +32,6 @@ pub enum CreateArchiveSearchError {
 #[serde(untagged)]
 pub enum GetArchiveSearchError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -43,7 +40,6 @@ pub enum GetArchiveSearchError {
 #[serde(untagged)]
 pub enum ListArchiveSearchesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -52,7 +48,6 @@ pub enum ListArchiveSearchesError {
 #[serde(untagged)]
 pub enum RehydrateArchiveSearchError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

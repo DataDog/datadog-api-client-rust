@@ -56,7 +56,6 @@ impl ListUserAuthorizedClientsOptionalParams {
 #[serde(untagged)]
 pub enum DeleteUserAuthorizedClientError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -65,7 +64,6 @@ pub enum DeleteUserAuthorizedClientError {
 #[serde(untagged)]
 pub enum DeleteUserAuthorizedClientsByClientError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -74,7 +72,6 @@ pub enum DeleteUserAuthorizedClientsByClientError {
 #[serde(untagged)]
 pub enum GetUserAuthorizedClientError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -83,7 +80,6 @@ pub enum GetUserAuthorizedClientError {
 #[serde(untagged)]
 pub enum ListUserAuthorizedClientsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

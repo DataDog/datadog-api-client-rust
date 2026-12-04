@@ -129,6 +129,7 @@ impl ListRolesOptionalParams {
 #[serde(untagged)]
 pub enum AddPermissionToRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -137,6 +138,7 @@ pub enum AddPermissionToRoleError {
 #[serde(untagged)]
 pub enum AddUserToRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -145,6 +147,7 @@ pub enum AddUserToRoleError {
 #[serde(untagged)]
 pub enum CloneRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -153,6 +156,7 @@ pub enum CloneRoleError {
 #[serde(untagged)]
 pub enum CreateRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -161,6 +165,7 @@ pub enum CreateRoleError {
 #[serde(untagged)]
 pub enum DeleteRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -169,6 +174,7 @@ pub enum DeleteRoleError {
 #[serde(untagged)]
 pub enum GetRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -177,6 +183,7 @@ pub enum GetRoleError {
 #[serde(untagged)]
 pub enum ListPermissionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -185,6 +192,7 @@ pub enum ListPermissionsError {
 #[serde(untagged)]
 pub enum ListRolePermissionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -192,7 +200,7 @@ pub enum ListRolePermissionsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListRoleTemplatesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -201,6 +209,7 @@ pub enum ListRoleTemplatesError {
 #[serde(untagged)]
 pub enum ListRoleUsersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -209,6 +218,7 @@ pub enum ListRoleUsersError {
 #[serde(untagged)]
 pub enum ListRolesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -217,6 +227,7 @@ pub enum ListRolesError {
 #[serde(untagged)]
 pub enum RemovePermissionFromRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -225,6 +236,7 @@ pub enum RemovePermissionFromRoleError {
 #[serde(untagged)]
 pub enum RemoveUserFromRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -233,6 +245,7 @@ pub enum RemoveUserFromRoleError {
 #[serde(untagged)]
 pub enum UpdateRoleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

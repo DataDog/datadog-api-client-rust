@@ -11,7 +11,6 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum GetDataObservabilityMonitorRunStatusError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -20,7 +19,6 @@ pub enum GetDataObservabilityMonitorRunStatusError {
 #[serde(untagged)]
 pub enum RunDataObservabilityMonitorError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

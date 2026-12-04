@@ -289,6 +289,7 @@ impl ListTeamsOptionalParams {
 #[serde(untagged)]
 pub enum AddMemberTeamError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -297,6 +298,7 @@ pub enum AddMemberTeamError {
 #[serde(untagged)]
 pub enum AddTeamHierarchyLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -305,6 +307,7 @@ pub enum AddTeamHierarchyLinkError {
 #[serde(untagged)]
 pub enum CreateTeamError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -313,6 +316,7 @@ pub enum CreateTeamError {
 #[serde(untagged)]
 pub enum CreateTeamConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -321,6 +325,7 @@ pub enum CreateTeamConnectionsError {
 #[serde(untagged)]
 pub enum CreateTeamLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -329,6 +334,7 @@ pub enum CreateTeamLinkError {
 #[serde(untagged)]
 pub enum CreateTeamMembershipError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -337,6 +343,7 @@ pub enum CreateTeamMembershipError {
 #[serde(untagged)]
 pub enum CreateTeamNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -345,6 +352,7 @@ pub enum CreateTeamNotificationRuleError {
 #[serde(untagged)]
 pub enum DeleteTeamError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -353,6 +361,7 @@ pub enum DeleteTeamError {
 #[serde(untagged)]
 pub enum DeleteTeamConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -361,6 +370,7 @@ pub enum DeleteTeamConnectionsError {
 #[serde(untagged)]
 pub enum DeleteTeamLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -369,6 +379,7 @@ pub enum DeleteTeamLinkError {
 #[serde(untagged)]
 pub enum DeleteTeamMembershipError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -377,6 +388,7 @@ pub enum DeleteTeamMembershipError {
 #[serde(untagged)]
 pub enum DeleteTeamNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -385,6 +397,7 @@ pub enum DeleteTeamNotificationRuleError {
 #[serde(untagged)]
 pub enum GetTeamError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -393,6 +406,7 @@ pub enum GetTeamError {
 #[serde(untagged)]
 pub enum GetTeamHierarchyLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -401,6 +415,7 @@ pub enum GetTeamHierarchyLinkError {
 #[serde(untagged)]
 pub enum GetTeamLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -409,6 +424,7 @@ pub enum GetTeamLinkError {
 #[serde(untagged)]
 pub enum GetTeamLinksError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -417,6 +433,7 @@ pub enum GetTeamLinksError {
 #[serde(untagged)]
 pub enum GetTeamMembershipsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -425,6 +442,7 @@ pub enum GetTeamMembershipsError {
 #[serde(untagged)]
 pub enum GetTeamNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -433,6 +451,7 @@ pub enum GetTeamNotificationRuleError {
 #[serde(untagged)]
 pub enum GetTeamNotificationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -441,6 +460,7 @@ pub enum GetTeamNotificationRulesError {
 #[serde(untagged)]
 pub enum GetTeamPermissionSettingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -449,6 +469,7 @@ pub enum GetTeamPermissionSettingsError {
 #[serde(untagged)]
 pub enum GetTeamSyncError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -457,6 +478,7 @@ pub enum GetTeamSyncError {
 #[serde(untagged)]
 pub enum GetUserMembershipsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -465,6 +487,7 @@ pub enum GetUserMembershipsError {
 #[serde(untagged)]
 pub enum ListMemberTeamsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -473,6 +496,7 @@ pub enum ListMemberTeamsError {
 #[serde(untagged)]
 pub enum ListTeamConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -481,6 +505,7 @@ pub enum ListTeamConnectionsError {
 #[serde(untagged)]
 pub enum ListTeamHierarchyLinksError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -498,6 +523,7 @@ pub enum ListTeamHierarchyMembersError {
 #[serde(untagged)]
 pub enum ListTeamsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -506,6 +532,7 @@ pub enum ListTeamsError {
 #[serde(untagged)]
 pub enum RemoveMemberTeamError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -514,6 +541,7 @@ pub enum RemoveMemberTeamError {
 #[serde(untagged)]
 pub enum RemoveTeamHierarchyLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -522,6 +550,7 @@ pub enum RemoveTeamHierarchyLinkError {
 #[serde(untagged)]
 pub enum SyncTeamsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -530,6 +559,7 @@ pub enum SyncTeamsError {
 #[serde(untagged)]
 pub enum UpdateTeamError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -538,6 +568,7 @@ pub enum UpdateTeamError {
 #[serde(untagged)]
 pub enum UpdateTeamLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -546,6 +577,7 @@ pub enum UpdateTeamLinkError {
 #[serde(untagged)]
 pub enum UpdateTeamMembershipError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -554,6 +586,7 @@ pub enum UpdateTeamMembershipError {
 #[serde(untagged)]
 pub enum UpdateTeamNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -562,6 +595,7 @@ pub enum UpdateTeamNotificationRuleError {
 #[serde(untagged)]
 pub enum UpdateTeamPermissionSettingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -16,6 +16,7 @@ use std::io::Write;
 pub enum CreateLogsPipelineError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -25,6 +26,7 @@ pub enum CreateLogsPipelineError {
 pub enum DeleteLogsPipelineError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -34,6 +36,7 @@ pub enum DeleteLogsPipelineError {
 pub enum GetLogsPipelineError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -42,6 +45,7 @@ pub enum GetLogsPipelineError {
 #[serde(untagged)]
 pub enum GetLogsPipelineOrderError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -50,6 +54,7 @@ pub enum GetLogsPipelineOrderError {
 #[serde(untagged)]
 pub enum ListLogsPipelinesError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -59,6 +64,7 @@ pub enum ListLogsPipelinesError {
 pub enum UpdateLogsPipelineError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -68,6 +74,7 @@ pub enum UpdateLogsPipelineError {
 pub enum UpdateLogsPipelineOrderError {
     LogsAPIErrorResponse(crate::datadogV1::model::LogsAPIErrorResponse),
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

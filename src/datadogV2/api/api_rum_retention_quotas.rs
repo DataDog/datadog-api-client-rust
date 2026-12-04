@@ -15,7 +15,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum DeleteRumQuotaConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,7 +23,6 @@ pub enum DeleteRumQuotaConfigError {
 #[serde(untagged)]
 pub enum GetRumQuotaConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -33,7 +31,6 @@ pub enum GetRumQuotaConfigError {
 #[serde(untagged)]
 pub enum UpsertRumQuotaConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

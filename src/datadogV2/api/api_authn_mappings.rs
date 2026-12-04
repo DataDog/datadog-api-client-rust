@@ -62,6 +62,7 @@ impl ListAuthNMappingsOptionalParams {
 #[serde(untagged)]
 pub enum CreateAuthNMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -70,6 +71,7 @@ pub enum CreateAuthNMappingError {
 #[serde(untagged)]
 pub enum DeleteAuthNMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -78,6 +80,7 @@ pub enum DeleteAuthNMappingError {
 #[serde(untagged)]
 pub enum GetAuthNMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,6 +89,7 @@ pub enum GetAuthNMappingError {
 #[serde(untagged)]
 pub enum ListAuthNMappingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -94,6 +98,7 @@ pub enum ListAuthNMappingsError {
 #[serde(untagged)]
 pub enum UpdateAuthNMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

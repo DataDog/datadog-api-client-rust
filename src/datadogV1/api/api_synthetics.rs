@@ -181,6 +181,7 @@ impl SearchTestsOptionalParams {
 #[serde(untagged)]
 pub enum CreateGlobalVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -189,6 +190,7 @@ pub enum CreateGlobalVariableError {
 #[serde(untagged)]
 pub enum CreatePrivateLocationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -197,6 +199,7 @@ pub enum CreatePrivateLocationError {
 #[serde(untagged)]
 pub enum CreateSyntheticsAPITestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -205,6 +208,7 @@ pub enum CreateSyntheticsAPITestError {
 #[serde(untagged)]
 pub enum CreateSyntheticsBrowserTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -213,6 +217,7 @@ pub enum CreateSyntheticsBrowserTestError {
 #[serde(untagged)]
 pub enum CreateSyntheticsMobileTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -221,6 +226,7 @@ pub enum CreateSyntheticsMobileTestError {
 #[serde(untagged)]
 pub enum DeleteGlobalVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -229,6 +235,7 @@ pub enum DeleteGlobalVariableError {
 #[serde(untagged)]
 pub enum DeletePrivateLocationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -237,6 +244,7 @@ pub enum DeletePrivateLocationError {
 #[serde(untagged)]
 pub enum DeleteTestsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -245,6 +253,7 @@ pub enum DeleteTestsError {
 #[serde(untagged)]
 pub enum EditGlobalVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -253,6 +262,7 @@ pub enum EditGlobalVariableError {
 #[serde(untagged)]
 pub enum FetchUptimesError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -261,6 +271,7 @@ pub enum FetchUptimesError {
 #[serde(untagged)]
 pub enum GetAPITestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -269,6 +280,7 @@ pub enum GetAPITestError {
 #[serde(untagged)]
 pub enum GetAPITestLatestResultsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -277,6 +289,7 @@ pub enum GetAPITestLatestResultsError {
 #[serde(untagged)]
 pub enum GetAPITestResultError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -285,6 +298,7 @@ pub enum GetAPITestResultError {
 #[serde(untagged)]
 pub enum GetBrowserTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -293,6 +307,7 @@ pub enum GetBrowserTestError {
 #[serde(untagged)]
 pub enum GetBrowserTestLatestResultsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -301,6 +316,7 @@ pub enum GetBrowserTestLatestResultsError {
 #[serde(untagged)]
 pub enum GetBrowserTestResultError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -309,6 +325,7 @@ pub enum GetBrowserTestResultError {
 #[serde(untagged)]
 pub enum GetGlobalVariableError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -317,6 +334,7 @@ pub enum GetGlobalVariableError {
 #[serde(untagged)]
 pub enum GetMobileTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -325,6 +343,7 @@ pub enum GetMobileTestError {
 #[serde(untagged)]
 pub enum GetPrivateLocationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -333,6 +352,7 @@ pub enum GetPrivateLocationError {
 #[serde(untagged)]
 pub enum GetSyntheticsCIBatchError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -340,7 +360,7 @@ pub enum GetSyntheticsCIBatchError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetSyntheticsDefaultLocationsError {
-    APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -349,6 +369,7 @@ pub enum GetSyntheticsDefaultLocationsError {
 #[serde(untagged)]
 pub enum GetTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -357,6 +378,7 @@ pub enum GetTestError {
 #[serde(untagged)]
 pub enum ListGlobalVariablesError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -364,7 +386,7 @@ pub enum ListGlobalVariablesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListLocationsError {
-    APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -373,6 +395,7 @@ pub enum ListLocationsError {
 #[serde(untagged)]
 pub enum ListTestsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -381,6 +404,7 @@ pub enum ListTestsError {
 #[serde(untagged)]
 pub enum PatchTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -389,6 +413,7 @@ pub enum PatchTestError {
 #[serde(untagged)]
 pub enum SearchTestsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -397,6 +422,7 @@ pub enum SearchTestsError {
 #[serde(untagged)]
 pub enum TriggerCITestsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -405,6 +431,7 @@ pub enum TriggerCITestsError {
 #[serde(untagged)]
 pub enum TriggerTestsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -413,6 +440,7 @@ pub enum TriggerTestsError {
 #[serde(untagged)]
 pub enum UpdateAPITestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -421,6 +449,7 @@ pub enum UpdateAPITestError {
 #[serde(untagged)]
 pub enum UpdateBrowserTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -429,6 +458,7 @@ pub enum UpdateBrowserTestError {
 #[serde(untagged)]
 pub enum UpdateMobileTestError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -437,6 +467,7 @@ pub enum UpdateMobileTestError {
 #[serde(untagged)]
 pub enum UpdatePrivateLocationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -445,6 +476,7 @@ pub enum UpdatePrivateLocationError {
 #[serde(untagged)]
 pub enum UpdateTestPauseStatusError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
