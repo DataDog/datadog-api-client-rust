@@ -17,8 +17,7 @@ async fn main() {
         .parent_experiment_id("3fd6b5e0-8910-4b1c-a7d0-5b84de329012".to_string()),
         LLMObsExperimentType::EXPERIMENTS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.create_llm_obs_experiment", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api.create_llm_obs_experiment(body).await;
     if let Ok(value) = resp {

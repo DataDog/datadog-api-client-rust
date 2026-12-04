@@ -1344,14 +1344,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.aggregate_llm_obs_experimentation";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.aggregate_llm_obs_experimentation' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1515,14 +1507,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.batch_update_llm_obs_dataset";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.batch_update_llm_obs_dataset' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1688,14 +1672,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.clone_llm_obs_dataset";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.clone_llm_obs_dataset' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1864,14 +1840,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_annotation_queue";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_annotation_queue' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2052,15 +2020,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_annotation_queue_interactions";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_annotation_queue_interactions' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2223,14 +2182,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_dataset";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_dataset' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2394,14 +2345,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_dataset_records";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_dataset_records' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2560,14 +2503,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_experiment";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_experiment' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2715,14 +2650,6 @@ impl AgentObservabilityAPI {
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_experiment_events";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_experiment_events' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2879,15 +2806,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_integration_inference";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_integration_inference' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3045,14 +2963,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_project";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_project' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3212,14 +3122,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_prompt";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_prompt' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3384,14 +3286,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_llm_obs_prompt_version";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_llm_obs_prompt_version' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3538,14 +3432,6 @@ impl AgentObservabilityAPI {
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_annotation_queue";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_annotation_queue' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3642,15 +3528,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_annotation_queue_interactions";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_annotation_queue_interactions' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3805,14 +3682,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_annotations";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_annotations' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -4062,14 +3931,6 @@ impl AgentObservabilityAPI {
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteLLMObsDatasetRecordsError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_dataset_records";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_dataset_records' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -4211,14 +4072,6 @@ impl AgentObservabilityAPI {
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteLLMObsDatasetsError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_datasets";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_datasets' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -4354,14 +4207,6 @@ impl AgentObservabilityAPI {
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteLLMObsExperimentsError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_experiments";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_experiments' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -4499,14 +4344,6 @@ impl AgentObservabilityAPI {
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteLLMObsPatternsConfigError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_patterns_config";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_patterns_config' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -4595,14 +4432,6 @@ impl AgentObservabilityAPI {
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteLLMObsProjectsError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_projects";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_projects' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -4751,14 +4580,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_prompt";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_prompt' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -4869,14 +4690,6 @@ impl AgentObservabilityAPI {
     ) -> Result<datadog::ResponseContent<String>, datadog::Error<ExportLLMObsDatasetError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.export_llm_obs_dataset";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.export_llm_obs_dataset' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let format = params.format;
@@ -5036,14 +4849,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_annotated_interaction";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_annotated_interaction' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let limit = params.limit;
@@ -5171,14 +4976,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_annotated_interactions";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_annotated_interactions' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -5297,16 +5094,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_annotated_interactions_by_trace_i_ds";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg:
-                    "Operation 'v2.get_llm_obs_annotated_interactions_by_trace_i_ds' is not enabled"
-                        .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let offset = params.offset;
@@ -5441,15 +5228,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_annotation_queue_label_schema";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_annotation_queue_label_schema' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -5685,14 +5463,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_dataset_draft_state";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_dataset_draft_state' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -5801,14 +5571,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_patterns_config";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_patterns_config' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -5922,14 +5684,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_patterns_run_status";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_patterns_run_status' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -6045,14 +5799,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_prompt";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_prompt' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let label = params.label;
@@ -6175,14 +5921,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_prompt_version";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_prompt_version' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -6298,14 +6036,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_annotation_queues";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_annotation_queues' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let project_id = params.project_id;
@@ -6549,14 +6279,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_dataset_records";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_dataset_records' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_version = params.filter_version;
@@ -6690,14 +6412,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_dataset_versions";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_dataset_versions' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -6813,14 +6527,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_datasets";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_datasets' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_name = params.filter_name;
@@ -6958,14 +6664,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_experiment_events";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_experiment_events' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_limit = params.page_limit;
@@ -7091,14 +6789,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_experiment_events_v1";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_experiment_events_v1' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -7211,14 +6901,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_experiment_events_v2";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_experiment_events_v2' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -7328,14 +7010,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_experiments";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_experiments' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_project_id = params.filter_project_id;
@@ -7512,14 +7186,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_integration_accounts";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_integration_accounts' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -7634,14 +7300,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_integration_models";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_integration_models' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -7759,15 +7417,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_patterns_clustered_points";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_patterns_clustered_points' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_size = params.page_size;
@@ -7889,14 +7538,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_patterns_configs";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_patterns_configs' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -8008,14 +7649,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_patterns_runs";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_patterns_runs' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -8124,14 +7757,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_patterns_templates";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_patterns_templates' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -8247,14 +7872,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_patterns_topics";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_patterns_topics' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let run_id = params.run_id;
@@ -8383,14 +8000,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_patterns_topics_with_clustered_points";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_patterns_topics_with_clustered_points' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let run_id = params.run_id;
@@ -8514,14 +8123,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_projects";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_projects' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_id = params.filter_id;
@@ -8656,14 +8257,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_prompt_versions";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_prompt_versions' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -8773,14 +8366,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_prompts";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_prompts' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_prompt_id = params.filter_prompt_id;
@@ -8895,14 +8480,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_spans";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_spans' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_from = params.filter_from;
@@ -9079,14 +8656,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.lock_llm_obs_dataset_draft_state";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.lock_llm_obs_dataset_draft_state' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -9191,14 +8760,6 @@ impl AgentObservabilityAPI {
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.restore_llm_obs_dataset_version";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.restore_llm_obs_dataset_version' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -9360,14 +8921,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.search_llm_obs_experimentation";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.search_llm_obs_experimentation' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -9521,14 +9074,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.search_llm_obs_spans";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.search_llm_obs_spans' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -9695,15 +9240,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.simple_search_llm_obs_experimentation";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.simple_search_llm_obs_experimentation' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -9860,14 +9396,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.trigger_llm_obs_patterns";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.trigger_llm_obs_patterns' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -10015,14 +9543,6 @@ impl AgentObservabilityAPI {
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.unlock_llm_obs_dataset_draft_state";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.unlock_llm_obs_dataset_draft_state' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -10135,14 +9655,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_annotation_queue";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_annotation_queue' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -10310,15 +9822,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_annotation_queue_label_schema";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_annotation_queue_label_schema' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -10632,14 +10135,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_dataset";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_dataset' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -10804,14 +10299,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_dataset_records";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_dataset_records' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -10975,14 +10462,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_experiment";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_experiment' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -11144,14 +10623,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_project";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_project' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -11313,14 +10784,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_prompt";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_prompt' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -11484,14 +10947,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_prompt_version";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_prompt_version' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -11655,15 +11110,6 @@ impl AgentObservabilityAPI {
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.upload_llm_obs_dataset_records_file";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.upload_llm_obs_dataset_records_file' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let file = params.file;
@@ -11836,14 +11282,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.upsert_llm_obs_annotations";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.upsert_llm_obs_annotations' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -12003,14 +11441,6 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.upsert_llm_obs_patterns_config";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.upsert_llm_obs_patterns_config' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 

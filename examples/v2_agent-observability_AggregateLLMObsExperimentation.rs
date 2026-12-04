@@ -38,8 +38,7 @@ async fn main() {
             ),
             LLMObsExperimentationType::EXPERIMENTATION,
         ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.aggregate_llm_obs_experimentation", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api.aggregate_llm_obs_experimentation(body).await;
     if let Ok(value) = resp {

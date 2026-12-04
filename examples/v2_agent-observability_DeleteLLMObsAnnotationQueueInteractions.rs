@@ -17,9 +17,7 @@ async fn main() {
             LLMObsAnnotationQueueInteractionsType::INTERACTIONS,
         ),
     );
-    let mut configuration = datadog::Configuration::new();
-    configuration
-        .set_unstable_operation_enabled("v2.delete_llm_obs_annotation_queue_interactions", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api
         .delete_llm_obs_annotation_queue_interactions("queue_id".to_string(), body)

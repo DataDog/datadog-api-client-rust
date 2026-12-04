@@ -30,8 +30,7 @@ async fn main() {
         .annotator(Some("Alex Contractor".to_string()))]),
         LLMObsAnnotationsType::ANNOTATIONS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.upsert_llm_obs_annotations", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api
         .upsert_llm_obs_annotations("queue_id".to_string(), body)
