@@ -1,0 +1,8 @@
+[workspace]
+members = ["packages/*"]
+resolver = "2"
+
+# Generated package manifests require the core from crates.io; inside this repository they build
+# against packages/core.
+[patch.crates-io]
+datadog-api-client-core = { path = "packages/core" }
