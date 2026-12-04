@@ -11,10 +11,34 @@ use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
 
+/// ListApplicationSecurityWAFPoliciesOptionalParams is a struct for passing parameters to the method [`ApplicationSecurityAPI::list_application_security_waf_policies`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListApplicationSecurityWAFPoliciesOptionalParams {
+    /// Return only the WAF policy applied to this environment and service. Ignored unless `filter[service]` is also set.
+    pub filter_env: Option<String>,
+    /// Return only the WAF policy applied to this environment and service. Ignored unless `filter[env]` is also set.
+    pub filter_service: Option<String>,
+}
+
+impl ListApplicationSecurityWAFPoliciesOptionalParams {
+    /// Return only the WAF policy applied to this environment and service. Ignored unless `filter[service]` is also set.
+    pub fn filter_env(mut self, value: String) -> Self {
+        self.filter_env = Some(value);
+        self
+    }
+    /// Return only the WAF policy applied to this environment and service. Ignored unless `filter[env]` is also set.
+    pub fn filter_service(mut self, value: String) -> Self {
+        self.filter_service = Some(value);
+        self
+    }
+}
+
 /// CreateApplicationSecurityWafCustomRuleError is a struct for typed errors of method [`ApplicationSecurityAPI::create_application_security_waf_custom_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateApplicationSecurityWafCustomRuleError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -23,6 +47,7 @@ pub enum CreateApplicationSecurityWafCustomRuleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateApplicationSecurityWafExclusionFilterError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -31,6 +56,7 @@ pub enum CreateApplicationSecurityWafExclusionFilterError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateApplicationSecurityWafPolicyError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -40,6 +66,7 @@ pub enum CreateApplicationSecurityWafPolicyError {
 #[serde(untagged)]
 pub enum DeleteApplicationSecurityWafCustomRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -48,6 +75,7 @@ pub enum DeleteApplicationSecurityWafCustomRuleError {
 #[serde(untagged)]
 pub enum DeleteApplicationSecurityWafExclusionFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,6 +84,7 @@ pub enum DeleteApplicationSecurityWafExclusionFilterError {
 #[serde(untagged)]
 pub enum DeleteApplicationSecurityWafPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -64,6 +93,7 @@ pub enum DeleteApplicationSecurityWafPolicyError {
 #[serde(untagged)]
 pub enum GetApplicationSecurityWafCustomRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -72,6 +102,7 @@ pub enum GetApplicationSecurityWafCustomRuleError {
 #[serde(untagged)]
 pub enum GetApplicationSecurityWafExclusionFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -80,6 +111,7 @@ pub enum GetApplicationSecurityWafExclusionFilterError {
 #[serde(untagged)]
 pub enum GetApplicationSecurityWafPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -119,6 +151,7 @@ pub enum ListApplicationSecurityWafExclusionFiltersError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateApplicationSecurityWafCustomRuleError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -127,6 +160,7 @@ pub enum UpdateApplicationSecurityWafCustomRuleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateApplicationSecurityWafExclusionFilterError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -135,6 +169,7 @@ pub enum UpdateApplicationSecurityWafExclusionFilterError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateApplicationSecurityWafPolicyError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -219,6 +254,9 @@ impl ApplicationSecurityAPI {
     }
 
     /// Create a new WAF custom rule with the given parameters.
+    /// The server generates the rule ID; any `id` sent in the request is ignored.
+    /// If another rule has the same name, the new rule is renamed to `<name> - N`.
+    /// Making a `business_logic` rule blocking returns a 403.
     pub async fn create_application_security_waf_custom_rule(
         &self,
         body: crate::datadogV2::model::ApplicationSecurityWafCustomRuleCreateRequest,
@@ -244,6 +282,9 @@ impl ApplicationSecurityAPI {
     }
 
     /// Create a new WAF custom rule with the given parameters.
+    /// The server generates the rule ID; any `id` sent in the request is ignored.
+    /// If another rule has the same name, the new rule is renamed to `<name> - N`.
+    /// Making a `business_logic` rule blocking returns a 403.
     pub async fn create_application_security_waf_custom_rule_with_http_info(
         &self,
         body: crate::datadogV2::model::ApplicationSecurityWafCustomRuleCreateRequest,
@@ -378,6 +419,7 @@ impl ApplicationSecurityAPI {
     }
 
     /// Create a new WAF exclusion filter with the given parameters.
+    /// The server generates the exclusion filter ID; any `id` sent in the request is ignored.
     ///
     /// A request matched by an exclusion filter will be ignored by the Application Security WAF product.
     /// Go to <https://app.datadoghq.com/security/appsec/passlist> to review existing exclusion filters (also called passlist entries).
@@ -406,6 +448,7 @@ impl ApplicationSecurityAPI {
     }
 
     /// Create a new WAF exclusion filter with the given parameters.
+    /// The server generates the exclusion filter ID; any `id` sent in the request is ignored.
     ///
     /// A request matched by an exclusion filter will be ignored by the Application Security WAF product.
     /// Go to <https://app.datadoghq.com/security/appsec/passlist> to review existing exclusion filters (also called passlist entries).
@@ -544,7 +587,8 @@ impl ApplicationSecurityAPI {
         }
     }
 
-    /// Create a new WAF policy.
+    /// Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.
+    /// Set `basedOn` to clone an existing policy.
     pub async fn create_application_security_waf_policy(
         &self,
         body: crate::datadogV2::model::ApplicationSecurityPolicyCreateRequest,
@@ -569,7 +613,8 @@ impl ApplicationSecurityAPI {
         }
     }
 
-    /// Create a new WAF policy.
+    /// Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.
+    /// Set `basedOn` to clone an existing policy.
     pub async fn create_application_security_waf_policy_with_http_info(
         &self,
         body: crate::datadogV2::model::ApplicationSecurityPolicyCreateRequest,
@@ -1563,12 +1608,13 @@ impl ApplicationSecurityAPI {
     /// Retrieve a list of WAF policies.
     pub async fn list_application_security_waf_policies(
         &self,
+        params: ListApplicationSecurityWAFPoliciesOptionalParams,
     ) -> Result<
         crate::datadogV2::model::ApplicationSecurityPolicyListResponse,
         datadog::Error<ListApplicationSecurityWAFPoliciesError>,
     > {
         match self
-            .list_application_security_waf_policies_with_http_info()
+            .list_application_security_waf_policies_with_http_info(params)
             .await
         {
             Ok(response_content) => {
@@ -1587,12 +1633,17 @@ impl ApplicationSecurityAPI {
     /// Retrieve a list of WAF policies.
     pub async fn list_application_security_waf_policies_with_http_info(
         &self,
+        params: ListApplicationSecurityWAFPoliciesOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::ApplicationSecurityPolicyListResponse>,
         datadog::Error<ListApplicationSecurityWAFPoliciesError>,
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_application_security_waf_policies";
+
+        // unbox and build optional parameters
+        let filter_env = params.filter_env;
+        let filter_service = params.filter_service;
 
         let local_client = &self.client;
 
@@ -1602,6 +1653,15 @@ impl ApplicationSecurityAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = filter_env {
+            local_req_builder =
+                local_req_builder.query(&[("filter[env]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_service {
+            local_req_builder =
+                local_req_builder.query(&[("filter[service]", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -1784,6 +1844,8 @@ impl ApplicationSecurityAPI {
 
     /// Update a specific WAF custom Rule.
     /// Returns the Custom Rule object when the request is successful.
+    /// If no custom rule has the given ID, the rule is created with that ID.
+    /// Making a `business_logic` rule blocking returns a 403.
     pub async fn update_application_security_waf_custom_rule(
         &self,
         custom_rule_id: String,
@@ -1811,6 +1873,8 @@ impl ApplicationSecurityAPI {
 
     /// Update a specific WAF custom Rule.
     /// Returns the Custom Rule object when the request is successful.
+    /// If no custom rule has the given ID, the rule is created with that ID.
+    /// Making a `business_logic` rule blocking returns a 403.
     pub async fn update_application_security_waf_custom_rule_with_http_info(
         &self,
         custom_rule_id: String,

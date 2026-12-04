@@ -10,6 +10,7 @@ pub enum ApplicationSecurityWafCustomRuleTagsCategory {
     ATTACK_ATTEMPT,
     BUSINESS_LOGIC,
     SECURITY_RESPONSE,
+    API_SECURITY,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -19,6 +20,7 @@ impl ToString for ApplicationSecurityWafCustomRuleTagsCategory {
             Self::ATTACK_ATTEMPT => String::from("attack_attempt"),
             Self::BUSINESS_LOGIC => String::from("business_logic"),
             Self::SECURITY_RESPONSE => String::from("security_response"),
+            Self::API_SECURITY => String::from("api_security"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -46,6 +48,7 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleTagsCategory {
             "attack_attempt" => Self::ATTACK_ATTEMPT,
             "business_logic" => Self::BUSINESS_LOGIC,
             "security_response" => Self::SECURITY_RESPONSE,
+            "api_security" => Self::API_SECURITY,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

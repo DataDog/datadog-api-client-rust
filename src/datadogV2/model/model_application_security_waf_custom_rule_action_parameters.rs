@@ -6,15 +6,17 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
+/// The parameters of the action. Required when the action is `block_request` or `redirect_request`.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityWafCustomRuleActionParameters {
-    /// The location to redirect to when the WAF custom rule triggers.
+    /// The location to redirect to when the WAF custom rule triggers. Used only with `redirect_request`,
+    /// where it is required. Must be a path starting with `/` or an `http` or `https` URL.
     #[serde(rename = "location")]
     pub location: Option<String>,
     /// The status code to return when the WAF custom rule triggers.
+    /// With `redirect_request`, it must be 301, 302, 303, or 307.
     #[serde(rename = "status_code")]
     pub status_code: Option<i64>,
     #[serde(flatten)]

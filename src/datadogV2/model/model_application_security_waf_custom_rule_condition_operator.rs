@@ -22,6 +22,8 @@ pub enum ApplicationSecurityWafCustomRuleConditionOperator {
     NOT_EXISTS,
     EQUALS,
     NOT_EQUALS,
+    GREATER_THAN,
+    LOWER_THAN,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -43,6 +45,8 @@ impl ToString for ApplicationSecurityWafCustomRuleConditionOperator {
             Self::NOT_EXISTS => String::from("!exists"),
             Self::EQUALS => String::from("equals"),
             Self::NOT_EQUALS => String::from("!equals"),
+            Self::GREATER_THAN => String::from("greater_than"),
+            Self::LOWER_THAN => String::from("lower_than"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -82,6 +86,8 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleConditionOperator
             "!exists" => Self::NOT_EXISTS,
             "equals" => Self::EQUALS,
             "!equals" => Self::NOT_EQUALS,
+            "greater_than" => Self::GREATER_THAN,
+            "lower_than" => Self::LOWER_THAN,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

@@ -1,6 +1,7 @@
 // Update a WAF Policy returns "OK" response
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_application_security::ApplicationSecurityAPI;
+use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyProtectionPreset;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyRuleOverride;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyRulesetOverride;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyScope;
@@ -17,7 +18,7 @@ async fn main() {
                 "Policy applied to internal web applications.".to_string(),
                 false,
                 "Internal Network Policy".to_string(),
-                vec!["attack-tools".to_string()],
+                vec![ApplicationSecurityPolicyProtectionPreset::ATTACK_TOOLS],
                 vec![ApplicationSecurityPolicyRuleOverride::new(
                     false,
                     true,
