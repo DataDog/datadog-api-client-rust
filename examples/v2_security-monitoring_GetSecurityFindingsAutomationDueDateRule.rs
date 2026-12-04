@@ -8,9 +8,7 @@ async fn main() {
     let valid_due_date_rule_data_id =
         uuid::Uuid::parse_str(&std::env::var("VALID_DUE_DATE_RULE_DATA_ID").unwrap())
             .expect("Invalid UUID");
-    let mut configuration = datadog::Configuration::new();
-    configuration
-        .set_unstable_operation_enabled("v2.get_security_findings_automation_due_date_rule", true);
+    let configuration = datadog::Configuration::new();
     let api = SecurityMonitoringAPI::with_config(configuration);
     let resp = api
         .get_security_findings_automation_due_date_rule(valid_due_date_rule_data_id.clone())
