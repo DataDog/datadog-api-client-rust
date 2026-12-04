@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct IssueAssigneeRelationship {
-    /// The user the issue is assigned to.
+    /// A reference to a user, such as the user the issue is assigned to.
     #[serde(rename = "data")]
     pub data: crate::datadogV2::model::IssueUserReference,
     #[serde(flatten)]
