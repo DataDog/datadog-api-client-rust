@@ -6,18 +6,28 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Attributes of a remediation group. Each group includes one kind object, depending on its grouping definition.
+/// Attributes of a remediation group. Each group includes one kind object, `package_update` or `image_update`,
+/// depending on its grouping definition.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RemediationGroupAttributes {
-    /// Counts of the group's open findings. The counts include every finding in the group, including findings that
-    /// don't match `filter[query]`.
+    /// UUID of the user assigned to the group's case. Omitted when the group has no case or no assignee.
+    #[serde(rename = "assignee_id")]
+    pub assignee_id: Option<String>,
+    /// The group's findings: their counts and the query that selects them. The counts are of the group's open
+    /// findings or, for a closed group with no open findings, of its auto-closed findings. The counts include every
+    /// finding in the group, including findings that don't match `filter[query]`.
     #[serde(rename = "findings")]
     pub findings: crate::datadogV2::model::RemediationGroupFindings,
-    /// Grouping definition that formed the group, such as `sca.package_update`.
+    /// Grouping definition that formed the group: `sca.package_update` or `cloudvm.image_update`.
     #[serde(rename = "grouping_definition_id")]
     pub grouping_definition_id: String,
+    /// A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
+    /// (`cloudvm.image_update`). The group gathers the open vulnerabilities of running production images that have
+    /// a fix available, and groups them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
+    #[serde(rename = "image_update")]
+    pub image_update: Option<crate::datadogV2::model::RemediationGroupImageUpdate>,
     /// Who should fix the group: the code owners of the group's findings, from their `@git.codeowners` attribute,
     /// and their Datadog teams, from their `team` tag. A group with no owners has empty `items` and a `total` of 0.
     #[serde(rename = "owners")]
@@ -27,6 +37,11 @@ pub struct RemediationGroupAttributes {
     /// `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
     #[serde(rename = "package_update")]
     pub package_update: Option<crate::datadogV2::model::RemediationGroupPackageUpdate>,
+    /// Where the group's remediation stands, from its case: `triage` when the group has no case, then `open`,
+    /// `in_progress`, or `closed`, following the status of the case. The status follows the group's findings within
+    /// an hour.
+    #[serde(rename = "status")]
+    pub status: crate::datadogV2::model::RemediationGroupStatus,
     /// Title of the group, which describes the change to make.
     #[serde(rename = "title")]
     pub title: String,
@@ -42,17 +57,34 @@ impl RemediationGroupAttributes {
         findings: crate::datadogV2::model::RemediationGroupFindings,
         grouping_definition_id: String,
         owners: crate::datadogV2::model::RemediationGroupOwners,
+        status: crate::datadogV2::model::RemediationGroupStatus,
         title: String,
     ) -> RemediationGroupAttributes {
         RemediationGroupAttributes {
+            assignee_id: None,
             findings,
             grouping_definition_id,
+            image_update: None,
             owners,
             package_update: None,
+            status,
             title,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn assignee_id(mut self, value: String) -> Self {
+        self.assignee_id = Some(value);
+        self
+    }
+
+    pub fn image_update(
+        mut self,
+        value: crate::datadogV2::model::RemediationGroupImageUpdate,
+    ) -> Self {
+        self.image_update = Some(value);
+        self
     }
 
     pub fn package_update(
@@ -89,12 +121,16 @@ impl<'de> Deserialize<'de> for RemediationGroupAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut assignee_id: Option<String> = None;
                 let mut findings: Option<crate::datadogV2::model::RemediationGroupFindings> = None;
                 let mut grouping_definition_id: Option<String> = None;
+                let mut image_update: Option<crate::datadogV2::model::RemediationGroupImageUpdate> =
+                    None;
                 let mut owners: Option<crate::datadogV2::model::RemediationGroupOwners> = None;
                 let mut package_update: Option<
                     crate::datadogV2::model::RemediationGroupPackageUpdate,
                 > = None;
+                let mut status: Option<crate::datadogV2::model::RemediationGroupStatus> = None;
                 let mut title: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -104,11 +140,25 @@ impl<'de> Deserialize<'de> for RemediationGroupAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "assignee_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            assignee_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "findings" => {
                             findings = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "grouping_definition_id" => {
                             grouping_definition_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "image_update" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            image_update =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "owners" => {
@@ -120,6 +170,17 @@ impl<'de> Deserialize<'de> for RemediationGroupAttributes {
                             }
                             package_update =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "status" => {
+                            status = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _status) = status {
+                                match _status {
+                                    crate::datadogV2::model::RemediationGroupStatus::UnparsedObject(_status) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
                         }
                         "title" => {
                             title = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -135,13 +196,17 @@ impl<'de> Deserialize<'de> for RemediationGroupAttributes {
                 let grouping_definition_id = grouping_definition_id
                     .ok_or_else(|| M::Error::missing_field("grouping_definition_id"))?;
                 let owners = owners.ok_or_else(|| M::Error::missing_field("owners"))?;
+                let status = status.ok_or_else(|| M::Error::missing_field("status"))?;
                 let title = title.ok_or_else(|| M::Error::missing_field("title"))?;
 
                 let content = RemediationGroupAttributes {
+                    assignee_id,
                     findings,
                     grouping_definition_id,
+                    image_update,
                     owners,
                     package_update,
+                    status,
                     title,
                     additional_properties,
                     _unparsed,
