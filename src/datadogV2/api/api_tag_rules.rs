@@ -136,7 +136,6 @@ impl ListTagRulesOptionalParams {
 #[serde(untagged)]
 pub enum CreateTagRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -145,7 +144,6 @@ pub enum CreateTagRuleError {
 #[serde(untagged)]
 pub enum DeleteTagRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -154,7 +152,6 @@ pub enum DeleteTagRuleError {
 #[serde(untagged)]
 pub enum GetTagRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -163,7 +160,6 @@ pub enum GetTagRuleError {
 #[serde(untagged)]
 pub enum GetTagRuleScoreError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -172,7 +168,6 @@ pub enum GetTagRuleScoreError {
 #[serde(untagged)]
 pub enum ListTagRulesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -181,7 +176,6 @@ pub enum ListTagRulesError {
 #[serde(untagged)]
 pub enum UpdateTagRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

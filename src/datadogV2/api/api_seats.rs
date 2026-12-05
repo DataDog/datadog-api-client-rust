@@ -38,6 +38,7 @@ impl GetSeatsUsersOptionalParams {
 #[serde(untagged)]
 pub enum AssignSeatsUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -46,6 +47,7 @@ pub enum AssignSeatsUserError {
 #[serde(untagged)]
 pub enum GetSeatsUsersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -54,6 +56,7 @@ pub enum GetSeatsUsersError {
 #[serde(untagged)]
 pub enum UnassignSeatsUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

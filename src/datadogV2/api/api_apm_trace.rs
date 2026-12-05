@@ -109,7 +109,6 @@ impl GetTraceByIDOptionalParams {
 #[serde(untagged)]
 pub enum GetPrunedTraceByIDError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -118,7 +117,6 @@ pub enum GetPrunedTraceByIDError {
 #[serde(untagged)]
 pub enum GetTraceByIDError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

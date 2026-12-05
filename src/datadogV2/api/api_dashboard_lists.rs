@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateDashboardListItemsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum CreateDashboardListItemsError {
 #[serde(untagged)]
 pub enum DeleteDashboardListItemsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum DeleteDashboardListItemsError {
 #[serde(untagged)]
 pub enum GetDashboardListItemsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum GetDashboardListItemsError {
 #[serde(untagged)]
 pub enum UpdateDashboardListItemsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -81,6 +81,7 @@ impl ListDashboardsOptionalParams {
 #[serde(untagged)]
 pub enum CreateDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -89,6 +90,7 @@ pub enum CreateDashboardError {
 #[serde(untagged)]
 pub enum CreatePublicDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -97,6 +99,7 @@ pub enum CreatePublicDashboardError {
 #[serde(untagged)]
 pub enum DeleteDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -105,6 +108,7 @@ pub enum DeleteDashboardError {
 #[serde(untagged)]
 pub enum DeleteDashboardsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,6 +117,7 @@ pub enum DeleteDashboardsError {
 #[serde(untagged)]
 pub enum DeletePublicDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -121,6 +126,7 @@ pub enum DeletePublicDashboardError {
 #[serde(untagged)]
 pub enum DeletePublicDashboardInvitationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -129,6 +135,7 @@ pub enum DeletePublicDashboardInvitationError {
 #[serde(untagged)]
 pub enum GetDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -137,6 +144,7 @@ pub enum GetDashboardError {
 #[serde(untagged)]
 pub enum GetPublicDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -145,6 +153,7 @@ pub enum GetPublicDashboardError {
 #[serde(untagged)]
 pub enum GetPublicDashboardInvitationsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -153,6 +162,7 @@ pub enum GetPublicDashboardInvitationsError {
 #[serde(untagged)]
 pub enum ListDashboardsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -161,6 +171,7 @@ pub enum ListDashboardsError {
 #[serde(untagged)]
 pub enum RestoreDashboardsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -169,6 +180,7 @@ pub enum RestoreDashboardsError {
 #[serde(untagged)]
 pub enum SendPublicDashboardInvitationError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -177,6 +189,7 @@ pub enum SendPublicDashboardInvitationError {
 #[serde(untagged)]
 pub enum UpdateDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -185,6 +198,7 @@ pub enum UpdateDashboardError {
 #[serde(untagged)]
 pub enum UpdatePublicDashboardError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -320,6 +320,7 @@ impl UpsertAiGatewayPolicyOptionalParams {
 #[serde(untagged)]
 pub enum BulkCreateAiGatewayModelsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -328,6 +329,7 @@ pub enum BulkCreateAiGatewayModelsError {
 #[serde(untagged)]
 pub enum CreateAiGatewayBudgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -336,6 +338,7 @@ pub enum CreateAiGatewayBudgetError {
 #[serde(untagged)]
 pub enum CreateAiGatewayDataCaptureOverrideError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -344,6 +347,7 @@ pub enum CreateAiGatewayDataCaptureOverrideError {
 #[serde(untagged)]
 pub enum CreateAiGatewayModelError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -352,6 +356,7 @@ pub enum CreateAiGatewayModelError {
 #[serde(untagged)]
 pub enum CreateAiGatewayModelGroupError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -360,6 +365,7 @@ pub enum CreateAiGatewayModelGroupError {
 #[serde(untagged)]
 pub enum CreateAiGatewayProviderError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -368,6 +374,7 @@ pub enum CreateAiGatewayProviderError {
 #[serde(untagged)]
 pub enum CreateAiGatewayRateLimitError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -376,6 +383,7 @@ pub enum CreateAiGatewayRateLimitError {
 #[serde(untagged)]
 pub enum CreateAiGatewayRoutingRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -384,6 +392,7 @@ pub enum CreateAiGatewayRoutingRuleError {
 #[serde(untagged)]
 pub enum DeleteAIGatewayModelByCanonicalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -392,6 +401,7 @@ pub enum DeleteAIGatewayModelByCanonicalError {
 #[serde(untagged)]
 pub enum DeleteAIGatewayModelPricingByCanonicalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -400,6 +410,7 @@ pub enum DeleteAIGatewayModelPricingByCanonicalError {
 #[serde(untagged)]
 pub enum DeleteAiGatewayBudgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -408,6 +419,7 @@ pub enum DeleteAiGatewayBudgetError {
 #[serde(untagged)]
 pub enum DeleteAiGatewayDataCaptureOverrideError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -416,6 +428,7 @@ pub enum DeleteAiGatewayDataCaptureOverrideError {
 #[serde(untagged)]
 pub enum DeleteAiGatewayModelError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -424,6 +437,7 @@ pub enum DeleteAiGatewayModelError {
 #[serde(untagged)]
 pub enum DeleteAiGatewayModelGroupError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -432,6 +446,7 @@ pub enum DeleteAiGatewayModelGroupError {
 #[serde(untagged)]
 pub enum DeleteAiGatewayModelPricingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -440,6 +455,7 @@ pub enum DeleteAiGatewayModelPricingError {
 #[serde(untagged)]
 pub enum DeleteAiGatewayPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -457,6 +473,7 @@ pub enum DeleteAiGatewayProviderError {
 #[serde(untagged)]
 pub enum DeleteAiGatewayRateLimitError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -474,6 +491,7 @@ pub enum DeleteAiGatewayRoutingRuleError {
 #[serde(untagged)]
 pub enum GetAIGatewayModelPricingByCanonicalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -482,6 +500,7 @@ pub enum GetAIGatewayModelPricingByCanonicalError {
 #[serde(untagged)]
 pub enum GetAiGatewayBudgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -490,6 +509,7 @@ pub enum GetAiGatewayBudgetError {
 #[serde(untagged)]
 pub enum GetAiGatewayBudgetCurrentPeriodError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -498,6 +518,7 @@ pub enum GetAiGatewayBudgetCurrentPeriodError {
 #[serde(untagged)]
 pub enum GetAiGatewayBudgetInstancesSummaryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -506,6 +527,7 @@ pub enum GetAiGatewayBudgetInstancesSummaryError {
 #[serde(untagged)]
 pub enum GetAiGatewayDataCaptureConfigurationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -513,7 +535,7 @@ pub enum GetAiGatewayDataCaptureConfigurationError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAiGatewayGovernanceError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -522,6 +544,7 @@ pub enum GetAiGatewayGovernanceError {
 #[serde(untagged)]
 pub enum GetAiGatewayModelGroupError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -530,6 +553,7 @@ pub enum GetAiGatewayModelGroupError {
 #[serde(untagged)]
 pub enum GetAiGatewayModelPricingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -538,6 +562,7 @@ pub enum GetAiGatewayModelPricingError {
 #[serde(untagged)]
 pub enum GetAiGatewayPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -546,6 +571,7 @@ pub enum GetAiGatewayPolicyError {
 #[serde(untagged)]
 pub enum GetAiGatewayProviderError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -554,6 +580,7 @@ pub enum GetAiGatewayProviderError {
 #[serde(untagged)]
 pub enum GetAiGatewayRateLimitError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -562,6 +589,7 @@ pub enum GetAiGatewayRateLimitError {
 #[serde(untagged)]
 pub enum GetAiGatewayRateLimitInstancesSummaryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -569,7 +597,7 @@ pub enum GetAiGatewayRateLimitInstancesSummaryError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAiGatewayRateLimitUsageError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -578,6 +606,7 @@ pub enum GetAiGatewayRateLimitUsageError {
 #[serde(untagged)]
 pub enum GetAiGatewayRoutingRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -586,6 +615,7 @@ pub enum GetAiGatewayRoutingRuleError {
 #[serde(untagged)]
 pub enum ListAiGatewayBudgetInstanceDimensionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -594,6 +624,7 @@ pub enum ListAiGatewayBudgetInstanceDimensionsError {
 #[serde(untagged)]
 pub enum ListAiGatewayBudgetInstancesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -601,7 +632,7 @@ pub enum ListAiGatewayBudgetInstancesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayBudgetsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -609,7 +640,7 @@ pub enum ListAiGatewayBudgetsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayModelGroupsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -617,7 +648,7 @@ pub enum ListAiGatewayModelGroupsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayModelsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -625,7 +656,7 @@ pub enum ListAiGatewayModelsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayModelsByCanonicalError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -633,7 +664,7 @@ pub enum ListAiGatewayModelsByCanonicalError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayPoliciesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -642,6 +673,7 @@ pub enum ListAiGatewayPoliciesError {
 #[serde(untagged)]
 pub enum ListAiGatewayProviderModelsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -649,7 +681,7 @@ pub enum ListAiGatewayProviderModelsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayProvidersError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -658,6 +690,7 @@ pub enum ListAiGatewayProvidersError {
 #[serde(untagged)]
 pub enum ListAiGatewayRateLimitInstancesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -665,7 +698,7 @@ pub enum ListAiGatewayRateLimitInstancesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayRateLimitInstancesSummariesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -673,7 +706,7 @@ pub enum ListAiGatewayRateLimitInstancesSummariesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayRateLimitsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -681,7 +714,7 @@ pub enum ListAiGatewayRateLimitsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAiGatewayRoutingRulesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -690,6 +723,7 @@ pub enum ListAiGatewayRoutingRulesError {
 #[serde(untagged)]
 pub enum OverrideAiGatewayBudgetInstanceCapacityError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -698,6 +732,7 @@ pub enum OverrideAiGatewayBudgetInstanceCapacityError {
 #[serde(untagged)]
 pub enum ResetAiGatewayBudgetInstanceSpendError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -706,6 +741,7 @@ pub enum ResetAiGatewayBudgetInstanceSpendError {
 #[serde(untagged)]
 pub enum UpdateAIGatewayModelByCanonicalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -714,6 +750,7 @@ pub enum UpdateAIGatewayModelByCanonicalError {
 #[serde(untagged)]
 pub enum UpdateAIGatewayModelPricingByCanonicalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -722,6 +759,7 @@ pub enum UpdateAIGatewayModelPricingByCanonicalError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayBudgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -730,6 +768,7 @@ pub enum UpdateAiGatewayBudgetError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayDataCaptureOverrideError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -738,6 +777,7 @@ pub enum UpdateAiGatewayDataCaptureOverrideError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayGovernanceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -746,6 +786,7 @@ pub enum UpdateAiGatewayGovernanceError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayModelError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -754,6 +795,7 @@ pub enum UpdateAiGatewayModelError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayModelGroupError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -762,6 +804,7 @@ pub enum UpdateAiGatewayModelGroupError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayModelPricingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -770,6 +813,7 @@ pub enum UpdateAiGatewayModelPricingError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayProviderError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -778,6 +822,7 @@ pub enum UpdateAiGatewayProviderError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayRateLimitError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -786,6 +831,7 @@ pub enum UpdateAiGatewayRateLimitError {
 #[serde(untagged)]
 pub enum UpdateAiGatewayRoutingRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -794,6 +840,7 @@ pub enum UpdateAiGatewayRoutingRuleError {
 #[serde(untagged)]
 pub enum UpsertAiGatewayPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

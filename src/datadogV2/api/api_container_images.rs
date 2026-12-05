@@ -102,6 +102,7 @@ impl ListContainerImagesOptionalParams {
 #[serde(untagged)]
 pub enum ListContainerImagesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

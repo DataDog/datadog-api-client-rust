@@ -65,6 +65,7 @@ impl GetGraphSnapshotOptionalParams {
 #[serde(untagged)]
 pub enum GetGraphSnapshotError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

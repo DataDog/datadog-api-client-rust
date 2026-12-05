@@ -94,6 +94,7 @@ impl SearchWidgetsOptionalParams {
 #[serde(untagged)]
 pub enum CreateWidgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -102,6 +103,7 @@ pub enum CreateWidgetError {
 #[serde(untagged)]
 pub enum DeleteWidgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -110,6 +112,7 @@ pub enum DeleteWidgetError {
 #[serde(untagged)]
 pub enum GetWidgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -118,6 +121,7 @@ pub enum GetWidgetError {
 #[serde(untagged)]
 pub enum SearchWidgetsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -126,6 +130,7 @@ pub enum SearchWidgetsError {
 #[serde(untagged)]
 pub enum UpdateWidgetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

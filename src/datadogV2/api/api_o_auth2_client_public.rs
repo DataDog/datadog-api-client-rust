@@ -16,7 +16,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum DeleteScopesRestrictionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,7 +23,7 @@ pub enum DeleteScopesRestrictionError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOAuth2WellKnownSitesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -32,7 +31,7 @@ pub enum GetOAuth2WellKnownSitesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOIDCDiscoveryDocumentError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -41,7 +40,6 @@ pub enum GetOIDCDiscoveryDocumentError {
 #[serde(untagged)]
 pub enum GetScopesRestrictionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -50,7 +48,7 @@ pub enum GetScopesRestrictionError {
 #[serde(untagged)]
 pub enum RegisterOAuthClientError {
     OAuthClientRegistrationError(crate::datadogV2::model::OAuthClientRegistrationError),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -59,7 +57,6 @@ pub enum RegisterOAuthClientError {
 #[serde(untagged)]
 pub enum UpsertScopesRestrictionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

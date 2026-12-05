@@ -31,6 +31,7 @@ impl MakeGCPSTSDelegateOptionalParams {
 #[serde(untagged)]
 pub enum CreateGCPSTSAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +40,7 @@ pub enum CreateGCPSTSAccountError {
 #[serde(untagged)]
 pub enum DeleteGCPSTSAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +49,7 @@ pub enum DeleteGCPSTSAccountError {
 #[serde(untagged)]
 pub enum GetGCPSTSDelegateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +58,7 @@ pub enum GetGCPSTSDelegateError {
 #[serde(untagged)]
 pub enum ListGCPSTSAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +67,7 @@ pub enum ListGCPSTSAccountsError {
 #[serde(untagged)]
 pub enum MakeGCPSTSDelegateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -71,6 +76,7 @@ pub enum MakeGCPSTSDelegateError {
 #[serde(untagged)]
 pub enum UpdateGCPSTSAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

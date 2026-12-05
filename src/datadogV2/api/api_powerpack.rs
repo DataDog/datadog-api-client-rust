@@ -40,6 +40,7 @@ impl ListPowerpacksOptionalParams {
 #[serde(untagged)]
 pub enum CreatePowerpackError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -48,6 +49,7 @@ pub enum CreatePowerpackError {
 #[serde(untagged)]
 pub enum DeletePowerpackError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,6 +58,7 @@ pub enum DeletePowerpackError {
 #[serde(untagged)]
 pub enum GetPowerpackError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,7 +66,7 @@ pub enum GetPowerpackError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListPowerpacksError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -72,6 +75,7 @@ pub enum ListPowerpacksError {
 #[serde(untagged)]
 pub enum UpdatePowerpackError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

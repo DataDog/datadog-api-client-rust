@@ -47,7 +47,6 @@ impl ListInvestigationsOptionalParams {
 #[serde(untagged)]
 pub enum GetInvestigationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,7 +55,6 @@ pub enum GetInvestigationError {
 #[serde(untagged)]
 pub enum ListInvestigationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -65,7 +63,6 @@ pub enum ListInvestigationsError {
 #[serde(untagged)]
 pub enum TriggerInvestigationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

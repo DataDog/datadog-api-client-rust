@@ -16,6 +16,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum QueryProductAnalyticsJourneyFunnelError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,6 +25,7 @@ pub enum QueryProductAnalyticsJourneyFunnelError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsJourneyListError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -32,6 +34,7 @@ pub enum QueryProductAnalyticsJourneyListError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsJourneyScalarError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -40,6 +43,7 @@ pub enum QueryProductAnalyticsJourneyScalarError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsJourneyTimeseriesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -48,6 +52,7 @@ pub enum QueryProductAnalyticsJourneyTimeseriesError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsListError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,6 +61,7 @@ pub enum QueryProductAnalyticsListError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsRetentionGridError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -64,6 +70,7 @@ pub enum QueryProductAnalyticsRetentionGridError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsRetentionListError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -72,6 +79,7 @@ pub enum QueryProductAnalyticsRetentionListError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsRetentionScalarError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -80,6 +88,7 @@ pub enum QueryProductAnalyticsRetentionScalarError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsRetentionTimeseriesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -88,6 +97,7 @@ pub enum QueryProductAnalyticsRetentionTimeseriesError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsSankeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -96,6 +106,7 @@ pub enum QueryProductAnalyticsSankeyError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsScalarError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,6 +115,7 @@ pub enum QueryProductAnalyticsScalarError {
 #[serde(untagged)]
 pub enum QueryProductAnalyticsTimeseriesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

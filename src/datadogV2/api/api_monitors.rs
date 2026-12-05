@@ -102,6 +102,7 @@ impl GetMonitorUserTemplateOptionalParams {
 #[serde(untagged)]
 pub enum CreateMonitorConfigPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -110,6 +111,7 @@ pub enum CreateMonitorConfigPolicyError {
 #[serde(untagged)]
 pub enum CreateMonitorNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -118,6 +120,7 @@ pub enum CreateMonitorNotificationRuleError {
 #[serde(untagged)]
 pub enum CreateMonitorUserTemplateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -126,6 +129,7 @@ pub enum CreateMonitorUserTemplateError {
 #[serde(untagged)]
 pub enum DeleteMonitorConfigPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -134,6 +138,7 @@ pub enum DeleteMonitorConfigPolicyError {
 #[serde(untagged)]
 pub enum DeleteMonitorNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -142,6 +147,7 @@ pub enum DeleteMonitorNotificationRuleError {
 #[serde(untagged)]
 pub enum DeleteMonitorUserTemplateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -150,6 +156,7 @@ pub enum DeleteMonitorUserTemplateError {
 #[serde(untagged)]
 pub enum GetMonitorConfigPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -158,6 +165,7 @@ pub enum GetMonitorConfigPolicyError {
 #[serde(untagged)]
 pub enum GetMonitorNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -166,6 +174,7 @@ pub enum GetMonitorNotificationRuleError {
 #[serde(untagged)]
 pub enum GetMonitorNotificationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -174,6 +183,7 @@ pub enum GetMonitorNotificationRulesError {
 #[serde(untagged)]
 pub enum GetMonitorUserTemplateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -182,6 +192,7 @@ pub enum GetMonitorUserTemplateError {
 #[serde(untagged)]
 pub enum ListMonitorConfigPoliciesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -189,7 +200,7 @@ pub enum ListMonitorConfigPoliciesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListMonitorUserTemplatesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -198,6 +209,7 @@ pub enum ListMonitorUserTemplatesError {
 #[serde(untagged)]
 pub enum UpdateMonitorConfigPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -206,6 +218,7 @@ pub enum UpdateMonitorConfigPolicyError {
 #[serde(untagged)]
 pub enum UpdateMonitorNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -214,6 +227,7 @@ pub enum UpdateMonitorNotificationRuleError {
 #[serde(untagged)]
 pub enum UpdateMonitorUserTemplateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -222,6 +236,7 @@ pub enum UpdateMonitorUserTemplateError {
 #[serde(untagged)]
 pub enum ValidateExistingMonitorUserTemplateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -230,6 +245,7 @@ pub enum ValidateExistingMonitorUserTemplateError {
 #[serde(untagged)]
 pub enum ValidateMonitorUserTemplateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

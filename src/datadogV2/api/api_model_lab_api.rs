@@ -185,7 +185,6 @@ impl ListModelLabRunsOptionalParams {
 #[serde(untagged)]
 pub enum AddModelLabProjectOwnerError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -194,7 +193,6 @@ pub enum AddModelLabProjectOwnerError {
 #[serde(untagged)]
 pub enum DeleteModelLabRunError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -203,7 +201,6 @@ pub enum DeleteModelLabRunError {
 #[serde(untagged)]
 pub enum GetModelLabArtifactContentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -212,7 +209,6 @@ pub enum GetModelLabArtifactContentError {
 #[serde(untagged)]
 pub enum GetModelLabProjectError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -221,7 +217,6 @@ pub enum GetModelLabProjectError {
 #[serde(untagged)]
 pub enum GetModelLabRunError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -230,7 +225,6 @@ pub enum GetModelLabRunError {
 #[serde(untagged)]
 pub enum ListModelLabProjectArtifactsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -238,7 +232,6 @@ pub enum ListModelLabProjectArtifactsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListModelLabProjectFacetKeysError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -248,7 +241,6 @@ pub enum ListModelLabProjectFacetKeysError {
 #[serde(untagged)]
 pub enum ListModelLabProjectFacetValuesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -257,7 +249,6 @@ pub enum ListModelLabProjectFacetValuesError {
 #[serde(untagged)]
 pub enum ListModelLabProjectsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -266,7 +257,6 @@ pub enum ListModelLabProjectsError {
 #[serde(untagged)]
 pub enum ListModelLabRunArtifactsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -275,7 +265,6 @@ pub enum ListModelLabRunArtifactsError {
 #[serde(untagged)]
 pub enum ListModelLabRunFacetKeysError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -284,7 +273,6 @@ pub enum ListModelLabRunFacetKeysError {
 #[serde(untagged)]
 pub enum ListModelLabRunFacetValuesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -293,7 +281,6 @@ pub enum ListModelLabRunFacetValuesError {
 #[serde(untagged)]
 pub enum ListModelLabRunsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -302,7 +289,6 @@ pub enum ListModelLabRunsError {
 #[serde(untagged)]
 pub enum PinModelLabRunError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -311,7 +297,6 @@ pub enum PinModelLabRunError {
 #[serde(untagged)]
 pub enum RemoveModelLabProjectOwnerError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -320,7 +305,6 @@ pub enum RemoveModelLabProjectOwnerError {
 #[serde(untagged)]
 pub enum StarModelLabProjectError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -329,7 +313,6 @@ pub enum StarModelLabProjectError {
 #[serde(untagged)]
 pub enum UnpinModelLabRunError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -338,7 +321,6 @@ pub enum UnpinModelLabRunError {
 #[serde(untagged)]
 pub enum UnstarModelLabProjectError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

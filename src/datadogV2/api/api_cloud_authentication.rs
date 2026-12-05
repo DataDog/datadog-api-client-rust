@@ -16,7 +16,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateAWSCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -25,7 +24,6 @@ pub enum CreateAWSCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum CreateAWSCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -34,7 +32,6 @@ pub enum CreateAWSCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum CreateGitHubCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -43,7 +40,6 @@ pub enum CreateGitHubCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum CreateGitHubCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -52,7 +48,6 @@ pub enum CreateGitHubCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum CreateOIDCCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -61,7 +56,6 @@ pub enum CreateOIDCCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum CreateOIDCCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -70,7 +64,6 @@ pub enum CreateOIDCCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum CreateOIDCCloudAuthProviderError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -79,7 +72,6 @@ pub enum CreateOIDCCloudAuthProviderError {
 #[serde(untagged)]
 pub enum CreateTerraformCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -88,7 +80,6 @@ pub enum CreateTerraformCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum DeleteAWSCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -97,7 +88,6 @@ pub enum DeleteAWSCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum DeleteAWSCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -106,7 +96,6 @@ pub enum DeleteAWSCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum DeleteGitHubCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -115,7 +104,6 @@ pub enum DeleteGitHubCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum DeleteGitHubCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -124,7 +112,6 @@ pub enum DeleteGitHubCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum DeleteOIDCCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -133,7 +120,6 @@ pub enum DeleteOIDCCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum DeleteOIDCCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -142,7 +128,6 @@ pub enum DeleteOIDCCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum DeleteOIDCCloudAuthProviderError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -151,7 +136,6 @@ pub enum DeleteOIDCCloudAuthProviderError {
 #[serde(untagged)]
 pub enum DeleteTerraformCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -160,7 +144,6 @@ pub enum DeleteTerraformCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum GetAWSCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -169,7 +152,6 @@ pub enum GetAWSCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum GetAWSCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -178,7 +160,6 @@ pub enum GetAWSCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum GetGitHubCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -187,7 +168,6 @@ pub enum GetGitHubCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum GetGitHubCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -196,7 +176,6 @@ pub enum GetGitHubCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum GetOIDCCloudAuthIntakeMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -205,7 +184,6 @@ pub enum GetOIDCCloudAuthIntakeMappingError {
 #[serde(untagged)]
 pub enum GetOIDCCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -214,7 +192,6 @@ pub enum GetOIDCCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum GetOIDCCloudAuthProviderError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -223,7 +200,6 @@ pub enum GetOIDCCloudAuthProviderError {
 #[serde(untagged)]
 pub enum GetTerraformCloudAuthPersonaMappingError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -232,7 +208,6 @@ pub enum GetTerraformCloudAuthPersonaMappingError {
 #[serde(untagged)]
 pub enum ListAWSCloudAuthIntakeMappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -241,7 +216,6 @@ pub enum ListAWSCloudAuthIntakeMappingsError {
 #[serde(untagged)]
 pub enum ListAWSCloudAuthPersonaMappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -250,7 +224,6 @@ pub enum ListAWSCloudAuthPersonaMappingsError {
 #[serde(untagged)]
 pub enum ListGitHubCloudAuthIntakeMappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -259,7 +232,6 @@ pub enum ListGitHubCloudAuthIntakeMappingsError {
 #[serde(untagged)]
 pub enum ListGitHubCloudAuthPersonaMappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -268,7 +240,6 @@ pub enum ListGitHubCloudAuthPersonaMappingsError {
 #[serde(untagged)]
 pub enum ListOIDCCloudAuthIntakeMappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -277,7 +248,6 @@ pub enum ListOIDCCloudAuthIntakeMappingsError {
 #[serde(untagged)]
 pub enum ListOIDCCloudAuthPersonaMappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -286,7 +256,6 @@ pub enum ListOIDCCloudAuthPersonaMappingsError {
 #[serde(untagged)]
 pub enum ListOIDCCloudAuthProvidersError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -295,7 +264,6 @@ pub enum ListOIDCCloudAuthProvidersError {
 #[serde(untagged)]
 pub enum ListTerraformCloudAuthPersonaMappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -69,6 +69,7 @@ impl ListServiceDefinitionsOptionalParams {
 #[serde(untagged)]
 pub enum CreateOrUpdateServiceDefinitionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -77,6 +78,7 @@ pub enum CreateOrUpdateServiceDefinitionsError {
 #[serde(untagged)]
 pub enum DeleteServiceDefinitionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -85,6 +87,7 @@ pub enum DeleteServiceDefinitionError {
 #[serde(untagged)]
 pub enum GetServiceDefinitionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -93,6 +96,7 @@ pub enum GetServiceDefinitionError {
 #[serde(untagged)]
 pub enum ListServiceDefinitionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -80,6 +80,7 @@ impl SubmitMetricsOptionalParams {
 #[serde(untagged)]
 pub enum GetMetricMetadataError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -88,6 +89,7 @@ pub enum GetMetricMetadataError {
 #[serde(untagged)]
 pub enum ListActiveMetricsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -96,6 +98,7 @@ pub enum ListActiveMetricsError {
 #[serde(untagged)]
 pub enum ListMetricsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,6 +107,7 @@ pub enum ListMetricsError {
 #[serde(untagged)]
 pub enum QueryMetricsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -112,6 +116,7 @@ pub enum QueryMetricsError {
 #[serde(untagged)]
 pub enum SubmitDistributionPointsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -120,6 +125,7 @@ pub enum SubmitDistributionPointsError {
 #[serde(untagged)]
 pub enum SubmitMetricsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -128,6 +134,7 @@ pub enum SubmitMetricsError {
 #[serde(untagged)]
 pub enum UpdateMetricMetadataError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

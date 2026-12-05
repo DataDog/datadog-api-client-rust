@@ -16,6 +16,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateRumConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,6 +25,7 @@ pub enum CreateRumConfigError {
 #[serde(untagged)]
 pub enum GetRumConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -32,6 +34,7 @@ pub enum GetRumConfigError {
 #[serde(untagged)]
 pub enum UpdateRumConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

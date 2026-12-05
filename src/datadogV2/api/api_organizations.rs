@@ -75,6 +75,7 @@ impl UploadIdPMetadataOptionalParams {
 #[serde(untagged)]
 pub enum GetOrgConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -83,6 +84,7 @@ pub enum GetOrgConfigError {
 #[serde(untagged)]
 pub enum GetSAMLConfigurationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -91,6 +93,7 @@ pub enum GetSAMLConfigurationError {
 #[serde(untagged)]
 pub enum ListGlobalOrgsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -99,6 +102,7 @@ pub enum ListGlobalOrgsError {
 #[serde(untagged)]
 pub enum ListOrgConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -107,6 +111,7 @@ pub enum ListOrgConfigsError {
 #[serde(untagged)]
 pub enum ListOrgsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -115,6 +120,7 @@ pub enum ListOrgsError {
 #[serde(untagged)]
 pub enum ListSAMLConfigurationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -123,6 +129,7 @@ pub enum ListSAMLConfigurationsError {
 #[serde(untagged)]
 pub enum UpdateLoginOrgConfigsMaxSessionDurationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -131,6 +138,7 @@ pub enum UpdateLoginOrgConfigsMaxSessionDurationError {
 #[serde(untagged)]
 pub enum UpdateOrgConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -139,7 +147,6 @@ pub enum UpdateOrgConfigError {
 #[serde(untagged)]
 pub enum UpdateOrgSamlConfigurationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -148,6 +155,7 @@ pub enum UpdateOrgSamlConfigurationsError {
 #[serde(untagged)]
 pub enum UpdateSAMLConfigurationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -156,6 +164,7 @@ pub enum UpdateSAMLConfigurationError {
 #[serde(untagged)]
 pub enum UploadIdPMetadataError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

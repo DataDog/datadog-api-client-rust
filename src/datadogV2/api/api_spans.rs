@@ -84,6 +84,7 @@ impl ListSpansGetOptionalParams {
 #[serde(untagged)]
 pub enum AggregateSpansError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
