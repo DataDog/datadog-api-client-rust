@@ -66,6 +66,12 @@ pub enum RehydrateArchiveSearchError {
 ///
 /// A search requires the `logs_write_historical_view` or `logs_write_archive_search`
 /// permission. Rehydration requires `logs_write_historical_view`.
+///
+/// The public API does not provide a scan-size estimate before creating an Archive Search.
+/// After the search completes, use the [Get an Archive Search][1]
+/// endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
+///
+/// [1]: <https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/>
 #[derive(Debug, Clone)]
 pub struct LogsArchiveSearchesAPI {
     config: datadog::Configuration,
