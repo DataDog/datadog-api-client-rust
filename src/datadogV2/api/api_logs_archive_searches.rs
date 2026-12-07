@@ -266,6 +266,12 @@ impl LogsArchiveSearchesAPI {
     /// Without a `rehydration` object, the search only scans the archive and reports how much data
     /// matched. With one, the matched logs are also indexed into a retained historical view, which
     /// requires the `logs_write_historical_view` permission.
+    ///
+    /// The public API does not provide a scan-size estimate before creating an Archive Search.
+    /// After the search completes, use the [Get an Archive Search][1]
+    /// endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
+    ///
+    /// [1]: <https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/>
     pub async fn create_archive_search(
         &self,
         body: crate::datadogV2::model::ArchiveSearchCreateRequest,
@@ -292,6 +298,12 @@ impl LogsArchiveSearchesAPI {
     /// Without a `rehydration` object, the search only scans the archive and reports how much data
     /// matched. With one, the matched logs are also indexed into a retained historical view, which
     /// requires the `logs_write_historical_view` permission.
+    ///
+    /// The public API does not provide a scan-size estimate before creating an Archive Search.
+    /// After the search completes, use the [Get an Archive Search][1]
+    /// endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
+    ///
+    /// [1]: <https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/>
     pub async fn create_archive_search_with_http_info(
         &self,
         body: crate::datadogV2::model::ArchiveSearchCreateRequest,
