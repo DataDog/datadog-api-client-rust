@@ -6,21 +6,23 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// A single step of the funnel with its conversion counts and timings.
+/// A single step of the funnel with its conversion counts and timings. The last step has no
+/// `elapsed_time_to_next_step`, in the step and in its groups.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ProductAnalyticsJourneyFunnelStep {
     /// Elapsed time statistics (min/max/avg in milliseconds).
     #[serde(rename = "elapsed_time_to_next_step")]
-    pub elapsed_time_to_next_step: crate::datadogV2::model::ProductAnalyticsElapsedTime,
-    /// Breakdown of this step by the requested group-by facets.
+    pub elapsed_time_to_next_step: Option<crate::datadogV2::model::ProductAnalyticsElapsedTime>,
+    /// Breakdown of this step by the requested group-by facets. The response omits this field when the query has
+    /// no group-by.
     #[serde(rename = "groups")]
-    pub groups: Vec<crate::datadogV2::model::ProductAnalyticsJourneyFunnelStepGroup>,
+    pub groups: Option<Vec<crate::datadogV2::model::ProductAnalyticsJourneyFunnelStepGroup>>,
     /// Label of the step, derived from the node alias.
     #[serde(rename = "label")]
     pub label: String,
-    /// Unit of the elapsed time values.
+    /// The unit of `value`, such as `session`, `user` or `%`, depending on the compute metric.
     #[serde(rename = "unit")]
     pub unit: String,
     /// Value of the computed metric at this step.
@@ -34,22 +36,32 @@ pub struct ProductAnalyticsJourneyFunnelStep {
 }
 
 impl ProductAnalyticsJourneyFunnelStep {
-    pub fn new(
-        elapsed_time_to_next_step: crate::datadogV2::model::ProductAnalyticsElapsedTime,
-        groups: Vec<crate::datadogV2::model::ProductAnalyticsJourneyFunnelStepGroup>,
-        label: String,
-        unit: String,
-        value: f64,
-    ) -> ProductAnalyticsJourneyFunnelStep {
+    pub fn new(label: String, unit: String, value: f64) -> ProductAnalyticsJourneyFunnelStep {
         ProductAnalyticsJourneyFunnelStep {
-            elapsed_time_to_next_step,
-            groups,
+            elapsed_time_to_next_step: None,
+            groups: None,
             label,
             unit,
             value,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn elapsed_time_to_next_step(
+        mut self,
+        value: crate::datadogV2::model::ProductAnalyticsElapsedTime,
+    ) -> Self {
+        self.elapsed_time_to_next_step = Some(value);
+        self
+    }
+
+    pub fn groups(
+        mut self,
+        value: Vec<crate::datadogV2::model::ProductAnalyticsJourneyFunnelStepGroup>,
+    ) -> Self {
+        self.groups = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -96,10 +108,16 @@ impl<'de> Deserialize<'de> for ProductAnalyticsJourneyFunnelStep {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "elapsed_time_to_next_step" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             elapsed_time_to_next_step =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "groups" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             groups = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "label" => {
@@ -118,9 +136,6 @@ impl<'de> Deserialize<'de> for ProductAnalyticsJourneyFunnelStep {
                         }
                     }
                 }
-                let elapsed_time_to_next_step = elapsed_time_to_next_step
-                    .ok_or_else(|| M::Error::missing_field("elapsed_time_to_next_step"))?;
-                let groups = groups.ok_or_else(|| M::Error::missing_field("groups"))?;
                 let label = label.ok_or_else(|| M::Error::missing_field("label"))?;
                 let unit = unit.ok_or_else(|| M::Error::missing_field("unit"))?;
                 let value = value.ok_or_else(|| M::Error::missing_field("value"))?;

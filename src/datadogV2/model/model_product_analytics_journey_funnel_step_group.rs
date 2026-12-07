@@ -16,7 +16,7 @@ pub struct ProductAnalyticsJourneyFunnelStepGroup {
     pub conversion_count: i64,
     /// Elapsed time statistics (min/max/avg in milliseconds).
     #[serde(rename = "elapsed_time_to_next_step")]
-    pub elapsed_time_to_next_step: crate::datadogV2::model::ProductAnalyticsElapsedTime,
+    pub elapsed_time_to_next_step: Option<crate::datadogV2::model::ProductAnalyticsElapsedTime>,
     /// Group-by values identifying this cohort.
     #[serde(rename = "group_tags")]
     pub group_tags: Vec<String>,
@@ -33,18 +33,25 @@ pub struct ProductAnalyticsJourneyFunnelStepGroup {
 impl ProductAnalyticsJourneyFunnelStepGroup {
     pub fn new(
         conversion_count: i64,
-        elapsed_time_to_next_step: crate::datadogV2::model::ProductAnalyticsElapsedTime,
         group_tags: Vec<String>,
         value: f64,
     ) -> ProductAnalyticsJourneyFunnelStepGroup {
         ProductAnalyticsJourneyFunnelStepGroup {
             conversion_count,
-            elapsed_time_to_next_step,
+            elapsed_time_to_next_step: None,
             group_tags,
             value,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn elapsed_time_to_next_step(
+        mut self,
+        value: crate::datadogV2::model::ProductAnalyticsElapsedTime,
+    ) -> Self {
+        self.elapsed_time_to_next_step = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -92,6 +99,9 @@ impl<'de> Deserialize<'de> for ProductAnalyticsJourneyFunnelStepGroup {
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "elapsed_time_to_next_step" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             elapsed_time_to_next_step =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -110,8 +120,6 @@ impl<'de> Deserialize<'de> for ProductAnalyticsJourneyFunnelStepGroup {
                 }
                 let conversion_count =
                     conversion_count.ok_or_else(|| M::Error::missing_field("conversion_count"))?;
-                let elapsed_time_to_next_step = elapsed_time_to_next_step
-                    .ok_or_else(|| M::Error::missing_field("elapsed_time_to_next_step"))?;
                 let group_tags = group_tags.ok_or_else(|| M::Error::missing_field("group_tags"))?;
                 let value = value.ok_or_else(|| M::Error::missing_field("value"))?;
 
