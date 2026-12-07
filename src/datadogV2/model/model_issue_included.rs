@@ -14,6 +14,7 @@ pub enum IssueIncluded {
     IssuePullRequest(Box<crate::datadogV2::model::IssuePullRequest>),
     IssueWatch(Box<crate::datadogV2::model::IssueWatch>),
     IssueSample(Box<crate::datadogV2::model::IssueSample>),
+    IssueStateChange(Box<crate::datadogV2::model::IssueStateChange>),
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -63,6 +64,13 @@ impl<'de> Deserialize<'de> for IssueIncluded {
         {
             if !_v._unparsed {
                 return Ok(IssueIncluded::IssueSample(_v));
+            }
+        }
+        if let Ok(_v) =
+            serde_json::from_value::<Box<crate::datadogV2::model::IssueStateChange>>(value.clone())
+        {
+            if !_v._unparsed {
+                return Ok(IssueIncluded::IssueStateChange(_v));
             }
         }
 
