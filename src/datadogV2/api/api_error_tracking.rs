@@ -15,7 +15,9 @@ use std::io::Write;
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetIssueOptionalParams {
-    /// Comma-separated list of relationship objects that should be included in the response. Possible values are `assignee`, `bits_investigation`, `case`, `pull_requests`, `samples`, `team_owners`, and `watches`.
+    /// Comma-separated list of relationship objects that should be included in the response.
+    /// Possible values are `assignee`, `bits_investigation`, `case`, `lifecycle`, `pull_requests`, `samples`,
+    /// `team_owners`, and `watches`.
     /// Values must not contain spaces. `case` and `assignee` return nothing, without an error, if the caller lacks the `cases_read` permission.
     pub include: Option<Vec<crate::datadogV2::model::GetIssueIncludeQueryParameterItem>>,
     /// Comma-separated list of biases used to pick the samples returned with `include=samples`.
@@ -24,7 +26,9 @@ pub struct GetIssueOptionalParams {
 }
 
 impl GetIssueOptionalParams {
-    /// Comma-separated list of relationship objects that should be included in the response. Possible values are `assignee`, `bits_investigation`, `case`, `pull_requests`, `samples`, `team_owners`, and `watches`.
+    /// Comma-separated list of relationship objects that should be included in the response.
+    /// Possible values are `assignee`, `bits_investigation`, `case`, `lifecycle`, `pull_requests`, `samples`,
+    /// `team_owners`, and `watches`.
     /// Values must not contain spaces. `case` and `assignee` return nothing, without an error, if the caller lacks the `cases_read` permission.
     pub fn include(
         mut self,

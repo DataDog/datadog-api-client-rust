@@ -21,6 +21,12 @@ pub struct IssueRelationships {
     /// Relationship between the issue and case.
     #[serde(rename = "case")]
     pub case: Option<crate::datadogV2::model::IssueCaseRelationship>,
+    /// Relationship between the issue and the events Error Tracking recorded on it.
+    /// Returned when `lifecycle` is included.
+    /// Comments and other activity on the issue's case are in the case timeline,
+    /// `GET /api/v2/cases/{case_id}/timelines`, where `case_id` is the ID in the `case` relationship.
+    #[serde(rename = "lifecycle")]
+    pub lifecycle: Option<crate::datadogV2::model::IssueLifecycleRelationship>,
     /// Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
     #[serde(rename = "pull_requests")]
     pub pull_requests: Option<crate::datadogV2::model::IssuePullRequestsRelationship>,
@@ -46,6 +52,7 @@ impl IssueRelationships {
             assignee: None,
             bits_investigation: None,
             case: None,
+            lifecycle: None,
             pull_requests: None,
             samples: None,
             team_owners: None,
@@ -70,6 +77,11 @@ impl IssueRelationships {
 
     pub fn case(mut self, value: crate::datadogV2::model::IssueCaseRelationship) -> Self {
         self.case = Some(value);
+        self
+    }
+
+    pub fn lifecycle(mut self, value: crate::datadogV2::model::IssueLifecycleRelationship) -> Self {
+        self.lifecycle = Some(value);
         self
     }
 
@@ -136,6 +148,8 @@ impl<'de> Deserialize<'de> for IssueRelationships {
                     crate::datadogV2::model::IssueBitsInvestigationRelationship,
                 > = None;
                 let mut case: Option<crate::datadogV2::model::IssueCaseRelationship> = None;
+                let mut lifecycle: Option<crate::datadogV2::model::IssueLifecycleRelationship> =
+                    None;
                 let mut pull_requests: Option<
                     crate::datadogV2::model::IssuePullRequestsRelationship,
                 > = None;
@@ -169,6 +183,12 @@ impl<'de> Deserialize<'de> for IssueRelationships {
                                 continue;
                             }
                             case = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "lifecycle" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            lifecycle = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "pull_requests" => {
                             if v.is_null() {
@@ -208,6 +228,7 @@ impl<'de> Deserialize<'de> for IssueRelationships {
                     assignee,
                     bits_investigation,
                     case,
+                    lifecycle,
                     pull_requests,
                     samples,
                     team_owners,
