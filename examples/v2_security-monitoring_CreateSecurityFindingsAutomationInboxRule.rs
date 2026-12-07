@@ -21,9 +21,7 @@ async fn main() {
         .enabled(true),
         InboxRuleType::INBOX_RULES,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration
-        .set_unstable_operation_enabled("v2.create_security_findings_automation_inbox_rule", true);
+    let configuration = datadog::Configuration::new();
     let api = SecurityMonitoringAPI::with_config(configuration);
     let resp = api
         .create_security_findings_automation_inbox_rule(body)
