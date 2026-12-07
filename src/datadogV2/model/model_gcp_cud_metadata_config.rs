@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// The BigQuery table the committed use discount (CUD) metadata is read from. Only returned when CUD metadata is configured for the account.
+/// The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -17,7 +17,7 @@ pub struct GCPCudMetadataConfig {
     /// The Google Cloud project ID of the CUD metadata export.
     #[serde(rename = "project_id")]
     pub project_id: String,
-    /// The BigQuery table ID of the CUD metadata export.
+    /// The BigQuery table ID of the CUD metadata export. Google names this table, so it is always `cud_subscriptions_export`.
     #[serde(rename = "table_id")]
     pub table_id: String,
     #[serde(flatten)]
