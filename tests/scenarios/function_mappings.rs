@@ -31976,6 +31976,12 @@ fn test_v2_search_remediation_groups(
     let filter_query = _parameters
         .get("filter[query]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_status = _parameters
+        .get("filter[status]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_assignee_id = _parameters
+        .get("filter[assignee_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let sort = _parameters
         .get("sort")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -31992,6 +31998,8 @@ fn test_v2_search_remediation_groups(
         datadogV2::api_security_monitoring::SearchRemediationGroupsOptionalParams::default();
     params.filter_finding_type = filter_finding_type;
     params.filter_query = filter_query;
+    params.filter_status = filter_status;
+    params.filter_assignee_id = filter_assignee_id;
     params.sort = sort;
     params.page_size = page_size;
     params.page_number = page_number;
@@ -32028,6 +32036,12 @@ fn test_v2_search_remediation_groups_with_pagination(
     let filter_query = _parameters
         .get("filter[query]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_status = _parameters
+        .get("filter[status]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_assignee_id = _parameters
+        .get("filter[assignee_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let sort = _parameters
         .get("sort")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -32044,6 +32058,8 @@ fn test_v2_search_remediation_groups_with_pagination(
         datadogV2::api_security_monitoring::SearchRemediationGroupsOptionalParams::default();
     params.filter_finding_type = filter_finding_type;
     params.filter_query = filter_query;
+    params.filter_status = filter_status;
+    params.filter_assignee_id = filter_assignee_id;
     params.sort = sort;
     params.page_size = page_size;
     params.page_number = page_number;
