@@ -708,6 +708,15 @@ pub enum AggregateRUMEventsError {
     UnknownValue(serde_json::Value),
 }
 
+/// AggregateRUMTimeseriesError is a struct for typed errors of method [`RUMAPI::aggregate_rum_timeseries`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AggregateRUMTimeseriesError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateRUMApplicationError is a struct for typed errors of method [`RUMAPI::create_rum_application`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -783,6 +792,15 @@ pub enum ListRUMEventsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListSourcemapsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// QueryRUMTimeseriesError is a struct for typed errors of method [`RUMAPI::query_rum_timeseries`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum QueryRUMTimeseriesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -1041,6 +1059,151 @@ impl RUMAPI {
             };
         } else {
             let local_entity: Option<AggregateRUMEventsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    pub async fn aggregate_rum_timeseries(
+        &self,
+        session_id: uuid::Uuid,
+        application_id: uuid::Uuid,
+        timeseries_name: crate::datadogV2::model::RUMTimeseriesName,
+        from: i64,
+        to: i64,
+        aggregations: Vec<crate::datadogV2::model::RUMTimeseriesAggregation>,
+    ) -> Result<
+        crate::datadogV2::model::RUMTimeseriesAggregateResponse,
+        datadog::Error<AggregateRUMTimeseriesError>,
+    > {
+        match self
+            .aggregate_rum_timeseries_with_http_info(
+                session_id,
+                application_id,
+                timeseries_name,
+                from,
+                to,
+                aggregations,
+            )
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    pub async fn aggregate_rum_timeseries_with_http_info(
+        &self,
+        session_id: uuid::Uuid,
+        application_id: uuid::Uuid,
+        timeseries_name: crate::datadogV2::model::RUMTimeseriesName,
+        from: i64,
+        to: i64,
+        aggregations: Vec<crate::datadogV2::model::RUMTimeseriesAggregation>,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::RUMTimeseriesAggregateResponse>,
+        datadog::Error<AggregateRUMTimeseriesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.aggregate_rum_timeseries";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/rum/query/timeseries/aggregate",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("session_id", &session_id.to_string())]);
+        local_req_builder =
+            local_req_builder.query(&[("application_id", &application_id.to_string())]);
+        local_req_builder =
+            local_req_builder.query(&[("timeseries_name", &timeseries_name.to_string())]);
+        local_req_builder = local_req_builder.query(&[("from", &from.to_string())]);
+        local_req_builder = local_req_builder.query(&[("to", &to.to_string())]);
+        local_req_builder = local_req_builder.query(&[(
+            "aggregations",
+            &aggregations
+                .iter()
+                .map(|p| p.to_string())
+                .collect::<Vec<String>>()
+                .join(",")
+                .to_string(),
+        )]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::RUMTimeseriesAggregateResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<AggregateRUMTimeseriesError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -2785,6 +2948,139 @@ impl RUMAPI {
             };
         } else {
             let local_entity: Option<ListSourcemapsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Return `object-v2` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    pub async fn query_rum_timeseries(
+        &self,
+        session_id: uuid::Uuid,
+        application_id: uuid::Uuid,
+        timeseries_name: crate::datadogV2::model::RUMTimeseriesName,
+        from: i64,
+        to: i64,
+    ) -> Result<
+        crate::datadogV2::model::RUMTimeseriesResponse,
+        datadog::Error<QueryRUMTimeseriesError>,
+    > {
+        match self
+            .query_rum_timeseries_with_http_info(
+                session_id,
+                application_id,
+                timeseries_name,
+                from,
+                to,
+            )
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Return `object-v2` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+    pub async fn query_rum_timeseries_with_http_info(
+        &self,
+        session_id: uuid::Uuid,
+        application_id: uuid::Uuid,
+        timeseries_name: crate::datadogV2::model::RUMTimeseriesName,
+        from: i64,
+        to: i64,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::RUMTimeseriesResponse>,
+        datadog::Error<QueryRUMTimeseriesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.query_rum_timeseries";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/rum/query/timeseries",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("session_id", &session_id.to_string())]);
+        local_req_builder =
+            local_req_builder.query(&[("application_id", &application_id.to_string())]);
+        local_req_builder =
+            local_req_builder.query(&[("timeseries_name", &timeseries_name.to_string())]);
+        local_req_builder = local_req_builder.query(&[("from", &from.to_string())]);
+        local_req_builder = local_req_builder.query(&[("to", &to.to_string())]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::RUMTimeseriesResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<QueryRUMTimeseriesError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
