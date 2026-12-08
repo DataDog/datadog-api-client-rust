@@ -14,7 +14,7 @@ pub struct TeamHierarchyMembersResponse {
     /// Membership relationships for users who belong to the requested team or inherit membership through its descendant teams. Each user appears once, even if they belong to multiple teams in the hierarchy. Each relationship identifies the user and requested team, and indicates whether the user is a direct member of the requested team.
     #[serde(rename = "data")]
     pub data: Vec<crate::datadogV2::model::TeamHierarchyMember>,
-    /// Requested users and the team. May be absent when the result is empty, even if requested.
+    /// Requested users and the requested team. The team is included at most once, and descendant teams are not included. May be absent when the result is empty, even if requested.
     #[serde(rename = "included")]
     pub included: Option<Vec<crate::datadogV2::model::TeamHierarchyMemberIncluded>>,
     /// Page navigation links. Unavailable links are omitted.

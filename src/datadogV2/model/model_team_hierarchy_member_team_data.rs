@@ -14,7 +14,7 @@ pub struct TeamHierarchyMemberTeamData {
     /// UUID of the team.
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
-    /// Requested team resource type.
+    /// Team resource type.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::TeamHierarchyMemberTeamType,
     #[serde(flatten)]
