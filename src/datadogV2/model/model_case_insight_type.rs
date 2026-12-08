@@ -23,6 +23,7 @@ pub enum CaseInsightType {
     APM_RECOMMENDATION,
     SCM_URL,
     PROFILING_DOWNSIZING_EXPERIMENT,
+    EXTERNAL_URL,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -47,6 +48,7 @@ impl ToString for CaseInsightType {
             Self::PROFILING_DOWNSIZING_EXPERIMENT => {
                 String::from("PROFILING_DOWNSIZING_EXPERIMENT")
             }
+            Self::EXTERNAL_URL => String::from("EXTERNAL_URL"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -87,6 +89,7 @@ impl<'de> Deserialize<'de> for CaseInsightType {
             "APM_RECOMMENDATION" => Self::APM_RECOMMENDATION,
             "SCM_URL" => Self::SCM_URL,
             "PROFILING_DOWNSIZING_EXPERIMENT" => Self::PROFILING_DOWNSIZING_EXPERIMENT,
+            "EXTERNAL_URL" => Self::EXTERNAL_URL,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
