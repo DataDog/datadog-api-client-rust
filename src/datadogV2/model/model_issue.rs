@@ -17,7 +17,9 @@ pub struct Issue {
     /// Issue identifier.
     #[serde(rename = "id")]
     pub id: String,
-    /// Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+    /// Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+    /// Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+    /// empty when the issue has no curated samples.
     #[serde(rename = "relationships")]
     pub relationships: Option<crate::datadogV2::model::IssueRelationships>,
     /// Type of the object.

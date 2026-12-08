@@ -11,7 +11,10 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ExecutionPolicyTarget {
-    /// The tags identifying the target.
+    /// The tags identifying the resource target. For on-premises actions,
+    /// such as Kubernetes actions, use agent tags to select the target Agents.
+    /// For AWS, use `aws_integration_id:<account-integration-uuid>`. For Azure,
+    /// use `azure_tenant_id:<tenant-id>` and `azure_client_id:<client-id>`.
     #[serde(rename = "agent_tags")]
     pub agent_tags: Vec<String>,
     /// A human-readable name for the target.

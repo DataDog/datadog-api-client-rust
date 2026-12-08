@@ -20,14 +20,16 @@ pub struct IssuesSearchRequestDataAttributes {
     /// The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
     #[serde(rename = "order_by")]
     pub order_by: Option<crate::datadogV2::model::IssuesSearchRequestDataAttributesOrderBy>,
-    /// Persona for the search. Either `track` or `persona` must be specified.
-    /// Ignored if `track` is specified.
+    /// Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+    /// or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+    /// Specify `track` or `persona`. If you specify both, the search uses `track`.
     #[serde(rename = "persona")]
     pub persona: Option<crate::datadogV2::model::IssuesSearchRequestDataAttributesPersona>,
     /// Search query following the event search syntax.
     #[serde(rename = "query")]
     pub query: String,
-    /// Filter issues by state. Multiple values are combined with OR logic.
+    /// States to filter issues by. The search returns issues in any of the listed states, and in all states
+    /// if you omit this field.
     #[serde(rename = "states")]
     pub states: Option<Vec<crate::datadogV2::model::IssueState>>,
     /// Filter issues by team IDs. Multiple values are combined with OR logic.

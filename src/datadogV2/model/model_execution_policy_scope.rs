@@ -13,6 +13,12 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ExecutionPolicyScope {
+    /// Restricts the policy to specific AWS regions.
+    #[serde(rename = "aws")]
+    pub aws: Option<crate::datadogV2::model::ExecutionPolicyAWSScope>,
+    /// Restricts the policy to specific Azure subscriptions.
+    #[serde(rename = "azure")]
+    pub azure: Option<crate::datadogV2::model::ExecutionPolicyAzureScope>,
     /// Restricts the policy to specific Kubernetes namespaces.
     #[serde(rename = "kubernetes")]
     pub kubernetes: Option<crate::datadogV2::model::ExecutionPolicyKubernetesScope>,
@@ -36,6 +42,8 @@ pub struct ExecutionPolicyScope {
 impl ExecutionPolicyScope {
     pub fn new() -> ExecutionPolicyScope {
         ExecutionPolicyScope {
+            aws: None,
+            azure: None,
             kubernetes: None,
             remote_action_rshell: None,
             scripts: None,
@@ -43,6 +51,16 @@ impl ExecutionPolicyScope {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn aws(mut self, value: crate::datadogV2::model::ExecutionPolicyAWSScope) -> Self {
+        self.aws = Some(value);
+        self
+    }
+
+    pub fn azure(mut self, value: crate::datadogV2::model::ExecutionPolicyAzureScope) -> Self {
+        self.azure = Some(value);
+        self
     }
 
     pub fn kubernetes(
@@ -103,6 +121,8 @@ impl<'de> Deserialize<'de> for ExecutionPolicyScope {
             where
                 M: MapAccess<'a>,
             {
+                let mut aws: Option<crate::datadogV2::model::ExecutionPolicyAWSScope> = None;
+                let mut azure: Option<crate::datadogV2::model::ExecutionPolicyAzureScope> = None;
                 let mut kubernetes: Option<
                     crate::datadogV2::model::ExecutionPolicyKubernetesScope,
                 > = None;
@@ -119,6 +139,18 @@ impl<'de> Deserialize<'de> for ExecutionPolicyScope {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "aws" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            aws = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "azure" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            azure = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "kubernetes" => {
                             if v.is_null() {
                                 continue;
@@ -153,6 +185,8 @@ impl<'de> Deserialize<'de> for ExecutionPolicyScope {
                 }
 
                 let content = ExecutionPolicyScope {
+                    aws,
+                    azure,
                     kubernetes,
                     remote_action_rshell,
                     scripts,
