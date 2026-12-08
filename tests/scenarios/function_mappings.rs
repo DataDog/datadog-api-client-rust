@@ -2848,6 +2848,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v2.CreateDatastore".into(), test_v2_create_datastore);
+    world.function_mappings.insert(
+        "v2.GetActionsDatastoreLiveDrillCheck".into(),
+        test_v2_get_actions_datastore_live_drill_check,
+    );
     world
         .function_mappings
         .insert("v2.DeleteDatastore".into(), test_v2_delete_datastore);
@@ -20043,6 +20047,33 @@ fn test_v2_create_datastore(world: &mut DatadogWorld, _parameters: &HashMap<Stri
         .expect("api instance not found");
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.create_datastore_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_actions_datastore_live_drill_check(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_actions_datastores
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.get_actions_datastore_live_drill_check_with_http_info()) {
         Ok(response) => response,
         Err(error) => {
             return match error {
