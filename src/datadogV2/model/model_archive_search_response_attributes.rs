@@ -46,6 +46,12 @@ pub struct ArchiveSearchResponseAttributes {
     /// without indexing the results.
     #[serde(rename = "rehydration")]
     pub rehydration: Option<crate::datadogV2::model::ArchiveSearchRehydration>,
+    /// Link to the results of the Archive Search in Datadog. Only returned when the search is
+    /// retrieved or listed, and only when `status` is `COMPLETED`, `QUOTA_REACHED` or
+    /// `CANCELLED`. It points to the Log Explorer for a search with `rehydration`, and to the
+    /// Archive Search results page otherwise.
+    #[serde(rename = "results_url")]
+    pub results_url: Option<String>,
     /// Current state of an Archive Search.
     #[serde(rename = "status")]
     pub status: crate::datadogV2::model::ArchiveSearchStatus,
@@ -83,6 +89,7 @@ impl ArchiveSearchResponseAttributes {
             name,
             query,
             rehydration: None,
+            results_url: None,
             status,
             to,
             additional_properties: std::collections::BTreeMap::new(),
@@ -107,6 +114,11 @@ impl ArchiveSearchResponseAttributes {
 
     pub fn rehydration(mut self, value: crate::datadogV2::model::ArchiveSearchRehydration) -> Self {
         self.rehydration = Some(value);
+        self
+    }
+
+    pub fn results_url(mut self, value: String) -> Self {
+        self.results_url = Some(value);
         self
     }
 
@@ -148,6 +160,7 @@ impl<'de> Deserialize<'de> for ArchiveSearchResponseAttributes {
                 let mut query: Option<String> = None;
                 let mut rehydration: Option<crate::datadogV2::model::ArchiveSearchRehydration> =
                     None;
+                let mut results_url: Option<String> = None;
                 let mut status: Option<crate::datadogV2::model::ArchiveSearchStatus> = None;
                 let mut to: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -209,6 +222,13 @@ impl<'de> Deserialize<'de> for ArchiveSearchResponseAttributes {
                             rehydration =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "results_url" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            results_url =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "status" => {
                             status = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _status) = status {
@@ -254,6 +274,7 @@ impl<'de> Deserialize<'de> for ArchiveSearchResponseAttributes {
                     name,
                     query,
                     rehydration,
+                    results_url,
                     status,
                     to,
                     additional_properties,
