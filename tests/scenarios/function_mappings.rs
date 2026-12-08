@@ -102,6 +102,7 @@ pub struct ApiInstances {
     pub v2_api_events: Option<datadogV2::api_events::EventsAPI>,
     pub v2_api_experiments: Option<datadogV2::api_experiments::ExperimentsAPI>,
     pub v2_api_feature_flags: Option<datadogV2::api_feature_flags::FeatureFlagsAPI>,
+    pub v2_api_notebook_folders: Option<datadogV2::api_notebook_folders::NotebookFoldersAPI>,
     pub v2_api_forms: Option<datadogV2::api_forms::FormsAPI>,
     pub v2_api_organizations: Option<datadogV2::api_organizations::OrganizationsAPI>,
     pub v2_api_governance_console: Option<datadogV2::api_governance_console::GovernanceConsoleAPI>,
@@ -946,6 +947,14 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "FeatureFlags" => {
             world.api_instances.v2_api_feature_flags = Some(
                 datadogV2::api_feature_flags::FeatureFlagsAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
+        }
+        "NotebookFolders" => {
+            world.api_instances.v2_api_notebook_folders = Some(
+                datadogV2::api_notebook_folders::NotebookFoldersAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -5939,6 +5948,42 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         "v2.UpdateVariantForFeatureFlag".into(),
         test_v2_update_variant_for_feature_flag,
     );
+    world
+        .function_mappings
+        .insert("v2.ListFolders".into(), test_v2_list_folders);
+    world
+        .function_mappings
+        .insert("v2.CreateFolder".into(), test_v2_create_folder);
+    world.function_mappings.insert(
+        "v2.RemoveFolderItemParent".into(),
+        test_v2_remove_folder_item_parent,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateFolderItemParent".into(),
+        test_v2_update_folder_item_parent,
+    );
+    world.function_mappings.insert(
+        "v2.AddFolderItemParent".into(),
+        test_v2_add_folder_item_parent,
+    );
+    world
+        .function_mappings
+        .insert("v2.DeleteFolder".into(), test_v2_delete_folder);
+    world
+        .function_mappings
+        .insert("v2.GetFolder".into(), test_v2_get_folder);
+    world
+        .function_mappings
+        .insert("v2.UpdateFolder".into(), test_v2_update_folder);
+    world
+        .function_mappings
+        .insert("v2.ListFolderItems".into(), test_v2_list_folder_items);
+    world
+        .function_mappings
+        .insert("v2.RemoveFolderItems".into(), test_v2_remove_folder_items);
+    world
+        .function_mappings
+        .insert("v2.AddFolderItems".into(), test_v2_add_folder_items);
     world
         .function_mappings
         .insert("v2.ListForms".into(), test_v2_list_forms);
@@ -47209,6 +47254,338 @@ fn test_v2_update_variant_for_feature_flag(
         variant_id,
         body,
     )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_folders(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let filter_favorited = _parameters
+        .get("filter[favorited]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_q = _parameters
+        .get("filter[q]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_author_id = _parameters
+        .get("filter[author_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_team_id = _parameters
+        .get("filter[team_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_root_only = _parameters
+        .get("filter[root_only]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_resource_id = _parameters
+        .get("filter[resource_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_notebook_folders::ListFoldersOptionalParams::default();
+    params.filter_favorited = filter_favorited;
+    params.filter_q = filter_q;
+    params.filter_author_id = filter_author_id;
+    params.filter_team_id = filter_team_id;
+    params.filter_root_only = filter_root_only;
+    params.filter_resource_id = filter_resource_id;
+    params.page_number = page_number;
+    params.page_size = page_size;
+    params.sort = sort;
+    let response = match block_on(api.list_folders_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_folder(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_folder_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_remove_folder_item_parent(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let item = serde_json::from_value(_parameters.get("item").unwrap().clone()).unwrap();
+    let response = match block_on(api.remove_folder_item_parent_with_http_info(item)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_folder_item_parent(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let item = serde_json::from_value(_parameters.get("item").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_folder_item_parent_with_http_info(item, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_add_folder_item_parent(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let item = serde_json::from_value(_parameters.get("item").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.add_folder_item_parent_with_http_info(item, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_folder(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let folder_id = serde_json::from_value(_parameters.get("folder_id").unwrap().clone()).unwrap();
+    let recursive_delete = _parameters
+        .get("recursiveDelete")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_notebook_folders::DeleteFolderOptionalParams::default();
+    params.recursive_delete = recursive_delete;
+    let response = match block_on(api.delete_folder_with_http_info(folder_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_folder(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let folder_id = serde_json::from_value(_parameters.get("folder_id").unwrap().clone()).unwrap();
+    let include = _parameters
+        .get("include")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_notebook_folders::GetFolderOptionalParams::default();
+    params.include = include;
+    let response = match block_on(api.get_folder_with_http_info(folder_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_folder(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let folder_id = serde_json::from_value(_parameters.get("folder_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_folder_with_http_info(folder_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_folder_items(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let folder_id = serde_json::from_value(_parameters.get("folder_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.list_folder_items_with_http_info(folder_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_remove_folder_items(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let folder_id = serde_json::from_value(_parameters.get("folder_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.remove_folder_items_with_http_info(folder_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_add_folder_items(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_notebook_folders
+        .as_ref()
+        .expect("api instance not found");
+    let folder_id = serde_json::from_value(_parameters.get("folder_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.add_folder_items_with_http_info(folder_id, body)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
