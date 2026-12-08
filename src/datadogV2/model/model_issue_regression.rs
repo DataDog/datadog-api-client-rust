@@ -6,7 +6,8 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Regression information for an issue that was previously resolved and then reopened.
+/// Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+/// have this field.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]

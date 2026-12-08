@@ -17,7 +17,8 @@ pub struct IssueAttributes {
     /// Type of the error that matches the issue.
     #[serde(rename = "error_type")]
     pub error_type: Option<String>,
-    /// Path of the file where the issue occurred.
+    /// Path of the file where the issue occurred. The value is empty when the stack trace is missing, obfuscated,
+    /// or can't be parsed.
     #[serde(rename = "file_path")]
     pub file_path: Option<String>,
     /// Timestamp of the first seen error in milliseconds since the Unix epoch.
@@ -26,7 +27,8 @@ pub struct IssueAttributes {
     /// The application version (for example, git commit hash) where the issue was first observed.
     #[serde(rename = "first_seen_version")]
     pub first_seen_version: Option<String>,
-    /// Name of the function where the issue occurred.
+    /// Name of the function where the issue occurred. The value is empty when the stack trace is missing,
+    /// obfuscated, or can't be parsed.
     #[serde(rename = "function_name")]
     pub function_name: Option<String>,
     /// Error is a crash.
@@ -44,7 +46,8 @@ pub struct IssueAttributes {
     /// Platform associated with the issue.
     #[serde(rename = "platform")]
     pub platform: Option<crate::datadogV2::model::IssuePlatform>,
-    /// Regression information for an issue that was previously resolved and then reopened.
+    /// Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+    /// have this field.
     #[serde(rename = "regression")]
     pub regression: Option<crate::datadogV2::model::IssueRegression>,
     /// Service name.

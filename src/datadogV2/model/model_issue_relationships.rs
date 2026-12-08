@@ -6,7 +6,9 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+/// Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+/// Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+/// empty when the issue has no curated samples.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -14,8 +16,7 @@ pub struct IssueRelationships {
     /// Relationship between the issue and assignee.
     #[serde(rename = "assignee")]
     pub assignee: Option<crate::datadogV2::model::IssueAssigneeRelationship>,
-    /// Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
-    /// in the `include` query parameter.
+    /// Bits AI investigation linked to the issue.
     #[serde(rename = "bits_investigation")]
     pub bits_investigation: Option<crate::datadogV2::model::IssueBitsInvestigationRelationship>,
     /// Relationship between the issue and case.
@@ -27,7 +28,7 @@ pub struct IssueRelationships {
     /// `GET /api/v2/cases/{case_id}/timelines`, where `case_id` is the ID in the `case` relationship.
     #[serde(rename = "lifecycle")]
     pub lifecycle: Option<crate::datadogV2::model::IssueLifecycleRelationship>,
-    /// Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+    /// Relationship between the issue and its linked pull requests.
     #[serde(rename = "pull_requests")]
     pub pull_requests: Option<crate::datadogV2::model::IssuePullRequestsRelationship>,
     /// Relationship between the issue and its curated error samples.
@@ -36,7 +37,7 @@ pub struct IssueRelationships {
     /// Relationship between the issue and teams.
     #[serde(rename = "team_owners")]
     pub team_owners: Option<crate::datadogV2::model::IssueTeamOwnersRelationship>,
-    /// Relationship between the issue and its active watches. Returned when `watches` is included and the issue has an active watch.
+    /// Relationship between the issue and its active watches.
     #[serde(rename = "watches")]
     pub watches: Option<crate::datadogV2::model::IssueWatchesRelationship>,
     #[serde(flatten)]

@@ -52,12 +52,18 @@ impl GetIssueOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct SearchIssuesOptionalParams {
-    /// Comma-separated list of relationship objects that should be included in the response. Possible values are `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`, `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+    /// Comma-separated list of relationship objects that should be included in the response. Possible values are
+    /// `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`,
+    /// `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+    /// Search results don't include curated samples.
     pub include: Option<Vec<crate::datadogV2::model::SearchIssuesIncludeQueryParameterItem>>,
 }
 
 impl SearchIssuesOptionalParams {
-    /// Comma-separated list of relationship objects that should be included in the response. Possible values are `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`, `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+    /// Comma-separated list of relationship objects that should be included in the response. Possible values are
+    /// `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`,
+    /// `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+    /// Search results don't include curated samples.
     pub fn include(
         mut self,
         value: Vec<crate::datadogV2::model::SearchIssuesIncludeQueryParameterItem>,
