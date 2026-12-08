@@ -8441,6 +8441,13 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     );
     world
         .function_mappings
+        .insert("v2.QueryRUMTimeseries".into(), test_v2_query_rum_timeseries);
+    world.function_mappings.insert(
+        "v2.AggregateRUMTimeseries".into(),
+        test_v2_aggregate_rum_timeseries,
+    );
+    world
+        .function_mappings
         .insert("v2.DeleteSourcemaps".into(), test_v2_delete_sourcemaps);
     world
         .function_mappings
@@ -67947,6 +67954,88 @@ fn test_v2_search_rum_events_with_pagination(
     });
     world.response.object = serde_json::to_value(result).unwrap();
     world.response.code = 200;
+}
+
+fn test_v2_query_rum_timeseries(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_rum
+        .as_ref()
+        .expect("api instance not found");
+    let session_id =
+        serde_json::from_value(_parameters.get("session_id").unwrap().clone()).unwrap();
+    let application_id =
+        serde_json::from_value(_parameters.get("application_id").unwrap().clone()).unwrap();
+    let timeseries_name =
+        serde_json::from_value(_parameters.get("timeseries_name").unwrap().clone()).unwrap();
+    let from = serde_json::from_value(_parameters.get("from").unwrap().clone()).unwrap();
+    let to = serde_json::from_value(_parameters.get("to").unwrap().clone()).unwrap();
+    let response = match block_on(api.query_rum_timeseries_with_http_info(
+        session_id,
+        application_id,
+        timeseries_name,
+        from,
+        to,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_aggregate_rum_timeseries(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_rum
+        .as_ref()
+        .expect("api instance not found");
+    let session_id =
+        serde_json::from_value(_parameters.get("session_id").unwrap().clone()).unwrap();
+    let application_id =
+        serde_json::from_value(_parameters.get("application_id").unwrap().clone()).unwrap();
+    let timeseries_name =
+        serde_json::from_value(_parameters.get("timeseries_name").unwrap().clone()).unwrap();
+    let from = serde_json::from_value(_parameters.get("from").unwrap().clone()).unwrap();
+    let to = serde_json::from_value(_parameters.get("to").unwrap().clone()).unwrap();
+    let aggregations =
+        serde_json::from_value(_parameters.get("aggregations").unwrap().clone()).unwrap();
+    let response = match block_on(api.aggregate_rum_timeseries_with_http_info(
+        session_id,
+        application_id,
+        timeseries_name,
+        from,
+        to,
+        aggregations,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
 }
 
 fn test_v2_delete_sourcemaps(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
