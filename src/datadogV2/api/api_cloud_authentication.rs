@@ -373,7 +373,7 @@ impl CloudAuthenticationAPI {
         Self { config, client }
     }
 
-    /// Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog, and managed API key rotation must be enabled for the organization. Patterns that conflict with existing intake or persona mappings are rejected.
+    /// Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog. Patterns that conflict with existing intake or persona mappings are rejected.
     pub async fn create_aws_cloud_auth_intake_mapping(
         &self,
         body: crate::datadogV2::model::AWSCloudAuthIntakeMappingCreateRequest,
@@ -398,7 +398,7 @@ impl CloudAuthenticationAPI {
         }
     }
 
-    /// Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog, and managed API key rotation must be enabled for the organization. Patterns that conflict with existing intake or persona mappings are rejected.
+    /// Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog. Patterns that conflict with existing intake or persona mappings are rejected.
     pub async fn create_aws_cloud_auth_intake_mapping_with_http_info(
         &self,
         body: crate::datadogV2::model::AWSCloudAuthIntakeMappingCreateRequest,
@@ -1044,8 +1044,8 @@ impl CloudAuthenticationAPI {
     }
 
     /// Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC
-    /// provider submit telemetry when their claims match the mapping. Both Custom OIDC authentication
-    /// and managed API key rotation must be enabled for the organization.
+    /// provider submit telemetry when their claims match the mapping. Custom OIDC authentication
+    /// must be enabled for the organization.
     pub async fn create_oidc_cloud_auth_intake_mapping(
         &self,
         body: crate::datadogV2::model::OIDCCloudAuthIntakeMappingCreateRequest,
@@ -1071,8 +1071,8 @@ impl CloudAuthenticationAPI {
     }
 
     /// Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC
-    /// provider submit telemetry when their claims match the mapping. Both Custom OIDC authentication
-    /// and managed API key rotation must be enabled for the organization.
+    /// provider submit telemetry when their claims match the mapping. Custom OIDC authentication
+    /// must be enabled for the organization.
     pub async fn create_oidc_cloud_auth_intake_mapping_with_http_info(
         &self,
         body: crate::datadogV2::model::OIDCCloudAuthIntakeMappingCreateRequest,
