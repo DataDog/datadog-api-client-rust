@@ -1771,10 +1771,19 @@ pub struct SearchRemediationGroupsOptionalParams {
     /// The group's counts still include every finding in the group. The query can be at most 2048 bytes after
     /// JSON encoding, and the parameter can appear only once.
     pub filter_query: Option<String>,
+    /// Returns only groups with this status. To match more than one status, repeat the parameter. Without it,
+    /// groups of every status are returned. A closed group with neither open nor auto-closed findings is
+    /// returned with zero counts, unless the request has `filter[query]`.
+    pub filter_status: Option<Vec<crate::datadogV2::model::RemediationGroupStatus>>,
+    /// Returns only groups whose case is assigned to this user, given as a user UUID. `unassigned` returns the
+    /// groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat
+    /// the parameter, with at most 50 distinct values.
+    pub filter_assignee_id: Option<Vec<String>>,
     /// Comma-separated list of sort fields. Prefix a field with `-` to sort in descending order.
     /// `findings.by_severity` sorts by the critical count, then high, medium, low, info, none, and unknown.
     /// `findings.total` sorts by the total finding count. By default, groups are sorted by critical count,
-    /// then high count, then total finding count, all in descending order.
+    /// then high count, then total finding count, all in descending order. Closed groups with no open findings
+    /// come after the other groups, the group whose case changed most recently first.
     pub sort: Option<String>,
     /// Number of groups in a page.
     pub page_size: Option<i64>,
@@ -1804,10 +1813,28 @@ impl SearchRemediationGroupsOptionalParams {
         self.filter_query = Some(value);
         self
     }
+    /// Returns only groups with this status. To match more than one status, repeat the parameter. Without it,
+    /// groups of every status are returned. A closed group with neither open nor auto-closed findings is
+    /// returned with zero counts, unless the request has `filter[query]`.
+    pub fn filter_status(
+        mut self,
+        value: Vec<crate::datadogV2::model::RemediationGroupStatus>,
+    ) -> Self {
+        self.filter_status = Some(value);
+        self
+    }
+    /// Returns only groups whose case is assigned to this user, given as a user UUID. `unassigned` returns the
+    /// groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat
+    /// the parameter, with at most 50 distinct values.
+    pub fn filter_assignee_id(mut self, value: Vec<String>) -> Self {
+        self.filter_assignee_id = Some(value);
+        self
+    }
     /// Comma-separated list of sort fields. Prefix a field with `-` to sort in descending order.
     /// `findings.by_severity` sorts by the critical count, then high, medium, low, info, none, and unknown.
     /// `findings.total` sorts by the total finding count. By default, groups are sorted by critical count,
-    /// then high count, then total finding count, all in descending order.
+    /// then high count, then total finding count, all in descending order. Closed groups with no open findings
+    /// come after the other groups, the group whose case changed most recently first.
     pub fn sort(mut self, value: String) -> Self {
         self.sort = Some(value);
         self
@@ -27116,23 +27143,24 @@ impl SecurityMonitoringAPI {
     }
 
     /// Search the remediation groups of your organization. A remediation group gathers the open security findings
-    /// that one change fixes, such as updating a package in a repository.
+    /// that one change fixes, such as updating a package in a repository or upgrading an image.
     ///
-    /// Each group comes from a grouping definition, which sets the finding type it covers and the kind object the
-    /// group returns:
+    /// Each group comes from a grouping definition, which sets the finding type it covers and the remediation kind
+    /// object the group returns:
     ///
-    /// | Grouping definition  | Finding type            | Kind object      |
-    /// | -------------------- | ----------------------- | ---------------- |
-    /// | `sca.package_update` | `library_vulnerability` | `package_update` |
+    /// | Grouping definition    | Finding type                       | Remediation kind object |
+    /// | ---------------------- | ---------------------------------- | ----------------------- |
+    /// | `sca.package_update`   | `library_vulnerability`            | `package_update`        |
+    /// | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`          |
     ///
     /// Groups are computed from the attributes of security findings, described in the
     /// [security findings schema](<https://docs.datadoghq.com/security/guide/findings-schema/>). The description of
-    /// each kind object lists the findings its grouping definition reads and the attribute each field comes from.
+    /// each remediation kind object lists the findings its grouping definition reads and the attribute each field
+    /// comes from.
     ///
-    /// The search includes all open findings, regardless of when they were first detected.
+    /// For a closed group with no open findings, the counts and query cover its auto-closed findings.
     ///
-    /// This endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or
-    /// `appsec_vm_read` permission.
+    /// In addition to one of the permissions listed below, this endpoint requires the `cases_read` permission.
     pub async fn search_remediation_groups(
         &self,
         params: SearchRemediationGroupsOptionalParams,
@@ -27190,23 +27218,24 @@ impl SecurityMonitoringAPI {
     }
 
     /// Search the remediation groups of your organization. A remediation group gathers the open security findings
-    /// that one change fixes, such as updating a package in a repository.
+    /// that one change fixes, such as updating a package in a repository or upgrading an image.
     ///
-    /// Each group comes from a grouping definition, which sets the finding type it covers and the kind object the
-    /// group returns:
+    /// Each group comes from a grouping definition, which sets the finding type it covers and the remediation kind
+    /// object the group returns:
     ///
-    /// | Grouping definition  | Finding type            | Kind object      |
-    /// | -------------------- | ----------------------- | ---------------- |
-    /// | `sca.package_update` | `library_vulnerability` | `package_update` |
+    /// | Grouping definition    | Finding type                       | Remediation kind object |
+    /// | ---------------------- | ---------------------------------- | ----------------------- |
+    /// | `sca.package_update`   | `library_vulnerability`            | `package_update`        |
+    /// | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`          |
     ///
     /// Groups are computed from the attributes of security findings, described in the
     /// [security findings schema](<https://docs.datadoghq.com/security/guide/findings-schema/>). The description of
-    /// each kind object lists the findings its grouping definition reads and the attribute each field comes from.
+    /// each remediation kind object lists the findings its grouping definition reads and the attribute each field
+    /// comes from.
     ///
-    /// The search includes all open findings, regardless of when they were first detected.
+    /// For a closed group with no open findings, the counts and query cover its auto-closed findings.
     ///
-    /// This endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or
-    /// `appsec_vm_read` permission.
+    /// In addition to one of the permissions listed below, this endpoint requires the `cases_read` permission.
     pub async fn search_remediation_groups_with_http_info(
         &self,
         params: SearchRemediationGroupsOptionalParams,
@@ -27228,6 +27257,8 @@ impl SecurityMonitoringAPI {
         // unbox and build optional parameters
         let filter_finding_type = params.filter_finding_type;
         let filter_query = params.filter_query;
+        let filter_status = params.filter_status;
+        let filter_assignee_id = params.filter_assignee_id;
         let sort = params.sort;
         let page_size = params.page_size;
         let page_number = params.page_number;
@@ -27251,6 +27282,18 @@ impl SecurityMonitoringAPI {
         if let Some(ref local_query_param) = filter_query {
             local_req_builder =
                 local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = filter_status {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("filter[status]", &param.to_string())]);
+            }
+        };
+        if let Some(ref local) = filter_assignee_id {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("filter[assignee_id]", &param.to_string())]);
+            }
         };
         if let Some(ref local_query_param) = sort {
             local_req_builder =
