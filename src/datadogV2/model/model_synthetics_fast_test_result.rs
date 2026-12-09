@@ -6,8 +6,8 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Fast test result response. Returns `null` if the result is not yet available
-/// (the test is still running or timed out before completing).
+/// Fast test result response. Returns `null` if no result is available by the
+/// end of the lookup.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]

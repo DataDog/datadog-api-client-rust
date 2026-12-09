@@ -9,6 +9,8 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum SyntheticsFastTestType {
     FAST_API,
     FAST_BROWSER,
+    API,
+    NETWORK,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -17,6 +19,8 @@ impl ToString for SyntheticsFastTestType {
         match self {
             Self::FAST_API => String::from("fast-api"),
             Self::FAST_BROWSER => String::from("fast-browser"),
+            Self::API => String::from("api"),
+            Self::NETWORK => String::from("network"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -43,6 +47,8 @@ impl<'de> Deserialize<'de> for SyntheticsFastTestType {
         Ok(match s.as_str() {
             "fast-api" => Self::FAST_API,
             "fast-browser" => Self::FAST_BROWSER,
+            "api" => Self::API,
+            "network" => Self::NETWORK,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

@@ -875,7 +875,10 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Create a Synthetic API test.
+    /// Create a Synthetic API test. Set `status` to `paused` to create the test
+    /// without enabling scheduled runs. If you omit `status`, it defaults to
+    /// `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+    /// before enabling scheduled runs.
     pub async fn create_synthetics_api_test(
         &self,
         body: crate::datadogV1::model::SyntheticsAPITest,
@@ -897,7 +900,10 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Create a Synthetic API test.
+    /// Create a Synthetic API test. Set `status` to `paused` to create the test
+    /// without enabling scheduled runs. If you omit `status`, it defaults to
+    /// `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+    /// before enabling scheduled runs.
     pub async fn create_synthetics_api_test_with_http_info(
         &self,
         body: crate::datadogV1::model::SyntheticsAPITest,
@@ -1029,7 +1035,10 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Create a Synthetic browser test.
+    /// Create a Synthetic browser test. Set `status` to `paused` to create the
+    /// test without enabling scheduled runs. If you omit `status`, it defaults
+    /// to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+    /// before enabling scheduled runs.
     pub async fn create_synthetics_browser_test(
         &self,
         body: crate::datadogV1::model::SyntheticsBrowserTest,
@@ -1054,7 +1063,10 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Create a Synthetic browser test.
+    /// Create a Synthetic browser test. Set `status` to `paused` to create the
+    /// test without enabling scheduled runs. If you omit `status`, it defaults
+    /// to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+    /// before enabling scheduled runs.
     pub async fn create_synthetics_browser_test_with_http_info(
         &self,
         body: crate::datadogV1::model::SyntheticsBrowserTest,
@@ -3046,7 +3058,12 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get a batch's updated details.
+    /// Get the status and individual results of a CI batch. Use the `batch_id`
+    /// returned by the Trigger tests from CI/CD pipelines endpoint.
+    ///
+    /// Poll while `data.status` is `in_progress`. The batch has finished when
+    /// `data.status` is `passed` or `failed`. Read `data.results` for individual
+    /// run statuses.
     pub async fn get_synthetics_ci_batch(
         &self,
         batch_id: String,
@@ -3068,7 +3085,12 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get a batch's updated details.
+    /// Get the status and individual results of a CI batch. Use the `batch_id`
+    /// returned by the Trigger tests from CI/CD pipelines endpoint.
+    ///
+    /// Poll while `data.status` is `in_progress`. The batch has finished when
+    /// `data.status` is `passed` or `failed`. Read `data.results` for individual
+    /// run statuses.
     pub async fn get_synthetics_ci_batch_with_http_info(
         &self,
         batch_id: String,
@@ -3733,7 +3755,9 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Patch the configuration of a Synthetic test with partial data.
+    /// Apply JSON Patch operations to specific fields of a saved Synthetic test.
+    /// Before editing an assertion or step by array index, retrieve the current
+    /// test configuration to identify the entry you want to change.
     pub async fn patch_test(
         &self,
         public_id: String,
@@ -3754,7 +3778,9 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Patch the configuration of a Synthetic test with partial data.
+    /// Apply JSON Patch operations to specific fields of a saved Synthetic test.
+    /// Before editing an assertion or step by array index, retrieve the current
+    /// test configuration to identify the entry you want to change.
     pub async fn patch_test_with_http_info(
         &self,
         public_id: String,
@@ -4038,7 +4064,11 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Trigger a set of Synthetic tests for continuous integration.
+    /// Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside
+    /// CI/CD, use the Trigger Synthetic tests endpoint.
+    ///
+    /// Pass the run IDs in `results[].result_id` to the Poll for test results
+    /// endpoint to check whether each run passed or failed.
     pub async fn trigger_ci_tests(
         &self,
         body: crate::datadogV1::model::SyntheticsCITestBody,
@@ -4060,7 +4090,11 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Trigger a set of Synthetic tests for continuous integration.
+    /// Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside
+    /// CI/CD, use the Trigger Synthetic tests endpoint.
+    ///
+    /// Pass the run IDs in `results[].result_id` to the Poll for test results
+    /// endpoint to check whether each run passed or failed.
     pub async fn trigger_ci_tests_with_http_info(
         &self,
         body: crate::datadogV1::model::SyntheticsCITestBody,
@@ -4193,7 +4227,13 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Trigger a set of Synthetic tests.
+    /// Trigger on-demand runs for one or more saved Synthetic tests by public ID.
+    /// Without overrides, each test runs with its saved configuration.
+    /// To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.
+    ///
+    /// The response returns run IDs in `results[].result_id`. A test can return
+    /// more than one run ID. Use the Poll for test results endpoint to check
+    /// whether each run passed or failed.
     pub async fn trigger_tests(
         &self,
         body: crate::datadogV1::model::SyntheticsTriggerBody,
@@ -4215,7 +4255,13 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Trigger a set of Synthetic tests.
+    /// Trigger on-demand runs for one or more saved Synthetic tests by public ID.
+    /// Without overrides, each test runs with its saved configuration.
+    /// To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.
+    ///
+    /// The response returns run IDs in `results[].result_id`. A test can return
+    /// more than one run ID. Use the Poll for test results endpoint to check
+    /// whether each run passed or failed.
     pub async fn trigger_tests_with_http_info(
         &self,
         body: crate::datadogV1::model::SyntheticsTriggerBody,
@@ -4347,7 +4393,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Edit the configuration of a Synthetic API test.
+    /// Update the configuration of a saved Synthetic API test. To change
+    /// specific fields, use the Patch a Synthetic test endpoint.
     pub async fn update_api_test(
         &self,
         public_id: String,
@@ -4368,7 +4415,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Edit the configuration of a Synthetic API test.
+    /// Update the configuration of a saved Synthetic API test. To change
+    /// specific fields, use the Patch a Synthetic test endpoint.
     pub async fn update_api_test_with_http_info(
         &self,
         public_id: String,
@@ -4502,7 +4550,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Edit the configuration of a Synthetic browser test.
+    /// Update the configuration of a saved Synthetic browser test. To change
+    /// specific fields, use the Patch a Synthetic test endpoint.
     pub async fn update_browser_test(
         &self,
         public_id: String,
@@ -4528,7 +4577,8 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Edit the configuration of a Synthetic browser test.
+    /// Update the configuration of a saved Synthetic browser test. To change
+    /// specific fields, use the Patch a Synthetic test endpoint.
     pub async fn update_browser_test_with_http_info(
         &self,
         public_id: String,
@@ -4983,7 +5033,10 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Pause or start a Synthetic test by changing the status.
+    /// Change whether a saved Synthetic test runs on a schedule. Set `new_status`
+    /// to `live` to enable scheduled runs or `paused` to stop them. To start an
+    /// on-demand run without changing the schedule, use the Trigger Synthetic
+    /// tests endpoint.
     pub async fn update_test_pause_status(
         &self,
         public_id: String,
@@ -5006,7 +5059,10 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Pause or start a Synthetic test by changing the status.
+    /// Change whether a saved Synthetic test runs on a schedule. Set `new_status`
+    /// to `live` to enable scheduled runs or `paused` to stop them. To start an
+    /// on-demand run without changing the schedule, use the Trigger Synthetic
+    /// tests endpoint.
     pub async fn update_test_pause_status_with_http_info(
         &self,
         public_id: String,

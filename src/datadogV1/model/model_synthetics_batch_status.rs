@@ -10,6 +10,7 @@ pub enum SyntheticsBatchStatus {
     PASSED,
     SKIPPED,
     FAILED,
+    IN_PROGRESS,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -19,6 +20,7 @@ impl ToString for SyntheticsBatchStatus {
             Self::PASSED => String::from("passed"),
             Self::SKIPPED => String::from("skipped"),
             Self::FAILED => String::from("failed"),
+            Self::IN_PROGRESS => String::from("in_progress"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -46,6 +48,7 @@ impl<'de> Deserialize<'de> for SyntheticsBatchStatus {
             "passed" => Self::PASSED,
             "skipped" => Self::SKIPPED,
             "failed" => Self::FAILED,
+            "in_progress" => Self::IN_PROGRESS,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

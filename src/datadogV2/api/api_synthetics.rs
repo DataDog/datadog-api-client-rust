@@ -2661,6 +2661,10 @@ impl SyntheticsAPI {
         }
     }
 
+    /// Retrieve a test editor preview result using the `fast_check_id` UUID
+    /// returned when the preview starts. If no result is available by the end of
+    /// the lookup, the response body is `null`. To run a saved Synthetic test by
+    /// public ID, use the Trigger Synthetic tests endpoint.
     pub async fn get_synthetics_fast_test_result(
         &self,
         id: String,
@@ -2685,6 +2689,10 @@ impl SyntheticsAPI {
         }
     }
 
+    /// Retrieve a test editor preview result using the `fast_check_id` UUID
+    /// returned when the preview starts. If no result is available by the end of
+    /// the lookup, the response body is `null`. To run a saved Synthetic test by
+    /// public ID, use the Trigger Synthetic tests endpoint.
     pub async fn get_synthetics_fast_test_result_with_http_info(
         &self,
         id: String,
@@ -4626,8 +4634,14 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Poll for test results given a list of result IDs. This is typically used after
-    /// triggering tests with CI/CD to retrieve results once they are available.
+    /// Get results for runs started with the Trigger Synthetic tests or Trigger
+    /// tests from CI/CD pipelines endpoints. Pass the returned run IDs in
+    /// `result_ids` as a JSON-encoded array of strings.
+    ///
+    /// A pending run can appear in the response without `attributes.result.status`.
+    /// Keep the finished results and poll the remaining run IDs until each has a
+    /// final status or your deadline expires. If any requested run ID can't be
+    /// found, the request can return `404`.
     pub async fn poll_synthetics_test_results(
         &self,
         result_ids: String,
@@ -4652,8 +4666,14 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Poll for test results given a list of result IDs. This is typically used after
-    /// triggering tests with CI/CD to retrieve results once they are available.
+    /// Get results for runs started with the Trigger Synthetic tests or Trigger
+    /// tests from CI/CD pipelines endpoints. Pass the returned run IDs in
+    /// `result_ids` as a JSON-encoded array of strings.
+    ///
+    /// A pending run can appear in the response without `attributes.result.status`.
+    /// Keep the finished results and poll the remaining run IDs until each has a
+    /// final status or your deadline expires. If any requested run ID can't be
+    /// found, the request can return `404`.
     pub async fn poll_synthetics_test_results_with_http_info(
         &self,
         result_ids: String,
