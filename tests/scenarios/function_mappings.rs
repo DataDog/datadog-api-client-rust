@@ -8836,6 +8836,42 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_add_stix_threat_intel,
     );
     world.function_mappings.insert(
+        "v2.GetSecurityAgentGlobalKnowledge".into(),
+        test_v2_get_security_agent_global_knowledge,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateSecurityAgentGlobalKnowledge".into(),
+        test_v2_update_security_agent_global_knowledge,
+    );
+    world.function_mappings.insert(
+        "v2.ListSecurityAgentGlobalKnowledgeVersions".into(),
+        test_v2_list_security_agent_global_knowledge_versions,
+    );
+    world.function_mappings.insert(
+        "v2.ListSecurityAgentGuidance".into(),
+        test_v2_list_security_agent_guidance,
+    );
+    world.function_mappings.insert(
+        "v2.CreateSecurityAgentGuidance".into(),
+        test_v2_create_security_agent_guidance,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteSecurityAgentGuidance".into(),
+        test_v2_delete_security_agent_guidance,
+    );
+    world.function_mappings.insert(
+        "v2.GetSecurityAgentGuidance".into(),
+        test_v2_get_security_agent_guidance,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateSecurityAgentGuidance".into(),
+        test_v2_update_security_agent_guidance,
+    );
+    world.function_mappings.insert(
+        "v2.ListSecurityAgentGuidanceVersions".into(),
+        test_v2_list_security_agent_guidance_versions,
+    );
+    world.function_mappings.insert(
         "v2.ListSecurityAgentInvestigations".into(),
         test_v2_list_security_agent_investigations,
     );
@@ -8866,6 +8902,30 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.UpdateSecurityAgentOutreachPolicyRules".into(),
         test_v2_update_security_agent_outreach_policy_rules,
+    );
+    world.function_mappings.insert(
+        "v2.ListSecurityAgentSituationalKnowledge".into(),
+        test_v2_list_security_agent_situational_knowledge,
+    );
+    world.function_mappings.insert(
+        "v2.CreateSecurityAgentSituationalKnowledge".into(),
+        test_v2_create_security_agent_situational_knowledge,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteSecurityAgentSituationalKnowledge".into(),
+        test_v2_delete_security_agent_situational_knowledge,
+    );
+    world.function_mappings.insert(
+        "v2.GetSecurityAgentSituationalKnowledge".into(),
+        test_v2_get_security_agent_situational_knowledge,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateSecurityAgentSituationalKnowledge".into(),
+        test_v2_update_security_agent_situational_knowledge,
+    );
+    world.function_mappings.insert(
+        "v2.ListSecurityAgentSituationalKnowledgeVersions".into(),
+        test_v2_list_security_agent_situational_knowledge_versions,
     );
     world
         .function_mappings
@@ -71768,6 +71828,304 @@ fn test_v2_add_stix_threat_intel(world: &mut DatadogWorld, _parameters: &HashMap
     world.response.code = response.status.as_u16();
 }
 
+fn test_v2_get_security_agent_global_knowledge(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.get_security_agent_global_knowledge_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_security_agent_global_knowledge(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_security_agent_global_knowledge_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_security_agent_global_knowledge_versions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_bits_security_analyst::ListSecurityAgentGlobalKnowledgeVersionsOptionalParams::default();
+    params.page_number = page_number;
+    params.page_size = page_size;
+    let response =
+        match block_on(api.list_security_agent_global_knowledge_versions_with_http_info(params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_security_agent_guidance(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let filter_status = _parameters
+        .get("filter[status]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_tag = _parameters
+        .get("filter[tag]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_query = _parameters
+        .get("filter[query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_bits_security_analyst::ListSecurityAgentGuidanceOptionalParams::default();
+    params.filter_status = filter_status;
+    params.filter_tag = filter_tag;
+    params.filter_query = filter_query;
+    params.page_number = page_number;
+    params.page_size = page_size;
+    let response = match block_on(api.list_security_agent_guidance_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_security_agent_guidance(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_security_agent_guidance_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_security_agent_guidance(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let guidance_id =
+        serde_json::from_value(_parameters.get("guidance_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_security_agent_guidance_with_http_info(guidance_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_security_agent_guidance(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let guidance_id =
+        serde_json::from_value(_parameters.get("guidance_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_security_agent_guidance_with_http_info(guidance_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_security_agent_guidance(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let guidance_id =
+        serde_json::from_value(_parameters.get("guidance_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.update_security_agent_guidance_with_http_info(guidance_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_security_agent_guidance_versions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let guidance_id =
+        serde_json::from_value(_parameters.get("guidance_id").unwrap().clone()).unwrap();
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_bits_security_analyst::ListSecurityAgentGuidanceVersionsOptionalParams::default();
+    params.page_number = page_number;
+    params.page_size = page_size;
+    let response = match block_on(
+        api.list_security_agent_guidance_versions_with_http_info(guidance_id, params),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_list_security_agent_investigations(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -72102,6 +72460,217 @@ fn test_v2_update_security_agent_outreach_policy_rules(
                 };
             }
         };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_security_agent_situational_knowledge(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let filter_status = _parameters
+        .get("filter[status]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_tag = _parameters
+        .get("filter[tag]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_query = _parameters
+        .get("filter[query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_bits_security_analyst::ListSecurityAgentSituationalKnowledgeOptionalParams::default();
+    params.filter_status = filter_status;
+    params.filter_tag = filter_tag;
+    params.filter_query = filter_query;
+    params.page_number = page_number;
+    params.page_size = page_size;
+    let response =
+        match block_on(api.list_security_agent_situational_knowledge_with_http_info(params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_security_agent_situational_knowledge(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.create_security_agent_situational_knowledge_with_http_info(body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_security_agent_situational_knowledge(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let knowledge_id =
+        serde_json::from_value(_parameters.get("knowledge_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.delete_security_agent_situational_knowledge_with_http_info(knowledge_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_security_agent_situational_knowledge(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let knowledge_id =
+        serde_json::from_value(_parameters.get("knowledge_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.get_security_agent_situational_knowledge_with_http_info(knowledge_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_security_agent_situational_knowledge(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let knowledge_id =
+        serde_json::from_value(_parameters.get("knowledge_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_security_agent_situational_knowledge_with_http_info(knowledge_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_security_agent_situational_knowledge_versions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_bits_security_analyst
+        .as_ref()
+        .expect("api instance not found");
+    let knowledge_id =
+        serde_json::from_value(_parameters.get("knowledge_id").unwrap().clone()).unwrap();
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_bits_security_analyst::ListSecurityAgentSituationalKnowledgeVersionsOptionalParams::default();
+    params.page_number = page_number;
+    params.page_size = page_size;
+    let response = match block_on(
+        api.list_security_agent_situational_knowledge_versions_with_http_info(knowledge_id, params),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }

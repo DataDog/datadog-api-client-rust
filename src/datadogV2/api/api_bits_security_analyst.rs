@@ -126,6 +126,96 @@ impl GetSecurityAgentInvestigationOptionalParams {
     }
 }
 
+/// ListSecurityAgentGlobalKnowledgeVersionsOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::list_security_agent_global_knowledge_versions`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSecurityAgentGlobalKnowledgeVersionsOptionalParams {
+    /// Zero-indexed page number.
+    pub page_number: Option<i64>,
+    /// Number of versions to return per page (between 1 and 50).
+    pub page_size: Option<i64>,
+}
+
+impl ListSecurityAgentGlobalKnowledgeVersionsOptionalParams {
+    /// Zero-indexed page number.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// Number of versions to return per page (between 1 and 50).
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
+/// ListSecurityAgentGuidanceOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::list_security_agent_guidance`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSecurityAgentGuidanceOptionalParams {
+    /// Filter guidance entries by status (`enabled` or `disabled`).
+    pub filter_status: Option<String>,
+    /// Filter guidance entries scoped to the specified signal tag (`key:value` or `key:*`).
+    pub filter_tag: Option<String>,
+    /// Search query matched against guidance name and content (maximum 256 bytes).
+    pub filter_query: Option<String>,
+    /// Zero-indexed page number.
+    pub page_number: Option<i64>,
+    /// Number of guidance entries per page (between 1 and 50).
+    pub page_size: Option<i64>,
+}
+
+impl ListSecurityAgentGuidanceOptionalParams {
+    /// Filter guidance entries by status (`enabled` or `disabled`).
+    pub fn filter_status(mut self, value: String) -> Self {
+        self.filter_status = Some(value);
+        self
+    }
+    /// Filter guidance entries scoped to the specified signal tag (`key:value` or `key:*`).
+    pub fn filter_tag(mut self, value: String) -> Self {
+        self.filter_tag = Some(value);
+        self
+    }
+    /// Search query matched against guidance name and content (maximum 256 bytes).
+    pub fn filter_query(mut self, value: String) -> Self {
+        self.filter_query = Some(value);
+        self
+    }
+    /// Zero-indexed page number.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// Number of guidance entries per page (between 1 and 50).
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
+/// ListSecurityAgentGuidanceVersionsOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::list_security_agent_guidance_versions`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSecurityAgentGuidanceVersionsOptionalParams {
+    /// Zero-indexed page number.
+    pub page_number: Option<i64>,
+    /// Number of versions per page (between 1 and 50).
+    pub page_size: Option<i64>,
+}
+
+impl ListSecurityAgentGuidanceVersionsOptionalParams {
+    /// Zero-indexed page number.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// Number of versions per page (between 1 and 50).
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
 /// ListSecurityAgentInvestigationsOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::list_security_agent_investigations`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -266,6 +356,75 @@ impl ListSecurityAgentInvestigationsOptionalParams {
     }
 }
 
+/// ListSecurityAgentSituationalKnowledgeOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::list_security_agent_situational_knowledge`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSecurityAgentSituationalKnowledgeOptionalParams {
+    /// Filter entries by status (`enabled`, `disabled`, or `pending_approval`).
+    /// Comma-separated values match any listed status.
+    pub filter_status: Option<String>,
+    /// Filter entries that include the specified tag. Searches at most 1,000 entries; a broader search returns `400 Bad Request`.
+    pub filter_tag: Option<String>,
+    /// Full-text search query across title and content (maximum 256 bytes).
+    pub filter_query: Option<String>,
+    /// Zero-indexed page number.
+    pub page_number: Option<i64>,
+    /// Number of situational knowledge entries per page (between 1 and 50).
+    pub page_size: Option<i64>,
+}
+
+impl ListSecurityAgentSituationalKnowledgeOptionalParams {
+    /// Filter entries by status (`enabled`, `disabled`, or `pending_approval`).
+    /// Comma-separated values match any listed status.
+    pub fn filter_status(mut self, value: String) -> Self {
+        self.filter_status = Some(value);
+        self
+    }
+    /// Filter entries that include the specified tag. Searches at most 1,000 entries; a broader search returns `400 Bad Request`.
+    pub fn filter_tag(mut self, value: String) -> Self {
+        self.filter_tag = Some(value);
+        self
+    }
+    /// Full-text search query across title and content (maximum 256 bytes).
+    pub fn filter_query(mut self, value: String) -> Self {
+        self.filter_query = Some(value);
+        self
+    }
+    /// Zero-indexed page number.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// Number of situational knowledge entries per page (between 1 and 50).
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
+/// ListSecurityAgentSituationalKnowledgeVersionsOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::list_security_agent_situational_knowledge_versions`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSecurityAgentSituationalKnowledgeVersionsOptionalParams {
+    /// Zero-indexed page number.
+    pub page_number: Option<i64>,
+    /// Number of versions per page (between 1 and 50).
+    pub page_size: Option<i64>,
+}
+
+impl ListSecurityAgentSituationalKnowledgeVersionsOptionalParams {
+    /// Zero-indexed page number.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// Number of versions per page (between 1 and 50).
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
 /// AddSecurityAgentOutreachPolicyDomainError is a struct for typed errors of method [`BitsSecurityAnalystAPI::add_security_agent_outreach_policy_domain`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -278,6 +437,54 @@ pub enum AddSecurityAgentOutreachPolicyDomainError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CountSecurityAgentInvestigationsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// CreateSecurityAgentGuidanceError is a struct for typed errors of method [`BitsSecurityAnalystAPI::create_security_agent_guidance`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSecurityAgentGuidanceError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// CreateSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::create_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DeleteSecurityAgentGuidanceError is a struct for typed errors of method [`BitsSecurityAnalystAPI::delete_security_agent_guidance`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteSecurityAgentGuidanceError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DeleteSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::delete_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetSecurityAgentGlobalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::get_security_agent_global_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSecurityAgentGlobalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetSecurityAgentGuidanceError is a struct for typed errors of method [`BitsSecurityAnalystAPI::get_security_agent_guidance`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSecurityAgentGuidanceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -298,6 +505,38 @@ pub enum GetSecurityAgentOutreachPolicyError {
     UnknownValue(serde_json::Value),
 }
 
+/// GetSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::get_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListSecurityAgentGlobalKnowledgeVersionsError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_global_knowledge_versions`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSecurityAgentGlobalKnowledgeVersionsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListSecurityAgentGuidanceError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_guidance`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSecurityAgentGuidanceError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListSecurityAgentGuidanceVersionsError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_guidance_versions`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSecurityAgentGuidanceVersionsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ListSecurityAgentInvestigationsError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_investigations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -306,10 +545,42 @@ pub enum ListSecurityAgentInvestigationsError {
     UnknownValue(serde_json::Value),
 }
 
+/// ListSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListSecurityAgentSituationalKnowledgeVersionsError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_situational_knowledge_versions`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSecurityAgentSituationalKnowledgeVersionsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// RemoveSecurityAgentOutreachPolicyDomainError is a struct for typed errors of method [`BitsSecurityAnalystAPI::remove_security_agent_outreach_policy_domain`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RemoveSecurityAgentOutreachPolicyDomainError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateSecurityAgentGlobalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::update_security_agent_global_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateSecurityAgentGlobalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateSecurityAgentGuidanceError is a struct for typed errors of method [`BitsSecurityAnalystAPI::update_security_agent_guidance`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateSecurityAgentGuidanceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -330,8 +601,17 @@ pub enum UpdateSecurityAgentOutreachPolicyRulesError {
     UnknownValue(serde_json::Value),
 }
 
+/// UpdateSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::update_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// Use the Bits Security Analyst endpoints to find the investigations of your Cloud SIEM signals, read an
-/// investigation's verdict and findings, and count investigations.
+/// investigation's verdict and findings, count investigations, and manage organization context, guidance, and
+/// analyst configuration.
 #[derive(Debug, Clone)]
 pub struct BitsSecurityAnalystAPI {
     config: datadog::Configuration,
@@ -757,6 +1037,820 @@ impl BitsSecurityAnalystAPI {
         }
     }
 
+    /// Create a Bits Security Analyst guidance entry (playbook or standard operating procedure).
+    /// `content` is capped at 30,000 Unicode characters, `name` is capped at 200 bytes and must be
+    /// unique within the organization, and `tags` accepts at most 20 `key:value` or `key:*` scopes
+    /// (60 bytes each), stored in lowercase. An organization can have at most 5 enabled unscoped (empty `tags`) guidance entries;
+    /// creating another returns `409 Conflict`.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn create_security_agent_guidance(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentGuidanceCreateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGuidanceResponse,
+        datadog::Error<CreateSecurityAgentGuidanceError>,
+    > {
+        match self
+            .create_security_agent_guidance_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a Bits Security Analyst guidance entry (playbook or standard operating procedure).
+    /// `content` is capped at 30,000 Unicode characters, `name` is capped at 200 bytes and must be
+    /// unique within the organization, and `tags` accepts at most 20 `key:value` or `key:*` scopes
+    /// (60 bytes each), stored in lowercase. An organization can have at most 5 enabled unscoped (empty `tags`) guidance entries;
+    /// creating another returns `409 Conflict`.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn create_security_agent_guidance_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentGuidanceCreateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentGuidanceResponse>,
+        datadog::Error<CreateSecurityAgentGuidanceError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_security_agent_guidance";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_security_agent_guidance' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/guidance",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SecurityAgentGuidanceResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateSecurityAgentGuidanceError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Create a situational knowledge entry for Bits Security Analyst.
+    /// Length limits are measured in `UTF-8` bytes: `content` up to 1,000 bytes, `title` up to 200 bytes,
+    /// at most 20 tags (60 bytes each), and `applicable_datasource` up to 100 bytes.
+    /// Only `enabled` and `disabled` statuses are accepted on creation (defaults to `enabled`).
+    pub async fn create_security_agent_situational_knowledge(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeCreateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        datadog::Error<CreateSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .create_security_agent_situational_knowledge_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a situational knowledge entry for Bits Security Analyst.
+    /// Length limits are measured in `UTF-8` bytes: `content` up to 1,000 bytes, `title` up to 200 bytes,
+    /// at most 20 tags (60 bytes each), and `applicable_datasource` up to 100 bytes.
+    /// Only `enabled` and `disabled` statuses are accepted on creation (defaults to `enabled`).
+    pub async fn create_security_agent_situational_knowledge_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeCreateRequest,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        >,
+        datadog::Error<CreateSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/situational_knowledge",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateSecurityAgentSituationalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Soft-delete a Bits Security Analyst guidance entry by ID.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn delete_security_agent_guidance(
+        &self,
+        guidance_id: String,
+    ) -> Result<(), datadog::Error<DeleteSecurityAgentGuidanceError>> {
+        match self
+            .delete_security_agent_guidance_with_http_info(guidance_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Soft-delete a Bits Security Analyst guidance entry by ID.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn delete_security_agent_guidance_with_http_info(
+        &self,
+        guidance_id: String,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteSecurityAgentGuidanceError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_security_agent_guidance";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_security_agent_guidance' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/guidance/{guidance_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            guidance_id = datadog::urlencode(guidance_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteSecurityAgentGuidanceError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Soft-delete a situational knowledge entry by ID.
+    /// Works on `enabled`, `disabled`, and `pending_approval` entries (rejecting AI-suggested memories).
+    pub async fn delete_security_agent_situational_knowledge(
+        &self,
+        knowledge_id: String,
+    ) -> Result<(), datadog::Error<DeleteSecurityAgentSituationalKnowledgeError>> {
+        match self
+            .delete_security_agent_situational_knowledge_with_http_info(knowledge_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Soft-delete a situational knowledge entry by ID.
+    /// Works on `enabled`, `disabled`, and `pending_approval` entries (rejecting AI-suggested memories).
+    pub async fn delete_security_agent_situational_knowledge_with_http_info(
+        &self,
+        knowledge_id: String,
+    ) -> Result<
+        datadog::ResponseContent<()>,
+        datadog::Error<DeleteSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            knowledge_id = datadog::urlencode(knowledge_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteSecurityAgentSituationalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the organization's global knowledge document for Bits Security Analyst.
+    /// An organization that has never saved global knowledge returns an empty `content` string with `version` set to `0`.
+    pub async fn get_security_agent_global_knowledge(
+        &self,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGlobalKnowledgeResponse,
+        datadog::Error<GetSecurityAgentGlobalKnowledgeError>,
+    > {
+        match self
+            .get_security_agent_global_knowledge_with_http_info()
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the organization's global knowledge document for Bits Security Analyst.
+    /// An organization that has never saved global knowledge returns an empty `content` string with `version` set to `0`.
+    pub async fn get_security_agent_global_knowledge_with_http_info(
+        &self,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentGlobalKnowledgeResponse>,
+        datadog::Error<GetSecurityAgentGlobalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_security_agent_global_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_security_agent_global_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/global_knowledge",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentGlobalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSecurityAgentGlobalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get a single Bits Security Analyst guidance entry by its ID.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn get_security_agent_guidance(
+        &self,
+        guidance_id: String,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGuidanceResponse,
+        datadog::Error<GetSecurityAgentGuidanceError>,
+    > {
+        match self
+            .get_security_agent_guidance_with_http_info(guidance_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get a single Bits Security Analyst guidance entry by its ID.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn get_security_agent_guidance_with_http_info(
+        &self,
+        guidance_id: String,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentGuidanceResponse>,
+        datadog::Error<GetSecurityAgentGuidanceError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_security_agent_guidance";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_security_agent_guidance' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/guidance/{guidance_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            guidance_id = datadog::urlencode(guidance_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SecurityAgentGuidanceResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSecurityAgentGuidanceError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence, steps, and
     /// response suggestions. While the investigation is running, the response has a `Retry-After` header.
     pub async fn get_security_agent_investigation(
@@ -1017,6 +2111,572 @@ impl BitsSecurityAnalystAPI {
         }
     }
 
+    /// Get a single situational knowledge entry by its ID, including its current `version` and `provenance`.
+    /// If pending suggestions are not enabled for your organization, a `pending_approval` entry returns `404 Not Found`.
+    pub async fn get_security_agent_situational_knowledge(
+        &self,
+        knowledge_id: String,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        datadog::Error<GetSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .get_security_agent_situational_knowledge_with_http_info(knowledge_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get a single situational knowledge entry by its ID, including its current `version` and `provenance`.
+    /// If pending suggestions are not enabled for your organization, a `pending_approval` entry returns `404 Not Found`.
+    pub async fn get_security_agent_situational_knowledge_with_http_info(
+        &self,
+        knowledge_id: String,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        >,
+        datadog::Error<GetSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            knowledge_id = datadog::urlencode(knowledge_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSecurityAgentSituationalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the append-only version history of the organization's global knowledge document, ordered newest first.
+    /// `meta.page.total_filtered_count` is the total number of saved versions across all pages.
+    pub async fn list_security_agent_global_knowledge_versions(
+        &self,
+        params: ListSecurityAgentGlobalKnowledgeVersionsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGlobalKnowledgeVersionsResponse,
+        datadog::Error<ListSecurityAgentGlobalKnowledgeVersionsError>,
+    > {
+        match self
+            .list_security_agent_global_knowledge_versions_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the append-only version history of the organization's global knowledge document, ordered newest first.
+    /// `meta.page.total_filtered_count` is the total number of saved versions across all pages.
+    pub async fn list_security_agent_global_knowledge_versions_with_http_info(
+        &self,
+        params: ListSecurityAgentGlobalKnowledgeVersionsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentGlobalKnowledgeVersionsResponse,
+        >,
+        datadog::Error<ListSecurityAgentGlobalKnowledgeVersionsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_security_agent_global_knowledge_versions";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_security_agent_global_knowledge_versions' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/global_knowledge/versions",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentGlobalKnowledgeVersionsResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSecurityAgentGlobalKnowledgeVersionsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List Bits Security Analyst guidance entries (playbooks and standard operating procedures).
+    /// Supports filtering by status, tag, and full-text query, with zero-indexed offset pagination.
+    /// `meta.page.total_filtered_count` is the total number of matching guidance entries across all pages.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn list_security_agent_guidance(
+        &self,
+        params: ListSecurityAgentGuidanceOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGuidanceListResponse,
+        datadog::Error<ListSecurityAgentGuidanceError>,
+    > {
+        match self
+            .list_security_agent_guidance_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List Bits Security Analyst guidance entries (playbooks and standard operating procedures).
+    /// Supports filtering by status, tag, and full-text query, with zero-indexed offset pagination.
+    /// `meta.page.total_filtered_count` is the total number of matching guidance entries across all pages.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn list_security_agent_guidance_with_http_info(
+        &self,
+        params: ListSecurityAgentGuidanceOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentGuidanceListResponse>,
+        datadog::Error<ListSecurityAgentGuidanceError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_security_agent_guidance";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_security_agent_guidance' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_status = params.filter_status;
+        let filter_tag = params.filter_tag;
+        let filter_query = params.filter_query;
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/guidance",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = filter_status {
+            local_req_builder =
+                local_req_builder.query(&[("filter[status]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_tag {
+            local_req_builder =
+                local_req_builder.query(&[("filter[tag]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_query {
+            local_req_builder =
+                local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SecurityAgentGuidanceListResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSecurityAgentGuidanceError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the append-only version history of a Bits Security Analyst guidance entry, ordered newest first.
+    /// `meta.page.total_filtered_count` is the total number of versions across all pages.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn list_security_agent_guidance_versions(
+        &self,
+        guidance_id: String,
+        params: ListSecurityAgentGuidanceVersionsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGuidanceVersionsResponse,
+        datadog::Error<ListSecurityAgentGuidanceVersionsError>,
+    > {
+        match self
+            .list_security_agent_guidance_versions_with_http_info(guidance_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the append-only version history of a Bits Security Analyst guidance entry, ordered newest first.
+    /// `meta.page.total_filtered_count` is the total number of versions across all pages.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn list_security_agent_guidance_versions_with_http_info(
+        &self,
+        guidance_id: String,
+        params: ListSecurityAgentGuidanceVersionsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentGuidanceVersionsResponse>,
+        datadog::Error<ListSecurityAgentGuidanceVersionsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_security_agent_guidance_versions";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_security_agent_guidance_versions' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/guidance/{guidance_id}/versions",
+            local_configuration.get_operation_host(local_operation_id),
+            guidance_id = datadog::urlencode(guidance_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentGuidanceVersionsResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSecurityAgentGuidanceVersionsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// List Bits Security Analyst investigations.
     ///
     /// Without `filter[signal_id]`, returns the latest investigation of each signal, filtered, sorted, and paginated.
@@ -1223,6 +2883,311 @@ impl BitsSecurityAnalystAPI {
         }
     }
 
+    /// List situational knowledge entries and AI-suggested memories for Bits Security Analyst.
+    /// Supports filtering by status, tag, and full-text query, with zero-indexed offset pagination.
+    /// `meta.page.total_filtered_count` is the total number of matching entries across all pages.
+    /// `filter[tag]` searches at most 1,000 entries and returns `400 Bad Request` when more would need to be searched;
+    /// narrow the request with `filter[query]` or `filter[status]`.
+    /// If pending suggestions are not enabled for your organization, the list omits `pending_approval` entries and
+    /// does not count them.
+    pub async fn list_security_agent_situational_knowledge(
+        &self,
+        params: ListSecurityAgentSituationalKnowledgeOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeListResponse,
+        datadog::Error<ListSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .list_security_agent_situational_knowledge_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List situational knowledge entries and AI-suggested memories for Bits Security Analyst.
+    /// Supports filtering by status, tag, and full-text query, with zero-indexed offset pagination.
+    /// `meta.page.total_filtered_count` is the total number of matching entries across all pages.
+    /// `filter[tag]` searches at most 1,000 entries and returns `400 Bad Request` when more would need to be searched;
+    /// narrow the request with `filter[query]` or `filter[status]`.
+    /// If pending suggestions are not enabled for your organization, the list omits `pending_approval` entries and
+    /// does not count them.
+    pub async fn list_security_agent_situational_knowledge_with_http_info(
+        &self,
+        params: ListSecurityAgentSituationalKnowledgeOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeListResponse,
+        >,
+        datadog::Error<ListSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_status = params.filter_status;
+        let filter_tag = params.filter_tag;
+        let filter_query = params.filter_query;
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/situational_knowledge",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = filter_status {
+            local_req_builder =
+                local_req_builder.query(&[("filter[status]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_tag {
+            local_req_builder =
+                local_req_builder.query(&[("filter[tag]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_query {
+            local_req_builder =
+                local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeListResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSecurityAgentSituationalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the append-only version history of a situational knowledge entry, ordered newest first.
+    /// `meta.page.total_filtered_count` is the total number of versions across all pages.
+    /// If pending suggestions are not enabled for your organization, a `pending_approval` entry returns `404 Not Found`.
+    pub async fn list_security_agent_situational_knowledge_versions(
+        &self,
+        knowledge_id: String,
+        params: ListSecurityAgentSituationalKnowledgeVersionsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeVersionsResponse,
+        datadog::Error<ListSecurityAgentSituationalKnowledgeVersionsError>,
+    > {
+        match self
+            .list_security_agent_situational_knowledge_versions_with_http_info(knowledge_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the append-only version history of a situational knowledge entry, ordered newest first.
+    /// `meta.page.total_filtered_count` is the total number of versions across all pages.
+    /// If pending suggestions are not enabled for your organization, a `pending_approval` entry returns `404 Not Found`.
+    pub async fn list_security_agent_situational_knowledge_versions_with_http_info(
+        &self,
+        knowledge_id: String,
+        params: ListSecurityAgentSituationalKnowledgeVersionsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeVersionsResponse,
+        >,
+        datadog::Error<ListSecurityAgentSituationalKnowledgeVersionsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_security_agent_situational_knowledge_versions";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_security_agent_situational_knowledge_versions' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}/versions",
+            local_configuration.get_operation_host(local_operation_id), knowledge_id=
+            datadog::urlencode(knowledge_id)
+            );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeVersionsResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSecurityAgentSituationalKnowledgeVersionsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Remove one allowed email domain, by its name.
     pub async fn remove_security_agent_outreach_policy_domain(
         &self,
@@ -1334,6 +3299,353 @@ impl BitsSecurityAnalystAPI {
             };
         } else {
             let local_entity: Option<RemoveSecurityAgentOutreachPolicyDomainError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update the organization's global knowledge document for Bits Security Analyst by appending a new version.
+    /// The `content` field is capped at 10,000 bytes (`UTF-8` byte length). Passing an empty string clears the document.
+    pub async fn update_security_agent_global_knowledge(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentGlobalKnowledgeUpdateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGlobalKnowledgeResponse,
+        datadog::Error<UpdateSecurityAgentGlobalKnowledgeError>,
+    > {
+        match self
+            .update_security_agent_global_knowledge_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update the organization's global knowledge document for Bits Security Analyst by appending a new version.
+    /// The `content` field is capped at 10,000 bytes (`UTF-8` byte length). Passing an empty string clears the document.
+    pub async fn update_security_agent_global_knowledge_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentGlobalKnowledgeUpdateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentGlobalKnowledgeResponse>,
+        datadog::Error<UpdateSecurityAgentGlobalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_security_agent_global_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_security_agent_global_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/global_knowledge",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentGlobalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateSecurityAgentGlobalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update an existing Bits Security Analyst guidance entry by appending a new version.
+    /// Provide `expected_version` for optimistic concurrency control; a mismatch returns `409 Conflict`.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn update_security_agent_guidance(
+        &self,
+        guidance_id: String,
+        body: crate::datadogV2::model::SecurityAgentGuidanceUpdateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentGuidanceResponse,
+        datadog::Error<UpdateSecurityAgentGuidanceError>,
+    > {
+        match self
+            .update_security_agent_guidance_with_http_info(guidance_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update an existing Bits Security Analyst guidance entry by appending a new version.
+    /// Provide `expected_version` for optimistic concurrency control; a mismatch returns `409 Conflict`.
+    ///
+    /// **Note**: Bits Security Analyst uses guidance entries during investigations only when playbooks are enabled
+    /// for your organization. To enable playbooks, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    pub async fn update_security_agent_guidance_with_http_info(
+        &self,
+        guidance_id: String,
+        body: crate::datadogV2::model::SecurityAgentGuidanceUpdateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentGuidanceResponse>,
+        datadog::Error<UpdateSecurityAgentGuidanceError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_security_agent_guidance";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_security_agent_guidance' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/guidance/{guidance_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            guidance_id = datadog::urlencode(guidance_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SecurityAgentGuidanceResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateSecurityAgentGuidanceError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -1676,6 +3988,189 @@ impl BitsSecurityAnalystAPI {
             };
         } else {
             let local_entity: Option<UpdateSecurityAgentOutreachPolicyRulesError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update an existing situational knowledge entry by appending a new version.
+    /// Setting `status` to `enabled` on a `pending_approval` entry approves the AI-suggested memory; approving
+    /// requires `expected_version`, and an approval without it returns `400 Bad Request`.
+    /// Provide `expected_version` for optimistic concurrency control; a mismatch returns `409 Conflict`.
+    /// Omitted fields are left unchanged. Pass `null` for `expires_at` or `applicable_datasource` to clear it.
+    /// If pending suggestions are not enabled for your organization, a `pending_approval` entry returns `404 Not Found`.
+    pub async fn update_security_agent_situational_knowledge(
+        &self,
+        knowledge_id: String,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeUpdateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        datadog::Error<UpdateSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .update_security_agent_situational_knowledge_with_http_info(knowledge_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update an existing situational knowledge entry by appending a new version.
+    /// Setting `status` to `enabled` on a `pending_approval` entry approves the AI-suggested memory; approving
+    /// requires `expected_version`, and an approval without it returns `400 Bad Request`.
+    /// Provide `expected_version` for optimistic concurrency control; a mismatch returns `409 Conflict`.
+    /// Omitted fields are left unchanged. Pass `null` for `expires_at` or `applicable_datasource` to clear it.
+    /// If pending suggestions are not enabled for your organization, a `pending_approval` entry returns `404 Not Found`.
+    pub async fn update_security_agent_situational_knowledge_with_http_info(
+        &self,
+        knowledge_id: String,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeUpdateRequest,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        >,
+        datadog::Error<UpdateSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/situational_knowledge/{knowledge_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            knowledge_id = datadog::urlencode(knowledge_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateSecurityAgentSituationalKnowledgeError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
