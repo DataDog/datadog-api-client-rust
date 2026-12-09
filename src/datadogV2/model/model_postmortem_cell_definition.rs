@@ -6,14 +6,17 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Definition of a postmortem cell
+/// Definition of a postmortem Markdown cell
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct PostmortemCellDefinition {
-    /// The content of the cell in markdown format
-    #[serde(rename = "content")]
-    pub content: Option<String>,
+    /// The content of the cell in Markdown format
+    #[serde(rename = "text")]
+    pub text: String,
+    /// The type of the postmortem cell's content.
+    #[serde(rename = "type")]
+    pub type_: crate::datadogV2::model::PostmortemCellDefinitionType,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -22,17 +25,16 @@ pub struct PostmortemCellDefinition {
 }
 
 impl PostmortemCellDefinition {
-    pub fn new() -> PostmortemCellDefinition {
+    pub fn new(
+        text: String,
+        type_: crate::datadogV2::model::PostmortemCellDefinitionType,
+    ) -> PostmortemCellDefinition {
         PostmortemCellDefinition {
-            content: None,
+            text,
+            type_,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
-    }
-
-    pub fn content(mut self, value: String) -> Self {
-        self.content = Some(value);
-        self
     }
 
     pub fn additional_properties(
@@ -41,12 +43,6 @@ impl PostmortemCellDefinition {
     ) -> Self {
         self.additional_properties = value;
         self
-    }
-}
-
-impl Default for PostmortemCellDefinition {
-    fn default() -> Self {
-        Self::new()
     }
 }
 
@@ -67,7 +63,8 @@ impl<'de> Deserialize<'de> for PostmortemCellDefinition {
             where
                 M: MapAccess<'a>,
             {
-                let mut content: Option<String> = None;
+                let mut text: Option<String> = None;
+                let mut type_: Option<crate::datadogV2::model::PostmortemCellDefinitionType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -76,11 +73,19 @@ impl<'de> Deserialize<'de> for PostmortemCellDefinition {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
-                        "content" => {
-                            if v.is_null() {
-                                continue;
+                        "text" => {
+                            text = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "type" => {
+                            type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _type_) = type_ {
+                                match _type_ {
+                                    crate::datadogV2::model::PostmortemCellDefinitionType::UnparsedObject(_type_) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
                             }
-                            content = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
@@ -89,9 +94,12 @@ impl<'de> Deserialize<'de> for PostmortemCellDefinition {
                         }
                     }
                 }
+                let text = text.ok_or_else(|| M::Error::missing_field("text"))?;
+                let type_ = type_.ok_or_else(|| M::Error::missing_field("type_"))?;
 
                 let content = PostmortemCellDefinition {
-                    content,
+                    text,
+                    type_,
                     additional_properties,
                     _unparsed,
                 };

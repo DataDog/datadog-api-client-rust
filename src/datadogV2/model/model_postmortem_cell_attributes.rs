@@ -11,9 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct PostmortemCellAttributes {
-    /// Definition of a postmortem cell
+    /// Definition of a postmortem Markdown cell
     #[serde(rename = "definition")]
-    pub definition: Option<crate::datadogV2::model::PostmortemCellDefinition>,
+    pub definition: crate::datadogV2::model::PostmortemCellDefinition,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -22,17 +22,14 @@ pub struct PostmortemCellAttributes {
 }
 
 impl PostmortemCellAttributes {
-    pub fn new() -> PostmortemCellAttributes {
+    pub fn new(
+        definition: crate::datadogV2::model::PostmortemCellDefinition,
+    ) -> PostmortemCellAttributes {
         PostmortemCellAttributes {
-            definition: None,
+            definition,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
-    }
-
-    pub fn definition(mut self, value: crate::datadogV2::model::PostmortemCellDefinition) -> Self {
-        self.definition = Some(value);
-        self
     }
 
     pub fn additional_properties(
@@ -41,12 +38,6 @@ impl PostmortemCellAttributes {
     ) -> Self {
         self.additional_properties = value;
         self
-    }
-}
-
-impl Default for PostmortemCellAttributes {
-    fn default() -> Self {
-        Self::new()
     }
 }
 
@@ -78,9 +69,6 @@ impl<'de> Deserialize<'de> for PostmortemCellAttributes {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "definition" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             definition = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -90,6 +78,7 @@ impl<'de> Deserialize<'de> for PostmortemCellAttributes {
                         }
                     }
                 }
+                let definition = definition.ok_or_else(|| M::Error::missing_field("definition"))?;
 
                 let content = PostmortemCellAttributes {
                     definition,

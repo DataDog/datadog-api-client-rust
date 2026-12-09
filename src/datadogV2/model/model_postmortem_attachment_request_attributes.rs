@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct PostmortemAttachmentRequestAttributes {
-    /// The cells of the postmortem
+    /// The cells of a postmortem stored in Datadog Notebooks
     #[serde(rename = "cells")]
     pub cells: Option<Vec<crate::datadogV2::model::PostmortemCell>>,
     /// The content of the postmortem
@@ -20,7 +20,7 @@ pub struct PostmortemAttachmentRequestAttributes {
     /// The ID of the postmortem template
     #[serde(rename = "postmortem_template_id")]
     pub postmortem_template_id: Option<String>,
-    /// The title of the postmortem
+    /// The title of the postmortem. Ignored for Datadog Notebooks postmortems, which are named `Postmortem IR-<number>: <incident title>`.
     #[serde(rename = "title")]
     pub title: Option<String>,
     #[serde(flatten)]

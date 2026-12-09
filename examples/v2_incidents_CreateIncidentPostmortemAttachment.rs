@@ -8,24 +8,22 @@ use datadog_api_client::datadogV2::model::PostmortemAttachmentRequestData;
 use datadog_api_client::datadogV2::model::PostmortemCell;
 use datadog_api_client::datadogV2::model::PostmortemCellAttributes;
 use datadog_api_client::datadogV2::model::PostmortemCellDefinition;
+use datadog_api_client::datadogV2::model::PostmortemCellDefinitionType;
 use datadog_api_client::datadogV2::model::PostmortemCellType;
 
 #[tokio::main]
 async fn main() {
     let body = PostmortemAttachmentRequest::new(PostmortemAttachmentRequestData::new(
         PostmortemAttachmentRequestAttributes::new()
-            .cells(vec![PostmortemCell::new()
-                .attributes(
-                    PostmortemCellAttributes::new().definition(
-                        PostmortemCellDefinition::new().content(
-                            r#"## Incident Summary
+            .cells(vec![PostmortemCell::new(
+                PostmortemCellAttributes::new(PostmortemCellDefinition::new(
+                    r#"## Incident Summary
 This incident was caused by..."#
-                                .to_string(),
-                        ),
-                    ),
-                )
-                .id("cell-1".to_string())
-                .type_(PostmortemCellType::MARKDOWN)])
+                        .to_string(),
+                    PostmortemCellDefinitionType::MARKDOWN,
+                )),
+                PostmortemCellType::NOTEBOOK_CELLS,
+            )])
             .content(
                 r#"# Incident Report - IR-123
 [...]"#
