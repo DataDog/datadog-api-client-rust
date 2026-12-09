@@ -165,6 +165,8 @@ impl Default for Configuration {
             ("v2.get_open_api".to_owned(), false),
             ("v2.list_apis".to_owned(), false),
             ("v2.update_open_api".to_owned(), false),
+            ("v2.resume_investigation".to_owned(), false),
+            ("v2.steer_investigation".to_owned(), false),
             ("v2.bulk_create_ai_gateway_models".to_owned(), false),
             ("v2.create_ai_gateway_budget".to_owned(), false),
             (
