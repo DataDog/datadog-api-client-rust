@@ -10,6 +10,114 @@ use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
 
+/// ArchiveFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::archive_feature_flag`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ArchiveFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub creation_source: Option<crate::datadogV2::model::FeatureFlagCreationSource>,
+}
+
+impl ArchiveFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub fn creation_source(
+        mut self,
+        value: crate::datadogV2::model::FeatureFlagCreationSource,
+    ) -> Self {
+        self.creation_source = Some(value);
+        self
+    }
+}
+
+/// CreateFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::create_feature_flag`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct CreateFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub creation_source: Option<crate::datadogV2::model::FeatureFlagCreationSource>,
+}
+
+impl CreateFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub fn creation_source(
+        mut self,
+        value: crate::datadogV2::model::FeatureFlagCreationSource,
+    ) -> Self {
+        self.creation_source = Some(value);
+        self
+    }
+}
+
+/// CreateVariantForFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::create_variant_for_feature_flag`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct CreateVariantForFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub creation_source: Option<crate::datadogV2::model::FeatureFlagCreationSource>,
+}
+
+impl CreateVariantForFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub fn creation_source(
+        mut self,
+        value: crate::datadogV2::model::FeatureFlagCreationSource,
+    ) -> Self {
+        self.creation_source = Some(value);
+        self
+    }
+}
+
+/// DeleteVariantFromFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::delete_variant_from_feature_flag`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct DeleteVariantFromFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub creation_source: Option<crate::datadogV2::model::FeatureFlagCreationSource>,
+}
+
+impl DeleteVariantFromFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub fn creation_source(
+        mut self,
+        value: crate::datadogV2::model::FeatureFlagCreationSource,
+    ) -> Self {
+        self.creation_source = Some(value);
+        self
+    }
+}
+
 /// ExportFeatureFlagHistoryOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::export_feature_flag_history`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -317,6 +425,87 @@ impl ListFeatureFlagsEnvironmentsOptionalParams {
     /// This parameter is currently ignored. All matching environments are returned.
     pub fn offset(mut self, value: i64) -> Self {
         self.offset = Some(value);
+        self
+    }
+}
+
+/// UnarchiveFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::unarchive_feature_flag`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct UnarchiveFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub creation_source: Option<crate::datadogV2::model::FeatureFlagCreationSource>,
+}
+
+impl UnarchiveFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub fn creation_source(
+        mut self,
+        value: crate::datadogV2::model::FeatureFlagCreationSource,
+    ) -> Self {
+        self.creation_source = Some(value);
+        self
+    }
+}
+
+/// UpdateFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::update_feature_flag`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct UpdateFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub creation_source: Option<crate::datadogV2::model::FeatureFlagCreationSource>,
+}
+
+impl UpdateFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub fn creation_source(
+        mut self,
+        value: crate::datadogV2::model::FeatureFlagCreationSource,
+    ) -> Self {
+        self.creation_source = Some(value);
+        self
+    }
+}
+
+/// UpdateVariantForFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::update_variant_for_feature_flag`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct UpdateVariantForFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub creation_source: Option<crate::datadogV2::model::FeatureFlagCreationSource>,
+}
+
+impl UpdateVariantForFeatureFlagOptionalParams {
+    /// Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+    /// `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+    /// have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+    /// as managed by Terraform. Values are case-sensitive.
+    /// Empty, unrecognized, or repeated values return a 400 Bad Request response.
+    pub fn creation_source(
+        mut self,
+        value: crate::datadogV2::model::FeatureFlagCreationSource,
+    ) -> Self {
+        self.creation_source = Some(value);
         self
     }
 }
@@ -630,13 +819,16 @@ impl FeatureFlagsAPI {
 
     /// Archives a feature flag. Archived flags are
     /// hidden from the main list but remain accessible and can be unarchived.
+    /// If the flag requires approval, a Terraform-attributed archive returns 403 unless the caller
+    /// has the Feature Flag Approvals Override permission.
     pub async fn archive_feature_flag(
         &self,
         feature_flag_id: uuid::Uuid,
+        params: ArchiveFeatureFlagOptionalParams,
     ) -> Result<crate::datadogV2::model::FeatureFlagResponse, datadog::Error<ArchiveFeatureFlagError>>
     {
         match self
-            .archive_feature_flag_with_http_info(feature_flag_id)
+            .archive_feature_flag_with_http_info(feature_flag_id, params)
             .await
         {
             Ok(response_content) => {
@@ -654,15 +846,21 @@ impl FeatureFlagsAPI {
 
     /// Archives a feature flag. Archived flags are
     /// hidden from the main list but remain accessible and can be unarchived.
+    /// If the flag requires approval, a Terraform-attributed archive returns 403 unless the caller
+    /// has the Feature Flag Approvals Override permission.
     pub async fn archive_feature_flag_with_http_info(
         &self,
         feature_flag_id: uuid::Uuid,
+        params: ArchiveFeatureFlagOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::FeatureFlagResponse>,
         datadog::Error<ArchiveFeatureFlagError>,
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.archive_feature_flag";
+
+        // unbox and build optional parameters
+        let creation_source = params.creation_source;
 
         let local_client = &self.client;
 
@@ -673,6 +871,11 @@ impl FeatureFlagsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = creation_source {
+            local_req_builder =
+                local_req_builder.query(&[("creation_source", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -912,9 +1115,10 @@ impl FeatureFlagsAPI {
     pub async fn create_feature_flag(
         &self,
         body: crate::datadogV2::model::CreateFeatureFlagRequest,
+        params: CreateFeatureFlagOptionalParams,
     ) -> Result<crate::datadogV2::model::FeatureFlagResponse, datadog::Error<CreateFeatureFlagError>>
     {
-        match self.create_feature_flag_with_http_info(body).await {
+        match self.create_feature_flag_with_http_info(body, params).await {
             Ok(response_content) => {
                 if let Some(e) = response_content.entity {
                     Ok(e)
@@ -932,12 +1136,16 @@ impl FeatureFlagsAPI {
     pub async fn create_feature_flag_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateFeatureFlagRequest,
+        params: CreateFeatureFlagOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::FeatureFlagResponse>,
         datadog::Error<CreateFeatureFlagError>,
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_feature_flag";
+
+        // unbox and build optional parameters
+        let creation_source = params.creation_source;
 
         let local_client = &self.client;
 
@@ -947,6 +1155,11 @@ impl FeatureFlagsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = creation_source {
+            local_req_builder =
+                local_req_builder.query(&[("creation_source", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -1234,12 +1447,13 @@ impl FeatureFlagsAPI {
         &self,
         feature_flag_id: uuid::Uuid,
         body: crate::datadogV2::model::CreateVariantRequest,
+        params: CreateVariantForFeatureFlagOptionalParams,
     ) -> Result<
         crate::datadogV2::model::VariantResponse,
         datadog::Error<CreateVariantForFeatureFlagError>,
     > {
         match self
-            .create_variant_for_feature_flag_with_http_info(feature_flag_id, body)
+            .create_variant_for_feature_flag_with_http_info(feature_flag_id, body, params)
             .await
         {
             Ok(response_content) => {
@@ -1266,12 +1480,16 @@ impl FeatureFlagsAPI {
         &self,
         feature_flag_id: uuid::Uuid,
         body: crate::datadogV2::model::CreateVariantRequest,
+        params: CreateVariantForFeatureFlagOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::VariantResponse>,
         datadog::Error<CreateVariantForFeatureFlagError>,
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_variant_for_feature_flag";
+
+        // unbox and build optional parameters
+        let creation_source = params.creation_source;
 
         let local_client = &self.client;
 
@@ -1282,6 +1500,11 @@ impl FeatureFlagsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = creation_source {
+            local_req_builder =
+                local_req_builder.query(&[("creation_source", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -1493,9 +1716,10 @@ impl FeatureFlagsAPI {
         &self,
         feature_flag_id: uuid::Uuid,
         variant_id: uuid::Uuid,
+        params: DeleteVariantFromFeatureFlagOptionalParams,
     ) -> Result<(), datadog::Error<DeleteVariantFromFeatureFlagError>> {
         match self
-            .delete_variant_from_feature_flag_with_http_info(feature_flag_id, variant_id)
+            .delete_variant_from_feature_flag_with_http_info(feature_flag_id, variant_id, params)
             .await
         {
             Ok(_) => Ok(()),
@@ -1510,10 +1734,14 @@ impl FeatureFlagsAPI {
         &self,
         feature_flag_id: uuid::Uuid,
         variant_id: uuid::Uuid,
+        params: DeleteVariantFromFeatureFlagOptionalParams,
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteVariantFromFeatureFlagError>>
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_variant_from_feature_flag";
+
+        // unbox and build optional parameters
+        let creation_source = params.creation_source;
 
         let local_client = &self.client;
 
@@ -1525,6 +1753,11 @@ impl FeatureFlagsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = creation_source {
+            local_req_builder =
+                local_req_builder.query(&[("creation_source", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -3232,15 +3465,18 @@ impl FeatureFlagsAPI {
 
     /// Unarchives a previously archived feature flag,
     /// making it visible in the main list again.
+    /// If the flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller
+    /// has the Feature Flag Approvals Override permission.
     pub async fn unarchive_feature_flag(
         &self,
         feature_flag_id: uuid::Uuid,
+        params: UnarchiveFeatureFlagOptionalParams,
     ) -> Result<
         crate::datadogV2::model::FeatureFlagResponse,
         datadog::Error<UnarchiveFeatureFlagError>,
     > {
         match self
-            .unarchive_feature_flag_with_http_info(feature_flag_id)
+            .unarchive_feature_flag_with_http_info(feature_flag_id, params)
             .await
         {
             Ok(response_content) => {
@@ -3258,15 +3494,21 @@ impl FeatureFlagsAPI {
 
     /// Unarchives a previously archived feature flag,
     /// making it visible in the main list again.
+    /// If the flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller
+    /// has the Feature Flag Approvals Override permission.
     pub async fn unarchive_feature_flag_with_http_info(
         &self,
         feature_flag_id: uuid::Uuid,
+        params: UnarchiveFeatureFlagOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::FeatureFlagResponse>,
         datadog::Error<UnarchiveFeatureFlagError>,
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.unarchive_feature_flag";
+
+        // unbox and build optional parameters
+        let creation_source = params.creation_source;
 
         let local_client = &self.client;
 
@@ -3277,6 +3519,11 @@ impl FeatureFlagsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = creation_source {
+            local_req_builder =
+                local_req_builder.query(&[("creation_source", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -3521,14 +3768,28 @@ impl FeatureFlagsAPI {
     /// `team:<team-handle>` in the array. `tags` is a full replacement of the
     /// existing tag set (including any `team:` tag), so include every tag you
     /// want to keep, not just the ones you're adding.
+    ///
+    /// When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+    /// Approvals Override permission, even for a metadata-only edit. Without that permission
+    /// the request returns 403.
+    ///
+    /// Include `variants` to replace the flag's variants in the same transaction as the other changes.
+    /// If the flag requires approval and a request with `variants` edits or deletes existing
+    /// variants or changes `distribution_channel`, the request returns 403 unless the caller has the
+    /// Feature Flag Approvals Override permission. A 403 response creates no suggestion. The request
+    /// returns 409 when a pending suggestion exists for a changed `distribution_channel`, or when a
+    /// variant suggestion is pending and the request edits or deletes any existing variant. For
+    /// non-Terraform requests, adding variants needs no approval and does not conflict with pending
+    /// suggestions, the same as creating a single variant.
     pub async fn update_feature_flag(
         &self,
         feature_flag_id: uuid::Uuid,
         body: crate::datadogV2::model::UpdateFeatureFlagRequest,
+        params: UpdateFeatureFlagOptionalParams,
     ) -> Result<crate::datadogV2::model::FeatureFlagResponse, datadog::Error<UpdateFeatureFlagError>>
     {
         match self
-            .update_feature_flag_with_http_info(feature_flag_id, body)
+            .update_feature_flag_with_http_info(feature_flag_id, body, params)
             .await
         {
             Ok(response_content) => {
@@ -3551,16 +3812,33 @@ impl FeatureFlagsAPI {
     /// `team:<team-handle>` in the array. `tags` is a full replacement of the
     /// existing tag set (including any `team:` tag), so include every tag you
     /// want to keep, not just the ones you're adding.
+    ///
+    /// When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+    /// Approvals Override permission, even for a metadata-only edit. Without that permission
+    /// the request returns 403.
+    ///
+    /// Include `variants` to replace the flag's variants in the same transaction as the other changes.
+    /// If the flag requires approval and a request with `variants` edits or deletes existing
+    /// variants or changes `distribution_channel`, the request returns 403 unless the caller has the
+    /// Feature Flag Approvals Override permission. A 403 response creates no suggestion. The request
+    /// returns 409 when a pending suggestion exists for a changed `distribution_channel`, or when a
+    /// variant suggestion is pending and the request edits or deletes any existing variant. For
+    /// non-Terraform requests, adding variants needs no approval and does not conflict with pending
+    /// suggestions, the same as creating a single variant.
     pub async fn update_feature_flag_with_http_info(
         &self,
         feature_flag_id: uuid::Uuid,
         body: crate::datadogV2::model::UpdateFeatureFlagRequest,
+        params: UpdateFeatureFlagOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::FeatureFlagResponse>,
         datadog::Error<UpdateFeatureFlagError>,
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_feature_flag";
+
+        // unbox and build optional parameters
+        let creation_source = params.creation_source;
 
         let local_client = &self.client;
 
@@ -3571,6 +3849,11 @@ impl FeatureFlagsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = creation_source {
+            local_req_builder =
+                local_req_builder.query(&[("creation_source", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -4041,9 +4324,15 @@ impl FeatureFlagsAPI {
         feature_flag_id: uuid::Uuid,
         variant_id: uuid::Uuid,
         body: crate::datadogV2::model::UpdateVariantRequest,
+        params: UpdateVariantForFeatureFlagOptionalParams,
     ) -> Result<(), datadog::Error<UpdateVariantForFeatureFlagError>> {
         match self
-            .update_variant_for_feature_flag_with_http_info(feature_flag_id, variant_id, body)
+            .update_variant_for_feature_flag_with_http_info(
+                feature_flag_id,
+                variant_id,
+                body,
+                params,
+            )
             .await
         {
             Ok(_) => Ok(()),
@@ -4059,10 +4348,14 @@ impl FeatureFlagsAPI {
         feature_flag_id: uuid::Uuid,
         variant_id: uuid::Uuid,
         body: crate::datadogV2::model::UpdateVariantRequest,
+        params: UpdateVariantForFeatureFlagOptionalParams,
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<UpdateVariantForFeatureFlagError>>
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_variant_for_feature_flag";
+
+        // unbox and build optional parameters
+        let creation_source = params.creation_source;
 
         let local_client = &self.client;
 
@@ -4074,6 +4367,11 @@ impl FeatureFlagsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = creation_source {
+            local_req_builder =
+                local_req_builder.query(&[("creation_source", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();

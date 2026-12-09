@@ -73,6 +73,9 @@ pub struct FeatureFlagListItemAttributes {
     /// Tags associated with the feature flag.
     #[serde(rename = "tags")]
     pub tags: Option<Vec<String>>,
+    /// Whether the flag is marked as managed by Terraform. The marker does not change permissions or approval requirements.
+    #[serde(rename = "terraform_managed")]
+    pub terraform_managed: Option<bool>,
     /// The timestamp when the feature flag was last updated.
     #[serde(rename = "updated_at")]
     pub updated_at: Option<chrono::DateTime<chrono::Utc>>,
@@ -116,6 +119,7 @@ impl FeatureFlagListItemAttributes {
             staleness_status: None,
             staleness_status_override: None,
             tags: None,
+            terraform_managed: None,
             updated_at: None,
             value_type,
             variants,
@@ -221,6 +225,12 @@ impl FeatureFlagListItemAttributes {
     }
 
     #[allow(deprecated)]
+    pub fn terraform_managed(mut self, value: bool) -> Self {
+        self.terraform_managed = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn updated_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.updated_at = Some(value);
         self
@@ -276,6 +286,7 @@ impl<'de> Deserialize<'de> for FeatureFlagListItemAttributes {
                     crate::datadogV2::model::FeatureFlagStalenessStatusOverride,
                 > = None;
                 let mut tags: Option<Vec<String>> = None;
+                let mut terraform_managed: Option<bool> = None;
                 let mut updated_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut value_type: Option<crate::datadogV2::model::ValueType> = None;
                 let mut variants: Option<Vec<crate::datadogV2::model::Variant>> = None;
@@ -403,6 +414,13 @@ impl<'de> Deserialize<'de> for FeatureFlagListItemAttributes {
                             }
                             tags = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "terraform_managed" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            terraform_managed =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "updated_at" => {
                             if v.is_null() {
                                 continue;
@@ -458,6 +476,7 @@ impl<'de> Deserialize<'de> for FeatureFlagListItemAttributes {
                     staleness_status,
                     staleness_status_override,
                     tags,
+                    terraform_managed,
                     updated_at,
                     value_type,
                     variants,

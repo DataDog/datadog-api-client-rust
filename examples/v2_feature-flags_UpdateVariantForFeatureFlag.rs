@@ -1,6 +1,7 @@
 // Update a variant returns "OK" response
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_feature_flags::FeatureFlagsAPI;
+use datadog_api_client::datadogV2::api_feature_flags::UpdateVariantForFeatureFlagOptionalParams;
 use datadog_api_client::datadogV2::model::UpdateVariantAttributes;
 use datadog_api_client::datadogV2::model::UpdateVariantData;
 use datadog_api_client::datadogV2::model::UpdateVariantRequest;
@@ -25,6 +26,7 @@ async fn main() {
             Uuid::parse_str("550e8400-e29b-41d4-a716-446655440000").expect("invalid UUID"),
             Uuid::parse_str("550e8400-e29b-41d4-a716-446655440002").expect("invalid UUID"),
             body,
+            UpdateVariantForFeatureFlagOptionalParams::default(),
         )
         .await;
     if let Ok(value) = resp {

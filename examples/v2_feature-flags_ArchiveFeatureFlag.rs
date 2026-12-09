@@ -1,5 +1,6 @@
 // Archive a feature flag returns "OK" response
 use datadog_api_client::datadog;
+use datadog_api_client::datadogV2::api_feature_flags::ArchiveFeatureFlagOptionalParams;
 use datadog_api_client::datadogV2::api_feature_flags::FeatureFlagsAPI;
 
 #[tokio::main]
@@ -10,7 +11,12 @@ async fn main() {
             .expect("Invalid UUID");
     let configuration = datadog::Configuration::new();
     let api = FeatureFlagsAPI::with_config(configuration);
-    let resp = api.archive_feature_flag(feature_flag_data_id.clone()).await;
+    let resp = api
+        .archive_feature_flag(
+            feature_flag_data_id.clone(),
+            ArchiveFeatureFlagOptionalParams::default(),
+        )
+        .await;
     if let Ok(value) = resp {
         println!("{:#?}", value);
     } else {

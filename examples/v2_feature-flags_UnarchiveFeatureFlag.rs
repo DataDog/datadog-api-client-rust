@@ -1,6 +1,7 @@
 // Unarchive a feature flag returns "OK" response
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_feature_flags::FeatureFlagsAPI;
+use datadog_api_client::datadogV2::api_feature_flags::UnarchiveFeatureFlagOptionalParams;
 
 #[tokio::main]
 async fn main() {
@@ -11,7 +12,10 @@ async fn main() {
     let configuration = datadog::Configuration::new();
     let api = FeatureFlagsAPI::with_config(configuration);
     let resp = api
-        .unarchive_feature_flag(feature_flag_data_id.clone())
+        .unarchive_feature_flag(
+            feature_flag_data_id.clone(),
+            UnarchiveFeatureFlagOptionalParams::default(),
+        )
         .await;
     if let Ok(value) = resp {
         println!("{:#?}", value);
