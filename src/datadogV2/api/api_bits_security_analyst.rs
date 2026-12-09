@@ -282,6 +282,14 @@ pub enum CountSecurityAgentInvestigationsError {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateSecurityAgentInvestigationError is a struct for typed errors of method [`BitsSecurityAnalystAPI::create_security_agent_investigation`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSecurityAgentInvestigationError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// GetSecurityAgentInvestigationError is a struct for typed errors of method [`BitsSecurityAnalystAPI::get_security_agent_investigation`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -330,8 +338,8 @@ pub enum UpdateSecurityAgentOutreachPolicyRulesError {
     UnknownValue(serde_json::Value),
 }
 
-/// Use the Bits Security Analyst endpoints to find the investigations of your Cloud SIEM signals, read an
-/// investigation's verdict and findings, and count investigations.
+/// Use the Bits Security Analyst endpoints to start investigations of your Cloud SIEM signals, find their
+/// investigations, read an investigation's verdict and findings, and count investigations.
 #[derive(Debug, Clone)]
 pub struct BitsSecurityAnalystAPI {
     config: datadog::Configuration,
@@ -747,6 +755,201 @@ impl BitsSecurityAnalystAPI {
             };
         } else {
             let local_entity: Option<CountSecurityAgentInvestigationsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Start a Bits Security Analyst investigation of a signal, or get its investigation if it already has one.
+    ///
+    /// If the signal already has an investigation, in any state, the response has its latest investigation.
+    /// Otherwise, an investigation starts, and the response has the new investigation in the `investigating` state.
+    /// Set `rerun` to `true` to start a new investigation of a signal that already has one. If the signal's
+    /// investigation is still running, the response has that investigation, and no new one starts.
+    /// While the investigation is `investigating`, the response has a `Retry-After` header.
+    /// The investigation is available right away from `GET /api/v2/security_monitoring/security_agent/investigations/{investigation_id}`.
+    ///
+    /// The response doesn't have the investigation's content: `conclusion`, `signal`, `key_entities`, `key_evidence`,
+    /// `steps`, and `response_suggestions`. To get these attributes, get the investigation by its ID.
+    ///
+    /// This endpoint is rate limited to 30 requests per minute per organization. Every investigation it starts,
+    /// including a rerun, counts toward the organization's monthly investigation limit. Starting an investigation
+    /// returns `429` with the code `monthly_limit_reached` after the organization reaches that limit.
+    pub async fn create_security_agent_investigation(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentInvestigationCreateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentInvestigationResponse,
+        datadog::Error<CreateSecurityAgentInvestigationError>,
+    > {
+        match self
+            .create_security_agent_investigation_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Start a Bits Security Analyst investigation of a signal, or get its investigation if it already has one.
+    ///
+    /// If the signal already has an investigation, in any state, the response has its latest investigation.
+    /// Otherwise, an investigation starts, and the response has the new investigation in the `investigating` state.
+    /// Set `rerun` to `true` to start a new investigation of a signal that already has one. If the signal's
+    /// investigation is still running, the response has that investigation, and no new one starts.
+    /// While the investigation is `investigating`, the response has a `Retry-After` header.
+    /// The investigation is available right away from `GET /api/v2/security_monitoring/security_agent/investigations/{investigation_id}`.
+    ///
+    /// The response doesn't have the investigation's content: `conclusion`, `signal`, `key_entities`, `key_evidence`,
+    /// `steps`, and `response_suggestions`. To get these attributes, get the investigation by its ID.
+    ///
+    /// This endpoint is rate limited to 30 requests per minute per organization. Every investigation it starts,
+    /// including a rerun, counts toward the organization's monthly investigation limit. Starting an investigation
+    /// returns `429` with the code `monthly_limit_reached` after the organization reaches that limit.
+    pub async fn create_security_agent_investigation_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentInvestigationCreateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityAgentInvestigationResponse>,
+        datadog::Error<CreateSecurityAgentInvestigationError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_security_agent_investigation";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_security_agent_investigation' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/security_agent/investigations",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SecurityAgentInvestigationResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateSecurityAgentInvestigationError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
