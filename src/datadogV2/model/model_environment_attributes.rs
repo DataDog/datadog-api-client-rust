@@ -40,6 +40,9 @@ pub struct EnvironmentAttributes {
     #[serde(rename = "subject_authorization_state")]
     pub subject_authorization_state:
         Option<crate::datadogV2::model::EnvironmentSubjectAuthorizationState>,
+    /// Indicates whether this environment is managed by Terraform.
+    #[serde(rename = "terraform_managed")]
+    pub terraform_managed: Option<bool>,
     /// The timestamp when the environment was last updated.
     #[serde(rename = "updated_at")]
     pub updated_at: Option<chrono::DateTime<chrono::Utc>>,
@@ -61,6 +64,7 @@ impl EnvironmentAttributes {
             require_feature_flag_approval: None,
             subject_authorization_oidc_provider_id: None,
             subject_authorization_state: None,
+            terraform_managed: None,
             updated_at: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -105,6 +109,11 @@ impl EnvironmentAttributes {
         self
     }
 
+    pub fn terraform_managed(mut self, value: bool) -> Self {
+        self.terraform_managed = Some(value);
+        self
+    }
+
     pub fn updated_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.updated_at = Some(value);
         self
@@ -146,6 +155,7 @@ impl<'de> Deserialize<'de> for EnvironmentAttributes {
                 let mut subject_authorization_state: Option<
                     crate::datadogV2::model::EnvironmentSubjectAuthorizationState,
                 > = None;
+                let mut terraform_managed: Option<bool> = None;
                 let mut updated_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -212,6 +222,13 @@ impl<'de> Deserialize<'de> for EnvironmentAttributes {
                                 }
                             }
                         }
+                        "terraform_managed" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            terraform_managed =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "updated_at" => {
                             if v.is_null() {
                                 continue;
@@ -236,6 +253,7 @@ impl<'de> Deserialize<'de> for EnvironmentAttributes {
                     require_feature_flag_approval,
                     subject_authorization_oidc_provider_id,
                     subject_authorization_state,
+                    terraform_managed,
                     updated_at,
                     additional_properties,
                     _unparsed,
