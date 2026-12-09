@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamAttributes {
-    /// Unicode representation of the avatar for the team, limited to a single grapheme
+    /// Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
     #[serde(rename = "avatar", default, with = "::serde_with::rust::double_option")]
     pub avatar: Option<Option<String>>,
     /// Banner selection for the team
@@ -27,7 +27,7 @@ pub struct TeamAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub description: Option<Option<String>>,
-    /// The team's identifier
+    /// The team's identifier. Limited to 195 bytes.
     #[serde(rename = "handle")]
     pub handle: String,
     /// Collection of handles associated with the team.
@@ -37,7 +37,7 @@ pub struct TeamAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub handles: Option<Option<Vec<String>>>,
-    /// Collection of hidden modules for the team
+    /// Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
     #[serde(
         rename = "hidden_modules",
         default,
@@ -56,7 +56,7 @@ pub struct TeamAttributes {
     /// Modification date of the team
     #[serde(rename = "modified_at")]
     pub modified_at: Option<chrono::DateTime<chrono::Utc>>,
-    /// The name of the team
+    /// The name of the team. Can't be blank.
     #[serde(rename = "name")]
     pub name: String,
     /// The mechanism that created the team, such as `teams_api`, `teams_terraform`, or `teams_ui`.
@@ -73,7 +73,7 @@ pub struct TeamAttributes {
     /// The number of users belonging to the team
     #[serde(rename = "user_count")]
     pub user_count: Option<i32>,
-    /// Collection of visible modules for the team
+    /// Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
     #[serde(
         rename = "visible_modules",
         default,

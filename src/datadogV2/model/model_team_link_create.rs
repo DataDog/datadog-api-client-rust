@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamLinkCreate {
-    /// Team link attributes
+    /// Team link attributes. A team can have at most 15 links.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::TeamLinkAttributes,
     /// Team link type
