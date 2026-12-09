@@ -17,6 +17,9 @@ pub struct ValidateV2Attributes {
     /// List of scope names associated with the API key.
     #[serde(rename = "api_key_scopes")]
     pub api_key_scopes: Vec<String>,
+    /// The UUID of the organization that owns the API key. Matches `data.id`.
+    #[serde(rename = "org_uuid")]
+    pub org_uuid: Option<String>,
     /// Whether the API key is valid.
     #[serde(rename = "valid")]
     pub valid: bool,
@@ -36,10 +39,16 @@ impl ValidateV2Attributes {
         ValidateV2Attributes {
             api_key_id,
             api_key_scopes,
+            org_uuid: None,
             valid,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn org_uuid(mut self, value: String) -> Self {
+        self.org_uuid = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -70,6 +79,7 @@ impl<'de> Deserialize<'de> for ValidateV2Attributes {
             {
                 let mut api_key_id: Option<String> = None;
                 let mut api_key_scopes: Option<Vec<String>> = None;
+                let mut org_uuid: Option<String> = None;
                 let mut valid: Option<bool> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -85,6 +95,12 @@ impl<'de> Deserialize<'de> for ValidateV2Attributes {
                         "api_key_scopes" => {
                             api_key_scopes =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "org_uuid" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            org_uuid = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "valid" => {
                             valid = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -104,6 +120,7 @@ impl<'de> Deserialize<'de> for ValidateV2Attributes {
                 let content = ValidateV2Attributes {
                     api_key_id,
                     api_key_scopes,
+                    org_uuid,
                     valid,
                     additional_properties,
                     _unparsed,
