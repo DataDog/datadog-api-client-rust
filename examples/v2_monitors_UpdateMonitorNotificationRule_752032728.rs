@@ -17,7 +17,11 @@ async fn main() {
     let body = MonitorNotificationRuleUpdateRequest::new(
         MonitorNotificationRuleUpdateRequestData::new(
             MonitorNotificationRuleAttributes::new("updated rule".to_string())
-                .bundle_config(MonitorNotificationRuleBundleConfig::new(3600))
+                .bundle_config(
+                    MonitorNotificationRuleBundleConfig::new()
+                        .duration(3600)
+                        .enabled(true),
+                )
                 .filter(
                     MonitorNotificationRuleFilter::MonitorNotificationRuleFilterTags(Box::new(
                         MonitorNotificationRuleFilterTags::new(vec![

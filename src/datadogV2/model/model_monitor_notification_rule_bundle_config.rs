@@ -14,7 +14,11 @@ use std::fmt::{self, Formatter};
 pub struct MonitorNotificationRuleBundleConfig {
     /// Duration of the bundling period.
     #[serde(rename = "duration")]
-    pub duration: i32,
+    pub duration: Option<i32>,
+    /// Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change.
+    /// If you have any feedback, contact [Datadog support](<https://docs.datadoghq.com/help/>).
+    #[serde(rename = "enabled")]
+    pub enabled: Option<bool>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -23,12 +27,23 @@ pub struct MonitorNotificationRuleBundleConfig {
 }
 
 impl MonitorNotificationRuleBundleConfig {
-    pub fn new(duration: i32) -> MonitorNotificationRuleBundleConfig {
+    pub fn new() -> MonitorNotificationRuleBundleConfig {
         MonitorNotificationRuleBundleConfig {
-            duration,
+            duration: None,
+            enabled: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn duration(mut self, value: i32) -> Self {
+        self.duration = Some(value);
+        self
+    }
+
+    pub fn enabled(mut self, value: bool) -> Self {
+        self.enabled = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -37,6 +52,12 @@ impl MonitorNotificationRuleBundleConfig {
     ) -> Self {
         self.additional_properties = value;
         self
+    }
+}
+
+impl Default for MonitorNotificationRuleBundleConfig {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -58,6 +79,7 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleBundleConfig {
                 M: MapAccess<'a>,
             {
                 let mut duration: Option<i32> = None;
+                let mut enabled: Option<bool> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -67,7 +89,16 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleBundleConfig {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "duration" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             duration = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "enabled" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
@@ -76,10 +107,10 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleBundleConfig {
                         }
                     }
                 }
-                let duration = duration.ok_or_else(|| M::Error::missing_field("duration"))?;
 
                 let content = MonitorNotificationRuleBundleConfig {
                     duration,
+                    enabled,
                     additional_properties,
                     _unparsed,
                 };
