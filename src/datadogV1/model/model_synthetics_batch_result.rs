@@ -29,7 +29,8 @@ pub struct SyntheticsBatchResult {
     /// Number of times this result has been retried.
     #[serde(rename = "retries")]
     pub retries: Option<f64>,
-    /// Determines whether the batch has passed, failed, or is in progress.
+    /// Status of a CI batch or an individual run. A batch status is `in_progress`,
+    /// `passed`, or `failed`. An individual run status can also be `skipped`.
     #[serde(rename = "status")]
     pub status: Option<crate::datadogV1::model::SyntheticsBatchStatus>,
     /// Name of the test.

@@ -17,7 +17,8 @@ pub struct SyntheticsBatchDetailsData {
     /// List of results for the batch.
     #[serde(rename = "results")]
     pub results: Option<Vec<crate::datadogV1::model::SyntheticsBatchResult>>,
-    /// Determines whether the batch has passed, failed, or is in progress.
+    /// Status of a CI batch or an individual run. A batch status is `in_progress`,
+    /// `passed`, or `failed`. An individual run status can also be `skipped`.
     #[serde(rename = "status")]
     pub status: Option<crate::datadogV1::model::SyntheticsBatchStatus>,
     #[serde(flatten)]

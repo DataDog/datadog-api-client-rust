@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SyntheticsTriggerCITestsResponse {
-    /// The public ID of the batch triggered.
+    /// The CI batch ID, or `null` if no CI batch was created.
     #[serde(
         rename = "batch_id",
         default,
