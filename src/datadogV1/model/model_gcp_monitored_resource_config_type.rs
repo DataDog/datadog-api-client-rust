@@ -8,7 +8,9 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum GCPMonitoredResourceConfigType {
     CLOUD_FUNCTION,
+    CLOUD_RUN_JOB,
     CLOUD_RUN_REVISION,
+    CLOUD_RUN_WORKER_POOL,
     GCE_INSTANCE,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
@@ -17,7 +19,9 @@ impl ToString for GCPMonitoredResourceConfigType {
     fn to_string(&self) -> String {
         match self {
             Self::CLOUD_FUNCTION => String::from("cloud_function"),
+            Self::CLOUD_RUN_JOB => String::from("cloud_run_job"),
             Self::CLOUD_RUN_REVISION => String::from("cloud_run_revision"),
+            Self::CLOUD_RUN_WORKER_POOL => String::from("cloud_run_worker_pool"),
             Self::GCE_INSTANCE => String::from("gce_instance"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
@@ -44,7 +48,9 @@ impl<'de> Deserialize<'de> for GCPMonitoredResourceConfigType {
         let s: String = String::deserialize(deserializer)?;
         Ok(match s.as_str() {
             "cloud_function" => Self::CLOUD_FUNCTION,
+            "cloud_run_job" => Self::CLOUD_RUN_JOB,
             "cloud_run_revision" => Self::CLOUD_RUN_REVISION,
+            "cloud_run_worker_pool" => Self::CLOUD_RUN_WORKER_POOL,
             "gce_instance" => Self::GCE_INSTANCE,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
