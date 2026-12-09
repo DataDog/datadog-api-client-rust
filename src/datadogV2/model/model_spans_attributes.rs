@@ -15,6 +15,8 @@ pub struct SpansAttributes {
     #[serde(rename = "attributes")]
     pub attributes: Option<std::collections::BTreeMap<String, serde_json::Value>>,
     /// JSON object of custom spans data.
+    /// When the span carries error details, they are under `custom.error`. These may include `message`, `type`,
+    /// `stack`, and `handling_stack`, depending on the tracing library and the span.
     #[serde(rename = "custom")]
     pub custom: Option<std::collections::BTreeMap<String, serde_json::Value>>,
     /// End timestamp of your span.
