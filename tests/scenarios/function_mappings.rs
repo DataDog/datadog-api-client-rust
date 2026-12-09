@@ -2911,6 +2911,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_list_execution_policies,
     );
     world.function_mappings.insert(
+        "v2.ListExecutionPoliciesWithPagination".into(),
+        test_v2_list_execution_policies_with_pagination,
+    );
+    world.function_mappings.insert(
         "v2.CreateExecutionPolicy".into(),
         test_v2_create_execution_policy,
     );
@@ -20600,6 +20604,76 @@ fn test_v2_list_execution_policies(world: &mut DatadogWorld, _parameters: &HashM
     };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
+}
+fn test_v2_list_execution_policies_with_pagination(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_execution_policy
+        .as_ref()
+        .expect("api instance not found");
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_name = _parameters
+        .get("filter[name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_ids = _parameters
+        .get("filter[ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_integration = _parameters
+        .get("filter[integration]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_effects = _parameters
+        .get("filter[effects]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_creator_ids = _parameters
+        .get("filter[creator_ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_execution_policy::ListExecutionPoliciesOptionalParams::default();
+    params.page_size = page_size;
+    params.page_number = page_number;
+    params.filter_name = filter_name;
+    params.filter_ids = filter_ids;
+    params.filter_integration = filter_integration;
+    params.filter_effects = filter_effects;
+    params.filter_creator_ids = filter_creator_ids;
+    params.sort = sort;
+    let response = api.list_execution_policies_with_pagination(params);
+    let mut result = Vec::new();
+
+    block_on(async {
+        pin_mut!(response);
+
+        while let Some(resp) = response.next().await {
+            match resp {
+                Ok(response) => {
+                    result.push(response);
+                }
+                Err(error) => {
+                    return match error {
+                        Error::ResponseError(e) => {
+                            if let Some(entity) = e.entity {
+                                world.response.object = serde_json::to_value(entity).unwrap();
+                            }
+                        }
+                        _ => panic!("error parsing response: {}", error),
+                    };
+                }
+            }
+        }
+    });
+    world.response.object = serde_json::to_value(result).unwrap();
+    world.response.code = 200;
 }
 
 fn test_v2_create_execution_policy(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {

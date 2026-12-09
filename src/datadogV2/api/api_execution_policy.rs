@@ -2,11 +2,12 @@
 // This product includes software developed at Datadog (https://www.datadoghq.com/).
 // Copyright 2019-Present Datadog, Inc.
 use crate::datadog;
+use async_stream::try_stream;
 use flate2::{
     write::{GzEncoder, ZlibEncoder},
     Compression,
 };
-use log::warn;
+use futures_core::stream::Stream;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -239,14 +240,6 @@ impl ExecutionPolicyAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_execution_policy";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_execution_policy' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -388,14 +381,6 @@ impl ExecutionPolicyAPI {
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteExecutionPolicyError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_execution_policy";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_execution_policy' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -498,14 +483,6 @@ impl ExecutionPolicyAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_execution_policy";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_execution_policy' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -605,6 +582,41 @@ impl ExecutionPolicyAPI {
         }
     }
 
+    pub fn list_execution_policies_with_pagination(
+        &self,
+        mut params: ListExecutionPoliciesOptionalParams,
+    ) -> impl Stream<
+        Item = Result<
+            crate::datadogV2::model::ExecutionPolicyResponseData,
+            datadog::Error<ListExecutionPoliciesError>,
+        >,
+    > + '_ {
+        try_stream! {
+            let mut page_size: i32 = 100;
+            if params.page_size.is_none() {
+                params.page_size = Some(page_size);
+            } else {
+                page_size = params.page_size.unwrap().clone();
+            }
+            if params.page_number.is_none() {
+                params.page_number = Some(0);
+            }
+            loop {
+                let resp = self.list_execution_policies(params.clone()).await?;
+
+                let r = resp.data;
+                let count = r.len();
+                for team in r {
+                    yield team;
+                }
+                if count < page_size as usize {
+                    break;
+                }
+                params.page_number = Some(params.page_number.unwrap() + 1);
+            }
+        }
+    }
+
     /// Retrieve a list of execution policies for the current organization.
     pub async fn list_execution_policies_with_http_info(
         &self,
@@ -615,14 +627,6 @@ impl ExecutionPolicyAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_execution_policies";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_execution_policies' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_size = params.page_size;
@@ -789,14 +793,6 @@ impl ExecutionPolicyAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_execution_policy";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_execution_policy' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
