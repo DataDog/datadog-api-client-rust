@@ -31,6 +31,7 @@ impl UpdateRestrictionPolicyOptionalParams {
 #[serde(untagged)]
 pub enum DeleteRestrictionPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +40,7 @@ pub enum DeleteRestrictionPolicyError {
 #[serde(untagged)]
 pub enum GetRestrictionPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +49,7 @@ pub enum GetRestrictionPolicyError {
 #[serde(untagged)]
 pub enum UpdateRestrictionPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

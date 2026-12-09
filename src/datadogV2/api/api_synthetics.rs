@@ -278,6 +278,7 @@ impl SearchSuitesOptionalParams {
 #[serde(untagged)]
 pub enum AbortTestFileMultipartUploadError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -286,7 +287,6 @@ pub enum AbortTestFileMultipartUploadError {
 #[serde(untagged)]
 pub enum AddTestToSyntheticsDowntimeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -295,6 +295,7 @@ pub enum AddTestToSyntheticsDowntimeError {
 #[serde(untagged)]
 pub enum CompleteTestFileMultipartUploadError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -303,7 +304,6 @@ pub enum CompleteTestFileMultipartUploadError {
 #[serde(untagged)]
 pub enum CreateSyntheticsDowntimeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -312,6 +312,7 @@ pub enum CreateSyntheticsDowntimeError {
 #[serde(untagged)]
 pub enum CreateSyntheticsNetworkTestError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -320,6 +321,7 @@ pub enum CreateSyntheticsNetworkTestError {
 #[serde(untagged)]
 pub enum CreateSyntheticsSuiteError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -328,7 +330,6 @@ pub enum CreateSyntheticsSuiteError {
 #[serde(untagged)]
 pub enum DeleteSyntheticsDowntimeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -337,6 +338,7 @@ pub enum DeleteSyntheticsDowntimeError {
 #[serde(untagged)]
 pub enum DeleteSyntheticsSuitesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -345,6 +347,7 @@ pub enum DeleteSyntheticsSuitesError {
 #[serde(untagged)]
 pub enum DeleteSyntheticsTestsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -353,6 +356,7 @@ pub enum DeleteSyntheticsTestsError {
 #[serde(untagged)]
 pub enum EditSyntheticsSuiteError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -361,6 +365,7 @@ pub enum EditSyntheticsSuiteError {
 #[serde(untagged)]
 pub enum GetApiMultistepSubtestParentsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -368,7 +373,7 @@ pub enum GetApiMultistepSubtestParentsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetApiMultistepSubtestsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -376,7 +381,7 @@ pub enum GetApiMultistepSubtestsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOnDemandConcurrencyCapError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -385,6 +390,7 @@ pub enum GetOnDemandConcurrencyCapError {
 #[serde(untagged)]
 pub enum GetSyntheticsBrowserTestResultError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -393,7 +399,6 @@ pub enum GetSyntheticsBrowserTestResultError {
 #[serde(untagged)]
 pub enum GetSyntheticsDowntimeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -402,6 +407,7 @@ pub enum GetSyntheticsDowntimeError {
 #[serde(untagged)]
 pub enum GetSyntheticsFastTestResultError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -410,6 +416,7 @@ pub enum GetSyntheticsFastTestResultError {
 #[serde(untagged)]
 pub enum GetSyntheticsNetworkTestError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -418,6 +425,7 @@ pub enum GetSyntheticsNetworkTestError {
 #[serde(untagged)]
 pub enum GetSyntheticsSuiteError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -426,6 +434,7 @@ pub enum GetSyntheticsSuiteError {
 #[serde(untagged)]
 pub enum GetSyntheticsTestResultError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -434,6 +443,7 @@ pub enum GetSyntheticsTestResultError {
 #[serde(untagged)]
 pub enum GetSyntheticsTestVersionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -442,6 +452,7 @@ pub enum GetSyntheticsTestVersionError {
 #[serde(untagged)]
 pub enum GetTestFileDownloadUrlError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -450,6 +461,7 @@ pub enum GetTestFileDownloadUrlError {
 #[serde(untagged)]
 pub enum GetTestFileMultipartPresignedUrlsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -458,6 +470,7 @@ pub enum GetTestFileMultipartPresignedUrlsError {
 #[serde(untagged)]
 pub enum GetTestParentSuitesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -466,6 +479,7 @@ pub enum GetTestParentSuitesError {
 #[serde(untagged)]
 pub enum ListSyntheticsBrowserTestLatestResultsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -474,7 +488,6 @@ pub enum ListSyntheticsBrowserTestLatestResultsError {
 #[serde(untagged)]
 pub enum ListSyntheticsDowntimesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -483,6 +496,7 @@ pub enum ListSyntheticsDowntimesError {
 #[serde(untagged)]
 pub enum ListSyntheticsTestLatestResultsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -491,6 +505,7 @@ pub enum ListSyntheticsTestLatestResultsError {
 #[serde(untagged)]
 pub enum ListSyntheticsTestVersionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -499,6 +514,7 @@ pub enum ListSyntheticsTestVersionsError {
 #[serde(untagged)]
 pub enum PatchGlobalVariableError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -507,6 +523,7 @@ pub enum PatchGlobalVariableError {
 #[serde(untagged)]
 pub enum PatchTestSuiteError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -515,6 +532,7 @@ pub enum PatchTestSuiteError {
 #[serde(untagged)]
 pub enum PollSyntheticsTestResultsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -523,7 +541,6 @@ pub enum PollSyntheticsTestResultsError {
 #[serde(untagged)]
 pub enum RemoveTestFromSyntheticsDowntimeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -532,6 +549,7 @@ pub enum RemoveTestFromSyntheticsDowntimeError {
 #[serde(untagged)]
 pub enum SearchSuitesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -539,7 +557,7 @@ pub enum SearchSuitesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum SetOnDemandConcurrencyCapError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -548,7 +566,6 @@ pub enum SetOnDemandConcurrencyCapError {
 #[serde(untagged)]
 pub enum UpdateSyntheticsDowntimeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -557,6 +574,7 @@ pub enum UpdateSyntheticsDowntimeError {
 #[serde(untagged)]
 pub enum UpdateSyntheticsNetworkTestError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

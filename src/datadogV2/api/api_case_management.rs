@@ -141,7 +141,6 @@ impl SearchCasesOptionalParams {
 #[serde(untagged)]
 pub enum AddCaseInsightsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -150,6 +149,7 @@ pub enum AddCaseInsightsError {
 #[serde(untagged)]
 pub enum AggregateCasesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -158,6 +158,7 @@ pub enum AggregateCasesError {
 #[serde(untagged)]
 pub enum ArchiveCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -166,6 +167,7 @@ pub enum ArchiveCaseError {
 #[serde(untagged)]
 pub enum AssignCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -174,6 +176,7 @@ pub enum AssignCaseError {
 #[serde(untagged)]
 pub enum BulkUpdateCasesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -182,6 +185,7 @@ pub enum BulkUpdateCasesError {
 #[serde(untagged)]
 pub enum CommentCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -190,6 +194,7 @@ pub enum CommentCaseError {
 #[serde(untagged)]
 pub enum CountCasesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -198,6 +203,7 @@ pub enum CountCasesError {
 #[serde(untagged)]
 pub enum CreateCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -206,6 +212,7 @@ pub enum CreateCaseError {
 #[serde(untagged)]
 pub enum CreateCaseAutomationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -214,7 +221,6 @@ pub enum CreateCaseAutomationRuleError {
 #[serde(untagged)]
 pub enum CreateCaseJiraIssueError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -223,6 +229,7 @@ pub enum CreateCaseJiraIssueError {
 #[serde(untagged)]
 pub enum CreateCaseLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -231,7 +238,6 @@ pub enum CreateCaseLinkError {
 #[serde(untagged)]
 pub enum CreateCaseNotebookError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -240,7 +246,6 @@ pub enum CreateCaseNotebookError {
 #[serde(untagged)]
 pub enum CreateCaseServiceNowTicketError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -249,6 +254,7 @@ pub enum CreateCaseServiceNowTicketError {
 #[serde(untagged)]
 pub enum CreateCaseViewError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -257,6 +263,7 @@ pub enum CreateCaseViewError {
 #[serde(untagged)]
 pub enum CreateMaintenanceWindowError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -265,6 +272,7 @@ pub enum CreateMaintenanceWindowError {
 #[serde(untagged)]
 pub enum CreateProjectError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -273,6 +281,7 @@ pub enum CreateProjectError {
 #[serde(untagged)]
 pub enum CreateProjectNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -281,6 +290,7 @@ pub enum CreateProjectNotificationRuleError {
 #[serde(untagged)]
 pub enum DeleteCaseAutomationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -289,6 +299,7 @@ pub enum DeleteCaseAutomationRuleError {
 #[serde(untagged)]
 pub enum DeleteCaseCommentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -297,6 +308,7 @@ pub enum DeleteCaseCommentError {
 #[serde(untagged)]
 pub enum DeleteCaseCustomAttributeError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -305,6 +317,7 @@ pub enum DeleteCaseCustomAttributeError {
 #[serde(untagged)]
 pub enum DeleteCaseLinkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -313,6 +326,7 @@ pub enum DeleteCaseLinkError {
 #[serde(untagged)]
 pub enum DeleteCaseViewError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -321,6 +335,7 @@ pub enum DeleteCaseViewError {
 #[serde(untagged)]
 pub enum DeleteMaintenanceWindowError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -329,6 +344,7 @@ pub enum DeleteMaintenanceWindowError {
 #[serde(untagged)]
 pub enum DeleteProjectError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -337,6 +353,7 @@ pub enum DeleteProjectError {
 #[serde(untagged)]
 pub enum DeleteProjectNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -345,6 +362,7 @@ pub enum DeleteProjectNotificationRuleError {
 #[serde(untagged)]
 pub enum DisableCaseAutomationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -353,6 +371,7 @@ pub enum DisableCaseAutomationRuleError {
 #[serde(untagged)]
 pub enum EnableCaseAutomationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -361,6 +380,7 @@ pub enum EnableCaseAutomationRuleError {
 #[serde(untagged)]
 pub enum FavoriteCaseProjectError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -369,6 +389,7 @@ pub enum FavoriteCaseProjectError {
 #[serde(untagged)]
 pub enum GetCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -377,6 +398,7 @@ pub enum GetCaseError {
 #[serde(untagged)]
 pub enum GetCaseAutomationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -385,6 +407,7 @@ pub enum GetCaseAutomationRuleError {
 #[serde(untagged)]
 pub enum GetCaseViewError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -393,6 +416,7 @@ pub enum GetCaseViewError {
 #[serde(untagged)]
 pub enum GetProjectError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -401,6 +425,7 @@ pub enum GetProjectError {
 #[serde(untagged)]
 pub enum GetProjectNotificationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -409,6 +434,7 @@ pub enum GetProjectNotificationRulesError {
 #[serde(untagged)]
 pub enum GetProjectsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -417,7 +443,6 @@ pub enum GetProjectsError {
 #[serde(untagged)]
 pub enum LinkIncidentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -426,7 +451,6 @@ pub enum LinkIncidentError {
 #[serde(untagged)]
 pub enum LinkJiraIssueToCaseError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -435,6 +459,7 @@ pub enum LinkJiraIssueToCaseError {
 #[serde(untagged)]
 pub enum ListCaseAutomationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -443,6 +468,7 @@ pub enum ListCaseAutomationRulesError {
 #[serde(untagged)]
 pub enum ListCaseLinksError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -451,6 +477,7 @@ pub enum ListCaseLinksError {
 #[serde(untagged)]
 pub enum ListCaseTimelineError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -459,6 +486,7 @@ pub enum ListCaseTimelineError {
 #[serde(untagged)]
 pub enum ListCaseViewsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -467,6 +495,7 @@ pub enum ListCaseViewsError {
 #[serde(untagged)]
 pub enum ListCaseWatchersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -475,6 +504,7 @@ pub enum ListCaseWatchersError {
 #[serde(untagged)]
 pub enum ListMaintenanceWindowsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -483,6 +513,7 @@ pub enum ListMaintenanceWindowsError {
 #[serde(untagged)]
 pub enum ListUserCaseProjectFavoritesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -491,7 +522,6 @@ pub enum ListUserCaseProjectFavoritesError {
 #[serde(untagged)]
 pub enum MoveCaseToProjectError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -500,7 +530,6 @@ pub enum MoveCaseToProjectError {
 #[serde(untagged)]
 pub enum RemoveCaseInsightsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -509,6 +538,7 @@ pub enum RemoveCaseInsightsError {
 #[serde(untagged)]
 pub enum SearchCasesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -517,6 +547,7 @@ pub enum SearchCasesError {
 #[serde(untagged)]
 pub enum UnarchiveCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -525,6 +556,7 @@ pub enum UnarchiveCaseError {
 #[serde(untagged)]
 pub enum UnassignCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -533,6 +565,7 @@ pub enum UnassignCaseError {
 #[serde(untagged)]
 pub enum UnfavoriteCaseProjectError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -541,7 +574,6 @@ pub enum UnfavoriteCaseProjectError {
 #[serde(untagged)]
 pub enum UnlinkJiraIssueError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -550,6 +582,7 @@ pub enum UnlinkJiraIssueError {
 #[serde(untagged)]
 pub enum UnwatchCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -558,6 +591,7 @@ pub enum UnwatchCaseError {
 #[serde(untagged)]
 pub enum UpdateAttributesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -566,6 +600,7 @@ pub enum UpdateAttributesError {
 #[serde(untagged)]
 pub enum UpdateCaseAutomationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -574,6 +609,7 @@ pub enum UpdateCaseAutomationRuleError {
 #[serde(untagged)]
 pub enum UpdateCaseCommentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -582,6 +618,7 @@ pub enum UpdateCaseCommentError {
 #[serde(untagged)]
 pub enum UpdateCaseCustomAttributeError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -590,6 +627,7 @@ pub enum UpdateCaseCustomAttributeError {
 #[serde(untagged)]
 pub enum UpdateCaseDescriptionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -598,6 +636,7 @@ pub enum UpdateCaseDescriptionError {
 #[serde(untagged)]
 pub enum UpdateCaseDueDateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -606,6 +645,7 @@ pub enum UpdateCaseDueDateError {
 #[serde(untagged)]
 pub enum UpdateCaseResolvedReasonError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -614,6 +654,7 @@ pub enum UpdateCaseResolvedReasonError {
 #[serde(untagged)]
 pub enum UpdateCaseTitleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -622,6 +663,7 @@ pub enum UpdateCaseTitleError {
 #[serde(untagged)]
 pub enum UpdateCaseViewError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -630,6 +672,7 @@ pub enum UpdateCaseViewError {
 #[serde(untagged)]
 pub enum UpdateMaintenanceWindowError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -638,6 +681,7 @@ pub enum UpdateMaintenanceWindowError {
 #[serde(untagged)]
 pub enum UpdatePriorityError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -646,6 +690,7 @@ pub enum UpdatePriorityError {
 #[serde(untagged)]
 pub enum UpdateProjectError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -654,6 +699,7 @@ pub enum UpdateProjectError {
 #[serde(untagged)]
 pub enum UpdateProjectNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -662,6 +708,7 @@ pub enum UpdateProjectNotificationRuleError {
 #[serde(untagged)]
 pub enum UpdateStatusError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -670,6 +717,7 @@ pub enum UpdateStatusError {
 #[serde(untagged)]
 pub enum WatchCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

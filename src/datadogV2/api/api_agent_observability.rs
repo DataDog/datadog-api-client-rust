@@ -569,7 +569,6 @@ impl UploadLLMObsDatasetRecordsFileOptionalParams {
 #[serde(untagged)]
 pub enum AggregateLLMObsExperimentationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -578,7 +577,6 @@ pub enum AggregateLLMObsExperimentationError {
 #[serde(untagged)]
 pub enum BatchUpdateLLMObsDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -587,7 +585,6 @@ pub enum BatchUpdateLLMObsDatasetError {
 #[serde(untagged)]
 pub enum CloneLLMObsDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -596,7 +593,6 @@ pub enum CloneLLMObsDatasetError {
 #[serde(untagged)]
 pub enum CreateLLMObsAnnotationQueueError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -605,7 +601,6 @@ pub enum CreateLLMObsAnnotationQueueError {
 #[serde(untagged)]
 pub enum CreateLLMObsAnnotationQueueInteractionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -614,7 +609,6 @@ pub enum CreateLLMObsAnnotationQueueInteractionsError {
 #[serde(untagged)]
 pub enum CreateLLMObsDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -623,7 +617,6 @@ pub enum CreateLLMObsDatasetError {
 #[serde(untagged)]
 pub enum CreateLLMObsDatasetRecordsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -632,7 +625,6 @@ pub enum CreateLLMObsDatasetRecordsError {
 #[serde(untagged)]
 pub enum CreateLLMObsExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -641,7 +633,6 @@ pub enum CreateLLMObsExperimentError {
 #[serde(untagged)]
 pub enum CreateLLMObsExperimentEventsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -650,7 +641,6 @@ pub enum CreateLLMObsExperimentEventsError {
 #[serde(untagged)]
 pub enum CreateLLMObsIntegrationInferenceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -659,7 +649,6 @@ pub enum CreateLLMObsIntegrationInferenceError {
 #[serde(untagged)]
 pub enum CreateLLMObsProjectError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -668,7 +657,6 @@ pub enum CreateLLMObsProjectError {
 #[serde(untagged)]
 pub enum CreateLLMObsPromptError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -677,7 +665,6 @@ pub enum CreateLLMObsPromptError {
 #[serde(untagged)]
 pub enum CreateLLMObsPromptVersionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -686,7 +673,6 @@ pub enum CreateLLMObsPromptVersionError {
 #[serde(untagged)]
 pub enum DeleteLLMObsAnnotationQueueError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -695,7 +681,6 @@ pub enum DeleteLLMObsAnnotationQueueError {
 #[serde(untagged)]
 pub enum DeleteLLMObsAnnotationQueueInteractionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -704,7 +689,6 @@ pub enum DeleteLLMObsAnnotationQueueInteractionsError {
 #[serde(untagged)]
 pub enum DeleteLLMObsAnnotationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -713,7 +697,6 @@ pub enum DeleteLLMObsAnnotationsError {
 #[serde(untagged)]
 pub enum DeleteLLMObsCustomEvalConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -722,7 +705,6 @@ pub enum DeleteLLMObsCustomEvalConfigError {
 #[serde(untagged)]
 pub enum DeleteLLMObsDatasetRecordsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -731,7 +713,6 @@ pub enum DeleteLLMObsDatasetRecordsError {
 #[serde(untagged)]
 pub enum DeleteLLMObsDatasetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -740,7 +721,6 @@ pub enum DeleteLLMObsDatasetsError {
 #[serde(untagged)]
 pub enum DeleteLLMObsExperimentsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -749,7 +729,6 @@ pub enum DeleteLLMObsExperimentsError {
 #[serde(untagged)]
 pub enum DeleteLLMObsPatternsConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -758,7 +737,6 @@ pub enum DeleteLLMObsPatternsConfigError {
 #[serde(untagged)]
 pub enum DeleteLLMObsProjectsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -767,7 +745,6 @@ pub enum DeleteLLMObsProjectsError {
 #[serde(untagged)]
 pub enum DeleteLLMObsPromptError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -776,7 +753,6 @@ pub enum DeleteLLMObsPromptError {
 #[serde(untagged)]
 pub enum ExportLLMObsDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -785,7 +761,6 @@ pub enum ExportLLMObsDatasetError {
 #[serde(untagged)]
 pub enum GetLLMObsAnnotatedInteractionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -794,7 +769,6 @@ pub enum GetLLMObsAnnotatedInteractionError {
 #[serde(untagged)]
 pub enum GetLLMObsAnnotatedInteractionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -803,7 +777,6 @@ pub enum GetLLMObsAnnotatedInteractionsError {
 #[serde(untagged)]
 pub enum GetLLMObsAnnotatedInteractionsByTraceIDsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -812,7 +785,6 @@ pub enum GetLLMObsAnnotatedInteractionsByTraceIDsError {
 #[serde(untagged)]
 pub enum GetLLMObsAnnotationQueueLabelSchemaError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -821,7 +793,6 @@ pub enum GetLLMObsAnnotationQueueLabelSchemaError {
 #[serde(untagged)]
 pub enum GetLLMObsCustomEvalConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -830,7 +801,6 @@ pub enum GetLLMObsCustomEvalConfigError {
 #[serde(untagged)]
 pub enum GetLLMObsDatasetDraftStateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -839,7 +809,6 @@ pub enum GetLLMObsDatasetDraftStateError {
 #[serde(untagged)]
 pub enum GetLLMObsPatternsConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -848,7 +817,6 @@ pub enum GetLLMObsPatternsConfigError {
 #[serde(untagged)]
 pub enum GetLLMObsPatternsRunStatusError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -857,7 +825,6 @@ pub enum GetLLMObsPatternsRunStatusError {
 #[serde(untagged)]
 pub enum GetLLMObsPromptError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -866,7 +833,6 @@ pub enum GetLLMObsPromptError {
 #[serde(untagged)]
 pub enum GetLLMObsPromptVersionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -875,7 +841,6 @@ pub enum GetLLMObsPromptVersionError {
 #[serde(untagged)]
 pub enum ListLLMObsAnnotationQueuesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -884,7 +849,6 @@ pub enum ListLLMObsAnnotationQueuesError {
 #[serde(untagged)]
 pub enum ListLLMObsCustomEvalConfigsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -893,7 +857,6 @@ pub enum ListLLMObsCustomEvalConfigsError {
 #[serde(untagged)]
 pub enum ListLLMObsDatasetRecordsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -902,7 +865,6 @@ pub enum ListLLMObsDatasetRecordsError {
 #[serde(untagged)]
 pub enum ListLLMObsDatasetVersionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -911,7 +873,6 @@ pub enum ListLLMObsDatasetVersionsError {
 #[serde(untagged)]
 pub enum ListLLMObsDatasetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -920,7 +881,6 @@ pub enum ListLLMObsDatasetsError {
 #[serde(untagged)]
 pub enum ListLLMObsExperimentEventsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -929,7 +889,6 @@ pub enum ListLLMObsExperimentEventsError {
 #[serde(untagged)]
 pub enum ListLLMObsExperimentEventsV1Error {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -938,7 +897,6 @@ pub enum ListLLMObsExperimentEventsV1Error {
 #[serde(untagged)]
 pub enum ListLLMObsExperimentEventsV2Error {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -947,7 +905,6 @@ pub enum ListLLMObsExperimentEventsV2Error {
 #[serde(untagged)]
 pub enum ListLLMObsExperimentsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -956,7 +913,6 @@ pub enum ListLLMObsExperimentsError {
 #[serde(untagged)]
 pub enum ListLLMObsIntegrationAccountsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -965,7 +921,6 @@ pub enum ListLLMObsIntegrationAccountsError {
 #[serde(untagged)]
 pub enum ListLLMObsIntegrationModelsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -974,7 +929,6 @@ pub enum ListLLMObsIntegrationModelsError {
 #[serde(untagged)]
 pub enum ListLLMObsPatternsClusteredPointsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -983,7 +937,6 @@ pub enum ListLLMObsPatternsClusteredPointsError {
 #[serde(untagged)]
 pub enum ListLLMObsPatternsConfigsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -992,7 +945,6 @@ pub enum ListLLMObsPatternsConfigsError {
 #[serde(untagged)]
 pub enum ListLLMObsPatternsRunsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1000,7 +952,7 @@ pub enum ListLLMObsPatternsRunsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListLLMObsPatternsTemplatesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1009,7 +961,6 @@ pub enum ListLLMObsPatternsTemplatesError {
 #[serde(untagged)]
 pub enum ListLLMObsPatternsTopicsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1018,7 +969,6 @@ pub enum ListLLMObsPatternsTopicsError {
 #[serde(untagged)]
 pub enum ListLLMObsPatternsTopicsWithClusteredPointsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1027,7 +977,6 @@ pub enum ListLLMObsPatternsTopicsWithClusteredPointsError {
 #[serde(untagged)]
 pub enum ListLLMObsProjectsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1036,7 +985,6 @@ pub enum ListLLMObsProjectsError {
 #[serde(untagged)]
 pub enum ListLLMObsPromptVersionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1045,7 +993,6 @@ pub enum ListLLMObsPromptVersionsError {
 #[serde(untagged)]
 pub enum ListLLMObsPromptsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1054,7 +1001,6 @@ pub enum ListLLMObsPromptsError {
 #[serde(untagged)]
 pub enum ListLLMObsSpansError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1063,7 +1009,6 @@ pub enum ListLLMObsSpansError {
 #[serde(untagged)]
 pub enum LockLLMObsDatasetDraftStateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1072,7 +1017,6 @@ pub enum LockLLMObsDatasetDraftStateError {
 #[serde(untagged)]
 pub enum RestoreLLMObsDatasetVersionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1081,7 +1025,6 @@ pub enum RestoreLLMObsDatasetVersionError {
 #[serde(untagged)]
 pub enum SearchLLMObsExperimentationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1090,7 +1033,6 @@ pub enum SearchLLMObsExperimentationError {
 #[serde(untagged)]
 pub enum SearchLLMObsSpansError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1099,7 +1041,6 @@ pub enum SearchLLMObsSpansError {
 #[serde(untagged)]
 pub enum SimpleSearchLLMObsExperimentationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1108,7 +1049,6 @@ pub enum SimpleSearchLLMObsExperimentationError {
 #[serde(untagged)]
 pub enum TriggerLLMObsPatternsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1117,7 +1057,6 @@ pub enum TriggerLLMObsPatternsError {
 #[serde(untagged)]
 pub enum UnlockLLMObsDatasetDraftStateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1126,7 +1065,6 @@ pub enum UnlockLLMObsDatasetDraftStateError {
 #[serde(untagged)]
 pub enum UpdateLLMObsAnnotationQueueError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1135,7 +1073,6 @@ pub enum UpdateLLMObsAnnotationQueueError {
 #[serde(untagged)]
 pub enum UpdateLLMObsAnnotationQueueLabelSchemaError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1144,7 +1081,6 @@ pub enum UpdateLLMObsAnnotationQueueLabelSchemaError {
 #[serde(untagged)]
 pub enum UpdateLLMObsCustomEvalConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1153,7 +1089,6 @@ pub enum UpdateLLMObsCustomEvalConfigError {
 #[serde(untagged)]
 pub enum UpdateLLMObsDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1162,7 +1097,6 @@ pub enum UpdateLLMObsDatasetError {
 #[serde(untagged)]
 pub enum UpdateLLMObsDatasetRecordsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1171,7 +1105,6 @@ pub enum UpdateLLMObsDatasetRecordsError {
 #[serde(untagged)]
 pub enum UpdateLLMObsExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1180,7 +1113,6 @@ pub enum UpdateLLMObsExperimentError {
 #[serde(untagged)]
 pub enum UpdateLLMObsProjectError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1189,7 +1121,6 @@ pub enum UpdateLLMObsProjectError {
 #[serde(untagged)]
 pub enum UpdateLLMObsPromptError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1198,7 +1129,6 @@ pub enum UpdateLLMObsPromptError {
 #[serde(untagged)]
 pub enum UpdateLLMObsPromptVersionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1207,7 +1137,6 @@ pub enum UpdateLLMObsPromptVersionError {
 #[serde(untagged)]
 pub enum UploadLLMObsDatasetRecordsFileError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1216,7 +1145,6 @@ pub enum UploadLLMObsDatasetRecordsFileError {
 #[serde(untagged)]
 pub enum UpsertLLMObsAnnotationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1225,7 +1153,6 @@ pub enum UpsertLLMObsAnnotationsError {
 #[serde(untagged)]
 pub enum UpsertLLMObsPatternsConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

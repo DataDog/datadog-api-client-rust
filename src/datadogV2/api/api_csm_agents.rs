@@ -84,6 +84,7 @@ impl ListAllCSMServerlessAgentsOptionalParams {
 #[serde(untagged)]
 pub enum ListAllCSMAgentsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -92,6 +93,7 @@ pub enum ListAllCSMAgentsError {
 #[serde(untagged)]
 pub enum ListAllCSMServerlessAgentsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -16,6 +16,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateDatasetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,6 +25,7 @@ pub enum CreateDatasetError {
 #[serde(untagged)]
 pub enum DeleteDatasetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -32,6 +34,7 @@ pub enum DeleteDatasetError {
 #[serde(untagged)]
 pub enum GetAllDatasetsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -40,6 +43,7 @@ pub enum GetAllDatasetsError {
 #[serde(untagged)]
 pub enum GetDatasetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -48,6 +52,7 @@ pub enum GetDatasetError {
 #[serde(untagged)]
 pub enum UpdateDatasetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

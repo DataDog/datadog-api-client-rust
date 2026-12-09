@@ -784,6 +784,7 @@ impl GetUsageTopAvgMetricsOptionalParams {
 #[serde(untagged)]
 pub enum GetDailyCustomReportsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -792,6 +793,7 @@ pub enum GetDailyCustomReportsError {
 #[serde(untagged)]
 pub enum GetHourlyUsageAttributionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -800,6 +802,7 @@ pub enum GetHourlyUsageAttributionError {
 #[serde(untagged)]
 pub enum GetIncidentManagementError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -808,6 +811,7 @@ pub enum GetIncidentManagementError {
 #[serde(untagged)]
 pub enum GetIngestedSpansError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -816,6 +820,7 @@ pub enum GetIngestedSpansError {
 #[serde(untagged)]
 pub enum GetMonthlyCustomReportsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -824,6 +829,7 @@ pub enum GetMonthlyCustomReportsError {
 #[serde(untagged)]
 pub enum GetMonthlyUsageAttributionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -832,6 +838,7 @@ pub enum GetMonthlyUsageAttributionError {
 #[serde(untagged)]
 pub enum GetSpecifiedDailyCustomReportsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -840,6 +847,7 @@ pub enum GetSpecifiedDailyCustomReportsError {
 #[serde(untagged)]
 pub enum GetSpecifiedMonthlyCustomReportsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -848,6 +856,7 @@ pub enum GetSpecifiedMonthlyCustomReportsError {
 #[serde(untagged)]
 pub enum GetUsageAnalyzedLogsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -856,6 +865,7 @@ pub enum GetUsageAnalyzedLogsError {
 #[serde(untagged)]
 pub enum GetUsageAuditLogsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -864,6 +874,7 @@ pub enum GetUsageAuditLogsError {
 #[serde(untagged)]
 pub enum GetUsageBillableSummaryError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -872,6 +883,7 @@ pub enum GetUsageBillableSummaryError {
 #[serde(untagged)]
 pub enum GetUsageCIAppError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -880,6 +892,7 @@ pub enum GetUsageCIAppError {
 #[serde(untagged)]
 pub enum GetUsageCWSError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -888,6 +901,7 @@ pub enum GetUsageCWSError {
 #[serde(untagged)]
 pub enum GetUsageCloudSecurityPostureManagementError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -896,6 +910,7 @@ pub enum GetUsageCloudSecurityPostureManagementError {
 #[serde(untagged)]
 pub enum GetUsageDBMError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -904,6 +919,7 @@ pub enum GetUsageDBMError {
 #[serde(untagged)]
 pub enum GetUsageFargateError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -912,6 +928,7 @@ pub enum GetUsageFargateError {
 #[serde(untagged)]
 pub enum GetUsageHostsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -920,6 +937,7 @@ pub enum GetUsageHostsError {
 #[serde(untagged)]
 pub enum GetUsageIndexedSpansError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -928,6 +946,7 @@ pub enum GetUsageIndexedSpansError {
 #[serde(untagged)]
 pub enum GetUsageInternetOfThingsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -936,6 +955,7 @@ pub enum GetUsageInternetOfThingsError {
 #[serde(untagged)]
 pub enum GetUsageLambdaError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -944,6 +964,7 @@ pub enum GetUsageLambdaError {
 #[serde(untagged)]
 pub enum GetUsageLogsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -952,6 +973,7 @@ pub enum GetUsageLogsError {
 #[serde(untagged)]
 pub enum GetUsageLogsByIndexError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -960,6 +982,7 @@ pub enum GetUsageLogsByIndexError {
 #[serde(untagged)]
 pub enum GetUsageLogsByRetentionError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -968,6 +991,7 @@ pub enum GetUsageLogsByRetentionError {
 #[serde(untagged)]
 pub enum GetUsageNetworkFlowsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -976,6 +1000,7 @@ pub enum GetUsageNetworkFlowsError {
 #[serde(untagged)]
 pub enum GetUsageNetworkHostsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -984,6 +1009,7 @@ pub enum GetUsageNetworkHostsError {
 #[serde(untagged)]
 pub enum GetUsageOnlineArchiveError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -992,6 +1018,7 @@ pub enum GetUsageOnlineArchiveError {
 #[serde(untagged)]
 pub enum GetUsageProfilingError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1000,6 +1027,7 @@ pub enum GetUsageProfilingError {
 #[serde(untagged)]
 pub enum GetUsageRumSessionsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1008,6 +1036,7 @@ pub enum GetUsageRumSessionsError {
 #[serde(untagged)]
 pub enum GetUsageRumUnitsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1016,6 +1045,7 @@ pub enum GetUsageRumUnitsError {
 #[serde(untagged)]
 pub enum GetUsageSDSError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1024,6 +1054,7 @@ pub enum GetUsageSDSError {
 #[serde(untagged)]
 pub enum GetUsageSNMPError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1032,6 +1063,7 @@ pub enum GetUsageSNMPError {
 #[serde(untagged)]
 pub enum GetUsageSummaryError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1040,6 +1072,7 @@ pub enum GetUsageSummaryError {
 #[serde(untagged)]
 pub enum GetUsageSyntheticsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1048,6 +1081,7 @@ pub enum GetUsageSyntheticsError {
 #[serde(untagged)]
 pub enum GetUsageSyntheticsAPIError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1056,6 +1090,7 @@ pub enum GetUsageSyntheticsAPIError {
 #[serde(untagged)]
 pub enum GetUsageSyntheticsBrowserError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1064,6 +1099,7 @@ pub enum GetUsageSyntheticsBrowserError {
 #[serde(untagged)]
 pub enum GetUsageTimeseriesError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1072,6 +1108,7 @@ pub enum GetUsageTimeseriesError {
 #[serde(untagged)]
 pub enum GetUsageTopAvgMetricsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

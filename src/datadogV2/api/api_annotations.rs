@@ -32,7 +32,6 @@ impl ListAnnotationsOptionalParams {
 #[serde(untagged)]
 pub enum CreateAnnotationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -41,7 +40,6 @@ pub enum CreateAnnotationError {
 #[serde(untagged)]
 pub enum DeleteAnnotationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -50,7 +48,6 @@ pub enum DeleteAnnotationError {
 #[serde(untagged)]
 pub enum GetPageAnnotationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -59,7 +56,6 @@ pub enum GetPageAnnotationsError {
 #[serde(untagged)]
 pub enum ListAnnotationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -68,7 +64,6 @@ pub enum ListAnnotationsError {
 #[serde(untagged)]
 pub enum UpdateAnnotationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

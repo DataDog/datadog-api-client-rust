@@ -82,6 +82,7 @@ impl SearchAuditLogsOptionalParams {
 #[serde(untagged)]
 pub enum ListAuditLogsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -90,6 +91,7 @@ pub enum ListAuditLogsError {
 #[serde(untagged)]
 pub enum SearchAuditLogsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

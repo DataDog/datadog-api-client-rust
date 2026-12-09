@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum AddSecurityMonitoringSignalToIncidentError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum AddSecurityMonitoringSignalToIncidentError {
 #[serde(untagged)]
 pub enum EditSecurityMonitoringSignalAssigneeError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum EditSecurityMonitoringSignalAssigneeError {
 #[serde(untagged)]
 pub enum EditSecurityMonitoringSignalStateError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

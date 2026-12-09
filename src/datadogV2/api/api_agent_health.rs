@@ -113,7 +113,6 @@ impl ListAgentHealthIssuesOptionalParams {
 #[serde(untagged)]
 pub enum GetAgentHealthIssueError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -122,6 +121,7 @@ pub enum GetAgentHealthIssueError {
 #[serde(untagged)]
 pub enum ListAgentHealthHostIssuesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -130,7 +130,6 @@ pub enum ListAgentHealthHostIssuesError {
 #[serde(untagged)]
 pub enum ListAgentHealthIssuesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

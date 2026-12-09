@@ -91,7 +91,6 @@ impl ListExecutionPoliciesOptionalParams {
 #[serde(untagged)]
 pub enum CreateExecutionPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -100,7 +99,6 @@ pub enum CreateExecutionPolicyError {
 #[serde(untagged)]
 pub enum DeleteExecutionPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -109,7 +107,6 @@ pub enum DeleteExecutionPolicyError {
 #[serde(untagged)]
 pub enum GetExecutionPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -118,7 +115,6 @@ pub enum GetExecutionPolicyError {
 #[serde(untagged)]
 pub enum ListExecutionPoliciesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -127,7 +123,6 @@ pub enum ListExecutionPoliciesError {
 #[serde(untagged)]
 pub enum UpdateExecutionPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

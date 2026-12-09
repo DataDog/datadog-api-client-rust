@@ -25,6 +25,7 @@ pub enum CreateCoreWeaveCloudIntegrationAccountError {
 #[serde(untagged)]
 pub enum DeleteCoreWeaveCloudIntegrationAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -33,6 +34,7 @@ pub enum DeleteCoreWeaveCloudIntegrationAccountError {
 #[serde(untagged)]
 pub enum GetCoreWeaveCloudIntegrationAccountError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -41,6 +43,7 @@ pub enum GetCoreWeaveCloudIntegrationAccountError {
 #[serde(untagged)]
 pub enum ListCoreWeaveCloudIntegrationAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -773,7 +773,6 @@ impl UpdateExposureSQLModelOptionalParams {
 #[serde(untagged)]
 pub enum ArchiveExperimentProtocolError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -782,7 +781,6 @@ pub enum ArchiveExperimentProtocolError {
 #[serde(untagged)]
 pub enum ArchiveExposureSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -791,7 +789,6 @@ pub enum ArchiveExposureSQLModelError {
 #[serde(untagged)]
 pub enum CancelExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -800,7 +797,6 @@ pub enum CancelExperimentError {
 #[serde(untagged)]
 pub enum ConcludeExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -809,7 +805,6 @@ pub enum ConcludeExperimentError {
 #[serde(untagged)]
 pub enum CreateBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -818,7 +813,6 @@ pub enum CreateBanditError {
 #[serde(untagged)]
 pub enum CreateExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -827,7 +821,6 @@ pub enum CreateExperimentError {
 #[serde(untagged)]
 pub enum CreateExperimentMetricGroupError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -836,7 +829,6 @@ pub enum CreateExperimentMetricGroupError {
 #[serde(untagged)]
 pub enum CreateExperimentMetricGroupFromCollectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -845,7 +837,6 @@ pub enum CreateExperimentMetricGroupFromCollectionError {
 #[serde(untagged)]
 pub enum CreateExperimentProtocolError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -854,7 +845,6 @@ pub enum CreateExperimentProtocolError {
 #[serde(untagged)]
 pub enum CreateExposureSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -863,7 +853,6 @@ pub enum CreateExposureSQLModelError {
 #[serde(untagged)]
 pub enum CreateMetricError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -872,7 +861,6 @@ pub enum CreateMetricError {
 #[serde(untagged)]
 pub enum CreateMetricCollectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -881,7 +869,6 @@ pub enum CreateMetricCollectionError {
 #[serde(untagged)]
 pub enum CreateMetricSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -890,7 +877,6 @@ pub enum CreateMetricSQLModelError {
 #[serde(untagged)]
 pub enum CreateSubjectTypeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -899,7 +885,6 @@ pub enum CreateSubjectTypeError {
 #[serde(untagged)]
 pub enum DeleteBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -908,7 +893,6 @@ pub enum DeleteBanditError {
 #[serde(untagged)]
 pub enum DeleteExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -917,7 +901,6 @@ pub enum DeleteExperimentError {
 #[serde(untagged)]
 pub enum DeleteExperimentMetricGroupError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -926,7 +909,6 @@ pub enum DeleteExperimentMetricGroupError {
 #[serde(untagged)]
 pub enum DeleteExperimentProtocolError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -935,7 +917,6 @@ pub enum DeleteExperimentProtocolError {
 #[serde(untagged)]
 pub enum DeleteMetricError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -944,7 +925,6 @@ pub enum DeleteMetricError {
 #[serde(untagged)]
 pub enum DeleteMetricCollectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -953,7 +933,6 @@ pub enum DeleteMetricCollectionError {
 #[serde(untagged)]
 pub enum DeleteSubjectTypeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -962,7 +941,6 @@ pub enum DeleteSubjectTypeError {
 #[serde(untagged)]
 pub enum GetBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -971,7 +949,6 @@ pub enum GetBanditError {
 #[serde(untagged)]
 pub enum GetBanditResultsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -980,7 +957,6 @@ pub enum GetBanditResultsError {
 #[serde(untagged)]
 pub enum GetBanditTrafficSummaryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -989,7 +965,6 @@ pub enum GetBanditTrafficSummaryError {
 #[serde(untagged)]
 pub enum GetExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -998,7 +973,6 @@ pub enum GetExperimentError {
 #[serde(untagged)]
 pub enum GetExperimentAnalysisPlanError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1007,7 +981,6 @@ pub enum GetExperimentAnalysisPlanError {
 #[serde(untagged)]
 pub enum GetExperimentDiagnosticsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1016,7 +989,6 @@ pub enum GetExperimentDiagnosticsError {
 #[serde(untagged)]
 pub enum GetExperimentProtocolError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1025,7 +997,6 @@ pub enum GetExperimentProtocolError {
 #[serde(untagged)]
 pub enum GetExperimentResultsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1034,7 +1005,6 @@ pub enum GetExperimentResultsError {
 #[serde(untagged)]
 pub enum GetExperimentTrafficSummaryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1043,7 +1013,6 @@ pub enum GetExperimentTrafficSummaryError {
 #[serde(untagged)]
 pub enum GetExposureSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1052,7 +1021,6 @@ pub enum GetExposureSQLModelError {
 #[serde(untagged)]
 pub enum GetMetricError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1061,7 +1029,6 @@ pub enum GetMetricError {
 #[serde(untagged)]
 pub enum GetMetricCollectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1070,7 +1037,6 @@ pub enum GetMetricCollectionError {
 #[serde(untagged)]
 pub enum GetMetricSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1079,7 +1045,6 @@ pub enum GetMetricSQLModelError {
 #[serde(untagged)]
 pub enum GetSubjectTypeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1088,7 +1053,6 @@ pub enum GetSubjectTypeError {
 #[serde(untagged)]
 pub enum ListBanditPoliciesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1097,7 +1061,6 @@ pub enum ListBanditPoliciesError {
 #[serde(untagged)]
 pub enum ListBanditsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1106,7 +1069,6 @@ pub enum ListBanditsError {
 #[serde(untagged)]
 pub enum ListExperimentHoldoutsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1115,7 +1077,6 @@ pub enum ListExperimentHoldoutsError {
 #[serde(untagged)]
 pub enum ListExperimentMetricGroupsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1124,7 +1085,6 @@ pub enum ListExperimentMetricGroupsError {
 #[serde(untagged)]
 pub enum ListExperimentProtocolsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1133,7 +1093,6 @@ pub enum ListExperimentProtocolsError {
 #[serde(untagged)]
 pub enum ListExperimentsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1142,7 +1101,6 @@ pub enum ListExperimentsError {
 #[serde(untagged)]
 pub enum ListExposureSQLModelsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1151,7 +1109,6 @@ pub enum ListExposureSQLModelsError {
 #[serde(untagged)]
 pub enum ListMetricCollectionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1160,7 +1117,6 @@ pub enum ListMetricCollectionsError {
 #[serde(untagged)]
 pub enum ListMetricSQLModelsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1169,7 +1125,6 @@ pub enum ListMetricSQLModelsError {
 #[serde(untagged)]
 pub enum ListMetricsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1178,7 +1133,6 @@ pub enum ListMetricsError {
 #[serde(untagged)]
 pub enum ListSubjectTypesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1187,7 +1141,6 @@ pub enum ListSubjectTypesError {
 #[serde(untagged)]
 pub enum PatchBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1196,7 +1149,6 @@ pub enum PatchBanditError {
 #[serde(untagged)]
 pub enum PatchExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1205,7 +1157,6 @@ pub enum PatchExperimentError {
 #[serde(untagged)]
 pub enum PatchExperimentProtocolError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1214,7 +1165,6 @@ pub enum PatchExperimentProtocolError {
 #[serde(untagged)]
 pub enum PatchSubjectTypeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1223,7 +1173,6 @@ pub enum PatchSubjectTypeError {
 #[serde(untagged)]
 pub enum PauseBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1232,7 +1181,6 @@ pub enum PauseBanditError {
 #[serde(untagged)]
 pub enum PublishExperimentProtocolError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1241,7 +1189,6 @@ pub enum PublishExperimentProtocolError {
 #[serde(untagged)]
 pub enum RefreshBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1250,7 +1197,6 @@ pub enum RefreshBanditError {
 #[serde(untagged)]
 pub enum RefreshExperimentResultsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1259,7 +1205,6 @@ pub enum RefreshExperimentResultsError {
 #[serde(untagged)]
 pub enum RefreshExperimentResultsForOrgError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1268,7 +1213,6 @@ pub enum RefreshExperimentResultsForOrgError {
 #[serde(untagged)]
 pub enum ReplaceExperimentProtocolError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1277,7 +1221,6 @@ pub enum ReplaceExperimentProtocolError {
 #[serde(untagged)]
 pub enum ResumeBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1286,7 +1229,6 @@ pub enum ResumeBanditError {
 #[serde(untagged)]
 pub enum SetDefaultSubjectTypeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1295,7 +1237,6 @@ pub enum SetDefaultSubjectTypeError {
 #[serde(untagged)]
 pub enum StartBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1304,7 +1245,6 @@ pub enum StartBanditError {
 #[serde(untagged)]
 pub enum StartExperimentError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1313,7 +1253,6 @@ pub enum StartExperimentError {
 #[serde(untagged)]
 pub enum StopBanditError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1322,7 +1261,6 @@ pub enum StopBanditError {
 #[serde(untagged)]
 pub enum UnarchiveExposureSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1331,7 +1269,6 @@ pub enum UnarchiveExposureSQLModelError {
 #[serde(untagged)]
 pub enum UpdateExperimentAnalysisPlanAttributesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1340,7 +1277,6 @@ pub enum UpdateExperimentAnalysisPlanAttributesError {
 #[serde(untagged)]
 pub enum UpdateExperimentMetricGroupError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1349,7 +1285,6 @@ pub enum UpdateExperimentMetricGroupError {
 #[serde(untagged)]
 pub enum UpdateExposureSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1358,7 +1293,6 @@ pub enum UpdateExposureSQLModelError {
 #[serde(untagged)]
 pub enum UpdateMetricError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1367,7 +1301,6 @@ pub enum UpdateMetricError {
 #[serde(untagged)]
 pub enum UpdateMetricCollectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1376,7 +1309,6 @@ pub enum UpdateMetricCollectionError {
 #[serde(untagged)]
 pub enum UpdateMetricSQLModelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

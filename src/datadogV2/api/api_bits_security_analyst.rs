@@ -271,7 +271,6 @@ impl ListSecurityAgentInvestigationsOptionalParams {
 #[serde(untagged)]
 pub enum AddSecurityAgentOutreachPolicyDomainError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -280,7 +279,6 @@ pub enum AddSecurityAgentOutreachPolicyDomainError {
 #[serde(untagged)]
 pub enum CountSecurityAgentInvestigationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -289,7 +287,6 @@ pub enum CountSecurityAgentInvestigationsError {
 #[serde(untagged)]
 pub enum GetSecurityAgentInvestigationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -298,7 +295,6 @@ pub enum GetSecurityAgentInvestigationError {
 #[serde(untagged)]
 pub enum GetSecurityAgentOutreachPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -307,7 +303,6 @@ pub enum GetSecurityAgentOutreachPolicyError {
 #[serde(untagged)]
 pub enum ListSecurityAgentInvestigationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -316,7 +311,6 @@ pub enum ListSecurityAgentInvestigationsError {
 #[serde(untagged)]
 pub enum RemoveSecurityAgentOutreachPolicyDomainError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -325,7 +319,6 @@ pub enum RemoveSecurityAgentOutreachPolicyDomainError {
 #[serde(untagged)]
 pub enum UpdateSecurityAgentOutreachModeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -334,7 +327,6 @@ pub enum UpdateSecurityAgentOutreachModeError {
 #[serde(untagged)]
 pub enum UpdateSecurityAgentOutreachPolicyRulesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

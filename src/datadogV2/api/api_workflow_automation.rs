@@ -98,6 +98,7 @@ impl ListWorkflowsOptionalParams {
 #[serde(untagged)]
 pub enum CancelWorkflowInstanceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -114,6 +115,7 @@ pub enum CreateWorkflowError {
 #[serde(untagged)]
 pub enum CreateWorkflowInstanceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -138,6 +140,7 @@ pub enum GetWorkflowError {
 #[serde(untagged)]
 pub enum GetWorkflowInstanceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -146,6 +149,7 @@ pub enum GetWorkflowInstanceError {
 #[serde(untagged)]
 pub enum ListWorkflowInstancesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -154,6 +158,7 @@ pub enum ListWorkflowInstancesError {
 #[serde(untagged)]
 pub enum ListWorkflowsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

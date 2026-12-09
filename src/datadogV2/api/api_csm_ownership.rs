@@ -95,7 +95,6 @@ impl ListOwnershipHistoryByOwnerTypeOptionalParams {
 pub enum CreateOwnershipFeedbackError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     OwnershipInferenceResponse(crate::datadogV2::model::OwnershipInferenceResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,7 +103,6 @@ pub enum CreateOwnershipFeedbackError {
 #[serde(untagged)]
 pub enum GetOwnershipEvidenceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,7 +111,6 @@ pub enum GetOwnershipEvidenceError {
 #[serde(untagged)]
 pub enum GetOwnershipInferenceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -122,7 +119,6 @@ pub enum GetOwnershipInferenceError {
 #[serde(untagged)]
 pub enum GetOwnershipSettingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -131,7 +127,6 @@ pub enum GetOwnershipSettingsError {
 #[serde(untagged)]
 pub enum GetOwnershipUntaggedFindingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -140,7 +135,6 @@ pub enum GetOwnershipUntaggedFindingsError {
 #[serde(untagged)]
 pub enum ListOwnershipHistoryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -149,7 +143,6 @@ pub enum ListOwnershipHistoryError {
 #[serde(untagged)]
 pub enum ListOwnershipHistoryByOwnerTypeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -158,7 +151,6 @@ pub enum ListOwnershipHistoryByOwnerTypeError {
 #[serde(untagged)]
 pub enum ListOwnershipInferencesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -167,7 +159,6 @@ pub enum ListOwnershipInferencesError {
 #[serde(untagged)]
 pub enum PostOwnershipSettingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

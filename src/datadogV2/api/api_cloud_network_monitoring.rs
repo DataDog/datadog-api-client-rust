@@ -112,6 +112,7 @@ impl GetAggregatedDnsOptionalParams {
 #[serde(untagged)]
 pub enum GetAggregatedConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -120,6 +121,7 @@ pub enum GetAggregatedConnectionsError {
 #[serde(untagged)]
 pub enum GetAggregatedDnsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

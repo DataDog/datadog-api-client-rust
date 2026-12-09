@@ -135,6 +135,7 @@ pub enum GetCSMUnifiedHostFacetInfoError {
 #[serde(untagged)]
 pub enum ListCSMAgentlessHostFacetsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -152,6 +153,7 @@ pub enum ListCSMAgentlessHostsError {
 #[serde(untagged)]
 pub enum ListCSMUnifiedHostFacetsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

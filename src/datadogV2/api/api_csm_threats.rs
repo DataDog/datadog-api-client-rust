@@ -79,6 +79,7 @@ impl UpdateCSMThreatsAgentRuleOptionalParams {
 #[serde(untagged)]
 pub enum CreateCSMThreatsAgentPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -87,7 +88,6 @@ pub enum CreateCSMThreatsAgentPolicyError {
 #[serde(untagged)]
 pub enum CreateCSMThreatsAgentRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -96,6 +96,7 @@ pub enum CreateCSMThreatsAgentRuleError {
 #[serde(untagged)]
 pub enum DeleteCSMThreatsAgentPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,7 +105,6 @@ pub enum DeleteCSMThreatsAgentPolicyError {
 #[serde(untagged)]
 pub enum DeleteCSMThreatsAgentRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,6 +113,7 @@ pub enum DeleteCSMThreatsAgentRuleError {
 #[serde(untagged)]
 pub enum DownloadCSMThreatsPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -121,6 +122,7 @@ pub enum DownloadCSMThreatsPolicyError {
 #[serde(untagged)]
 pub enum GetCSMThreatsAgentPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -129,7 +131,6 @@ pub enum GetCSMThreatsAgentPolicyError {
 #[serde(untagged)]
 pub enum GetCSMThreatsAgentRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -138,7 +139,6 @@ pub enum GetCSMThreatsAgentRuleError {
 #[serde(untagged)]
 pub enum GetCloudWorkloadSecurityAgentRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -147,6 +147,7 @@ pub enum GetCloudWorkloadSecurityAgentRuleError {
 #[serde(untagged)]
 pub enum ListCSMThreatsAgentPoliciesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -155,7 +156,6 @@ pub enum ListCSMThreatsAgentPoliciesError {
 #[serde(untagged)]
 pub enum ListCSMThreatsAgentRulesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -164,7 +164,6 @@ pub enum ListCSMThreatsAgentRulesError {
 #[serde(untagged)]
 pub enum ListCloudWorkloadSecurityAgentRulesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -173,6 +172,7 @@ pub enum ListCloudWorkloadSecurityAgentRulesError {
 #[serde(untagged)]
 pub enum UpdateCSMThreatsAgentPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -181,7 +181,6 @@ pub enum UpdateCSMThreatsAgentPolicyError {
 #[serde(untagged)]
 pub enum UpdateCSMThreatsAgentRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

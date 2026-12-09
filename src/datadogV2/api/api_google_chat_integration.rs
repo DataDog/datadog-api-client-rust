@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateGoogleChatTargetAudienceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum CreateGoogleChatTargetAudienceError {
 #[serde(untagged)]
 pub enum CreateOrganizationHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum CreateOrganizationHandleError {
 #[serde(untagged)]
 pub enum DeleteGoogleChatDelegatedUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum DeleteGoogleChatDelegatedUserError {
 #[serde(untagged)]
 pub enum DeleteGoogleChatOrganizationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +51,7 @@ pub enum DeleteGoogleChatOrganizationError {
 #[serde(untagged)]
 pub enum DeleteGoogleChatTargetAudienceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +60,7 @@ pub enum DeleteGoogleChatTargetAudienceError {
 #[serde(untagged)]
 pub enum DeleteOrganizationHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +69,7 @@ pub enum DeleteOrganizationHandleError {
 #[serde(untagged)]
 pub enum GetGoogleChatDelegatedUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -71,6 +78,7 @@ pub enum GetGoogleChatDelegatedUserError {
 #[serde(untagged)]
 pub enum GetGoogleChatOrganizationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -79,6 +87,7 @@ pub enum GetGoogleChatOrganizationError {
 #[serde(untagged)]
 pub enum GetGoogleChatTargetAudienceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -87,6 +96,7 @@ pub enum GetGoogleChatTargetAudienceError {
 #[serde(untagged)]
 pub enum GetOrganizationHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -95,6 +105,7 @@ pub enum GetOrganizationHandleError {
 #[serde(untagged)]
 pub enum GetSpaceByDisplayNameError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -103,6 +114,7 @@ pub enum GetSpaceByDisplayNameError {
 #[serde(untagged)]
 pub enum ListGoogleChatOrganizationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -111,6 +123,7 @@ pub enum ListGoogleChatOrganizationsError {
 #[serde(untagged)]
 pub enum ListGoogleChatTargetAudiencesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -119,6 +132,7 @@ pub enum ListGoogleChatTargetAudiencesError {
 #[serde(untagged)]
 pub enum ListOrganizationHandlesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -127,6 +141,7 @@ pub enum ListOrganizationHandlesError {
 #[serde(untagged)]
 pub enum UpdateGoogleChatTargetAudienceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -135,6 +150,7 @@ pub enum UpdateGoogleChatTargetAudienceError {
 #[serde(untagged)]
 pub enum UpdateOrganizationHandleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

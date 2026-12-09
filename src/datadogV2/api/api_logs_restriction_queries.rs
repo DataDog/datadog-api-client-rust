@@ -62,6 +62,7 @@ impl ListRestrictionQueryRolesOptionalParams {
 #[serde(untagged)]
 pub enum AddRoleToRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -70,6 +71,7 @@ pub enum AddRoleToRestrictionQueryError {
 #[serde(untagged)]
 pub enum CreateRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -78,6 +80,7 @@ pub enum CreateRestrictionQueryError {
 #[serde(untagged)]
 pub enum DeleteRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,6 +89,7 @@ pub enum DeleteRestrictionQueryError {
 #[serde(untagged)]
 pub enum GetRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -94,6 +98,7 @@ pub enum GetRestrictionQueryError {
 #[serde(untagged)]
 pub enum GetRoleRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -102,6 +107,7 @@ pub enum GetRoleRestrictionQueryError {
 #[serde(untagged)]
 pub enum ListRestrictionQueriesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -110,6 +116,7 @@ pub enum ListRestrictionQueriesError {
 #[serde(untagged)]
 pub enum ListRestrictionQueryRolesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -118,6 +125,7 @@ pub enum ListRestrictionQueryRolesError {
 #[serde(untagged)]
 pub enum ListUserRestrictionQueriesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -126,6 +134,7 @@ pub enum ListUserRestrictionQueriesError {
 #[serde(untagged)]
 pub enum RemoveRoleFromRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -134,6 +143,7 @@ pub enum RemoveRoleFromRestrictionQueryError {
 #[serde(untagged)]
 pub enum ReplaceRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -142,6 +152,7 @@ pub enum ReplaceRestrictionQueryError {
 #[serde(untagged)]
 pub enum UpdateRestrictionQueryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

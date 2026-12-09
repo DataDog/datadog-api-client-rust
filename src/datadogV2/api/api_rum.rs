@@ -705,6 +705,7 @@ impl RestoreSourcemapsOptionalParams {
 #[serde(untagged)]
 pub enum AggregateRUMEventsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -713,7 +714,6 @@ pub enum AggregateRUMEventsError {
 #[serde(untagged)]
 pub enum AggregateRUMTimeseriesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -722,7 +722,6 @@ pub enum AggregateRUMTimeseriesError {
 #[serde(untagged)]
 pub enum CreateRUMApplicationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -731,7 +730,6 @@ pub enum CreateRUMApplicationError {
 #[serde(untagged)]
 pub enum DeleteRUMApplicationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -740,7 +738,6 @@ pub enum DeleteRUMApplicationError {
 #[serde(untagged)]
 pub enum DeleteSourcemapsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -749,7 +746,6 @@ pub enum DeleteSourcemapsError {
 #[serde(untagged)]
 pub enum GetRUMApplicationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -758,7 +754,6 @@ pub enum GetRUMApplicationError {
 #[serde(untagged)]
 pub enum GetRUMApplicationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -767,7 +762,6 @@ pub enum GetRUMApplicationsError {
 #[serde(untagged)]
 pub enum GetServiceRepositoryInfoError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -776,7 +770,6 @@ pub enum GetServiceRepositoryInfoError {
 #[serde(untagged)]
 pub enum GetSourcemapsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -785,6 +778,7 @@ pub enum GetSourcemapsError {
 #[serde(untagged)]
 pub enum ListRUMEventsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -793,7 +787,6 @@ pub enum ListRUMEventsError {
 #[serde(untagged)]
 pub enum ListSourcemapsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -802,7 +795,6 @@ pub enum ListSourcemapsError {
 #[serde(untagged)]
 pub enum QueryRUMTimeseriesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -811,7 +803,6 @@ pub enum QueryRUMTimeseriesError {
 #[serde(untagged)]
 pub enum RestoreSourcemapsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -820,6 +811,7 @@ pub enum RestoreSourcemapsError {
 #[serde(untagged)]
 pub enum SearchRUMEventsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -828,7 +820,6 @@ pub enum SearchRUMEventsError {
 #[serde(untagged)]
 pub enum UpdateRUMApplicationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

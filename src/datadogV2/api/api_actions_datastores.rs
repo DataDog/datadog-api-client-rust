@@ -59,7 +59,6 @@ impl ListDatastoreItemsOptionalParams {
 #[serde(untagged)]
 pub enum BulkDeleteDatastoreItemsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -68,7 +67,6 @@ pub enum BulkDeleteDatastoreItemsError {
 #[serde(untagged)]
 pub enum BulkWriteDatastoreItemsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -77,7 +75,6 @@ pub enum BulkWriteDatastoreItemsError {
 #[serde(untagged)]
 pub enum CreateDatastoreError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,7 +83,6 @@ pub enum CreateDatastoreError {
 #[serde(untagged)]
 pub enum DeleteDatastoreError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -95,7 +91,6 @@ pub enum DeleteDatastoreError {
 #[serde(untagged)]
 pub enum DeleteDatastoreItemError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,7 +99,6 @@ pub enum DeleteDatastoreItemError {
 #[serde(untagged)]
 pub enum GetDatastoreError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,7 +107,6 @@ pub enum GetDatastoreError {
 #[serde(untagged)]
 pub enum ListDatastoreItemsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -121,7 +114,7 @@ pub enum ListDatastoreItemsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListDatastoresError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -130,7 +123,6 @@ pub enum ListDatastoresError {
 #[serde(untagged)]
 pub enum UpdateDatastoreError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -139,7 +131,6 @@ pub enum UpdateDatastoreError {
 #[serde(untagged)]
 pub enum UpdateDatastoreItemError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

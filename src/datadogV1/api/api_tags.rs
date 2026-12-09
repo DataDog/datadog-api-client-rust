@@ -95,6 +95,7 @@ impl UpdateHostTagsOptionalParams {
 #[serde(untagged)]
 pub enum CreateHostTagsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -103,6 +104,7 @@ pub enum CreateHostTagsError {
 #[serde(untagged)]
 pub enum DeleteHostTagsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -111,6 +113,7 @@ pub enum DeleteHostTagsError {
 #[serde(untagged)]
 pub enum GetHostTagsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -119,6 +122,7 @@ pub enum GetHostTagsError {
 #[serde(untagged)]
 pub enum ListHostTagsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -127,6 +131,7 @@ pub enum ListHostTagsError {
 #[serde(untagged)]
 pub enum UpdateHostTagsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

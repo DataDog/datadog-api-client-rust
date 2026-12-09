@@ -78,6 +78,7 @@ impl SearchIssuesOptionalParams {
 #[serde(untagged)]
 pub enum DeleteIssueAssigneeError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,6 +87,7 @@ pub enum DeleteIssueAssigneeError {
 #[serde(untagged)]
 pub enum GetIssueError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -94,6 +96,7 @@ pub enum GetIssueError {
 #[serde(untagged)]
 pub enum GetIssueImpactError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -102,6 +105,7 @@ pub enum GetIssueImpactError {
 #[serde(untagged)]
 pub enum SearchIssuesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -119,6 +123,7 @@ pub enum SnoozeIssueError {
 #[serde(untagged)]
 pub enum UpdateIssueAssigneeError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -127,6 +132,7 @@ pub enum UpdateIssueAssigneeError {
 #[serde(untagged)]
 pub enum UpdateIssueStateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

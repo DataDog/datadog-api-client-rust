@@ -16,7 +16,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateHamrOrgConnectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -25,7 +24,6 @@ pub enum CreateHamrOrgConnectionError {
 #[serde(untagged)]
 pub enum GetHamrOrgConnectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

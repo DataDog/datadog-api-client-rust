@@ -88,7 +88,6 @@ impl ListGovernanceInsightsOptionalParams {
 #[serde(untagged)]
 pub enum GetGovernanceConfigError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -97,7 +96,6 @@ pub enum GetGovernanceConfigError {
 #[serde(untagged)]
 pub enum GetGovernanceControlError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -106,7 +104,6 @@ pub enum GetGovernanceControlError {
 #[serde(untagged)]
 pub enum GetGovernanceControlNotificationSettingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -115,7 +112,6 @@ pub enum GetGovernanceControlNotificationSettingsError {
 #[serde(untagged)]
 pub enum GetGovernanceDetectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -124,7 +120,6 @@ pub enum GetGovernanceDetectionError {
 #[serde(untagged)]
 pub enum GetGovernanceNotificationSettingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -133,7 +128,6 @@ pub enum GetGovernanceNotificationSettingsError {
 #[serde(untagged)]
 pub enum ListGovernanceControlDetectionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -142,7 +136,6 @@ pub enum ListGovernanceControlDetectionsError {
 #[serde(untagged)]
 pub enum ListGovernanceControlsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -151,7 +144,6 @@ pub enum ListGovernanceControlsError {
 #[serde(untagged)]
 pub enum ListGovernanceInsightsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -160,7 +152,6 @@ pub enum ListGovernanceInsightsError {
 #[serde(untagged)]
 pub enum MitigateGovernanceDetectionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -169,7 +160,6 @@ pub enum MitigateGovernanceDetectionsError {
 #[serde(untagged)]
 pub enum UpdateGovernanceControlError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -178,7 +168,6 @@ pub enum UpdateGovernanceControlError {
 #[serde(untagged)]
 pub enum UpdateGovernanceControlNotificationSettingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -187,7 +176,6 @@ pub enum UpdateGovernanceControlNotificationSettingsError {
 #[serde(untagged)]
 pub enum UpdateGovernanceDetectionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -196,7 +184,6 @@ pub enum UpdateGovernanceDetectionError {
 #[serde(untagged)]
 pub enum UpdateGovernanceNotificationSettingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

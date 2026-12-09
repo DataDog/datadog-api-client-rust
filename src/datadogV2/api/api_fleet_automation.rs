@@ -220,6 +220,7 @@ impl ListFleetTracersOptionalParams {
 #[serde(untagged)]
 pub enum CancelFleetDeploymentV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -228,6 +229,7 @@ pub enum CancelFleetDeploymentV2Error {
 #[serde(untagged)]
 pub enum CreateFleetDeploymentConfigureV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -236,6 +238,7 @@ pub enum CreateFleetDeploymentConfigureV2Error {
 #[serde(untagged)]
 pub enum CreateFleetDeploymentUpgradeV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -244,6 +247,7 @@ pub enum CreateFleetDeploymentUpgradeV2Error {
 #[serde(untagged)]
 pub enum CreateFleetScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -252,6 +256,7 @@ pub enum CreateFleetScheduleError {
 #[serde(untagged)]
 pub enum DeleteFleetScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -260,6 +265,7 @@ pub enum DeleteFleetScheduleError {
 #[serde(untagged)]
 pub enum GetFleetAgentDetailV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -268,6 +274,7 @@ pub enum GetFleetAgentDetailV2Error {
 #[serde(untagged)]
 pub enum GetFleetDeploymentV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -276,6 +283,7 @@ pub enum GetFleetDeploymentV2Error {
 #[serde(untagged)]
 pub enum GetFleetScheduleV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -284,6 +292,7 @@ pub enum GetFleetScheduleV2Error {
 #[serde(untagged)]
 pub enum ListFleetAgentTracersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -292,6 +301,7 @@ pub enum ListFleetAgentTracersError {
 #[serde(untagged)]
 pub enum ListFleetAgentVersionsV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -300,6 +310,7 @@ pub enum ListFleetAgentVersionsV2Error {
 #[serde(untagged)]
 pub enum ListFleetAgentsV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -308,6 +319,7 @@ pub enum ListFleetAgentsV2Error {
 #[serde(untagged)]
 pub enum ListFleetDeploymentsV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -316,6 +328,7 @@ pub enum ListFleetDeploymentsV2Error {
 #[serde(untagged)]
 pub enum ListFleetSchedulesV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -324,6 +337,7 @@ pub enum ListFleetSchedulesV2Error {
 #[serde(untagged)]
 pub enum ListFleetTracersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -332,6 +346,7 @@ pub enum ListFleetTracersError {
 #[serde(untagged)]
 pub enum TriggerFleetScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -340,6 +355,7 @@ pub enum TriggerFleetScheduleError {
 #[serde(untagged)]
 pub enum UpdateFleetScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

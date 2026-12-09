@@ -177,7 +177,6 @@ impl ListOrgGroupsOptionalParams {
 #[serde(untagged)]
 pub enum BulkUpdateOrgGroupMembershipsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -186,7 +185,6 @@ pub enum BulkUpdateOrgGroupMembershipsError {
 #[serde(untagged)]
 pub enum CreateOrgGroupError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -195,7 +193,6 @@ pub enum CreateOrgGroupError {
 #[serde(untagged)]
 pub enum CreateOrgGroupMembershipsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -204,7 +201,6 @@ pub enum CreateOrgGroupMembershipsError {
 #[serde(untagged)]
 pub enum CreateOrgGroupPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -213,7 +209,6 @@ pub enum CreateOrgGroupPolicyError {
 #[serde(untagged)]
 pub enum CreateOrgGroupPolicyOverrideError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -222,7 +217,6 @@ pub enum CreateOrgGroupPolicyOverrideError {
 #[serde(untagged)]
 pub enum DeleteOrgGroupError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -231,7 +225,6 @@ pub enum DeleteOrgGroupError {
 #[serde(untagged)]
 pub enum DeleteOrgGroupMembershipError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -240,7 +233,6 @@ pub enum DeleteOrgGroupMembershipError {
 #[serde(untagged)]
 pub enum DeleteOrgGroupMembershipsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -249,7 +241,6 @@ pub enum DeleteOrgGroupMembershipsError {
 #[serde(untagged)]
 pub enum DeleteOrgGroupPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -258,7 +249,6 @@ pub enum DeleteOrgGroupPolicyError {
 #[serde(untagged)]
 pub enum DeleteOrgGroupPolicyOverrideError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -267,7 +257,6 @@ pub enum DeleteOrgGroupPolicyOverrideError {
 #[serde(untagged)]
 pub enum GetOrgGroupError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -276,7 +265,6 @@ pub enum GetOrgGroupError {
 #[serde(untagged)]
 pub enum GetOrgGroupMembershipError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -285,7 +273,6 @@ pub enum GetOrgGroupMembershipError {
 #[serde(untagged)]
 pub enum GetOrgGroupPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -294,7 +281,6 @@ pub enum GetOrgGroupPolicyError {
 #[serde(untagged)]
 pub enum GetOrgGroupPolicyOverrideError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -303,7 +289,6 @@ pub enum GetOrgGroupPolicyOverrideError {
 #[serde(untagged)]
 pub enum ListOrgGroupMembershipsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -312,7 +297,6 @@ pub enum ListOrgGroupMembershipsError {
 #[serde(untagged)]
 pub enum ListOrgGroupPoliciesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -321,7 +305,6 @@ pub enum ListOrgGroupPoliciesError {
 #[serde(untagged)]
 pub enum ListOrgGroupPolicyConfigsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -330,7 +313,6 @@ pub enum ListOrgGroupPolicyConfigsError {
 #[serde(untagged)]
 pub enum ListOrgGroupPolicyOverridesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -339,7 +321,6 @@ pub enum ListOrgGroupPolicyOverridesError {
 #[serde(untagged)]
 pub enum ListOrgGroupPolicySuggestionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -348,7 +329,6 @@ pub enum ListOrgGroupPolicySuggestionsError {
 #[serde(untagged)]
 pub enum ListOrgGroupsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -357,7 +337,6 @@ pub enum ListOrgGroupsError {
 #[serde(untagged)]
 pub enum UpdateOrgGroupError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -366,7 +345,6 @@ pub enum UpdateOrgGroupError {
 #[serde(untagged)]
 pub enum UpdateOrgGroupMembershipError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -375,7 +353,6 @@ pub enum UpdateOrgGroupMembershipError {
 #[serde(untagged)]
 pub enum UpdateOrgGroupPolicyError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -384,7 +361,6 @@ pub enum UpdateOrgGroupPolicyError {
 #[serde(untagged)]
 pub enum UpdateOrgGroupPolicyOverrideError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

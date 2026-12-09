@@ -32,7 +32,6 @@ impl GetFormOptionalParams {
 #[serde(untagged)]
 pub enum CloneFormError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -41,7 +40,6 @@ pub enum CloneFormError {
 #[serde(untagged)]
 pub enum CreateAndPublishFormError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -50,7 +48,6 @@ pub enum CreateAndPublishFormError {
 #[serde(untagged)]
 pub enum CreateFormError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -59,7 +56,6 @@ pub enum CreateFormError {
 #[serde(untagged)]
 pub enum DeleteFormError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -68,7 +64,6 @@ pub enum DeleteFormError {
 #[serde(untagged)]
 pub enum GetFormError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -77,7 +72,6 @@ pub enum GetFormError {
 #[serde(untagged)]
 pub enum ListFormsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,7 +80,6 @@ pub enum ListFormsError {
 #[serde(untagged)]
 pub enum PublishFormError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -95,7 +88,6 @@ pub enum PublishFormError {
 #[serde(untagged)]
 pub enum UpdateFormError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,7 +96,6 @@ pub enum UpdateFormError {
 #[serde(untagged)]
 pub enum UpsertAndPublishFormVersionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -113,7 +104,6 @@ pub enum UpsertAndPublishFormVersionError {
 #[serde(untagged)]
 pub enum UpsertFormVersionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

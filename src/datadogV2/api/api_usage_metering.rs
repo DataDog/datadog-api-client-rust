@@ -565,7 +565,6 @@ impl UpdateQuotaOptionalParams {
 #[serde(untagged)]
 pub enum CreateQuotasError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -574,7 +573,6 @@ pub enum CreateQuotasError {
 #[serde(untagged)]
 pub enum CreateTemporaryGrantRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -583,7 +581,6 @@ pub enum CreateTemporaryGrantRequestError {
 #[serde(untagged)]
 pub enum DeletePendingQuotaError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -592,7 +589,6 @@ pub enum DeletePendingQuotaError {
 #[serde(untagged)]
 pub enum DeleteQuotaError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -601,7 +597,6 @@ pub enum DeleteQuotaError {
 #[serde(untagged)]
 pub enum DeleteRequestedTemporaryGrantError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -610,7 +605,6 @@ pub enum DeleteRequestedTemporaryGrantError {
 #[serde(untagged)]
 pub enum DeleteTemporaryGrantRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -619,6 +613,7 @@ pub enum DeleteTemporaryGrantRequestError {
 #[serde(untagged)]
 pub enum GetActiveBillingDimensionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -627,6 +622,7 @@ pub enum GetActiveBillingDimensionsError {
 #[serde(untagged)]
 pub enum GetBillingDimensionMappingError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -635,6 +631,7 @@ pub enum GetBillingDimensionMappingError {
 #[serde(untagged)]
 pub enum GetCostByOrgError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -643,6 +640,7 @@ pub enum GetCostByOrgError {
 #[serde(untagged)]
 pub enum GetEstimatedCostByOrgError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -651,6 +649,7 @@ pub enum GetEstimatedCostByOrgError {
 #[serde(untagged)]
 pub enum GetHistoricalCostByOrgError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -659,6 +658,7 @@ pub enum GetHistoricalCostByOrgError {
 #[serde(untagged)]
 pub enum GetHourlyUsageError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -667,6 +667,7 @@ pub enum GetHourlyUsageError {
 #[serde(untagged)]
 pub enum GetMonthlyCostAttributionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -675,7 +676,6 @@ pub enum GetMonthlyCostAttributionError {
 #[serde(untagged)]
 pub enum GetMyTemporaryGrantRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -684,6 +684,7 @@ pub enum GetMyTemporaryGrantRequestError {
 #[serde(untagged)]
 pub enum GetProjectedCostError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -692,7 +693,6 @@ pub enum GetProjectedCostError {
 #[serde(untagged)]
 pub enum GetQuotaError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -701,7 +701,6 @@ pub enum GetQuotaError {
 #[serde(untagged)]
 pub enum GetTemporaryGrantRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -710,6 +709,7 @@ pub enum GetTemporaryGrantRequestError {
 #[serde(untagged)]
 pub enum GetUsageApplicationSecurityMonitoringError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -718,6 +718,7 @@ pub enum GetUsageApplicationSecurityMonitoringError {
 #[serde(untagged)]
 pub enum GetUsageAttributionTypesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -726,6 +727,7 @@ pub enum GetUsageAttributionTypesError {
 #[serde(untagged)]
 pub enum GetUsageLambdaTracedInvocationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -734,7 +736,6 @@ pub enum GetUsageLambdaTracedInvocationsError {
 #[serde(untagged)]
 pub enum GetUsageMonthlyResourcesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -743,6 +744,7 @@ pub enum GetUsageMonthlyResourcesError {
 #[serde(untagged)]
 pub enum GetUsageObservabilityPipelinesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -751,6 +753,7 @@ pub enum GetUsageObservabilityPipelinesError {
 #[serde(untagged)]
 pub enum GetUsageSummaryAvailableFieldsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -759,7 +762,6 @@ pub enum GetUsageSummaryAvailableFieldsError {
 #[serde(untagged)]
 pub enum ListMyTemporaryGrantRequestsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -768,7 +770,6 @@ pub enum ListMyTemporaryGrantRequestsError {
 #[serde(untagged)]
 pub enum ListQuotasError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -777,7 +778,6 @@ pub enum ListQuotasError {
 #[serde(untagged)]
 pub enum ListTemporaryGrantRequestsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -786,7 +786,6 @@ pub enum ListTemporaryGrantRequestsError {
 #[serde(untagged)]
 pub enum UpdateQuotaError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -795,7 +794,6 @@ pub enum UpdateQuotaError {
 #[serde(untagged)]
 pub enum UpdateTemporaryGrantRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -16,6 +16,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateApplicationSecurityWafCustomRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,6 +25,7 @@ pub enum CreateApplicationSecurityWafCustomRuleError {
 #[serde(untagged)]
 pub enum CreateApplicationSecurityWafExclusionFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -32,6 +34,7 @@ pub enum CreateApplicationSecurityWafExclusionFilterError {
 #[serde(untagged)]
 pub enum CreateApplicationSecurityWafPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -40,6 +43,7 @@ pub enum CreateApplicationSecurityWafPolicyError {
 #[serde(untagged)]
 pub enum DeleteApplicationSecurityWafCustomRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -48,6 +52,7 @@ pub enum DeleteApplicationSecurityWafCustomRuleError {
 #[serde(untagged)]
 pub enum DeleteApplicationSecurityWafExclusionFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -56,6 +61,7 @@ pub enum DeleteApplicationSecurityWafExclusionFilterError {
 #[serde(untagged)]
 pub enum DeleteApplicationSecurityWafPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -64,6 +70,7 @@ pub enum DeleteApplicationSecurityWafPolicyError {
 #[serde(untagged)]
 pub enum GetApplicationSecurityWafCustomRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -72,6 +79,7 @@ pub enum GetApplicationSecurityWafCustomRuleError {
 #[serde(untagged)]
 pub enum GetApplicationSecurityWafExclusionFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -80,6 +88,7 @@ pub enum GetApplicationSecurityWafExclusionFilterError {
 #[serde(untagged)]
 pub enum GetApplicationSecurityWafPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -88,6 +97,7 @@ pub enum GetApplicationSecurityWafPolicyError {
 #[serde(untagged)]
 pub enum GetAsmServiceByNameError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -96,6 +106,7 @@ pub enum GetAsmServiceByNameError {
 #[serde(untagged)]
 pub enum ListApplicationSecurityWAFCustomRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -104,6 +115,7 @@ pub enum ListApplicationSecurityWAFCustomRulesError {
 #[serde(untagged)]
 pub enum ListApplicationSecurityWAFPoliciesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -112,6 +124,7 @@ pub enum ListApplicationSecurityWAFPoliciesError {
 #[serde(untagged)]
 pub enum ListApplicationSecurityWafExclusionFiltersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -120,6 +133,7 @@ pub enum ListApplicationSecurityWafExclusionFiltersError {
 #[serde(untagged)]
 pub enum UpdateApplicationSecurityWafCustomRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -128,6 +142,7 @@ pub enum UpdateApplicationSecurityWafCustomRuleError {
 #[serde(untagged)]
 pub enum UpdateApplicationSecurityWafExclusionFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -136,6 +151,7 @@ pub enum UpdateApplicationSecurityWafExclusionFilterError {
 #[serde(untagged)]
 pub enum UpdateApplicationSecurityWafPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

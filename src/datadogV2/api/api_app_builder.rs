@@ -163,7 +163,6 @@ impl ListBlueprintsOptionalParams {
 #[serde(untagged)]
 pub enum CreateAppError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -172,7 +171,6 @@ pub enum CreateAppError {
 #[serde(untagged)]
 pub enum CreatePublishRequestError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -181,7 +179,6 @@ pub enum CreatePublishRequestError {
 #[serde(untagged)]
 pub enum DeleteAppError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -190,7 +187,6 @@ pub enum DeleteAppError {
 #[serde(untagged)]
 pub enum DeleteAppsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -199,7 +195,6 @@ pub enum DeleteAppsError {
 #[serde(untagged)]
 pub enum GetAppError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -208,7 +203,6 @@ pub enum GetAppError {
 #[serde(untagged)]
 pub enum GetBlueprintError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -217,7 +211,6 @@ pub enum GetBlueprintError {
 #[serde(untagged)]
 pub enum GetBlueprintsByIntegrationIdError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -226,7 +219,6 @@ pub enum GetBlueprintsByIntegrationIdError {
 #[serde(untagged)]
 pub enum GetBlueprintsBySlugsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -235,7 +227,6 @@ pub enum GetBlueprintsBySlugsError {
 #[serde(untagged)]
 pub enum ListAppVersionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -244,7 +235,6 @@ pub enum ListAppVersionsError {
 #[serde(untagged)]
 pub enum ListAppsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -253,7 +243,6 @@ pub enum ListAppsError {
 #[serde(untagged)]
 pub enum ListBlueprintsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -262,7 +251,6 @@ pub enum ListBlueprintsError {
 #[serde(untagged)]
 pub enum ListTagsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -271,7 +259,6 @@ pub enum ListTagsError {
 #[serde(untagged)]
 pub enum PublishAppError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -280,7 +267,6 @@ pub enum PublishAppError {
 #[serde(untagged)]
 pub enum RevertAppError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -289,7 +275,6 @@ pub enum RevertAppError {
 #[serde(untagged)]
 pub enum UnpublishAppError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -298,7 +283,6 @@ pub enum UnpublishAppError {
 #[serde(untagged)]
 pub enum UpdateAppError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -307,7 +291,6 @@ pub enum UpdateAppError {
 #[serde(untagged)]
 pub enum UpdateAppFavoriteError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -316,7 +299,6 @@ pub enum UpdateAppFavoriteError {
 #[serde(untagged)]
 pub enum UpdateAppSelfServiceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -325,7 +307,6 @@ pub enum UpdateAppSelfServiceError {
 #[serde(untagged)]
 pub enum UpdateAppTagsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -334,7 +315,6 @@ pub enum UpdateAppTagsError {
 #[serde(untagged)]
 pub enum UpdateAppVersionNameError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -343,7 +323,6 @@ pub enum UpdateAppVersionNameError {
 #[serde(untagged)]
 pub enum UpdateProtectionLevelError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

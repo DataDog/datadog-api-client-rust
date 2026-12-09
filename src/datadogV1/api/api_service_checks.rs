@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum SubmitServiceCheckError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
