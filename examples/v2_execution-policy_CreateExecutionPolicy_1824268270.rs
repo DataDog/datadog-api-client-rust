@@ -36,8 +36,7 @@ async fn main() {
         .name(Some("Test AWS account".to_string()))]),
         ExecutionPolicyType::EXECUTION_POLICY,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.create_execution_policy", true);
+    let configuration = datadog::Configuration::new();
     let api = ExecutionPolicyAPI::with_config(configuration);
     let resp = api.create_execution_policy(body).await;
     if let Ok(value) = resp {
