@@ -3842,7 +3842,7 @@ impl SecurityMonitoringAPI {
 
     /// Attach security findings to a case.
     /// Identify the existing Case Management case with the `case_id` path parameter, using the case `id` or `key` that `SearchCases` or `CreateCases` returns. To open a new case for security findings, use `CreateCases` instead.
-    /// You can attach up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.
+    /// You can attach up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.
     pub async fn attach_case(
         &self,
         case_id: String,
@@ -3864,7 +3864,7 @@ impl SecurityMonitoringAPI {
 
     /// Attach security findings to a case.
     /// Identify the existing Case Management case with the `case_id` path parameter, using the case `id` or `key` that `SearchCases` or `CreateCases` returns. To open a new case for security findings, use `CreateCases` instead.
-    /// You can attach up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.
+    /// You can attach up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.
     pub async fn attach_case_with_http_info(
         &self,
         case_id: String,
@@ -3999,7 +3999,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Attach security findings to a Jira issue by providing the Jira issue URL.
-    /// You can attach up to 50 security findings per Jira issue. If the Jira issue is not linked to any case, this operation will create a case for the security findings and link the Jira issue to the newly created case. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the specified Jira issue.
+    /// You can attach up to 100 security findings per Jira issue. If the Jira issue is not linked to any case, this operation will create a case for the security findings and link the Jira issue to the newly created case. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the specified Jira issue.
     pub async fn attach_jira_issue(
         &self,
         body: crate::datadogV2::model::AttachJiraIssueRequest,
@@ -4020,7 +4020,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Attach security findings to a Jira issue by providing the Jira issue URL.
-    /// You can attach up to 50 security findings per Jira issue. If the Jira issue is not linked to any case, this operation will create a case for the security findings and link the Jira issue to the newly created case. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the specified Jira issue.
+    /// You can attach up to 100 security findings per Jira issue. If the Jira issue is not linked to any case, this operation will create a case for the security findings and link the Jira issue to the newly created case. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the specified Jira issue.
     pub async fn attach_jira_issue_with_http_info(
         &self,
         body: crate::datadogV2::model::AttachJiraIssueRequest,
@@ -4154,7 +4154,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Attach security findings to a Linear issue by providing the Linear issue URL.
-    /// You can attach up to 50 security findings per Linear issue. If the Linear issue is not linked to any case, this operation will create a case for the security findings and link the Linear issue to the newly created case. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the specified Linear issue.
+    /// You can attach up to 100 security findings per Linear issue. If the Linear issue is not linked to any case, this operation will create a case for the security findings and link the Linear issue to the newly created case. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the specified Linear issue.
     pub async fn attach_linear_issue(
         &self,
         body: crate::datadogV2::model::AttachLinearIssueRequest,
@@ -4175,7 +4175,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Attach security findings to a Linear issue by providing the Linear issue URL.
-    /// You can attach up to 50 security findings per Linear issue. If the Linear issue is not linked to any case, this operation will create a case for the security findings and link the Linear issue to the newly created case. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the specified Linear issue.
+    /// You can attach up to 100 security findings per Linear issue. If the Linear issue is not linked to any case, this operation will create a case for the security findings and link the Linear issue to the newly created case. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the specified Linear issue.
     pub async fn attach_linear_issue_with_http_info(
         &self,
         body: crate::datadogV2::model::AttachLinearIssueRequest,
@@ -4309,7 +4309,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Attach security findings to a ServiceNow ticket by providing the ServiceNow ticket URL.
-    /// You can attach up to 50 security findings per ServiceNow ticket. If the ServiceNow ticket is not linked to any case, this operation will create a case for the security findings and link the ServiceNow ticket to the newly created case. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the specified ServiceNow ticket.
+    /// You can attach up to 100 security findings per ServiceNow ticket. If the ServiceNow ticket is not linked to any case, this operation will create a case for the security findings and link the ServiceNow ticket to the newly created case. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the specified ServiceNow ticket.
     pub async fn attach_service_now_ticket(
         &self,
         body: crate::datadogV2::model::AttachServiceNowTicketRequest,
@@ -4332,7 +4332,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Attach security findings to a ServiceNow ticket by providing the ServiceNow ticket URL.
-    /// You can attach up to 50 security findings per ServiceNow ticket. If the ServiceNow ticket is not linked to any case, this operation will create a case for the security findings and link the ServiceNow ticket to the newly created case. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the specified ServiceNow ticket.
+    /// You can attach up to 100 security findings per ServiceNow ticket. If the ServiceNow ticket is not linked to any case, this operation will create a case for the security findings and link the ServiceNow ticket to the newly created case. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the specified ServiceNow ticket.
     pub async fn attach_service_now_ticket_with_http_info(
         &self,
         body: crate::datadogV2::model::AttachServiceNowTicketRequest,
@@ -6768,7 +6768,7 @@ impl SecurityMonitoringAPI {
 
     /// Create cases for security findings.
     /// To add security findings to a case that already exists, use `AttachCase` instead.
-    /// You can create up to 50 cases per request and associate up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.
+    /// You can create up to 50 cases per request and associate up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.
     pub async fn create_cases(
         &self,
         body: crate::datadogV2::model::CreateCaseRequestArray,
@@ -6790,7 +6790,7 @@ impl SecurityMonitoringAPI {
 
     /// Create cases for security findings.
     /// To add security findings to a case that already exists, use `AttachCase` instead.
-    /// You can create up to 50 cases per request and associate up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.
+    /// You can create up to 50 cases per request and associate up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.
     pub async fn create_cases_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateCaseRequestArray,
@@ -7243,7 +7243,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Create Jira issues for security findings.
-    /// This operation creates a case in Datadog and a Jira issue linked to that case for bidirectional sync between Datadog and Jira. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). You can create up to 50 Jira issues per request and associate up to 50 security findings per Jira issue. Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the newly created Jira issue.
+    /// This operation creates a case in Datadog and a Jira issue linked to that case for bidirectional sync between Datadog and Jira. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). You can create up to 50 Jira issues per request and associate up to 100 security findings per Jira issue. Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the newly created Jira issue.
     pub async fn create_jira_issues(
         &self,
         body: crate::datadogV2::model::CreateJiraIssueRequestArray,
@@ -7266,7 +7266,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Create Jira issues for security findings.
-    /// This operation creates a case in Datadog and a Jira issue linked to that case for bidirectional sync between Datadog and Jira. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). You can create up to 50 Jira issues per request and associate up to 50 security findings per Jira issue. Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the newly created Jira issue.
+    /// This operation creates a case in Datadog and a Jira issue linked to that case for bidirectional sync between Datadog and Jira. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](<https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira>). You can create up to 50 Jira issues per request and associate up to 100 security findings per Jira issue. Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the newly created Jira issue.
     pub async fn create_jira_issues_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateJiraIssueRequestArray,
@@ -7400,7 +7400,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Create Linear issues for security findings.
-    /// This operation creates a case in Datadog and a Linear issue linked to that case for bidirectional sync between Datadog and Linear. You can create up to 50 Linear issues per request and associate up to 50 security findings per Linear issue. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the newly created Linear issue.
+    /// This operation creates a case in Datadog and a Linear issue linked to that case for bidirectional sync between Datadog and Linear. You can create up to 50 Linear issues per request and associate up to 100 security findings per Linear issue. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the newly created Linear issue.
     pub async fn create_linear_issues(
         &self,
         body: crate::datadogV2::model::CreateLinearIssueRequestArray,
@@ -7423,7 +7423,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Create Linear issues for security findings.
-    /// This operation creates a case in Datadog and a Linear issue linked to that case for bidirectional sync between Datadog and Linear. You can create up to 50 Linear issues per request and associate up to 50 security findings per Linear issue. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the newly created Linear issue.
+    /// This operation creates a case in Datadog and a Linear issue linked to that case for bidirectional sync between Datadog and Linear. You can create up to 50 Linear issues per request and associate up to 100 security findings per Linear issue. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the newly created Linear issue.
     pub async fn create_linear_issues_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateLinearIssueRequestArray,
@@ -9979,7 +9979,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Create ServiceNow tickets for security findings.
-    /// This operation creates a case in Datadog and a ServiceNow ticket linked to that case for bidirectional sync between Datadog and ServiceNow. You can create up to 50 ServiceNow tickets per request and associate up to 50 security findings per ServiceNow ticket. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the newly created ServiceNow ticket.
+    /// This operation creates a case in Datadog and a ServiceNow ticket linked to that case for bidirectional sync between Datadog and ServiceNow. You can create up to 50 ServiceNow tickets per request and associate up to 100 security findings per ServiceNow ticket. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the newly created ServiceNow ticket.
     pub async fn create_service_now_tickets(
         &self,
         body: crate::datadogV2::model::CreateServiceNowTicketRequestArray,
@@ -10002,7 +10002,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Create ServiceNow tickets for security findings.
-    /// This operation creates a case in Datadog and a ServiceNow ticket linked to that case for bidirectional sync between Datadog and ServiceNow. You can create up to 50 ServiceNow tickets per request and associate up to 50 security findings per ServiceNow ticket. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the newly created ServiceNow ticket.
+    /// This operation creates a case in Datadog and a ServiceNow ticket linked to that case for bidirectional sync between Datadog and ServiceNow. You can create up to 50 ServiceNow tickets per request and associate up to 100 security findings per ServiceNow ticket. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the newly created ServiceNow ticket.
     pub async fn create_service_now_tickets_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateServiceNowTicketRequestArray,
@@ -13004,7 +13004,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Detach security findings from their case.
-    /// This operation dissociates security findings from their associated cases without deleting the cases themselves. List the security findings to detach in `data.relationships.findings`. The API detaches each one from its current case, so you don't need to pass a case ID. You can detach security findings from multiple different cases in a single request, with a limit of 50 security findings per request. Security findings that are not currently attached to any case will be ignored.
+    /// This operation dissociates security findings from their associated cases without deleting the cases themselves. List the security findings to detach in `data.relationships.findings`. The API detaches each one from its current case, so you don't need to pass a case ID. You can detach security findings from multiple different cases in a single request, with a limit of 100 security findings per request. Security findings that are not currently attached to any case will be ignored.
     pub async fn detach_case(
         &self,
         body: crate::datadogV2::model::DetachCaseRequest,
@@ -13016,7 +13016,7 @@ impl SecurityMonitoringAPI {
     }
 
     /// Detach security findings from their case.
-    /// This operation dissociates security findings from their associated cases without deleting the cases themselves. List the security findings to detach in `data.relationships.findings`. The API detaches each one from its current case, so you don't need to pass a case ID. You can detach security findings from multiple different cases in a single request, with a limit of 50 security findings per request. Security findings that are not currently attached to any case will be ignored.
+    /// This operation dissociates security findings from their associated cases without deleting the cases themselves. List the security findings to detach in `data.relationships.findings`. The API detaches each one from its current case, so you don't need to pass a case ID. You can detach security findings from multiple different cases in a single request, with a limit of 100 security findings per request. Security findings that are not currently attached to any case will be ignored.
     pub async fn detach_case_with_http_info(
         &self,
         body: crate::datadogV2::model::DetachCaseRequest,
