@@ -6,18 +6,18 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// The requested team, included at most once. Descendant teams are not included.
+/// An included team.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamHierarchyMemberTeam {
-    /// Available attributes of the requested team.
+    /// Available attributes of the team.
     #[serde(rename = "attributes")]
     pub attributes: Option<crate::datadogV2::model::TeamHierarchyMemberTeamAttributes>,
-    /// UUID of the requested team.
+    /// UUID of the team.
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
-    /// Requested team resource type.
+    /// Team resource type.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::TeamHierarchyMemberTeamType,
     #[serde(flatten)]
