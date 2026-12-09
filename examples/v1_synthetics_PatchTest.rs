@@ -4,7 +4,6 @@ use datadog_api_client::datadogV1::api_synthetics::SyntheticsAPI;
 use datadog_api_client::datadogV1::model::SyntheticsPatchTestBody;
 use datadog_api_client::datadogV1::model::SyntheticsPatchTestOperation;
 use datadog_api_client::datadogV1::model::SyntheticsPatchTestOperationName;
-use serde_json::Value;
 
 #[tokio::main]
 async fn main() {
@@ -14,7 +13,7 @@ async fn main() {
         SyntheticsPatchTestOperation::new()
             .op(SyntheticsPatchTestOperationName::REPLACE)
             .path("/name".to_string())
-            .value(Value::from("New test name")),
+            .value(serde_json::json!("New test name")),
         SyntheticsPatchTestOperation::new()
             .op(SyntheticsPatchTestOperationName::REMOVE)
             .path("/config/assertions/0".to_string()),

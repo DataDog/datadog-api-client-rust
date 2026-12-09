@@ -23,7 +23,6 @@ use datadog_api_client::datadogV2::model::ObservabilityPipelineOcsfMappingCustom
 use datadog_api_client::datadogV2::model::ObservabilityPipelineOcsfMappingCustomMetadata;
 use datadog_api_client::datadogV2::model::ObservabilityPipelineSpec;
 use datadog_api_client::datadogV2::model::ObservabilityPipelineSpecData;
-use serde_json::Value;
 
 #[tokio::main]
 async fn main() {
@@ -80,19 +79,19 @@ async fn main() {
                                                                         ::new(
                                                                             "time".to_string(),
                                                                         )
-                                                                            .default(Value::from(""))
-                                                                            .source(Value::from("timestamp")),
+                                                                            .default(serde_json::json!(""))
+                                                                            .source(serde_json::json!("timestamp")),
                                                                         ObservabilityPipelineOcsfMappingCustomFieldMapping
                                                                         ::new(
                                                                             "severity".to_string(),
                                                                         )
-                                                                            .default(Value::from(""))
-                                                                            .source(Value::from("level")),
+                                                                            .default(serde_json::json!(""))
+                                                                            .source(serde_json::json!("level")),
                                                                         ObservabilityPipelineOcsfMappingCustomFieldMapping
                                                                         ::new(
                                                                             "device.type".to_string(),
                                                                         )
-                                                                            .default(Value::from(""))
+                                                                            .default(serde_json::json!(""))
                                                                             .lookup(
                                                                                 ObservabilityPipelineOcsfMappingCustomLookup
                                                                                 ::new().table(
@@ -103,12 +102,14 @@ async fn main() {
                                                                                                 "Desktop".to_string(),
                                                                                             )
                                                                                             .value(
-                                                                                                Value::from("desktop"),
+                                                                                                serde_json::json!(
+                                                                                                    "desktop"
+                                                                                                ),
                                                                                             )
                                                                                     ],
                                                                                 ),
                                                                             )
-                                                                            .source(Value::from("host.type"))
+                                                                            .source(serde_json::json!("host.type"))
                                                                     ],
                                                                     ObservabilityPipelineOcsfMappingCustomMetadata
                                                                     ::new(

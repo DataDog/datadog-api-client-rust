@@ -17,6 +17,13 @@ pub struct SavedFilterConditionRequest {
     /// The comparison operator used by a saved filter condition.
     #[serde(rename = "operator")]
     pub operator: crate::datadogV2::model::SavedFilterConditionOperator,
+    /// Nested saved-filter references are not supported. Omit this field or send null. All non-null values are rejected.
+    #[serde(
+        rename = "saved_filter_id",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub saved_filter_id: Option<Option<String>>,
     /// Values used by the condition operator. Values must satisfy the selected operator and the organization targeting limits.
     #[serde(rename = "value")]
     pub value: Vec<String>,
@@ -36,10 +43,16 @@ impl SavedFilterConditionRequest {
         SavedFilterConditionRequest {
             attribute,
             operator,
+            saved_filter_id: None,
             value,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn saved_filter_id(mut self, value: Option<String>) -> Self {
+        self.saved_filter_id = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -71,6 +84,7 @@ impl<'de> Deserialize<'de> for SavedFilterConditionRequest {
                 let mut attribute: Option<String> = None;
                 let mut operator: Option<crate::datadogV2::model::SavedFilterConditionOperator> =
                     None;
+                let mut saved_filter_id: Option<Option<String>> = None;
                 let mut value: Option<Vec<String>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -94,6 +108,10 @@ impl<'de> Deserialize<'de> for SavedFilterConditionRequest {
                                 }
                             }
                         }
+                        "saved_filter_id" => {
+                            saved_filter_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "value" => {
                             value = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -111,6 +129,7 @@ impl<'de> Deserialize<'de> for SavedFilterConditionRequest {
                 let content = SavedFilterConditionRequest {
                     attribute,
                     operator,
+                    saved_filter_id,
                     value,
                     additional_properties,
                     _unparsed,

@@ -222,7 +222,7 @@ async fn main() {
                                             "afd03c81-4075-4432-8618-ba09d52d2f2d",
                                         ).expect("invalid UUID"),
                                         "pageSize".to_string(),
-                                        StateVariableProperties::new().default_value(Value::from("${20}")),
+                                        StateVariableProperties::new().default_value(serde_json::json!("${20}")),
                                         StateVariableType::STATEVARIABLE,
                                     ),
                                 ),

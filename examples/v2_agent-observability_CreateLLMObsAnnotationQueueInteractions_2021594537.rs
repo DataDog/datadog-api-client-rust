@@ -10,7 +10,6 @@ use datadog_api_client::datadogV2::model::LLMObsContentBlock;
 use datadog_api_client::datadogV2::model::LLMObsContentBlockType;
 use datadog_api_client::datadogV2::model::LLMObsDisplayBlockInteractionItem;
 use datadog_api_client::datadogV2::model::LLMObsDisplayBlockInteractionType;
-use serde_json::Value;
 
 #[tokio::main]
 async fn main() {
@@ -20,7 +19,7 @@ async fn main() {
                 LLMObsAnnotationQueueInteractionItem::LLMObsDisplayBlockInteractionItem(Box::new(
                     LLMObsDisplayBlockInteractionItem::new(
                         vec![LLMObsContentBlock::new()
-                            .content(Value::from("## Triage Instructions"))
+                            .content(serde_json::json!("## Triage Instructions"))
                             .type_(LLMObsContentBlockType::MARKDOWN)],
                         LLMObsDisplayBlockInteractionType::DISPLAY_BLOCK,
                     ),

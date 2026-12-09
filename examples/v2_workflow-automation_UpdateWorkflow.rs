@@ -27,7 +27,6 @@ use datadog_api_client::datadogV2::model::WorkflowDataUpdateAttributes;
 use datadog_api_client::datadogV2::model::WorkflowRunAs;
 use datadog_api_client::datadogV2::model::WorkflowRunAsOwner;
 use datadog_api_client::datadogV2::model::WorkflowRunAsOwnerType;
-use serde_json::Value;
 
 #[tokio::main]
 async fn main() {
@@ -54,13 +53,13 @@ async fn main() {
                                         InputSchemaParameters::new(
                                             "input".to_string(),
                                             InputSchemaParametersType::STRING,
-                                        ).default_value(Value::from("default"))
+                                        ).default_value(serde_json::json!("default"))
                                     ]))
                         .output_schema(OutputSchema::new().parameters(vec![
                                         OutputSchemaParameters::new(
                                             "output".to_string(),
                                             OutputSchemaParametersType::ARRAY_OBJECT,
-                                        ).value(Value::from("outputValue"))
+                                        ).value(serde_json::json!("outputValue"))
                                     ]))
                         .steps(vec![
                             Step::new(
@@ -74,7 +73,7 @@ async fn main() {
                             )])
                             .parameters(vec![Parameter::new(
                                 "tags".to_string(),
-                                Value::from("service:monitoring"),
+                                serde_json::json!("service:monitoring"),
                             )]),
                             Step::new("com.datadoghq.core.noop".to_string(), "Step2".to_string()),
                         ])
