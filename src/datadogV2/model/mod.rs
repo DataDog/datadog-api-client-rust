@@ -6916,6 +6916,8 @@ pub mod model_postmortem_cell_attributes;
 pub use self::model_postmortem_cell_attributes::PostmortemCellAttributes;
 pub mod model_postmortem_cell_definition;
 pub use self::model_postmortem_cell_definition::PostmortemCellDefinition;
+pub mod model_postmortem_cell_definition_type;
+pub use self::model_postmortem_cell_definition_type::PostmortemCellDefinitionType;
 pub mod model_postmortem_cell_type;
 pub use self::model_postmortem_cell_type::PostmortemCellType;
 pub mod model_patch_attachment_request;

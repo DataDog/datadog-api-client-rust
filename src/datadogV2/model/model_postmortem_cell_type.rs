@@ -7,14 +7,14 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[non_exhaustive]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum PostmortemCellType {
-    MARKDOWN,
+    NOTEBOOK_CELLS,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
 impl ToString for PostmortemCellType {
     fn to_string(&self) -> String {
         match self {
-            Self::MARKDOWN => String::from("markdown"),
+            Self::NOTEBOOK_CELLS => String::from("notebook_cells"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -39,7 +39,7 @@ impl<'de> Deserialize<'de> for PostmortemCellType {
     {
         let s: String = String::deserialize(deserializer)?;
         Ok(match s.as_str() {
-            "markdown" => Self::MARKDOWN,
+            "notebook_cells" => Self::NOTEBOOK_CELLS,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
