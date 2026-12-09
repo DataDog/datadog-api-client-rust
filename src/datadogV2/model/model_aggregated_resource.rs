@@ -18,7 +18,7 @@ pub struct AggregatedResource {
     /// Average start time relative to view start in milliseconds.
     #[serde(rename = "avg_start_time_ms")]
     pub avg_start_time_ms: f64,
-    /// Cache hit rate as a percentage.
+    /// Cache hit rate as a ratio between 0 and 1, computed over cached and downloaded requests.
     #[serde(rename = "cache_hit_rate_pct")]
     pub cache_hit_rate_pct: f64,
     /// Number of requests served from cache.

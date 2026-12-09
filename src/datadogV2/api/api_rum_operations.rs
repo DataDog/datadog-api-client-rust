@@ -195,7 +195,7 @@ pub enum UpdateRUMOperationStrongLinkError {
     UnknownValue(serde_json::Value),
 }
 
-/// Manage [RUM Operations](<https://docs.datadoghq.com/real_user_monitoring/>), business
+/// Manage [RUM Operations](<https://docs.datadoghq.com/real_user_monitoring/operations_monitoring/>), business
 /// transactions detected from RUM events through a configurable journey, and their links
 /// to journeys. See the [RUM & Session Replay page](<https://docs.datadoghq.com/real_user_monitoring/>)
 /// for more information.
@@ -1280,8 +1280,9 @@ impl RUMOperationsAPI {
         }
     }
 
-    /// Update an existing RUM operation. Fields omitted from the request body keep their existing value,
-    /// with the exception of `journey_rum`, which is required and fully replaced on every update.
+    /// Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and
+    /// `journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,
+    /// `application_id`, and `feature_ids` keep their existing value, and `description` is cleared.
     pub async fn update_rum_operation(
         &self,
         rum_operation_id: String,
@@ -1307,8 +1308,9 @@ impl RUMOperationsAPI {
         }
     }
 
-    /// Update an existing RUM operation. Fields omitted from the request body keep their existing value,
-    /// with the exception of `journey_rum`, which is required and fully replaced on every update.
+    /// Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and
+    /// `journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,
+    /// `application_id`, and `feature_ids` keep their existing value, and `description` is cleared.
     pub async fn update_rum_operation_with_http_info(
         &self,
         rum_operation_id: String,

@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamsOwnershipRuleResponseAttributes {
-    /// The ID of the RUM application this mapping applies to.
+    /// The ID of the RUM application this rule applies to.
     /// For browser applications, this is the real application UUID.
     /// For mobile applications, this is the nil UUID `00000000-0000-0000-0000-000000000000` (wildcard), meaning the ownership applies across all applications.
     #[serde(rename = "application_id")]
