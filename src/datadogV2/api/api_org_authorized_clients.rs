@@ -170,7 +170,6 @@ impl ListOrgAuthorizedClientsOptionalParams {
 #[serde(untagged)]
 pub enum DeleteOrgAuthorizedClientError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -179,7 +178,6 @@ pub enum DeleteOrgAuthorizedClientError {
 #[serde(untagged)]
 pub enum DeleteOrgAuthorizedClientAllUserAuthorizationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -188,7 +186,6 @@ pub enum DeleteOrgAuthorizedClientAllUserAuthorizationsError {
 #[serde(untagged)]
 pub enum DeleteOrgAuthorizedClientUserAuthorizationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -197,7 +194,6 @@ pub enum DeleteOrgAuthorizedClientUserAuthorizationError {
 #[serde(untagged)]
 pub enum GetOrgAuthorizedClientError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -206,7 +202,6 @@ pub enum GetOrgAuthorizedClientError {
 #[serde(untagged)]
 pub enum ListOrgAuthorizedClientUserAuthorizationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -215,7 +210,6 @@ pub enum ListOrgAuthorizedClientUserAuthorizationsError {
 #[serde(untagged)]
 pub enum ListOrgAuthorizedClientsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -224,7 +218,6 @@ pub enum ListOrgAuthorizedClientsError {
 #[serde(untagged)]
 pub enum UpdateOrgAuthorizedClientError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

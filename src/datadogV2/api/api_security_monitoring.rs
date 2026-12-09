@@ -1895,7 +1895,6 @@ impl SearchSecurityMonitoringSignalsOptionalParams {
 #[serde(untagged)]
 pub enum ActivateContentPackError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1904,6 +1903,7 @@ pub enum ActivateContentPackError {
 #[serde(untagged)]
 pub enum ActivateIntegrationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1912,6 +1912,7 @@ pub enum ActivateIntegrationError {
 #[serde(untagged)]
 pub enum AttachCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1920,6 +1921,7 @@ pub enum AttachCaseError {
 #[serde(untagged)]
 pub enum AttachJiraIssueError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1928,6 +1930,7 @@ pub enum AttachJiraIssueError {
 #[serde(untagged)]
 pub enum AttachLinearIssueError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1936,6 +1939,7 @@ pub enum AttachLinearIssueError {
 #[serde(untagged)]
 pub enum AttachServiceNowTicketError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1944,7 +1948,6 @@ pub enum AttachServiceNowTicketError {
 #[serde(untagged)]
 pub enum BatchGetSecurityMonitoringDatasetDependenciesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1953,6 +1956,7 @@ pub enum BatchGetSecurityMonitoringDatasetDependenciesError {
 #[serde(untagged)]
 pub enum BulkConvertExistingSecurityMonitoringRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1961,6 +1965,7 @@ pub enum BulkConvertExistingSecurityMonitoringRulesError {
 #[serde(untagged)]
 pub enum BulkCreateSampleLogGenerationSubscriptionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1969,6 +1974,7 @@ pub enum BulkCreateSampleLogGenerationSubscriptionsError {
 #[serde(untagged)]
 pub enum BulkDeleteSecurityMonitoringRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1977,7 +1983,6 @@ pub enum BulkDeleteSecurityMonitoringRulesError {
 #[serde(untagged)]
 pub enum BulkEditSecurityMonitoringSignalsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1986,7 +1991,6 @@ pub enum BulkEditSecurityMonitoringSignalsError {
 #[serde(untagged)]
 pub enum BulkEditSecurityMonitoringSignalsAssigneeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1995,7 +1999,6 @@ pub enum BulkEditSecurityMonitoringSignalsAssigneeError {
 #[serde(untagged)]
 pub enum BulkEditSecurityMonitoringSignalsStateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2004,6 +2007,7 @@ pub enum BulkEditSecurityMonitoringSignalsStateError {
 #[serde(untagged)]
 pub enum BulkExportSecurityMonitoringRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2012,6 +2016,7 @@ pub enum BulkExportSecurityMonitoringRulesError {
 #[serde(untagged)]
 pub enum BulkExportSecurityMonitoringTerraformResourcesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2020,6 +2025,7 @@ pub enum BulkExportSecurityMonitoringTerraformResourcesError {
 #[serde(untagged)]
 pub enum CancelHistoricalJobError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2028,7 +2034,6 @@ pub enum CancelHistoricalJobError {
 #[serde(untagged)]
 pub enum CancelSecurityMonitoringBatchMigrationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2037,6 +2042,7 @@ pub enum CancelSecurityMonitoringBatchMigrationError {
 #[serde(untagged)]
 pub enum ConvertExistingSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2045,6 +2051,7 @@ pub enum ConvertExistingSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum ConvertJobResultToSignalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2053,6 +2060,7 @@ pub enum ConvertJobResultToSignalError {
 #[serde(untagged)]
 pub enum ConvertSecurityMonitoringRuleFromJSONToTerraformError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2061,6 +2069,7 @@ pub enum ConvertSecurityMonitoringRuleFromJSONToTerraformError {
 #[serde(untagged)]
 pub enum ConvertSecurityMonitoringTerraformResourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2069,6 +2078,7 @@ pub enum ConvertSecurityMonitoringTerraformResourceError {
 #[serde(untagged)]
 pub enum CreateCasesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2077,6 +2087,7 @@ pub enum CreateCasesError {
 #[serde(untagged)]
 pub enum CreateCustomFrameworkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2094,6 +2105,7 @@ pub enum CreateIoCTriageStateError {
 #[serde(untagged)]
 pub enum CreateJiraIssuesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2102,6 +2114,7 @@ pub enum CreateJiraIssuesError {
 #[serde(untagged)]
 pub enum CreateLinearIssuesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2110,6 +2123,7 @@ pub enum CreateLinearIssuesError {
 #[serde(untagged)]
 pub enum CreateSampleLogGenerationSubscriptionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2118,6 +2132,7 @@ pub enum CreateSampleLogGenerationSubscriptionError {
 #[serde(untagged)]
 pub enum CreateSecurityFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2171,7 +2186,6 @@ pub enum CreateSecurityFindingsAutomationTicketCreationRuleError {
 #[serde(untagged)]
 pub enum CreateSecurityMonitoringBatchMigrationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2180,7 +2194,6 @@ pub enum CreateSecurityMonitoringBatchMigrationError {
 #[serde(untagged)]
 pub enum CreateSecurityMonitoringBatchMigrationResourcesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2189,6 +2202,7 @@ pub enum CreateSecurityMonitoringBatchMigrationResourcesError {
 #[serde(untagged)]
 pub enum CreateSecurityMonitoringCriticalAssetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2197,7 +2211,6 @@ pub enum CreateSecurityMonitoringCriticalAssetError {
 #[serde(untagged)]
 pub enum CreateSecurityMonitoringDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2206,6 +2219,7 @@ pub enum CreateSecurityMonitoringDatasetError {
 #[serde(untagged)]
 pub enum CreateSecurityMonitoringIntegrationConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2214,6 +2228,7 @@ pub enum CreateSecurityMonitoringIntegrationConfigError {
 #[serde(untagged)]
 pub enum CreateSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2222,6 +2237,7 @@ pub enum CreateSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum CreateSecurityMonitoringSuppressionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2230,6 +2246,7 @@ pub enum CreateSecurityMonitoringSuppressionError {
 #[serde(untagged)]
 pub enum CreateServiceNowTicketsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2238,6 +2255,7 @@ pub enum CreateServiceNowTicketsError {
 #[serde(untagged)]
 pub enum CreateSignalNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2246,7 +2264,6 @@ pub enum CreateSignalNotificationRuleError {
 #[serde(untagged)]
 pub enum CreateStaticAnalysisAstError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2255,7 +2272,6 @@ pub enum CreateStaticAnalysisAstError {
 #[serde(untagged)]
 pub enum CreateStaticAnalysisServerAnalysisError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2264,6 +2280,7 @@ pub enum CreateStaticAnalysisServerAnalysisError {
 #[serde(untagged)]
 pub enum CreateVulnerabilityNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2272,7 +2289,6 @@ pub enum CreateVulnerabilityNotificationRuleError {
 #[serde(untagged)]
 pub enum DeactivateContentPackError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2281,6 +2297,7 @@ pub enum DeactivateContentPackError {
 #[serde(untagged)]
 pub enum DeactivateIntegrationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2289,6 +2306,7 @@ pub enum DeactivateIntegrationError {
 #[serde(untagged)]
 pub enum DeleteCustomFrameworkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2297,6 +2315,7 @@ pub enum DeleteCustomFrameworkError {
 #[serde(untagged)]
 pub enum DeleteHistoricalJobError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2305,6 +2324,7 @@ pub enum DeleteHistoricalJobError {
 #[serde(untagged)]
 pub enum DeleteSampleLogGenerationSubscriptionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2313,6 +2333,7 @@ pub enum DeleteSampleLogGenerationSubscriptionError {
 #[serde(untagged)]
 pub enum DeleteSecurityFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2321,6 +2342,7 @@ pub enum DeleteSecurityFilterError {
 #[serde(untagged)]
 pub enum DeleteSecurityFindingsAutomationDueDateRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2329,6 +2351,7 @@ pub enum DeleteSecurityFindingsAutomationDueDateRuleError {
 #[serde(untagged)]
 pub enum DeleteSecurityFindingsAutomationInboxRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2337,6 +2360,7 @@ pub enum DeleteSecurityFindingsAutomationInboxRuleError {
 #[serde(untagged)]
 pub enum DeleteSecurityFindingsAutomationMuteRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2354,6 +2378,7 @@ pub enum DeleteSecurityFindingsAutomationSeverityModifierRuleError {
 #[serde(untagged)]
 pub enum DeleteSecurityFindingsAutomationTicketCreationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2362,7 +2387,6 @@ pub enum DeleteSecurityFindingsAutomationTicketCreationRuleError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringBatchMigrationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2371,7 +2395,6 @@ pub enum DeleteSecurityMonitoringBatchMigrationError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringBatchMigrationResourcesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2380,6 +2403,7 @@ pub enum DeleteSecurityMonitoringBatchMigrationResourcesError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringCriticalAssetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2388,7 +2412,6 @@ pub enum DeleteSecurityMonitoringCriticalAssetError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2397,6 +2420,7 @@ pub enum DeleteSecurityMonitoringDatasetError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringIntegrationConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2405,6 +2429,7 @@ pub enum DeleteSecurityMonitoringIntegrationConfigError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2413,6 +2438,7 @@ pub enum DeleteSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringSuppressionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2421,6 +2447,7 @@ pub enum DeleteSecurityMonitoringSuppressionError {
 #[serde(untagged)]
 pub enum DeleteSignalNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2429,6 +2456,7 @@ pub enum DeleteSignalNotificationRuleError {
 #[serde(untagged)]
 pub enum DeleteVulnerabilityNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2437,6 +2465,7 @@ pub enum DeleteVulnerabilityNotificationRuleError {
 #[serde(untagged)]
 pub enum DetachCaseError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2445,6 +2474,7 @@ pub enum DetachCaseError {
 #[serde(untagged)]
 pub enum DisableSecurityFindingsAutomationDefaultInboxRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2453,7 +2483,6 @@ pub enum DisableSecurityFindingsAutomationDefaultInboxRuleError {
 #[serde(untagged)]
 pub enum EditSecurityMonitoringSignalError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2462,6 +2491,7 @@ pub enum EditSecurityMonitoringSignalError {
 #[serde(untagged)]
 pub enum EditSecurityMonitoringSignalAssigneeError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2470,6 +2500,7 @@ pub enum EditSecurityMonitoringSignalAssigneeError {
 #[serde(untagged)]
 pub enum EditSecurityMonitoringSignalIncidentsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2478,6 +2509,7 @@ pub enum EditSecurityMonitoringSignalIncidentsError {
 #[serde(untagged)]
 pub enum EditSecurityMonitoringSignalStateError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2486,6 +2518,7 @@ pub enum EditSecurityMonitoringSignalStateError {
 #[serde(untagged)]
 pub enum EnableSecurityFindingsAutomationDefaultInboxRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2494,6 +2527,7 @@ pub enum EnableSecurityFindingsAutomationDefaultInboxRuleError {
 #[serde(untagged)]
 pub enum ExportSecurityMonitoringTerraformResourceError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2502,6 +2536,7 @@ pub enum ExportSecurityMonitoringTerraformResourceError {
 #[serde(untagged)]
 pub enum GetAWSIdentityCenterAWSAccountsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2510,7 +2545,6 @@ pub enum GetAWSIdentityCenterAWSAccountsError {
 #[serde(untagged)]
 pub enum GetContentPacksStatesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2519,6 +2553,7 @@ pub enum GetContentPacksStatesError {
 #[serde(untagged)]
 pub enum GetCriticalAssetsAffectingRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2527,6 +2562,7 @@ pub enum GetCriticalAssetsAffectingRuleError {
 #[serde(untagged)]
 pub enum GetCustomFrameworkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2535,6 +2571,7 @@ pub enum GetCustomFrameworkError {
 #[serde(untagged)]
 pub enum GetEntityContextError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2543,6 +2580,7 @@ pub enum GetEntityContextError {
 #[serde(untagged)]
 pub enum GetEntityContextRecentlyUpdatedError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2551,6 +2589,7 @@ pub enum GetEntityContextRecentlyUpdatedError {
 #[serde(untagged)]
 pub enum GetEntraIdAzureAppRegistrationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2567,6 +2606,7 @@ pub enum GetFindingError {
 #[serde(untagged)]
 pub enum GetHistoricalJobError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2584,6 +2624,7 @@ pub enum GetIndicatorOfCompromiseError {
 #[serde(untagged)]
 pub enum GetInvestigationLogQueriesMatchingSignalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2592,6 +2633,7 @@ pub enum GetInvestigationLogQueriesMatchingSignalError {
 #[serde(untagged)]
 pub enum GetMatchingSignalsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2600,6 +2642,7 @@ pub enum GetMatchingSignalsError {
 #[serde(untagged)]
 pub enum GetResourceEvaluationFiltersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2608,6 +2651,7 @@ pub enum GetResourceEvaluationFiltersError {
 #[serde(untagged)]
 pub enum GetRuleVersionHistoryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2616,7 +2660,6 @@ pub enum GetRuleVersionHistoryError {
 #[serde(untagged)]
 pub enum GetSBOMError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2624,7 +2667,7 @@ pub enum GetSBOMError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetSecretsRulesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2633,6 +2676,7 @@ pub enum GetSecretsRulesError {
 #[serde(untagged)]
 pub enum GetSecurityFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2641,6 +2685,7 @@ pub enum GetSecurityFilterError {
 #[serde(untagged)]
 pub enum GetSecurityFindingsAutomationDefaultInboxRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2649,6 +2694,7 @@ pub enum GetSecurityFindingsAutomationDefaultInboxRuleError {
 #[serde(untagged)]
 pub enum GetSecurityFindingsAutomationDueDateRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2657,6 +2703,7 @@ pub enum GetSecurityFindingsAutomationDueDateRuleError {
 #[serde(untagged)]
 pub enum GetSecurityFindingsAutomationInboxRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2665,6 +2712,7 @@ pub enum GetSecurityFindingsAutomationInboxRuleError {
 #[serde(untagged)]
 pub enum GetSecurityFindingsAutomationMuteRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2682,6 +2730,7 @@ pub enum GetSecurityFindingsAutomationSeverityModifierRuleError {
 #[serde(untagged)]
 pub enum GetSecurityFindingsAutomationTicketCreationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2690,6 +2739,7 @@ pub enum GetSecurityFindingsAutomationTicketCreationRuleError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringCriticalAssetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2698,7 +2748,6 @@ pub enum GetSecurityMonitoringCriticalAssetError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2707,7 +2756,6 @@ pub enum GetSecurityMonitoringDatasetError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringDatasetByVersionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2716,7 +2764,6 @@ pub enum GetSecurityMonitoringDatasetByVersionError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringDatasetVersionHistoryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2725,6 +2772,7 @@ pub enum GetSecurityMonitoringDatasetVersionHistoryError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringHistsignalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2733,6 +2781,7 @@ pub enum GetSecurityMonitoringHistsignalError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringHistsignalsByJobIdError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2741,6 +2790,7 @@ pub enum GetSecurityMonitoringHistsignalsByJobIdError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringIntegrationConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2749,6 +2799,7 @@ pub enum GetSecurityMonitoringIntegrationConfigError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2757,7 +2808,6 @@ pub enum GetSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringRuleProposalError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2766,6 +2816,7 @@ pub enum GetSecurityMonitoringRuleProposalError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringSignalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2774,6 +2825,7 @@ pub enum GetSecurityMonitoringSignalError {
 #[serde(untagged)]
 pub enum GetSecurityMonitoringSuppressionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2782,6 +2834,7 @@ pub enum GetSecurityMonitoringSuppressionError {
 #[serde(untagged)]
 pub enum GetSignalEntitiesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2790,6 +2843,7 @@ pub enum GetSignalEntitiesError {
 #[serde(untagged)]
 pub enum GetSignalNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2798,6 +2852,7 @@ pub enum GetSignalNotificationRuleError {
 #[serde(untagged)]
 pub enum GetSignalNotificationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2806,6 +2861,7 @@ pub enum GetSignalNotificationRulesError {
 #[serde(untagged)]
 pub enum GetSingleEntityContextError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2814,7 +2870,6 @@ pub enum GetSingleEntityContextError {
 #[serde(untagged)]
 pub enum GetStaticAnalysisDefaultRulesetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2823,7 +2878,6 @@ pub enum GetStaticAnalysisDefaultRulesetsError {
 #[serde(untagged)]
 pub enum GetStaticAnalysisNodeTypesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2832,7 +2886,6 @@ pub enum GetStaticAnalysisNodeTypesError {
 #[serde(untagged)]
 pub enum GetStaticAnalysisRulesetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2841,7 +2894,6 @@ pub enum GetStaticAnalysisRulesetError {
 #[serde(untagged)]
 pub enum GetStaticAnalysisTreeSitterWasmError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2850,6 +2902,7 @@ pub enum GetStaticAnalysisTreeSitterWasmError {
 #[serde(untagged)]
 pub enum GetSuggestedActionsMatchingSignalError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2858,6 +2911,7 @@ pub enum GetSuggestedActionsMatchingSignalError {
 #[serde(untagged)]
 pub enum GetSuppressionVersionHistoryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2866,6 +2920,7 @@ pub enum GetSuppressionVersionHistoryError {
 #[serde(untagged)]
 pub enum GetSuppressionsAffectingFutureRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2874,6 +2929,7 @@ pub enum GetSuppressionsAffectingFutureRuleError {
 #[serde(untagged)]
 pub enum GetSuppressionsAffectingRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2882,6 +2938,7 @@ pub enum GetSuppressionsAffectingRuleError {
 #[serde(untagged)]
 pub enum GetVulnerabilityNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2890,6 +2947,7 @@ pub enum GetVulnerabilityNotificationRuleError {
 #[serde(untagged)]
 pub enum GetVulnerabilityNotificationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2898,6 +2956,7 @@ pub enum GetVulnerabilityNotificationRulesError {
 #[serde(untagged)]
 pub enum ImportSecurityVulnerabilitiesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2906,7 +2965,6 @@ pub enum ImportSecurityVulnerabilitiesError {
 #[serde(untagged)]
 pub enum ListAssetsSBOMsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2923,6 +2981,7 @@ pub enum ListFindingsError {
 #[serde(untagged)]
 pub enum ListHistoricalJobsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2939,7 +2998,7 @@ pub enum ListIndicatorsOfCompromiseError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListMultipleRulesetsError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2948,6 +3007,7 @@ pub enum ListMultipleRulesetsError {
 #[serde(untagged)]
 pub enum ListSampleLogGenerationSubscriptionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2956,7 +3016,6 @@ pub enum ListSampleLogGenerationSubscriptionsError {
 #[serde(untagged)]
 pub enum ListScannedAssetsMetadataError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2965,6 +3024,7 @@ pub enum ListScannedAssetsMetadataError {
 #[serde(untagged)]
 pub enum ListSecurityFilterVersionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2973,6 +3033,7 @@ pub enum ListSecurityFilterVersionsError {
 #[serde(untagged)]
 pub enum ListSecurityFiltersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2981,6 +3042,7 @@ pub enum ListSecurityFiltersError {
 #[serde(untagged)]
 pub enum ListSecurityFindingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2989,6 +3051,7 @@ pub enum ListSecurityFindingsError {
 #[serde(untagged)]
 pub enum ListSecurityFindingsAutomationDefaultInboxRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2997,6 +3060,7 @@ pub enum ListSecurityFindingsAutomationDefaultInboxRulesError {
 #[serde(untagged)]
 pub enum ListSecurityFindingsAutomationDueDateRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3005,6 +3069,7 @@ pub enum ListSecurityFindingsAutomationDueDateRulesError {
 #[serde(untagged)]
 pub enum ListSecurityFindingsAutomationInboxRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3013,6 +3078,7 @@ pub enum ListSecurityFindingsAutomationInboxRulesError {
 #[serde(untagged)]
 pub enum ListSecurityFindingsAutomationMuteRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3021,6 +3087,7 @@ pub enum ListSecurityFindingsAutomationMuteRulesError {
 #[serde(untagged)]
 pub enum ListSecurityFindingsAutomationSeverityModifierRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3029,6 +3096,7 @@ pub enum ListSecurityFindingsAutomationSeverityModifierRulesError {
 #[serde(untagged)]
 pub enum ListSecurityFindingsAutomationTicketCreationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3037,7 +3105,6 @@ pub enum ListSecurityFindingsAutomationTicketCreationRulesError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringBatchMigrationResourcesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3046,7 +3113,6 @@ pub enum ListSecurityMonitoringBatchMigrationResourcesError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringBatchMigrationsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3055,6 +3121,7 @@ pub enum ListSecurityMonitoringBatchMigrationsError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringCriticalAssetsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3063,7 +3130,6 @@ pub enum ListSecurityMonitoringCriticalAssetsError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringDatasetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3072,6 +3138,7 @@ pub enum ListSecurityMonitoringDatasetsError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringHistsignalsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3080,6 +3147,7 @@ pub enum ListSecurityMonitoringHistsignalsError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringIntegrationConfigsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3088,6 +3156,7 @@ pub enum ListSecurityMonitoringIntegrationConfigsError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3096,6 +3165,7 @@ pub enum ListSecurityMonitoringRulesError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringSignalsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3104,6 +3174,7 @@ pub enum ListSecurityMonitoringSignalsError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringSuppressionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3112,7 +3183,6 @@ pub enum ListSecurityMonitoringSuppressionsError {
 #[serde(untagged)]
 pub enum ListStaticAnalysisCodegenRulesetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3121,7 +3191,6 @@ pub enum ListStaticAnalysisCodegenRulesetsError {
 #[serde(untagged)]
 pub enum ListVulnerabilitiesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3130,7 +3199,6 @@ pub enum ListVulnerabilitiesError {
 #[serde(untagged)]
 pub enum ListVulnerableAssetsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3166,7 +3234,6 @@ pub enum PatchVulnerabilityNotificationRuleError {
 #[serde(untagged)]
 pub enum PublishSecurityMonitoringBatchMigrationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3220,6 +3287,7 @@ pub enum ReorderSecurityFindingsAutomationTicketCreationRulesError {
 #[serde(untagged)]
 pub enum RestoreSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3228,6 +3296,7 @@ pub enum RestoreSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum RunHistoricalJobError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3245,6 +3314,7 @@ pub enum SearchRemediationGroupsError {
 #[serde(untagged)]
 pub enum SearchSecurityFindingsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3253,6 +3323,7 @@ pub enum SearchSecurityFindingsError {
 #[serde(untagged)]
 pub enum SearchSecurityMonitoringHistsignalsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3261,6 +3332,7 @@ pub enum SearchSecurityMonitoringHistsignalsError {
 #[serde(untagged)]
 pub enum SearchSecurityMonitoringSignalsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3278,7 +3350,6 @@ pub enum SendSecurityMonitoringNotificationPreviewError {
 #[serde(untagged)]
 pub enum StartSecurityMonitoringBatchMigrationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3287,7 +3358,6 @@ pub enum StartSecurityMonitoringBatchMigrationError {
 #[serde(untagged)]
 pub enum StartSecurityMonitoringRuleProposalError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3296,6 +3366,7 @@ pub enum StartSecurityMonitoringRuleProposalError {
 #[serde(untagged)]
 pub enum TestExistingSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3304,6 +3375,7 @@ pub enum TestExistingSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum TestSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3312,6 +3384,7 @@ pub enum TestSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum UpdateCustomFrameworkError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3320,6 +3393,7 @@ pub enum UpdateCustomFrameworkError {
 #[serde(untagged)]
 pub enum UpdateFindingsAssigneeError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3337,6 +3411,7 @@ pub enum UpdateFindingsSeverityError {
 #[serde(untagged)]
 pub enum UpdateResourceEvaluationFiltersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3345,6 +3420,7 @@ pub enum UpdateResourceEvaluationFiltersError {
 #[serde(untagged)]
 pub enum UpdateSecurityFilterError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3398,7 +3474,6 @@ pub enum UpdateSecurityFindingsAutomationTicketCreationRuleError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringBatchMigrationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3407,7 +3482,6 @@ pub enum UpdateSecurityMonitoringBatchMigrationError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringBatchMigrationResourceError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3416,6 +3490,7 @@ pub enum UpdateSecurityMonitoringBatchMigrationResourceError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringCriticalAssetError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3424,7 +3499,6 @@ pub enum UpdateSecurityMonitoringCriticalAssetError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringDatasetError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3433,6 +3507,7 @@ pub enum UpdateSecurityMonitoringDatasetError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringIntegrationConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3441,6 +3516,7 @@ pub enum UpdateSecurityMonitoringIntegrationConfigError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3449,6 +3525,7 @@ pub enum UpdateSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringSuppressionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3457,6 +3534,7 @@ pub enum UpdateSecurityMonitoringSuppressionError {
 #[serde(untagged)]
 pub enum ValidateSecurityMonitoringIntegrationConfigError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3465,6 +3543,7 @@ pub enum ValidateSecurityMonitoringIntegrationConfigError {
 #[serde(untagged)]
 pub enum ValidateSecurityMonitoringIntegrationCredentialsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3473,6 +3552,7 @@ pub enum ValidateSecurityMonitoringIntegrationCredentialsError {
 #[serde(untagged)]
 pub enum ValidateSecurityMonitoringRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3481,6 +3561,7 @@ pub enum ValidateSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum ValidateSecurityMonitoringSuppressionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

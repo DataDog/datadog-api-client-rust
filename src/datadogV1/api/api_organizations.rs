@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateChildOrgError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum CreateChildOrgError {
 #[serde(untagged)]
 pub enum DowngradeOrgError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum DowngradeOrgError {
 #[serde(untagged)]
 pub enum GetOrgError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum GetOrgError {
 #[serde(untagged)]
 pub enum ListOrgsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +51,7 @@ pub enum ListOrgsError {
 #[serde(untagged)]
 pub enum UpdateOrgError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +60,7 @@ pub enum UpdateOrgError {
 #[serde(untagged)]
 pub enum UploadIdPForOrgError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

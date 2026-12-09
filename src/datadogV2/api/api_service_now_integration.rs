@@ -15,7 +15,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateServiceNowTemplateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,7 +23,6 @@ pub enum CreateServiceNowTemplateError {
 #[serde(untagged)]
 pub enum DeleteServiceNowTemplateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -33,7 +31,6 @@ pub enum DeleteServiceNowTemplateError {
 #[serde(untagged)]
 pub enum GetServiceNowTemplateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -42,7 +39,6 @@ pub enum GetServiceNowTemplateError {
 #[serde(untagged)]
 pub enum ListServiceNowAssignmentGroupsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -51,7 +47,6 @@ pub enum ListServiceNowAssignmentGroupsError {
 #[serde(untagged)]
 pub enum ListServiceNowBusinessServicesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -60,7 +55,6 @@ pub enum ListServiceNowBusinessServicesError {
 #[serde(untagged)]
 pub enum ListServiceNowInstancesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -68,7 +62,7 @@ pub enum ListServiceNowInstancesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListServiceNowTemplatesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -77,7 +71,6 @@ pub enum ListServiceNowTemplatesError {
 #[serde(untagged)]
 pub enum ListServiceNowUsersError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,7 +79,6 @@ pub enum ListServiceNowUsersError {
 #[serde(untagged)]
 pub enum UpdateServiceNowTemplateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

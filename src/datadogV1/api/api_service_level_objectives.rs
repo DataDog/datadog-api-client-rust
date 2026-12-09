@@ -174,6 +174,7 @@ impl SearchSLOOptionalParams {
 pub enum CheckCanDeleteSLOError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
     CheckCanDeleteSLOResponse(crate::datadogV1::model::CheckCanDeleteSLOResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -182,6 +183,7 @@ pub enum CheckCanDeleteSLOError {
 #[serde(untagged)]
 pub enum CreateSLOError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -191,6 +193,7 @@ pub enum CreateSLOError {
 pub enum DeleteSLOError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
     SLODeleteResponse(crate::datadogV1::model::SLODeleteResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -199,6 +202,7 @@ pub enum DeleteSLOError {
 #[serde(untagged)]
 pub enum DeleteSLOTimeframeInBulkError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -207,6 +211,7 @@ pub enum DeleteSLOTimeframeInBulkError {
 #[serde(untagged)]
 pub enum GetSLOError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -215,6 +220,7 @@ pub enum GetSLOError {
 #[serde(untagged)]
 pub enum GetSLOCorrectionsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -223,6 +229,7 @@ pub enum GetSLOCorrectionsError {
 #[serde(untagged)]
 pub enum GetSLOHistoryError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -231,6 +238,7 @@ pub enum GetSLOHistoryError {
 #[serde(untagged)]
 pub enum ListSLOsError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -239,6 +247,7 @@ pub enum ListSLOsError {
 #[serde(untagged)]
 pub enum SearchSLOError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -247,6 +256,7 @@ pub enum SearchSLOError {
 #[serde(untagged)]
 pub enum UpdateSLOError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

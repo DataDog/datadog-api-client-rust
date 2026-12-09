@@ -72,7 +72,6 @@ impl ListIdentityProviderUsersOptionalParams {
 #[serde(untagged)]
 pub enum ListIdentityProviderUsersError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -81,7 +80,6 @@ pub enum ListIdentityProviderUsersError {
 #[serde(untagged)]
 pub enum ListIdentityProvidersError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -90,7 +88,6 @@ pub enum ListIdentityProvidersError {
 #[serde(untagged)]
 pub enum UpdateIdentityProviderError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

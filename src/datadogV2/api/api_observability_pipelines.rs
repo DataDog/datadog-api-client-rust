@@ -47,6 +47,7 @@ pub enum CreatePipelineError {
 #[serde(untagged)]
 pub enum DeletePipelineError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +56,7 @@ pub enum DeletePipelineError {
 #[serde(untagged)]
 pub enum GetPipelineError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +65,7 @@ pub enum GetPipelineError {
 #[serde(untagged)]
 pub enum ListPipelinesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -71,6 +74,7 @@ pub enum ListPipelinesError {
 #[serde(untagged)]
 pub enum UpdatePipelineError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

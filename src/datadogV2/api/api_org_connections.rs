@@ -52,6 +52,7 @@ impl ListOrgConnectionsOptionalParams {
 #[serde(untagged)]
 pub enum CreateOrgConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -60,6 +61,7 @@ pub enum CreateOrgConnectionsError {
 #[serde(untagged)]
 pub enum DeleteOrgConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -68,6 +70,7 @@ pub enum DeleteOrgConnectionsError {
 #[serde(untagged)]
 pub enum ListOrgConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -76,6 +79,7 @@ pub enum ListOrgConnectionsError {
 #[serde(untagged)]
 pub enum UpdateOrgConnectionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

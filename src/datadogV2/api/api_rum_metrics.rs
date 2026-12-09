@@ -42,6 +42,7 @@ pub enum GetRumMetricError {
 #[serde(untagged)]
 pub enum ListRumMetricsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

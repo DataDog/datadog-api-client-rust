@@ -31,6 +31,7 @@ impl GetAllAuthMethodsOptionalParams {
 #[serde(untagged)]
 pub enum CreateOAuth2ClientCredentialsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +40,7 @@ pub enum CreateOAuth2ClientCredentialsError {
 #[serde(untagged)]
 pub enum DeleteOAuth2ClientCredentialsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -47,6 +49,7 @@ pub enum DeleteOAuth2ClientCredentialsError {
 #[serde(untagged)]
 pub enum GetAllAuthMethodsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -55,6 +58,7 @@ pub enum GetAllAuthMethodsError {
 #[serde(untagged)]
 pub enum GetOAuth2ClientCredentialsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -63,6 +67,7 @@ pub enum GetOAuth2ClientCredentialsError {
 #[serde(untagged)]
 pub enum UpdateOAuth2ClientCredentialsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

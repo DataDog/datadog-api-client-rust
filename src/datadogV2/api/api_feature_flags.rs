@@ -326,6 +326,7 @@ impl ListFeatureFlagsEnvironmentsOptionalParams {
 #[serde(untagged)]
 pub enum ArchiveFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -334,6 +335,7 @@ pub enum ArchiveFeatureFlagError {
 #[serde(untagged)]
 pub enum CreateAllocationsForFeatureFlagInEnvironmentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -342,6 +344,7 @@ pub enum CreateAllocationsForFeatureFlagInEnvironmentError {
 #[serde(untagged)]
 pub enum CreateFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -350,6 +353,7 @@ pub enum CreateFeatureFlagError {
 #[serde(untagged)]
 pub enum CreateFeatureFlagsEnvironmentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -358,6 +362,7 @@ pub enum CreateFeatureFlagsEnvironmentError {
 #[serde(untagged)]
 pub enum CreateVariantForFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -366,6 +371,7 @@ pub enum CreateVariantForFeatureFlagError {
 #[serde(untagged)]
 pub enum DeleteFeatureFlagsEnvironmentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -374,6 +380,7 @@ pub enum DeleteFeatureFlagsEnvironmentError {
 #[serde(untagged)]
 pub enum DeleteVariantFromFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -382,6 +389,7 @@ pub enum DeleteVariantFromFeatureFlagError {
 #[serde(untagged)]
 pub enum DisableFeatureFlagEnvironmentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -390,6 +398,7 @@ pub enum DisableFeatureFlagEnvironmentError {
 #[serde(untagged)]
 pub enum EnableFeatureFlagEnvironmentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -398,7 +407,6 @@ pub enum EnableFeatureFlagEnvironmentError {
 #[serde(untagged)]
 pub enum ExportFeatureFlagHistoryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -407,6 +415,7 @@ pub enum ExportFeatureFlagHistoryError {
 #[serde(untagged)]
 pub enum GetFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -415,6 +424,7 @@ pub enum GetFeatureFlagError {
 #[serde(untagged)]
 pub enum GetFeatureFlagsEnvironmentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -432,7 +442,6 @@ pub enum GetSavedFilterError {
 #[serde(untagged)]
 pub enum ListFeatureFlagHistoryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -450,6 +459,7 @@ pub enum ListFeatureFlagsError {
 #[serde(untagged)]
 pub enum ListFeatureFlagsEnvironmentsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -458,6 +468,7 @@ pub enum ListFeatureFlagsEnvironmentsError {
 #[serde(untagged)]
 pub enum PauseExposureScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -466,6 +477,7 @@ pub enum PauseExposureScheduleError {
 #[serde(untagged)]
 pub enum ResumeExposureScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -474,6 +486,7 @@ pub enum ResumeExposureScheduleError {
 #[serde(untagged)]
 pub enum StartExposureScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -482,6 +495,7 @@ pub enum StartExposureScheduleError {
 #[serde(untagged)]
 pub enum StopExposureScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -490,6 +504,7 @@ pub enum StopExposureScheduleError {
 #[serde(untagged)]
 pub enum UnarchiveFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -498,6 +513,7 @@ pub enum UnarchiveFeatureFlagError {
 #[serde(untagged)]
 pub enum UpdateAllocationsForFeatureFlagInEnvironmentError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -506,6 +522,7 @@ pub enum UpdateAllocationsForFeatureFlagInEnvironmentError {
 #[serde(untagged)]
 pub enum UpdateFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -525,7 +542,6 @@ pub enum UpdateSavedFilterAttributesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     PatchSavedFilterForbiddenResponse(crate::datadogV2::model::PatchSavedFilterForbiddenResponse),
     PatchSavedFilterConflictResponse(crate::datadogV2::model::PatchSavedFilterConflictResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -534,6 +550,7 @@ pub enum UpdateSavedFilterAttributesError {
 #[serde(untagged)]
 pub enum UpdateVariantForFeatureFlagError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

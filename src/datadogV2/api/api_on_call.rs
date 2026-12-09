@@ -454,6 +454,7 @@ impl UpdateUserNotificationRuleOptionalParams {
 #[serde(untagged)]
 pub enum CreateOnCallEscalationPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -471,6 +472,7 @@ pub enum CreateOnCallPageCommentError {
 #[serde(untagged)]
 pub enum CreateOnCallScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -479,6 +481,7 @@ pub enum CreateOnCallScheduleError {
 #[serde(untagged)]
 pub enum CreateScheduleOverridesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -487,6 +490,7 @@ pub enum CreateScheduleOverridesError {
 #[serde(untagged)]
 pub enum CreateUserNotificationChannelError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -495,6 +499,7 @@ pub enum CreateUserNotificationChannelError {
 #[serde(untagged)]
 pub enum CreateUserNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -503,6 +508,7 @@ pub enum CreateUserNotificationRuleError {
 #[serde(untagged)]
 pub enum DeleteOnCallEscalationPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -511,6 +517,7 @@ pub enum DeleteOnCallEscalationPolicyError {
 #[serde(untagged)]
 pub enum DeleteOnCallScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -519,6 +526,7 @@ pub enum DeleteOnCallScheduleError {
 #[serde(untagged)]
 pub enum DeleteScheduleOverrideError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -527,6 +535,7 @@ pub enum DeleteScheduleOverrideError {
 #[serde(untagged)]
 pub enum DeleteUserNotificationChannelError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -535,6 +544,7 @@ pub enum DeleteUserNotificationChannelError {
 #[serde(untagged)]
 pub enum DeleteUserNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -543,6 +553,7 @@ pub enum DeleteUserNotificationRuleError {
 #[serde(untagged)]
 pub enum GetOnCallEscalationPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -560,6 +571,7 @@ pub enum GetOnCallPageError {
 #[serde(untagged)]
 pub enum GetOnCallScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -567,7 +579,7 @@ pub enum GetOnCallScheduleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOnCallTeamRoutingRulesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -576,6 +588,7 @@ pub enum GetOnCallTeamRoutingRulesError {
 #[serde(untagged)]
 pub enum GetScheduleOnCallRespondersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -584,6 +597,7 @@ pub enum GetScheduleOnCallRespondersError {
 #[serde(untagged)]
 pub enum GetScheduleOnCallUserError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -592,6 +606,7 @@ pub enum GetScheduleOnCallUserError {
 #[serde(untagged)]
 pub enum GetTeamOnCallUsersError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -600,6 +615,7 @@ pub enum GetTeamOnCallUsersError {
 #[serde(untagged)]
 pub enum GetUserNotificationChannelError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -608,6 +624,7 @@ pub enum GetUserNotificationChannelError {
 #[serde(untagged)]
 pub enum GetUserNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -616,6 +633,7 @@ pub enum GetUserNotificationRuleError {
 #[serde(untagged)]
 pub enum ListOnCallEscalationPoliciesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -633,6 +651,7 @@ pub enum ListOnCallPagesError {
 #[serde(untagged)]
 pub enum ListOnCallSchedulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -641,6 +660,7 @@ pub enum ListOnCallSchedulesError {
 #[serde(untagged)]
 pub enum ListScheduleOverridesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -649,6 +669,7 @@ pub enum ListScheduleOverridesError {
 #[serde(untagged)]
 pub enum ListUserNotificationChannelsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -657,6 +678,7 @@ pub enum ListUserNotificationChannelsError {
 #[serde(untagged)]
 pub enum ListUserNotificationRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -664,7 +686,7 @@ pub enum ListUserNotificationRulesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum SetOnCallTeamRoutingRulesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -673,6 +695,7 @@ pub enum SetOnCallTeamRoutingRulesError {
 #[serde(untagged)]
 pub enum UpdateOnCallEscalationPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -681,6 +704,7 @@ pub enum UpdateOnCallEscalationPolicyError {
 #[serde(untagged)]
 pub enum UpdateOnCallScheduleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -689,6 +713,7 @@ pub enum UpdateOnCallScheduleError {
 #[serde(untagged)]
 pub enum UpdateUserNotificationRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

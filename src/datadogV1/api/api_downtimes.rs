@@ -38,6 +38,7 @@ impl ListDowntimesOptionalParams {
 #[serde(untagged)]
 pub enum CancelDowntimeError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -46,6 +47,7 @@ pub enum CancelDowntimeError {
 #[serde(untagged)]
 pub enum CancelDowntimesByScopeError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -54,6 +56,7 @@ pub enum CancelDowntimesByScopeError {
 #[serde(untagged)]
 pub enum CreateDowntimeError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -62,6 +65,7 @@ pub enum CreateDowntimeError {
 #[serde(untagged)]
 pub enum GetDowntimeError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -70,6 +74,7 @@ pub enum GetDowntimeError {
 #[serde(untagged)]
 pub enum ListDowntimesError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -78,6 +83,7 @@ pub enum ListDowntimesError {
 #[serde(untagged)]
 pub enum ListMonitorDowntimesError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -86,6 +92,7 @@ pub enum ListMonitorDowntimesError {
 #[serde(untagged)]
 pub enum UpdateDowntimeError {
     APIErrorResponse(crate::datadogV1::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV1::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

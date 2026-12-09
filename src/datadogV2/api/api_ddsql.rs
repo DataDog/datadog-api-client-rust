@@ -15,7 +15,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum ExecuteDdsqlTabularQueryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -24,7 +23,6 @@ pub enum ExecuteDdsqlTabularQueryError {
 #[serde(untagged)]
 pub enum FetchDdsqlTabularQueryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

@@ -16,7 +16,6 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum CreateDashboardSecureEmbedError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -25,7 +24,6 @@ pub enum CreateDashboardSecureEmbedError {
 #[serde(untagged)]
 pub enum DeleteDashboardSecureEmbedError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -34,7 +32,6 @@ pub enum DeleteDashboardSecureEmbedError {
 #[serde(untagged)]
 pub enum GetDashboardSecureEmbedError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -43,7 +40,6 @@ pub enum GetDashboardSecureEmbedError {
 #[serde(untagged)]
 pub enum UpdateDashboardSecureEmbedError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

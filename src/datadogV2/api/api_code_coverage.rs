@@ -15,6 +15,7 @@ use std::io::Write;
 #[serde(untagged)]
 pub enum GetCodeCoverageBranchSummaryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -23,6 +24,7 @@ pub enum GetCodeCoverageBranchSummaryError {
 #[serde(untagged)]
 pub enum GetCodeCoverageCommitSummaryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -31,6 +33,7 @@ pub enum GetCodeCoverageCommitSummaryError {
 #[serde(untagged)]
 pub enum GetCodeCoverageFilesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -39,6 +42,7 @@ pub enum GetCodeCoverageFilesError {
 #[serde(untagged)]
 pub enum GetCodeCoveragePRSummaryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

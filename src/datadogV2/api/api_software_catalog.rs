@@ -198,6 +198,7 @@ impl ListCatalogRelationOptionalParams {
 #[serde(untagged)]
 pub enum DeleteCatalogEntityError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -206,6 +207,7 @@ pub enum DeleteCatalogEntityError {
 #[serde(untagged)]
 pub enum DeleteCatalogKindError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -214,6 +216,7 @@ pub enum DeleteCatalogKindError {
 #[serde(untagged)]
 pub enum ListCatalogEntityError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -222,6 +225,7 @@ pub enum ListCatalogEntityError {
 #[serde(untagged)]
 pub enum ListCatalogKindError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -230,6 +234,7 @@ pub enum ListCatalogKindError {
 #[serde(untagged)]
 pub enum ListCatalogRelationError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -237,7 +242,7 @@ pub enum ListCatalogRelationError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PreviewCatalogEntitiesError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -246,6 +251,7 @@ pub enum PreviewCatalogEntitiesError {
 #[serde(untagged)]
 pub enum UpsertCatalogEntityError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -254,6 +260,7 @@ pub enum UpsertCatalogEntityError {
 #[serde(untagged)]
 pub enum UpsertCatalogKindError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

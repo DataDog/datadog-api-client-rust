@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum GetCSMCloudAccountsCoverageAnalysisError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -18,6 +19,7 @@ pub enum GetCSMCloudAccountsCoverageAnalysisError {
 #[serde(untagged)]
 pub enum GetCSMHostsAndContainersCoverageAnalysisError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -26,6 +28,7 @@ pub enum GetCSMHostsAndContainersCoverageAnalysisError {
 #[serde(untagged)]
 pub enum GetCSMServerlessCoverageAnalysisError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 

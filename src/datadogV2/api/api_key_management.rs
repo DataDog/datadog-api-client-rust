@@ -355,6 +355,7 @@ impl ListPersonalAccessTokensOptionalParams {
 #[serde(untagged)]
 pub enum CreateAPIKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -363,6 +364,7 @@ pub enum CreateAPIKeyError {
 #[serde(untagged)]
 pub enum CreateCurrentUserApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -371,6 +373,7 @@ pub enum CreateCurrentUserApplicationKeyError {
 #[serde(untagged)]
 pub enum CreatePersonalAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -379,6 +382,7 @@ pub enum CreatePersonalAccessTokenError {
 #[serde(untagged)]
 pub enum DeleteAPIKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -387,6 +391,7 @@ pub enum DeleteAPIKeyError {
 #[serde(untagged)]
 pub enum DeleteApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -395,6 +400,7 @@ pub enum DeleteApplicationKeyError {
 #[serde(untagged)]
 pub enum DeleteCurrentUserApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -403,6 +409,7 @@ pub enum DeleteCurrentUserApplicationKeyError {
 #[serde(untagged)]
 pub enum GetAPIKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -411,6 +418,7 @@ pub enum GetAPIKeyError {
 #[serde(untagged)]
 pub enum GetApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -419,6 +427,7 @@ pub enum GetApplicationKeyError {
 #[serde(untagged)]
 pub enum GetCurrentUserApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -427,6 +436,7 @@ pub enum GetCurrentUserApplicationKeyError {
 #[serde(untagged)]
 pub enum GetPersonalAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -435,6 +445,7 @@ pub enum GetPersonalAccessTokenError {
 #[serde(untagged)]
 pub enum ListAPIKeysError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -443,6 +454,7 @@ pub enum ListAPIKeysError {
 #[serde(untagged)]
 pub enum ListApplicationKeysError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -451,6 +463,7 @@ pub enum ListApplicationKeysError {
 #[serde(untagged)]
 pub enum ListCurrentUserApplicationKeysError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -459,6 +472,7 @@ pub enum ListCurrentUserApplicationKeysError {
 #[serde(untagged)]
 pub enum ListPersonalAccessTokensError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -467,6 +481,7 @@ pub enum ListPersonalAccessTokensError {
 #[serde(untagged)]
 pub enum RevokePersonalAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -475,6 +490,7 @@ pub enum RevokePersonalAccessTokenError {
 #[serde(untagged)]
 pub enum UpdateAPIKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -483,6 +499,7 @@ pub enum UpdateAPIKeyError {
 #[serde(untagged)]
 pub enum UpdateApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -491,6 +508,7 @@ pub enum UpdateApplicationKeyError {
 #[serde(untagged)]
 pub enum UpdateCurrentUserApplicationKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -499,6 +517,7 @@ pub enum UpdateCurrentUserApplicationKeyError {
 #[serde(untagged)]
 pub enum UpdatePersonalAccessTokenError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -507,7 +526,6 @@ pub enum UpdatePersonalAccessTokenError {
 #[serde(untagged)]
 pub enum ValidateError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -516,6 +534,7 @@ pub enum ValidateError {
 #[serde(untagged)]
 pub enum ValidateAPIKeyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
