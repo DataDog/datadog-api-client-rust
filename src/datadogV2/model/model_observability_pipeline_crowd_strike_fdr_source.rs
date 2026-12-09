@@ -41,7 +41,7 @@ pub struct ObservabilityPipelineCrowdStrikeFdrSource {
     /// Name of the environment variable or secret that holds the URL of the FDR feed's SQS queue.
     #[serde(rename = "url_key")]
     pub url_key: Option<String>,
-    /// Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. Defaults to 300.
+    /// Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
     #[serde(rename = "visibility_timeout_secs")]
     pub visibility_timeout_secs: Option<i64>,
     #[serde(flatten)]
