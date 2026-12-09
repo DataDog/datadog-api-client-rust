@@ -2,10 +2,12 @@
 // This product includes software developed at Datadog (https://www.datadoghq.com/).
 // Copyright 2019-Present Datadog, Inc.
 use crate::datadog;
+use async_stream::try_stream;
 use flate2::{
     write::{GzEncoder, ZlibEncoder},
     Compression,
 };
+use futures_core::stream::Stream;
 use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
@@ -8978,6 +8980,36 @@ impl CloudCostManagementAPI {
     }
 
     /// List cost recommendations matching a filter, with pagination and sorting.
+    ///
+    /// Recommendations are generated once a day for each organization. Each run, called a generation,
+    /// is a complete snapshot of the organization's recommendations, and all of its events carry the
+    /// time of the run. The request reads the events with `from` <= timestamp < `to` (returned in
+    /// `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+    /// 24 hours, returns the current recommendations. A longer range returns every generation in it:
+    /// each recommendation appears once per generation, and each row's `timestamp` is the time of its
+    /// generation. For example, to get a resource's recommendation history, filter on
+    /// `@dd_resource_key:<key>`, set `from` to `now-30d`, and sort by `timestamp` in ascending order.
+    /// Leave out `from` and `to` to get only the current recommendations.
+    ///
+    /// In `filter`, `sort`, and `projection`, `@a.b` refers to the recommendation attribute `a.b`, which
+    /// `projection` returns in `custom.a.b`, and a bare `a` refers to the tag `a`, which `projection`
+    /// returns in `tag.a`.
+    ///
+    /// Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
+    /// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
+    /// for a monthly amount or by 365 for a yearly amount.
+    ///
+    /// Status is live when the time range holds only the latest generation, as the default range does:
+    /// the `status` attribute, `view`, and a projected `@status` include dismissals and work item
+    /// changes made in the last few minutes, which the `@status` attribute can take up to about
+    /// 3 minutes to reflect. Otherwise, for any range that includes an older generation (even one alone),
+    /// every row, including those of the latest generation, is returned as stored: `status`, a projected
+    /// `@status`, and `view` use the stored status.
+    ///
+    /// To get the next page, send the same request with `page[token]` set to `meta.page.next_page_token`.
+    /// With absolute `from` and `to`, the pages are stable. Without them, or with relative times such as
+    /// `now-7d`, the time range moves with the current time, so a paging loop that runs while a
+    /// generation enters or leaves the range can skip or repeat rows.
     pub async fn search_cost_recommendations(
         &self,
         body: crate::datadogV2::model::RecommendationsFilterRequest,
@@ -9003,7 +9035,74 @@ impl CloudCostManagementAPI {
         }
     }
 
+    pub fn search_cost_recommendations_with_pagination(
+        &self,
+        body: crate::datadogV2::model::RecommendationsFilterRequest,
+        mut params: SearchCostRecommendationsOptionalParams,
+    ) -> impl Stream<
+        Item = Result<
+            crate::datadogV2::model::CostRecommendationData,
+            datadog::Error<SearchCostRecommendationsError>,
+        >,
+    > + '_ {
+        try_stream! {
+            let mut page_size: i32 = 50;
+            if params.page_size.is_none() {
+                params.page_size = Some(page_size);
+            } else {
+                page_size = params.page_size.unwrap().clone();
+            }
+            loop {
+                let resp = self.search_cost_recommendations( body.clone(),params.clone()).await?;
+
+                let r = resp.data;
+                let count = r.len();
+                for team in r {
+                    yield team;
+                }
+                if count == 0 {
+                    break;
+                }
+                let Some(meta) = resp.meta else { break };
+                let Some(page) = meta.page else { break };
+                let Some(next_page_token) = page.next_page_token else { break };
+
+                params.page_token = Some(next_page_token);
+            }
+        }
+    }
+
     /// List cost recommendations matching a filter, with pagination and sorting.
+    ///
+    /// Recommendations are generated once a day for each organization. Each run, called a generation,
+    /// is a complete snapshot of the organization's recommendations, and all of its events carry the
+    /// time of the run. The request reads the events with `from` <= timestamp < `to` (returned in
+    /// `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+    /// 24 hours, returns the current recommendations. A longer range returns every generation in it:
+    /// each recommendation appears once per generation, and each row's `timestamp` is the time of its
+    /// generation. For example, to get a resource's recommendation history, filter on
+    /// `@dd_resource_key:<key>`, set `from` to `now-30d`, and sort by `timestamp` in ascending order.
+    /// Leave out `from` and `to` to get only the current recommendations.
+    ///
+    /// In `filter`, `sort`, and `projection`, `@a.b` refers to the recommendation attribute `a.b`, which
+    /// `projection` returns in `custom.a.b`, and a bare `a` refers to the tag `a`, which `projection`
+    /// returns in `tag.a`.
+    ///
+    /// Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
+    /// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
+    /// for a monthly amount or by 365 for a yearly amount.
+    ///
+    /// Status is live when the time range holds only the latest generation, as the default range does:
+    /// the `status` attribute, `view`, and a projected `@status` include dismissals and work item
+    /// changes made in the last few minutes, which the `@status` attribute can take up to about
+    /// 3 minutes to reflect. Otherwise, for any range that includes an older generation (even one alone),
+    /// every row, including those of the latest generation, is returned as stored: `status`, a projected
+    /// `@status`, and `view` use the stored status.
+    ///
+    /// To get the next page, send the same request with `page[token]` set to `meta.page.next_page_token`.
+    /// With absolute `from` and `to`, the pages are stable. Without them, or with relative times such as
+    /// `now-7d`, the time range moves with the current time, so a paging loop that runs while a
+    /// generation enters or leaves the range can skip or repeat rows.
     pub async fn search_cost_recommendations_with_http_info(
         &self,
         body: crate::datadogV2::model::RecommendationsFilterRequest,

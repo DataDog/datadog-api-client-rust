@@ -14,6 +14,13 @@ pub struct RecommendationsPageMeta {
     /// Pagination metadata for a page of cost recommendations.
     #[serde(rename = "page")]
     pub page: Option<crate::datadogV2::model::RecommendationsPageMetaPage>,
+    /// The status view applied to the recommendations.
+    #[serde(rename = "view")]
+    pub view: Option<String>,
+    /// The time range read: the request's `from` and `to` resolved to the millisecond (a fractional
+    /// time rounds up), or their defaults. The range includes the events with `from` <= timestamp < `to`.
+    #[serde(rename = "window")]
+    pub window: Option<crate::datadogV2::model::CostRecommendationWindow>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,6 +32,8 @@ impl RecommendationsPageMeta {
     pub fn new() -> RecommendationsPageMeta {
         RecommendationsPageMeta {
             page: None,
+            view: None,
+            window: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -32,6 +41,16 @@ impl RecommendationsPageMeta {
 
     pub fn page(mut self, value: crate::datadogV2::model::RecommendationsPageMetaPage) -> Self {
         self.page = Some(value);
+        self
+    }
+
+    pub fn view(mut self, value: String) -> Self {
+        self.view = Some(value);
+        self
+    }
+
+    pub fn window(mut self, value: crate::datadogV2::model::CostRecommendationWindow) -> Self {
+        self.window = Some(value);
         self
     }
 
@@ -68,6 +87,8 @@ impl<'de> Deserialize<'de> for RecommendationsPageMeta {
                 M: MapAccess<'a>,
             {
                 let mut page: Option<crate::datadogV2::model::RecommendationsPageMetaPage> = None;
+                let mut view: Option<String> = None;
+                let mut window: Option<crate::datadogV2::model::CostRecommendationWindow> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -82,6 +103,18 @@ impl<'de> Deserialize<'de> for RecommendationsPageMeta {
                             }
                             page = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "view" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            view = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "window" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            window = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -92,6 +125,8 @@ impl<'de> Deserialize<'de> for RecommendationsPageMeta {
 
                 let content = RecommendationsPageMeta {
                     page,
+                    view,
+                    window,
                     additional_properties,
                     _unparsed,
                 };
