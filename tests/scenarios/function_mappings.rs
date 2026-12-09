@@ -5559,6 +5559,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         "v2.ListMonitorDowntimesWithPagination".into(),
         test_v2_list_monitor_downtimes_with_pagination,
     );
+    world.function_mappings.insert(
+        "v2.ListErrorTrackingSkipReasons".into(),
+        test_v2_list_error_tracking_skip_reasons,
+    );
+    world.function_mappings.insert(
+        "v2.GetErrorTrackingIngestionSummary".into(),
+        test_v2_get_error_tracking_ingestion_summary,
+    );
     world
         .function_mappings
         .insert("v2.SearchIssues".into(), test_v2_search_issues);
@@ -43774,6 +43782,87 @@ fn test_v2_list_monitor_downtimes_with_pagination(
     });
     world.response.object = serde_json::to_value(result).unwrap();
     world.response.code = 200;
+}
+
+fn test_v2_list_error_tracking_skip_reasons(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_error_tracking
+        .as_ref()
+        .expect("api instance not found");
+    let filter_id = _parameters
+        .get("filter[id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_source = _parameters
+        .get("filter[source]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_error_tracking::ListErrorTrackingSkipReasonsOptionalParams::default();
+    params.filter_id = filter_id;
+    params.filter_source = filter_source;
+    let response = match block_on(api.list_error_tracking_skip_reasons_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_error_tracking_ingestion_summary(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_error_tracking
+        .as_ref()
+        .expect("api instance not found");
+    let filter_from =
+        serde_json::from_value(_parameters.get("filter[from]").unwrap().clone()).unwrap();
+    let filter_to = serde_json::from_value(_parameters.get("filter[to]").unwrap().clone()).unwrap();
+    let filter_query = _parameters
+        .get("filter[query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_source = _parameters
+        .get("filter[source]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_error_tracking::GetErrorTrackingIngestionSummaryOptionalParams::default();
+    params.filter_query = filter_query;
+    params.filter_source = filter_source;
+    let response = match block_on(api.get_error_tracking_ingestion_summary_with_http_info(
+        filter_from,
+        filter_to,
+        params,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
 }
 
 fn test_v2_search_issues(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {

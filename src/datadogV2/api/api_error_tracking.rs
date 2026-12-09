@@ -11,6 +11,32 @@ use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
 
+/// GetErrorTrackingIngestionSummaryOptionalParams is a struct for passing parameters to the method [`ErrorTrackingAPI::get_error_tracking_ingestion_summary`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetErrorTrackingIngestionSummaryOptionalParams {
+    /// Event search query to scope the ingestion summary.
+    pub filter_query: Option<String>,
+    /// Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+    pub filter_source: Option<Vec<crate::datadogV2::model::ErrorTrackingIngestionSource>>,
+}
+
+impl GetErrorTrackingIngestionSummaryOptionalParams {
+    /// Event search query to scope the ingestion summary.
+    pub fn filter_query(mut self, value: String) -> Self {
+        self.filter_query = Some(value);
+        self
+    }
+    /// Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+    pub fn filter_source(
+        mut self,
+        value: Vec<crate::datadogV2::model::ErrorTrackingIngestionSource>,
+    ) -> Self {
+        self.filter_source = Some(value);
+        self
+    }
+}
+
 /// GetIssueOptionalParams is a struct for passing parameters to the method [`ErrorTrackingAPI::get_issue`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -44,6 +70,32 @@ impl GetIssueOptionalParams {
         value: Vec<crate::datadogV2::model::IssueSampleBias>,
     ) -> Self {
         self.filter_samples_biases = Some(value);
+        self
+    }
+}
+
+/// ListErrorTrackingSkipReasonsOptionalParams is a struct for passing parameters to the method [`ErrorTrackingAPI::list_error_tracking_skip_reasons`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListErrorTrackingSkipReasonsOptionalParams {
+    /// Comma-separated list of skip reason IDs to return.
+    pub filter_id: Option<Vec<String>>,
+    /// Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+    pub filter_source: Option<Vec<crate::datadogV2::model::ErrorTrackingIngestionSource>>,
+}
+
+impl ListErrorTrackingSkipReasonsOptionalParams {
+    /// Comma-separated list of skip reason IDs to return.
+    pub fn filter_id(mut self, value: Vec<String>) -> Self {
+        self.filter_id = Some(value);
+        self
+    }
+    /// Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+    pub fn filter_source(
+        mut self,
+        value: Vec<crate::datadogV2::model::ErrorTrackingIngestionSource>,
+    ) -> Self {
+        self.filter_source = Some(value);
         self
     }
 }
@@ -82,6 +134,15 @@ pub enum DeleteIssueAssigneeError {
     UnknownValue(serde_json::Value),
 }
 
+/// GetErrorTrackingIngestionSummaryError is a struct for typed errors of method [`ErrorTrackingAPI::get_error_tracking_ingestion_summary`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetErrorTrackingIngestionSummaryError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// GetIssueError is a struct for typed errors of method [`ErrorTrackingAPI::get_issue`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -95,6 +156,15 @@ pub enum GetIssueError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetIssueImpactError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListErrorTrackingSkipReasonsError is a struct for typed errors of method [`ErrorTrackingAPI::list_error_tracking_skip_reasons`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListErrorTrackingSkipReasonsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -288,6 +358,157 @@ impl ErrorTrackingAPI {
             })
         } else {
             let local_entity: Option<DeleteIssueAssigneeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event
+    /// search queries for each entry.
+    /// The response omits sources that you don't have read access to.
+    pub async fn get_error_tracking_ingestion_summary(
+        &self,
+        filter_from: i64,
+        filter_to: i64,
+        params: GetErrorTrackingIngestionSummaryOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ErrorTrackingIngestionSummaryResponse,
+        datadog::Error<GetErrorTrackingIngestionSummaryError>,
+    > {
+        match self
+            .get_error_tracking_ingestion_summary_with_http_info(filter_from, filter_to, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event
+    /// search queries for each entry.
+    /// The response omits sources that you don't have read access to.
+    pub async fn get_error_tracking_ingestion_summary_with_http_info(
+        &self,
+        filter_from: i64,
+        filter_to: i64,
+        params: GetErrorTrackingIngestionSummaryOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ErrorTrackingIngestionSummaryResponse>,
+        datadog::Error<GetErrorTrackingIngestionSummaryError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_error_tracking_ingestion_summary";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_error_tracking_ingestion_summary' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_query = params.filter_query;
+        let filter_source = params.filter_source;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/error-tracking/ingestion/summary",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("filter[from]", &filter_from.to_string())]);
+        local_req_builder = local_req_builder.query(&[("filter[to]", &filter_to.to_string())]);
+        if let Some(ref local_query_param) = filter_query {
+            local_req_builder =
+                local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = filter_source {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[source]",
+                &local
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ErrorTrackingIngestionSummaryResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetErrorTrackingIngestionSummaryError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -553,6 +774,154 @@ impl ErrorTrackingAPI {
             };
         } else {
             let local_entity: Option<GetIssueImpactError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page
+    /// where it's managed, and per-source explanations, resolutions, and links.
+    pub async fn list_error_tracking_skip_reasons(
+        &self,
+        params: ListErrorTrackingSkipReasonsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ErrorTrackingSkipReasonsResponse,
+        datadog::Error<ListErrorTrackingSkipReasonsError>,
+    > {
+        match self
+            .list_error_tracking_skip_reasons_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page
+    /// where it's managed, and per-source explanations, resolutions, and links.
+    pub async fn list_error_tracking_skip_reasons_with_http_info(
+        &self,
+        params: ListErrorTrackingSkipReasonsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ErrorTrackingSkipReasonsResponse>,
+        datadog::Error<ListErrorTrackingSkipReasonsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_error_tracking_skip_reasons";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_error_tracking_skip_reasons' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_id = params.filter_id;
+        let filter_source = params.filter_source;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/error-tracking/ingestion/skip_reasons",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local) = filter_id {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[id]",
+                &local
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]);
+        };
+        if let Some(ref local) = filter_source {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[source]",
+                &local
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ErrorTrackingSkipReasonsResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListErrorTrackingSkipReasonsError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
