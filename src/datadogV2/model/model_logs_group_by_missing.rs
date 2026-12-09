@@ -3,7 +3,10 @@
 // Copyright 2019-Present Datadog, Inc.
 use serde::{Deserialize, Deserializer, Serialize};
 
-/// The value to use for logs that don't have the facet used to group by
+/// The value to use for logs that don't have the facet used to group by.
+/// Logs that lack the facet are left out of the results unless this is set.
+/// With several group-by entries, only logs that carry every facet without a `missing` value are counted,
+/// so a combined grouping can come back empty.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
