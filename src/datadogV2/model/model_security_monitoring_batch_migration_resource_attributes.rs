@@ -38,6 +38,15 @@ pub struct SecurityMonitoringBatchMigrationResourceAttributes {
     /// or the name of a system actor.
     #[serde(rename = "lastUpdatedBy")]
     pub last_updated_by: Option<String>,
+    /// How many of the logs the translated rule matches are analyzed by Cloud SIEM.
+    #[serde(
+        rename = "logCoverage",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub log_coverage: Option<
+        Option<crate::datadogV2::model::SecurityMonitoringBatchMigrationResourceLogCoverage>,
+    >,
     /// The name of the resource.
     #[serde(rename = "name")]
     pub name: String,
@@ -87,6 +96,7 @@ impl SecurityMonitoringBatchMigrationResourceAttributes {
             input_type,
             last_updated_at,
             last_updated_by: None,
+            log_coverage: None,
             name,
             output,
             output_type,
@@ -109,6 +119,14 @@ impl SecurityMonitoringBatchMigrationResourceAttributes {
 
     pub fn last_updated_by(mut self, value: String) -> Self {
         self.last_updated_by = Some(value);
+        self
+    }
+
+    pub fn log_coverage(
+        mut self,
+        value: Option<crate::datadogV2::model::SecurityMonitoringBatchMigrationResourceLogCoverage>,
+    ) -> Self {
+        self.log_coverage = Some(value);
         self
     }
 
@@ -153,6 +171,7 @@ impl<'de> Deserialize<'de> for SecurityMonitoringBatchMigrationResourceAttribute
                 > = None;
                 let mut last_updated_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut last_updated_by: Option<String> = None;
+                let mut log_coverage: Option<Option<crate::datadogV2::model::SecurityMonitoringBatchMigrationResourceLogCoverage>> = None;
                 let mut name: Option<String> = None;
                 let mut output: Option<
                     Option<std::collections::BTreeMap<String, serde_json::Value>>,
@@ -214,6 +233,10 @@ impl<'de> Deserialize<'de> for SecurityMonitoringBatchMigrationResourceAttribute
                             last_updated_by =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "logCoverage" => {
+                            log_coverage =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -269,6 +292,7 @@ impl<'de> Deserialize<'de> for SecurityMonitoringBatchMigrationResourceAttribute
                     input_type,
                     last_updated_at,
                     last_updated_by,
+                    log_coverage,
                     name,
                     output,
                     output_type,
