@@ -21,7 +21,7 @@ pub struct ContainerImageGroupAttributes {
     pub name: Option<String>,
     /// Tags from the group name parsed in key/value format.
     #[serde(rename = "tags")]
-    pub tags: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -50,7 +50,7 @@ impl ContainerImageGroupAttributes {
         self
     }
 
-    pub fn tags(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
+    pub fn tags(mut self, value: std::collections::BTreeMap<String, String>) -> Self {
         self.tags = Some(value);
         self
     }
@@ -89,7 +89,7 @@ impl<'de> Deserialize<'de> for ContainerImageGroupAttributes {
             {
                 let mut count: Option<i64> = None;
                 let mut name: Option<String> = None;
-                let mut tags: Option<std::collections::BTreeMap<String, serde_json::Value>> = None;
+                let mut tags: Option<std::collections::BTreeMap<String, String>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
