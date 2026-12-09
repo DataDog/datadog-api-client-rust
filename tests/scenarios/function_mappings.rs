@@ -46629,7 +46629,12 @@ fn test_v2_create_feature_flag(world: &mut DatadogWorld, _parameters: &HashMap<S
         .as_ref()
         .expect("api instance not found");
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_feature_flag_with_http_info(body)) {
+    let creation_source = _parameters
+        .get("creation_source")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_feature_flags::CreateFeatureFlagOptionalParams::default();
+    params.creation_source = creation_source;
+    let response = match block_on(api.create_feature_flag_with_http_info(body, params)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
@@ -47138,20 +47143,26 @@ fn test_v2_update_feature_flag(world: &mut DatadogWorld, _parameters: &HashMap<S
     let feature_flag_id =
         serde_json::from_value(_parameters.get("feature_flag_id").unwrap().clone()).unwrap();
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.update_feature_flag_with_http_info(feature_flag_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
+    let creation_source = _parameters
+        .get("creation_source")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_feature_flags::UpdateFeatureFlagOptionalParams::default();
+    params.creation_source = creation_source;
+    let response =
+        match block_on(api.update_feature_flag_with_http_info(feature_flag_id, body, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
                     }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }
@@ -47164,7 +47175,13 @@ fn test_v2_archive_feature_flag(world: &mut DatadogWorld, _parameters: &HashMap<
         .expect("api instance not found");
     let feature_flag_id =
         serde_json::from_value(_parameters.get("feature_flag_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.archive_feature_flag_with_http_info(feature_flag_id)) {
+    let creation_source = _parameters
+        .get("creation_source")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_feature_flags::ArchiveFeatureFlagOptionalParams::default();
+    params.creation_source = creation_source;
+    let response = match block_on(api.archive_feature_flag_with_http_info(feature_flag_id, params))
+    {
         Ok(response) => response,
         Err(error) => {
             return match error {
@@ -47332,38 +47349,13 @@ fn test_v2_unarchive_feature_flag(world: &mut DatadogWorld, _parameters: &HashMa
         .expect("api instance not found");
     let feature_flag_id =
         serde_json::from_value(_parameters.get("feature_flag_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.unarchive_feature_flag_with_http_info(feature_flag_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_variant_for_feature_flag(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_feature_flags
-        .as_ref()
-        .expect("api instance not found");
-    let feature_flag_id =
-        serde_json::from_value(_parameters.get("feature_flag_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let creation_source = _parameters
+        .get("creation_source")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_feature_flags::UnarchiveFeatureFlagOptionalParams::default();
+    params.creation_source = creation_source;
     let response =
-        match block_on(api.create_variant_for_feature_flag_with_http_info(feature_flag_id, body)) {
+        match block_on(api.unarchive_feature_flag_with_http_info(feature_flag_id, params)) {
             Ok(response) => response,
             Err(error) => {
                 return match error {
@@ -47381,6 +47373,46 @@ fn test_v2_create_variant_for_feature_flag(
     world.response.code = response.status.as_u16();
 }
 
+fn test_v2_create_variant_for_feature_flag(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_feature_flags
+        .as_ref()
+        .expect("api instance not found");
+    let feature_flag_id =
+        serde_json::from_value(_parameters.get("feature_flag_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let creation_source = _parameters
+        .get("creation_source")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_feature_flags::CreateVariantForFeatureFlagOptionalParams::default();
+    params.creation_source = creation_source;
+    let response = match block_on(api.create_variant_for_feature_flag_with_http_info(
+        feature_flag_id,
+        body,
+        params,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_delete_variant_from_feature_flag(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -47394,9 +47426,17 @@ fn test_v2_delete_variant_from_feature_flag(
         serde_json::from_value(_parameters.get("feature_flag_id").unwrap().clone()).unwrap();
     let variant_id =
         serde_json::from_value(_parameters.get("variant_id").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.delete_variant_from_feature_flag_with_http_info(feature_flag_id, variant_id),
-    ) {
+    let creation_source = _parameters
+        .get("creation_source")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_feature_flags::DeleteVariantFromFeatureFlagOptionalParams::default();
+    params.creation_source = creation_source;
+    let response = match block_on(api.delete_variant_from_feature_flag_with_http_info(
+        feature_flag_id,
+        variant_id,
+        params,
+    )) {
         Ok(response) => response,
         Err(error) => {
             return match error {
@@ -47428,10 +47468,17 @@ fn test_v2_update_variant_for_feature_flag(
     let variant_id =
         serde_json::from_value(_parameters.get("variant_id").unwrap().clone()).unwrap();
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let creation_source = _parameters
+        .get("creation_source")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_feature_flags::UpdateVariantForFeatureFlagOptionalParams::default();
+    params.creation_source = creation_source;
     let response = match block_on(api.update_variant_for_feature_flag_with_http_info(
         feature_flag_id,
         variant_id,
         body,
+        params,
     )) {
         Ok(response) => response,
         Err(error) => {

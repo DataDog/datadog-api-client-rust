@@ -9,6 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum FeatureFlagChangeEventCreationSource {
     UI,
     MCP,
+    TF,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -17,6 +18,7 @@ impl ToString for FeatureFlagChangeEventCreationSource {
         match self {
             Self::UI => String::from("UI"),
             Self::MCP => String::from("MCP"),
+            Self::TF => String::from("TF"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -43,6 +45,7 @@ impl<'de> Deserialize<'de> for FeatureFlagChangeEventCreationSource {
         Ok(match s.as_str() {
             "UI" => Self::UI,
             "MCP" => Self::MCP,
+            "TF" => Self::TF,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

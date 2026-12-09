@@ -1,5 +1,6 @@
 // Create a feature flag returns "Created" response
 use datadog_api_client::datadog;
+use datadog_api_client::datadogV2::api_feature_flags::CreateFeatureFlagOptionalParams;
 use datadog_api_client::datadogV2::api_feature_flags::FeatureFlagsAPI;
 use datadog_api_client::datadogV2::model::CreateFeatureFlagAttributes;
 use datadog_api_client::datadogV2::model::CreateFeatureFlagData;
@@ -39,7 +40,9 @@ async fn main() {
     ));
     let configuration = datadog::Configuration::new();
     let api = FeatureFlagsAPI::with_config(configuration);
-    let resp = api.create_feature_flag(body).await;
+    let resp = api
+        .create_feature_flag(body, CreateFeatureFlagOptionalParams::default())
+        .await;
     if let Ok(value) = resp {
         println!("{:#?}", value);
     } else {

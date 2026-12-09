@@ -21,7 +21,7 @@ pub struct FeatureFlagChangeEventAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub change_metadata: Option<Option<String>>,
-    /// Where the change was made: `UI` for the Datadog app, or `MCP` for a Model Context Protocol (MCP) client.
+    /// Reported source of the change: `UI` for the Datadog app, `MCP` for a Model Context Protocol (MCP) client, or `TF` for Terraform. Null when no source was recorded.
     #[serde(
         rename = "creation_source",
         default,
