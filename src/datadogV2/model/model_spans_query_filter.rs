@@ -12,6 +12,8 @@ use std::fmt::{self, Formatter};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SpansQueryFilter {
     /// The minimum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    /// Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+    /// `startDate.toISOString()` to convert the start `Date` to a string before passing it.
     #[serde(rename = "from")]
     pub from: Option<String>,
     /// The search query, following the
@@ -26,6 +28,8 @@ pub struct SpansQueryFilter {
     #[serde(rename = "query")]
     pub query: Option<String>,
     /// The maximum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    /// Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+    /// `endDate.toISOString()` to convert the end `Date` to a string before passing it.
     #[serde(rename = "to")]
     pub to: Option<String>,
     #[serde(flatten)]

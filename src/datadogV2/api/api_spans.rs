@@ -27,14 +27,18 @@ pub struct ListSpansGetOptionalParams {
     /// with `\` instead, for example `resource_name:Clients\:\:*`.
     pub filter_query: Option<String>,
     /// Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    /// Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+    /// `startDate.toISOString()` to convert the start `Date` to a string before passing it.
     pub filter_from: Option<String>,
     /// Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    /// Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+    /// `endDate.toISOString()` to convert the end `Date` to a string before passing it.
     pub filter_to: Option<String>,
-    /// Order of spans in results.
+    /// Sort by `timestamp` for oldest first or `-timestamp` for newest first.
     pub sort: Option<crate::datadogV2::model::SpansSort>,
     /// List following results with a cursor provided in the previous query.
     pub page_cursor: Option<String>,
-    /// Maximum number of spans in the response.
+    /// Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
     pub page_limit: Option<i32>,
 }
 
@@ -53,16 +57,20 @@ impl ListSpansGetOptionalParams {
         self
     }
     /// Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    /// Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+    /// `startDate.toISOString()` to convert the start `Date` to a string before passing it.
     pub fn filter_from(mut self, value: String) -> Self {
         self.filter_from = Some(value);
         self
     }
     /// Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+    /// Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+    /// `endDate.toISOString()` to convert the end `Date` to a string before passing it.
     pub fn filter_to(mut self, value: String) -> Self {
         self.filter_to = Some(value);
         self
     }
-    /// Order of spans in results.
+    /// Sort by `timestamp` for oldest first or `-timestamp` for newest first.
     pub fn sort(mut self, value: crate::datadogV2::model::SpansSort) -> Self {
         self.sort = Some(value);
         self
@@ -72,7 +80,7 @@ impl ListSpansGetOptionalParams {
         self.page_cursor = Some(value);
         self
     }
-    /// Maximum number of spans in the response.
+    /// Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
     pub fn page_limit(mut self, value: i32) -> Self {
         self.page_limit = Some(value);
         self
@@ -347,6 +355,9 @@ impl SpansAPI {
     /// [Results are paginated][1].
     ///
     /// Use this endpoint to build complex spans filtering and search.
+    /// Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
+    /// Omit `page.cursor` for the first page. For subsequent pages, pass the response
+    /// `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
     /// This endpoint is rate limited to `50` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -414,6 +425,9 @@ impl SpansAPI {
     /// [Results are paginated][1].
     ///
     /// Use this endpoint to build complex spans filtering and search.
+    /// Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
+    /// Omit `page.cursor` for the first page. For subsequent pages, pass the response
+    /// `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
     /// This endpoint is rate limited to `50` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -551,6 +565,8 @@ impl SpansAPI {
     /// [Results are paginated][1].
     ///
     /// Use this endpoint to see your latest spans.
+    /// Omit `page[cursor]` for the first page. For subsequent pages, pass the response
+    /// `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
     /// This endpoint is rate limited to `50` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -609,6 +625,8 @@ impl SpansAPI {
     /// [Results are paginated][1].
     ///
     /// Use this endpoint to see your latest spans.
+    /// Omit `page[cursor]` for the first page. For subsequent pages, pass the response
+    /// `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
     /// This endpoint is rate limited to `50` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api

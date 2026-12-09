@@ -14,7 +14,7 @@ pub struct SpansListRequestPage {
     /// List following results with a cursor provided in the previous query.
     #[serde(rename = "cursor")]
     pub cursor: Option<String>,
-    /// Maximum number of spans in the response.
+    /// Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
     #[serde(rename = "limit")]
     pub limit: Option<i32>,
     #[serde(flatten)]
