@@ -22,6 +22,10 @@ pub struct SpansListRequestAttributes {
     #[serde(rename = "page")]
     pub page: Option<crate::datadogV2::model::SpansListRequestPage>,
     /// Sort parameters when querying spans.
+    /// The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+    /// so one page may not reach the end of the time range.
+    /// Spans are ordered by their end time (`end_timestamp`), the same time that `filter.from`
+    /// and `filter.to` apply to.
     #[serde(rename = "sort")]
     pub sort: Option<crate::datadogV2::model::SpansSort>,
     #[serde(flatten)]
