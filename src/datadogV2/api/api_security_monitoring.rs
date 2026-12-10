@@ -479,7 +479,7 @@ pub struct ListAssetsSBOMsOptionalParams {
     pub page_token: Option<String>,
     /// The page number to be retrieved. It should be equal to or greater than 1.
     pub page_number: Option<i64>,
-    /// The type of the assets for the SBOM request. Required for initial requests (when no `page[token]` is provided). Infrastructure types (`Host`, `HostImage`, `Image`, `ServerlessFunction`) and code types (`Repository`, `Service`) cannot be mixed in the same request.
+    /// The type of the assets for the SBOM request. Required for initial requests (when no `page[token]` is provided). Infrastructure types (`Host`, `HostImage`, `Image`, `ServerlessFunctionCode`) and code types (`Repository`, `Service`) cannot be mixed in the same request.
     pub filter_asset_type: Option<crate::datadogV2::model::AssetType>,
     /// The name of the asset for the SBOM request.
     pub filter_asset_name: Option<String>,
@@ -504,7 +504,7 @@ impl ListAssetsSBOMsOptionalParams {
         self.page_number = Some(value);
         self
     }
-    /// The type of the assets for the SBOM request. Required for initial requests (when no `page[token]` is provided). Infrastructure types (`Host`, `HostImage`, `Image`, `ServerlessFunction`) and code types (`Repository`, `Service`) cannot be mixed in the same request.
+    /// The type of the assets for the SBOM request. Required for initial requests (when no `page[token]` is provided). Infrastructure types (`Host`, `HostImage`, `Image`, `ServerlessFunctionCode`) and code types (`Repository`, `Service`) cannot be mixed in the same request.
     pub fn filter_asset_type(mut self, value: crate::datadogV2::model::AssetType) -> Self {
         self.filter_asset_type = Some(value);
         self
@@ -20918,7 +20918,7 @@ impl SecurityMonitoringAPI {
     ///
     /// The `filter[asset_type]` parameter is required for initial requests (when no `page[token]` is provided).
     /// Subsequent pages encode the asset type in the pagination token, so `filter[asset_type]` is not required
-    /// for paginated requests. Mixing infrastructure asset types (`Host`, `HostImage`, `Image`, `ServerlessFunction`)
+    /// for paginated requests. Mixing infrastructure asset types (`Host`, `HostImage`, `Image`, `ServerlessFunctionCode`)
     /// with code asset types (`Repository`, `Service`) in the same request is not supported and returns a 400 error.
     ///
     /// ### Pagination
@@ -20957,7 +20957,7 @@ impl SecurityMonitoringAPI {
     ///
     /// The `filter[asset_type]` parameter is required for initial requests (when no `page[token]` is provided).
     /// Subsequent pages encode the asset type in the pagination token, so `filter[asset_type]` is not required
-    /// for paginated requests. Mixing infrastructure asset types (`Host`, `HostImage`, `Image`, `ServerlessFunction`)
+    /// for paginated requests. Mixing infrastructure asset types (`Host`, `HostImage`, `Image`, `ServerlessFunctionCode`)
     /// with code asset types (`Repository`, `Service`) in the same request is not supported and returns a 400 error.
     ///
     /// ### Pagination

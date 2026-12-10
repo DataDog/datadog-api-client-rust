@@ -13,6 +13,7 @@ pub enum AssetType {
     HOSTIMAGE,
     IMAGE,
     SERVERLESSFUNCTION,
+    SERVERLESSFUNCTIONCODE,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -25,6 +26,7 @@ impl ToString for AssetType {
             Self::HOSTIMAGE => String::from("HostImage"),
             Self::IMAGE => String::from("Image"),
             Self::SERVERLESSFUNCTION => String::from("ServerlessFunction"),
+            Self::SERVERLESSFUNCTIONCODE => String::from("ServerlessFunctionCode"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -55,6 +57,7 @@ impl<'de> Deserialize<'de> for AssetType {
             "HostImage" => Self::HOSTIMAGE,
             "Image" => Self::IMAGE,
             "ServerlessFunction" => Self::SERVERLESSFUNCTION,
+            "ServerlessFunctionCode" => Self::SERVERLESSFUNCTIONCODE,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SBOMMetadataComponent {
+    /// An identifier that can be used to reference the component elsewhere in the BOM. It is built as `<asset_type>|<asset_name>`.
+    #[serde(rename = "bom-ref")]
+    pub bom_ref: Option<String>,
     /// The name of the component. This will often be a shortened, single name of the component.
     #[serde(rename = "name")]
     pub name: Option<String>,
@@ -27,11 +30,17 @@ pub struct SBOMMetadataComponent {
 impl SBOMMetadataComponent {
     pub fn new() -> SBOMMetadataComponent {
         SBOMMetadataComponent {
+            bom_ref: None,
             name: None,
             type_: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn bom_ref(mut self, value: String) -> Self {
+        self.bom_ref = Some(value);
+        self
     }
 
     pub fn name(mut self, value: String) -> Self {
@@ -76,6 +85,7 @@ impl<'de> Deserialize<'de> for SBOMMetadataComponent {
             where
                 M: MapAccess<'a>,
             {
+                let mut bom_ref: Option<String> = None;
                 let mut name: Option<String> = None;
                 let mut type_: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -86,6 +96,12 @@ impl<'de> Deserialize<'de> for SBOMMetadataComponent {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "bom-ref" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            bom_ref = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "name" => {
                             if v.is_null() {
                                 continue;
@@ -107,6 +123,7 @@ impl<'de> Deserialize<'de> for SBOMMetadataComponent {
                 }
 
                 let content = SBOMMetadataComponent {
+                    bom_ref,
                     name,
                     type_,
                     additional_properties,

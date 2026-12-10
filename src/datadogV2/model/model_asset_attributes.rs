@@ -29,7 +29,7 @@ pub struct AssetAttributes {
     /// List of teams that own the asset.
     #[serde(rename = "teams")]
     pub teams: Option<Vec<String>>,
-    /// The asset type
+    /// The asset type. `ServerlessFunction` is deprecated and no longer returned or accepted by the API; use `ServerlessFunctionCode` instead.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::AssetType,
     /// Asset version.
