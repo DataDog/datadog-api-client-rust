@@ -9,6 +9,7 @@ use datadog_api_client::datadogV2::model::AiGatewayRoutingReasoningLevel;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleCreateAttributes;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleCreateData;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleCreateRequest;
+use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleTargetRequest;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleTargetType;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleTierRequest;
@@ -44,6 +45,7 @@ async fn main() {
             "Routes coding traffic to the fastest available model.".to_string(),
         ))
         .display_name(Some("Coding fallback".to_string()))
+        .fallback_status_codes(vec![AiGatewayRoutingRuleFallbackStatusCode::BAD_REQUEST])
         .initial_bindings(vec![AiGatewayProviderInitialBinding::new(
             vec!["org:11111111-1111-1111-1111-111111111111".to_string()],
             AiGatewayProviderInitialBindingRelation::VIEWER,

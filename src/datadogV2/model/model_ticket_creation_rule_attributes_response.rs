@@ -14,7 +14,7 @@ pub struct TicketCreationRuleAttributesResponse {
     /// The action to take when the ticket creation rule matches a finding.
     #[serde(rename = "action")]
     pub action: crate::datadogV2::model::TicketCreationRuleActionResponse,
-    /// The Unix timestamp in milliseconds when the rule was created.
+    /// The Unix timestamp in milliseconds (UTC) when the rule was created.
     #[serde(rename = "created_at")]
     pub created_at: i64,
     /// The user or Datadog system who created the rule.
@@ -23,7 +23,7 @@ pub struct TicketCreationRuleAttributesResponse {
     /// Whether the ticket creation rule is enabled.
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    /// The Unix timestamp in milliseconds when the rule was last modified.
+    /// The Unix timestamp in milliseconds (UTC) when the rule was last modified.
     #[serde(rename = "modified_at")]
     pub modified_at: i64,
     /// The user or Datadog system who last modified the rule.

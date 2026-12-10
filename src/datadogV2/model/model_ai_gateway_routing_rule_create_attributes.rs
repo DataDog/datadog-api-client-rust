@@ -27,6 +27,12 @@ pub struct AiGatewayRoutingRuleCreateAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub display_name: Option<Option<String>>,
+    /// Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+    /// Omit it or send an empty array to keep the default behavior, where these statuses are returned to the caller.
+    /// A request that every target rejects returns the last target's response.
+    #[serde(rename = "fallback_status_codes")]
+    pub fallback_status_codes:
+        Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>>,
     /// Reserved for initial View and Edit permissions. Supplying this attribute returns HTTP 400 and doesn't
     /// create the route. Create the route, then set its permissions through the restriction policy API.
     #[serde(rename = "initial_bindings")]
@@ -51,6 +57,7 @@ impl AiGatewayRoutingRuleCreateAttributes {
         AiGatewayRoutingRuleCreateAttributes {
             description: None,
             display_name: None,
+            fallback_status_codes: None,
             initial_bindings: None,
             slug,
             tiers,
@@ -66,6 +73,14 @@ impl AiGatewayRoutingRuleCreateAttributes {
 
     pub fn display_name(mut self, value: Option<String>) -> Self {
         self.display_name = Some(value);
+        self
+    }
+
+    pub fn fallback_status_codes(
+        mut self,
+        value: Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>,
+    ) -> Self {
+        self.fallback_status_codes = Some(value);
         self
     }
 
@@ -105,6 +120,9 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleCreateAttributes {
             {
                 let mut description: Option<Option<String>> = None;
                 let mut display_name: Option<Option<String>> = None;
+                let mut fallback_status_codes: Option<
+                    Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>,
+                > = None;
                 let mut initial_bindings: Option<
                     Vec<crate::datadogV2::model::AiGatewayProviderInitialBinding>,
                 > = None;
@@ -126,6 +144,13 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleCreateAttributes {
                         }
                         "display_name" => {
                             display_name =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "fallback_status_codes" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            fallback_status_codes =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "initial_bindings" => {
@@ -154,6 +179,7 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleCreateAttributes {
                 let content = AiGatewayRoutingRuleCreateAttributes {
                     description,
                     display_name,
+                    fallback_status_codes,
                     initial_bindings,
                     slug,
                     tiers,

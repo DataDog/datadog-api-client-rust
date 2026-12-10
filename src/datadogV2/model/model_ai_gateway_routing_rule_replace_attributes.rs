@@ -30,6 +30,15 @@ pub struct AiGatewayRoutingRuleReplaceAttributes {
     /// Saved route revision. A mismatched value returns 409 without changes.
     #[serde(rename = "expected_updated_at")]
     pub expected_updated_at: Option<chrono::DateTime<chrono::Utc>>,
+    /// Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+    /// Omit it or send null to keep the saved list. Send an empty array to restore the default behavior.
+    #[serde(
+        rename = "fallback_status_codes",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub fallback_status_codes:
+        Option<Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>>>,
     /// Parent-local saved occurrence IDs explicitly removed from the submitted tiers. IDs must be distinct, belong to this route, and not also be retained.
     #[serde(rename = "removed_target_ids")]
     pub removed_target_ids: Option<Vec<i64>>,
@@ -48,6 +57,7 @@ impl AiGatewayRoutingRuleReplaceAttributes {
             description: None,
             display_name: None,
             expected_updated_at: None,
+            fallback_status_codes: None,
             removed_target_ids: None,
             tiers: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -67,6 +77,14 @@ impl AiGatewayRoutingRuleReplaceAttributes {
 
     pub fn expected_updated_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.expected_updated_at = Some(value);
+        self
+    }
+
+    pub fn fallback_status_codes(
+        mut self,
+        value: Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>>,
+    ) -> Self {
+        self.fallback_status_codes = Some(value);
         self
     }
 
@@ -118,6 +136,9 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleReplaceAttributes {
                 let mut description: Option<Option<String>> = None;
                 let mut display_name: Option<Option<String>> = None;
                 let mut expected_updated_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut fallback_status_codes: Option<
+                    Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>>,
+                > = None;
                 let mut removed_target_ids: Option<Vec<i64>> = None;
                 let mut tiers: Option<
                     Vec<crate::datadogV2::model::AiGatewayRoutingRuleTierRequest>,
@@ -145,6 +166,10 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleReplaceAttributes {
                             expected_updated_at =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "fallback_status_codes" => {
+                            fallback_status_codes =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "removed_target_ids" => {
                             if v.is_null() {
                                 continue;
@@ -170,6 +195,7 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleReplaceAttributes {
                     description,
                     display_name,
                     expected_updated_at,
+                    fallback_status_codes,
                     removed_target_ids,
                     tiers,
                     additional_properties,
