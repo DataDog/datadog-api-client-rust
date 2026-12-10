@@ -649,6 +649,15 @@ impl UploadCustomCostsFileOptionalParams {
     }
 }
 
+/// AggregateCostRecommendationsError is a struct for typed errors of method [`CloudCostManagementAPI::aggregate_cost_recommendations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AggregateCostRecommendationsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateCostAWSCURConfigError is a struct for typed errors of method [`CloudCostManagementAPI::create_cost_awscur_config`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1378,6 +1387,238 @@ impl CloudCostManagementAPI {
         client: reqwest_middleware::ClientWithMiddleware,
     ) -> Self {
         Self { config, client }
+    }
+
+    /// Compute counts, sums, and other aggregations over cost recommendations, grouped by fields and
+    /// optionally over time. Use it for totals and breakdowns, and `SearchCostRecommendations` to list
+    /// the recommendations themselves.
+    ///
+    /// Recommendations are generated once a day for each organization. Each run, called a generation,
+    /// is a complete snapshot of the organization's recommendations, and all of its events carry the
+    /// time of the run. The request aggregates the events with `from` <= timestamp < `to` (returned in
+    /// `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+    /// 24 hours, aggregates the current recommendations. A compute without `type` is a `total`, one value
+    /// per bucket, unless it sets `interval` or the range holds more than one generation; then it is a
+    /// `timeseries`. With `interval: 1d`, the default, each point is one generation, and its `time` is
+    /// 00:00 UTC on the day of that generation. `interval` is a whole number of days, and a timeseries can have
+    /// at most 100 points. A `type: total` compute over more than one generation aggregates every
+    /// generation in the range, so `count` counts each recommendation once per generation it is in;
+    /// use `cardinality` of `@id` to count distinct recommendations.
+    ///
+    /// `@a.b` refers to the recommendation attribute `a.b` (`custom.a.b` in a search `projection`), and a
+    /// bare `a` refers to the tag `a` (`tag.a` in a search `projection`). Group by `@cloud_provider`
+    /// along with `@resource_type`, because a resource type name isn't unique across cloud providers.
+    ///
+    /// Savings and costs are daily amounts, so a `sum` over one generation, such as the default range or a
+    /// point with `interval: 1d`, is a daily total: multiply it by 30 for a monthly amount or by 365 for a
+    /// yearly amount. A `sum` over several generations adds up each generation's daily amount.
+    /// Any compute on `@potential_daily_savings` or `@daily_cost`, except `count` and `cardinality`, is
+    /// monetary. Datadog never combines amounts in different currencies, so the response also groups the
+    /// buckets by currency and gives it in each bucket's `currency`. Computes on other money attributes
+    /// aren't grouped by currency; add their currency attribute to `group_by` yourself.
+    ///
+    /// Buckets use the status recorded with each recommendation, which can take up to about 3 minutes to
+    /// reflect a dismissal or work item change. `meta.recently_changed` says how many matching
+    /// recommendations changed status in that time, so may be counted under their previous status.
+    ///
+    /// The response isn't paginated: each `group_by` field returns at most its `limit` buckets. A request
+    /// that doesn't complete in time returns a 504 error; retry it later.
+    pub async fn aggregate_cost_recommendations(
+        &self,
+        body: crate::datadogV2::model::RecommendationsAggregateRequest,
+    ) -> Result<
+        crate::datadogV2::model::RecommendationsAggregateResponse,
+        datadog::Error<AggregateCostRecommendationsError>,
+    > {
+        match self
+            .aggregate_cost_recommendations_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Compute counts, sums, and other aggregations over cost recommendations, grouped by fields and
+    /// optionally over time. Use it for totals and breakdowns, and `SearchCostRecommendations` to list
+    /// the recommendations themselves.
+    ///
+    /// Recommendations are generated once a day for each organization. Each run, called a generation,
+    /// is a complete snapshot of the organization's recommendations, and all of its events carry the
+    /// time of the run. The request aggregates the events with `from` <= timestamp < `to` (returned in
+    /// `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+    /// 24 hours, aggregates the current recommendations. A compute without `type` is a `total`, one value
+    /// per bucket, unless it sets `interval` or the range holds more than one generation; then it is a
+    /// `timeseries`. With `interval: 1d`, the default, each point is one generation, and its `time` is
+    /// 00:00 UTC on the day of that generation. `interval` is a whole number of days, and a timeseries can have
+    /// at most 100 points. A `type: total` compute over more than one generation aggregates every
+    /// generation in the range, so `count` counts each recommendation once per generation it is in;
+    /// use `cardinality` of `@id` to count distinct recommendations.
+    ///
+    /// `@a.b` refers to the recommendation attribute `a.b` (`custom.a.b` in a search `projection`), and a
+    /// bare `a` refers to the tag `a` (`tag.a` in a search `projection`). Group by `@cloud_provider`
+    /// along with `@resource_type`, because a resource type name isn't unique across cloud providers.
+    ///
+    /// Savings and costs are daily amounts, so a `sum` over one generation, such as the default range or a
+    /// point with `interval: 1d`, is a daily total: multiply it by 30 for a monthly amount or by 365 for a
+    /// yearly amount. A `sum` over several generations adds up each generation's daily amount.
+    /// Any compute on `@potential_daily_savings` or `@daily_cost`, except `count` and `cardinality`, is
+    /// monetary. Datadog never combines amounts in different currencies, so the response also groups the
+    /// buckets by currency and gives it in each bucket's `currency`. Computes on other money attributes
+    /// aren't grouped by currency; add their currency attribute to `group_by` yourself.
+    ///
+    /// Buckets use the status recorded with each recommendation, which can take up to about 3 minutes to
+    /// reflect a dismissal or work item change. `meta.recently_changed` says how many matching
+    /// recommendations changed status in that time, so may be counted under their previous status.
+    ///
+    /// The response isn't paginated: each `group_by` field returns at most its `limit` buckets. A request
+    /// that doesn't complete in time returns a 504 error; retry it later.
+    pub async fn aggregate_cost_recommendations_with_http_info(
+        &self,
+        body: crate::datadogV2::model::RecommendationsAggregateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::RecommendationsAggregateResponse>,
+        datadog::Error<AggregateCostRecommendationsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.aggregate_cost_recommendations";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.aggregate_cost_recommendations' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/cost/recommendations/aggregate",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::RecommendationsAggregateResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<AggregateCostRecommendationsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
     }
 
     /// Create a Cloud Cost Management account for an AWS CUR config.
@@ -8996,8 +9237,9 @@ impl CloudCostManagementAPI {
     /// returns in `tag.a`.
     ///
     /// Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
-    /// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
-    /// for a monthly amount or by 365 for a yearly amount.
+    /// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes and the monetary
+    /// computes of `AggregateCostRecommendations`. Multiply them by 30 for a monthly amount or by 365 for
+    /// a yearly amount.
     ///
     /// Status is live when the time range holds only the latest generation, as the default range does:
     /// the `status` attribute, `view`, and a projected `@status` include dismissals and work item
@@ -9089,8 +9331,9 @@ impl CloudCostManagementAPI {
     /// returns in `tag.a`.
     ///
     /// Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
-    /// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
-    /// for a monthly amount or by 365 for a yearly amount.
+    /// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes and the monetary
+    /// computes of `AggregateCostRecommendations`. Multiply them by 30 for a monthly amount or by 365 for
+    /// a yearly amount.
     ///
     /// Status is live when the time range holds only the latest generation, as the default range does:
     /// the `status` attribute, `view`, and a projected `@status` include dismissals and work item

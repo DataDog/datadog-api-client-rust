@@ -598,6 +598,7 @@ impl Default for Configuration {
                 false,
             ),
             ("v2.get_rule_based_view".to_owned(), false),
+            ("v2.aggregate_cost_recommendations".to_owned(), false),
             ("v2.create_unit_cost".to_owned(), false),
             ("v2.delete_unit_cost".to_owned(), false),
             ("v2.get_commitments_commitment_list".to_owned(), false),
