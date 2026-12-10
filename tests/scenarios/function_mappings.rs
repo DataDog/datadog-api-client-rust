@@ -140,6 +140,7 @@ pub struct ApiInstances {
     pub v2_api_fastly_integration: Option<datadogV2::api_fastly_integration::FastlyIntegrationAPI>,
     pub v2_api_okta_integration: Option<datadogV2::api_okta_integration::OktaIntegrationAPI>,
     pub v2_api_ip_allowlist: Option<datadogV2::api_ip_allowlist::IPAllowlistAPI>,
+    pub v2_api_orchestration: Option<datadogV2::api_orchestration::OrchestrationAPI>,
     pub v2_api_logs: Option<datadogV2::api_logs::LogsAPI>,
     pub v2_api_logs_archive_searches: Option<datadogV2::api_logs_archive_searches::LogsArchiveSearchesAPI>,
     pub v2_api_logs_archives: Option<datadogV2::api_logs_archives::LogsArchivesAPI>,
@@ -1165,6 +1166,14 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "IPAllowlist" => {
             world.api_instances.v2_api_ip_allowlist = Some(
                 datadogV2::api_ip_allowlist::IPAllowlistAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
+        }
+        "Orchestration" => {
+            world.api_instances.v2_api_orchestration = Some(
+                datadogV2::api_orchestration::OrchestrationAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -7259,6 +7268,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v2.UpdateIPAllowlist".into(), test_v2_update_ip_allowlist);
+    world.function_mappings.insert(
+        "v2.GetClusterAutoscalingPeriodicRecommendations".into(),
+        test_v2_get_cluster_autoscaling_periodic_recommendations,
+    );
     world
         .function_mappings
         .insert("v2.SubmitLog".into(), test_v2_submit_log);
@@ -57804,6 +57817,42 @@ fn test_v2_update_ip_allowlist(world: &mut DatadogWorld, _parameters: &HashMap<S
         .expect("api instance not found");
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.update_ip_allowlist_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_cluster_autoscaling_periodic_recommendations(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_orchestration
+        .as_ref()
+        .expect("api instance not found");
+    let cluster_name =
+        serde_json::from_value(_parameters.get("cluster_name").unwrap().clone()).unwrap();
+    let filter_cluster_id = _parameters
+        .get("filter[cluster_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_orchestration::GetClusterAutoscalingPeriodicRecommendationsOptionalParams::default();
+    params.filter_cluster_id = filter_cluster_id;
+    let response = match block_on(
+        api.get_cluster_autoscaling_periodic_recommendations_with_http_info(cluster_name, params),
+    ) {
         Ok(response) => response,
         Err(error) => {
             return match error {

@@ -1012,6 +1012,10 @@ impl Default for Configuration {
             ("v2.list_jira_accounts".to_owned(), false),
             ("v2.list_jira_issue_templates".to_owned(), false),
             ("v2.update_jira_issue_template".to_owned(), false),
+            (
+                "v2.get_cluster_autoscaling_periodic_recommendations".to_owned(),
+                false,
+            ),
             ("v2.cancel_archive_search".to_owned(), false),
             ("v2.create_archive_search".to_owned(), false),
             ("v2.get_archive_search".to_owned(), false),
