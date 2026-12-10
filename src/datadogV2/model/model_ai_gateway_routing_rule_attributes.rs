@@ -20,6 +20,12 @@ pub struct AiGatewayRoutingRuleAttributes {
     /// Human-readable name of the routing rule. Absent when unset; show the slug instead.
     #[serde(rename = "display_name")]
     pub display_name: Option<String>,
+    /// Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+    /// Empty keeps the default behavior, where these statuses are returned to the caller. Older versions of the
+    /// API omit it, which also means none.
+    #[serde(rename = "fallback_status_codes")]
+    pub fallback_status_codes:
+        Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>>,
     /// Stable numeric route identifier used by scoped policies and `ai-gateway-route` restriction policies.
     #[serde(rename = "route_id")]
     pub route_id: i64,
@@ -46,6 +52,7 @@ impl AiGatewayRoutingRuleAttributes {
             created_at,
             description: None,
             display_name: None,
+            fallback_status_codes: None,
             route_id,
             tiers,
             updated_at,
@@ -61,6 +68,14 @@ impl AiGatewayRoutingRuleAttributes {
 
     pub fn display_name(mut self, value: String) -> Self {
         self.display_name = Some(value);
+        self
+    }
+
+    pub fn fallback_status_codes(
+        mut self,
+        value: Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>,
+    ) -> Self {
+        self.fallback_status_codes = Some(value);
         self
     }
 
@@ -93,6 +108,9 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleAttributes {
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut description: Option<String> = None;
                 let mut display_name: Option<String> = None;
+                let mut fallback_status_codes: Option<
+                    Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>,
+                > = None;
                 let mut route_id: Option<i64> = None;
                 let mut tiers: Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleTier>> =
                     None;
@@ -122,6 +140,13 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleAttributes {
                             display_name =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "fallback_status_codes" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            fallback_status_codes =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "route_id" => {
                             route_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -147,6 +172,7 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleAttributes {
                     created_at,
                     description,
                     display_name,
+                    fallback_status_codes,
                     route_id,
                     tiers,
                     updated_at,
