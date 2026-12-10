@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SecurityMonitoringRuleConvertResponse {
-    /// the ID of the rule.
+    /// The ID of the rule.
     #[serde(rename = "ruleId")]
     pub rule_id: Option<String>,
     /// Terraform string as a result of converting the rule from JSON.
