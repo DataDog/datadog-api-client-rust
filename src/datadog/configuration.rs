@@ -1055,6 +1055,7 @@ impl Default for Configuration {
             ("v2.preview_aws_metric_name_filter".to_owned(), false),
             ("v2.update_aws_account_ccm_config".to_owned(), false),
             ("v2.validate_awsccm_config".to_owned(), false),
+            ("v2.validate_aws_managed_policy".to_owned(), false),
             ("v2.create_jira_issue_template".to_owned(), false),
             ("v2.delete_jira_account".to_owned(), false),
             ("v2.delete_jira_issue_template".to_owned(), false),
