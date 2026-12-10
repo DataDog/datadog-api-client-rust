@@ -6935,6 +6935,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_validate_awsccm_config,
     );
     world.function_mappings.insert(
+        "v2.ValidateAWSManagedPolicy".into(),
+        test_v2_validate_aws_managed_policy,
+    );
+    world.function_mappings.insert(
         "v2.ListAWSLogsServices".into(),
         test_v2_list_aws_logs_services,
     );
@@ -55458,6 +55462,34 @@ fn test_v2_validate_awsccm_config(world: &mut DatadogWorld, _parameters: &HashMa
         .expect("api instance not found");
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.validate_awsccm_config_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_validate_aws_managed_policy(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_aws_integration
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.validate_aws_managed_policy_with_http_info(body)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
