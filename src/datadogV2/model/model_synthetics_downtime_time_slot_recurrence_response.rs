@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SyntheticsDowntimeTimeSlotRecurrenceResponse {
+    /// A specific date and time used to define the start or end of a Synthetics downtime time slot.
+    #[serde(rename = "end")]
+    pub end: Option<crate::datadogV2::model::SyntheticsDowntimeTimeSlotDate>,
     /// The recurrence frequency of a Synthetics downtime time slot.
     #[serde(rename = "frequency")]
     pub frequency: crate::datadogV2::model::SyntheticsDowntimeFrequency,
@@ -40,6 +43,7 @@ impl SyntheticsDowntimeTimeSlotRecurrenceResponse {
         weekdays: Vec<crate::datadogV2::model::SyntheticsDowntimeWeekday>,
     ) -> SyntheticsDowntimeTimeSlotRecurrenceResponse {
         SyntheticsDowntimeTimeSlotRecurrenceResponse {
+            end: None,
             frequency,
             interval,
             until: None,
@@ -48,6 +52,11 @@ impl SyntheticsDowntimeTimeSlotRecurrenceResponse {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn end(mut self, value: crate::datadogV2::model::SyntheticsDowntimeTimeSlotDate) -> Self {
+        self.end = Some(value);
+        self
     }
 
     pub fn until(mut self, value: crate::datadogV2::model::SyntheticsDowntimeTimeSlotDate) -> Self {
@@ -89,6 +98,7 @@ impl<'de> Deserialize<'de> for SyntheticsDowntimeTimeSlotRecurrenceResponse {
             where
                 M: MapAccess<'a>,
             {
+                let mut end: Option<crate::datadogV2::model::SyntheticsDowntimeTimeSlotDate> = None;
                 let mut frequency: Option<crate::datadogV2::model::SyntheticsDowntimeFrequency> =
                     None;
                 let mut interval: Option<i64> = None;
@@ -107,6 +117,12 @@ impl<'de> Deserialize<'de> for SyntheticsDowntimeTimeSlotRecurrenceResponse {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "end" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            end = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "frequency" => {
                             frequency = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _frequency) = frequency {
@@ -149,6 +165,7 @@ impl<'de> Deserialize<'de> for SyntheticsDowntimeTimeSlotRecurrenceResponse {
                 let weekdays = weekdays.ok_or_else(|| M::Error::missing_field("weekdays"))?;
 
                 let content = SyntheticsDowntimeTimeSlotRecurrenceResponse {
+                    end,
                     frequency,
                     interval,
                     until,
