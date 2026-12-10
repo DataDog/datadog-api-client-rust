@@ -14,11 +14,7 @@ pub struct AWSCloudAuthIntakeMappingAttributesResponse {
     /// AWS caller ARN pattern allowed to authenticate for telemetry submission. ARN syntax and AWS integration membership are validated by the server. For an assumed role, use the STS assumed-role ARN with a trailing /* wildcard to match its sessions.
     #[serde(rename = "arn_pattern")]
     pub arn_pattern: String,
-    /// Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-    #[serde(rename = "capabilities")]
-    pub capabilities: Option<Vec<String>>,
-    /// Deprecated. Use `capabilities` instead. Whether Private Action Runner enrollment is enabled for this mapping.
-    #[deprecated]
+    /// Whether the mapping allows Private Action Runner enrollment. This attribute may be omitted when enrollment is disabled. Enrollment permission is managed separately from the ARN pattern.
     #[serde(rename = "par_enrollment_enabled")]
     pub par_enrollment_enabled: Option<bool>,
     #[serde(flatten)]
@@ -30,23 +26,14 @@ pub struct AWSCloudAuthIntakeMappingAttributesResponse {
 
 impl AWSCloudAuthIntakeMappingAttributesResponse {
     pub fn new(arn_pattern: String) -> AWSCloudAuthIntakeMappingAttributesResponse {
-        #[allow(deprecated)]
         AWSCloudAuthIntakeMappingAttributesResponse {
             arn_pattern,
-            capabilities: None,
             par_enrollment_enabled: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
-    #[allow(deprecated)]
-    pub fn capabilities(mut self, value: Vec<String>) -> Self {
-        self.capabilities = Some(value);
-        self
-    }
-
-    #[allow(deprecated)]
     pub fn par_enrollment_enabled(mut self, value: bool) -> Self {
         self.par_enrollment_enabled = Some(value);
         self
@@ -79,7 +66,6 @@ impl<'de> Deserialize<'de> for AWSCloudAuthIntakeMappingAttributesResponse {
                 M: MapAccess<'a>,
             {
                 let mut arn_pattern: Option<String> = None;
-                let mut capabilities: Option<Vec<String>> = None;
                 let mut par_enrollment_enabled: Option<bool> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -91,13 +77,6 @@ impl<'de> Deserialize<'de> for AWSCloudAuthIntakeMappingAttributesResponse {
                     match k.as_str() {
                         "arn_pattern" => {
                             arn_pattern =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "capabilities" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            capabilities =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "par_enrollment_enabled" => {
@@ -117,10 +96,8 @@ impl<'de> Deserialize<'de> for AWSCloudAuthIntakeMappingAttributesResponse {
                 let arn_pattern =
                     arn_pattern.ok_or_else(|| M::Error::missing_field("arn_pattern"))?;
 
-                #[allow(deprecated)]
                 let content = AWSCloudAuthIntakeMappingAttributesResponse {
                     arn_pattern,
-                    capabilities,
                     par_enrollment_enabled,
                     additional_properties,
                     _unparsed,

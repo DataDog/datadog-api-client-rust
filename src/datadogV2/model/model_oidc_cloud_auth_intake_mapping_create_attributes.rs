@@ -11,9 +11,6 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct OIDCCloudAuthIntakeMappingCreateAttributes {
-    /// Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-    #[serde(rename = "capabilities")]
-    pub capabilities: Option<Vec<String>>,
     /// Claim conditions that a token must match. Every condition must match. Provide `claim_matchers`
     /// or `identity_pattern`, but not both. You can omit this field when the provider's issuer or
     /// `required_claims` already restrict tokens to your organization.
@@ -36,18 +33,12 @@ pub struct OIDCCloudAuthIntakeMappingCreateAttributes {
 impl OIDCCloudAuthIntakeMappingCreateAttributes {
     pub fn new(provider_id: uuid::Uuid) -> OIDCCloudAuthIntakeMappingCreateAttributes {
         OIDCCloudAuthIntakeMappingCreateAttributes {
-            capabilities: None,
             claim_matchers: None,
             identity_pattern: None,
             provider_id,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
-    }
-
-    pub fn capabilities(mut self, value: Vec<String>) -> Self {
-        self.capabilities = Some(value);
-        self
     }
 
     pub fn claim_matchers(
@@ -89,7 +80,6 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthIntakeMappingCreateAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut capabilities: Option<Vec<String>> = None;
                 let mut claim_matchers: Option<
                     Vec<crate::datadogV2::model::OIDCCloudAuthClaimMatcherCreate>,
                 > = None;
@@ -103,13 +93,6 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthIntakeMappingCreateAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
-                        "capabilities" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            capabilities =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
                         "claim_matchers" => {
                             if v.is_null() {
                                 continue;
@@ -139,7 +122,6 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthIntakeMappingCreateAttributes {
                     provider_id.ok_or_else(|| M::Error::missing_field("provider_id"))?;
 
                 let content = OIDCCloudAuthIntakeMappingCreateAttributes {
-                    capabilities,
                     claim_matchers,
                     identity_pattern,
                     provider_id,
