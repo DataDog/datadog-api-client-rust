@@ -50,7 +50,7 @@ pub struct ListRumReplayViewershipHistorySessionsOptionalParams {
     /// Number of items per page.
     pub page_size: Option<i64>,
     /// Filter by application ID.
-    pub filter_application_id: Option<String>,
+    pub filter_application_id: Option<uuid::Uuid>,
 }
 
 impl ListRumReplayViewershipHistorySessionsOptionalParams {
@@ -85,7 +85,7 @@ impl ListRumReplayViewershipHistorySessionsOptionalParams {
         self
     }
     /// Filter by application ID.
-    pub fn filter_application_id(mut self, value: String) -> Self {
+    pub fn filter_application_id(mut self, value: uuid::Uuid) -> Self {
         self.filter_application_id = Some(value);
         self
     }

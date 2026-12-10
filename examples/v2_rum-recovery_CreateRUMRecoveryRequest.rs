@@ -15,7 +15,7 @@ async fn main() {
         RumRecoveryCreateData::new(
             RumRecoveryCreateAttributes::RumRecoverySessionsCreateAttributes(Box::new(
                 RumRecoverySessionsCreateAttributes::new(vec![RumRecoverySessionInput::new(
-                    Uuid::parse_str("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690").expect("invalid UUID"),
+                    Uuid::parse_str("abcd1234-0000-0000-abcd-1234abcd5678").expect("invalid UUID"),
                     Uuid::parse_str("00000000-0000-4000-8000-000000000001").expect("invalid UUID"),
                 )])
                 .request_type(RumRecoverySessionsRequestType::SESSIONS),
