@@ -11,7 +11,9 @@ use datadog_api_client::datadogV2::model::RumPermanentRetentionFilterUpdateReque
 #[tokio::main]
 async fn main() {
     // there is a valid "rum_application" in the system
-    let rum_application_data_id = std::env::var("RUM_APPLICATION_DATA_ID").unwrap();
+    let rum_application_data_id =
+        uuid::Uuid::parse_str(&std::env::var("RUM_APPLICATION_DATA_ID").unwrap())
+            .expect("Invalid UUID");
     let body =
         RumPermanentRetentionFilterUpdateRequest::new(RumPermanentRetentionFilterUpdateData::new(
             RumPermanentRetentionFilterUpdateAttributes::new().cross_product_sampling(

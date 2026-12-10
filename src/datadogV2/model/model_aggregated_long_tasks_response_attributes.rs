@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct AggregatedLongTasksResponseAttributes {
-    /// The RUM application ID that was analyzed.
+    /// RUM application ID.
     #[serde(rename = "application_id")]
     pub application_id: uuid::Uuid,
     /// Performance criteria used to filter view instances by a metric threshold, or null if no

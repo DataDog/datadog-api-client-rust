@@ -1369,7 +1369,7 @@ impl RUMAPI {
     /// Deleting an application with Product Analytics enabled requires the `product_analytics_apps_write` permission.
     pub async fn delete_rum_application(
         &self,
-        id: String,
+        id: uuid::Uuid,
     ) -> Result<(), datadog::Error<DeleteRUMApplicationError>> {
         match self.delete_rum_application_with_http_info(id).await {
             Ok(_) => Ok(()),
@@ -1382,7 +1382,7 @@ impl RUMAPI {
     /// Deleting an application with Product Analytics enabled requires the `product_analytics_apps_write` permission.
     pub async fn delete_rum_application_with_http_info(
         &self,
-        id: String,
+        id: uuid::Uuid,
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteRUMApplicationError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_rum_application";
@@ -1392,7 +1392,7 @@ impl RUMAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{id}",
             local_configuration.get_operation_host(local_operation_id),
-            id = datadog::urlencode(id)
+            id = datadog::urlencode(id.to_string())
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
@@ -1710,7 +1710,7 @@ impl RUMAPI {
     /// Unlike `GetRUMApplications`, the response includes the `client_token` used to initialize the RUM SDK.
     pub async fn get_rum_application(
         &self,
-        id: String,
+        id: uuid::Uuid,
     ) -> Result<
         crate::datadogV2::model::RUMApplicationResponse,
         datadog::Error<GetRUMApplicationError>,
@@ -1733,7 +1733,7 @@ impl RUMAPI {
     /// Unlike `GetRUMApplications`, the response includes the `client_token` used to initialize the RUM SDK.
     pub async fn get_rum_application_with_http_info(
         &self,
-        id: String,
+        id: uuid::Uuid,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RUMApplicationResponse>,
         datadog::Error<GetRUMApplicationError>,
@@ -1746,7 +1746,7 @@ impl RUMAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{id}",
             local_configuration.get_operation_host(local_operation_id),
-            id = datadog::urlencode(id)
+            id = datadog::urlencode(id.to_string())
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
@@ -3539,7 +3539,7 @@ impl RUMAPI {
     /// This is a partial update: only the attributes present in the request are changed. `data.id` must match the `id` path parameter.
     pub async fn update_rum_application(
         &self,
-        id: String,
+        id: uuid::Uuid,
         body: crate::datadogV2::model::RUMApplicationUpdateRequest,
     ) -> Result<
         crate::datadogV2::model::RUMApplicationResponse,
@@ -3563,7 +3563,7 @@ impl RUMAPI {
     /// This is a partial update: only the attributes present in the request are changed. `data.id` must match the `id` path parameter.
     pub async fn update_rum_application_with_http_info(
         &self,
-        id: String,
+        id: uuid::Uuid,
         body: crate::datadogV2::model::RUMApplicationUpdateRequest,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RUMApplicationResponse>,
@@ -3577,7 +3577,7 @@ impl RUMAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{id}",
             local_configuration.get_operation_host(local_operation_id),
-            id = datadog::urlencode(id)
+            id = datadog::urlencode(id.to_string())
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
