@@ -429,6 +429,43 @@ impl ListFeatureFlagsEnvironmentsOptionalParams {
     }
 }
 
+/// ListSavedFiltersOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::list_saved_filters`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSavedFiltersOptionalParams {
+    /// Filter saved filters by a case-insensitive substring match on the name.
+    pub search: Option<String>,
+    /// The page offset. Must be zero or greater. Page size is fixed at 50.
+    pub offset: Option<i64>,
+    /// If `true`, include archived saved filters. Defaults to `false`.
+    pub include_archived: Option<bool>,
+    /// If `true`, include the full targeting rules and conditions for each saved filter. Defaults to `false`.
+    pub include_rules: Option<bool>,
+}
+
+impl ListSavedFiltersOptionalParams {
+    /// Filter saved filters by a case-insensitive substring match on the name.
+    pub fn search(mut self, value: String) -> Self {
+        self.search = Some(value);
+        self
+    }
+    /// The page offset. Must be zero or greater. Page size is fixed at 50.
+    pub fn offset(mut self, value: i64) -> Self {
+        self.offset = Some(value);
+        self
+    }
+    /// If `true`, include archived saved filters. Defaults to `false`.
+    pub fn include_archived(mut self, value: bool) -> Self {
+        self.include_archived = Some(value);
+        self
+    }
+    /// If `true`, include the full targeting rules and conditions for each saved filter. Defaults to `false`.
+    pub fn include_rules(mut self, value: bool) -> Self {
+        self.include_rules = Some(value);
+        self
+    }
+}
+
 /// UnarchiveFeatureFlagOptionalParams is a struct for passing parameters to the method [`FeatureFlagsAPI::unarchive_feature_flag`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -591,6 +628,15 @@ pub enum CreateFlagSuggestionError {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateSavedFilterError is a struct for typed errors of method [`FeatureFlagsAPI::create_saved_filter`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSavedFilterError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    SavedFilterJSONAPIErrorResponse(crate::datadogV2::model::SavedFilterJSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateVariantForFeatureFlagError is a struct for typed errors of method [`FeatureFlagsAPI::create_variant_for_feature_flag`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -711,6 +757,14 @@ pub enum ListFeatureFlagsError {
 #[serde(untagged)]
 pub enum ListFeatureFlagsEnvironmentsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListSavedFiltersError is a struct for typed errors of method [`FeatureFlagsAPI::list_saved_filters`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSavedFiltersError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -2077,6 +2131,177 @@ impl FeatureFlagsAPI {
             };
         } else {
             let local_entity: Option<CreateFlagSuggestionError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Creates a saved filter: a reusable set of targeting conditions that many feature flags can reference.
+    /// Datadog generates the saved filter ID; use the `data.id` returned in the response to reference the filter
+    /// from dependent operations.
+    /// Supports both `RULES` and `LIST` filters. Must contain at least one targeting rule.
+    /// Filter names are unique within an organization, so a name that is already in use returns `409 Conflict`.
+    /// Saved filters cannot reference other saved filters; a condition carrying a saved filter reference returns
+    /// `400 Bad Request`. A saved filter can be referenced from a feature flag's allocation targeting rules and
+    /// from experiment protocol targeting rules.
+    /// The optional `migration_metadata` attribute is returned by this operation and by the list operation, which
+    /// lets a migration tool recognize the filters it has already imported and make a re-run idempotent.
+    pub async fn create_saved_filter(
+        &self,
+        body: crate::datadogV2::model::CreateSavedFilterRequest,
+    ) -> Result<crate::datadogV2::model::SavedFilterResponse, datadog::Error<CreateSavedFilterError>>
+    {
+        match self.create_saved_filter_with_http_info(body).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Creates a saved filter: a reusable set of targeting conditions that many feature flags can reference.
+    /// Datadog generates the saved filter ID; use the `data.id` returned in the response to reference the filter
+    /// from dependent operations.
+    /// Supports both `RULES` and `LIST` filters. Must contain at least one targeting rule.
+    /// Filter names are unique within an organization, so a name that is already in use returns `409 Conflict`.
+    /// Saved filters cannot reference other saved filters; a condition carrying a saved filter reference returns
+    /// `400 Bad Request`. A saved filter can be referenced from a feature flag's allocation targeting rules and
+    /// from experiment protocol targeting rules.
+    /// The optional `migration_metadata` attribute is returned by this operation and by the list operation, which
+    /// lets a migration tool recognize the filters it has already imported and make a re-run idempotent.
+    pub async fn create_saved_filter_with_http_info(
+        &self,
+        body: crate::datadogV2::model::CreateSavedFilterRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SavedFilterResponse>,
+        datadog::Error<CreateSavedFilterError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_saved_filter";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/feature-flags/saved-filters",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SavedFilterResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateSavedFilterError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -3910,6 +4135,143 @@ impl FeatureFlagsAPI {
             };
         } else {
             let local_entity: Option<ListFeatureFlagsEnvironmentsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Returns a page of saved filters for the organization, each with the number of feature flags that reference it.
+    /// Page size is fixed at 50; paginate by stepping `offset`. The `meta.total` field carries the full count.
+    /// Each item includes `migration_metadata` when present, which lets a migration tool match filters against its
+    /// source system without fetching each one individually.
+    pub async fn list_saved_filters(
+        &self,
+        params: ListSavedFiltersOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SavedFiltersListResponse,
+        datadog::Error<ListSavedFiltersError>,
+    > {
+        match self.list_saved_filters_with_http_info(params).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Returns a page of saved filters for the organization, each with the number of feature flags that reference it.
+    /// Page size is fixed at 50; paginate by stepping `offset`. The `meta.total` field carries the full count.
+    /// Each item includes `migration_metadata` when present, which lets a migration tool match filters against its
+    /// source system without fetching each one individually.
+    pub async fn list_saved_filters_with_http_info(
+        &self,
+        params: ListSavedFiltersOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SavedFiltersListResponse>,
+        datadog::Error<ListSavedFiltersError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_saved_filters";
+
+        // unbox and build optional parameters
+        let search = params.search;
+        let offset = params.offset;
+        let include_archived = params.include_archived;
+        let include_rules = params.include_rules;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/feature-flags/saved-filters",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = search {
+            local_req_builder =
+                local_req_builder.query(&[("search", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = offset {
+            local_req_builder =
+                local_req_builder.query(&[("offset", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = include_archived {
+            local_req_builder =
+                local_req_builder.query(&[("include_archived", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = include_rules {
+            local_req_builder =
+                local_req_builder.query(&[("include_rules", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SavedFiltersListResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSavedFiltersError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
