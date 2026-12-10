@@ -214,7 +214,7 @@ impl RumRetentionFiltersAPI {
     /// Returns the created exclusion filter when the request is successful.
     pub async fn create_exclusion_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         body: crate::datadogV2::model::RumExclusionFilterCreateRequest,
     ) -> Result<
         crate::datadogV2::model::RumExclusionFilterResponse,
@@ -241,7 +241,7 @@ impl RumRetentionFiltersAPI {
     /// Returns the created exclusion filter when the request is successful.
     pub async fn create_exclusion_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         body: crate::datadogV2::model::RumExclusionFilterCreateRequest,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumExclusionFilterResponse>,
@@ -255,7 +255,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/exclusion",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string())
+            app_id = datadog::urlencode(app_id)
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
@@ -377,7 +377,7 @@ impl RumRetentionFiltersAPI {
     /// Returns RUM retention filter objects from the request body when the request is successful.
     pub async fn create_retention_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         body: crate::datadogV2::model::RumRetentionFilterCreateRequest,
     ) -> Result<
         crate::datadogV2::model::RumRetentionFilterResponse,
@@ -404,7 +404,7 @@ impl RumRetentionFiltersAPI {
     /// Returns RUM retention filter objects from the request body when the request is successful.
     pub async fn create_retention_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         body: crate::datadogV2::model::RumRetentionFilterCreateRequest,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumRetentionFilterResponse>,
@@ -418,7 +418,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string())
+            app_id = datadog::urlencode(app_id)
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
@@ -541,7 +541,7 @@ impl RumRetentionFiltersAPI {
     /// attempting to do so returns a `405 Method Not Allowed` response.
     pub async fn delete_exclusion_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         ef_id: String,
     ) -> Result<(), datadog::Error<DeleteExclusionFilterError>> {
         match self
@@ -558,7 +558,7 @@ impl RumRetentionFiltersAPI {
     /// attempting to do so returns a `405 Method Not Allowed` response.
     pub async fn delete_exclusion_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         ef_id: String,
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteExclusionFilterError>> {
         let local_configuration = &self.config;
@@ -569,7 +569,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/exclusion/{ef_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             ef_id = datadog::urlencode(ef_id)
         );
         let mut local_req_builder =
@@ -637,7 +637,7 @@ impl RumRetentionFiltersAPI {
     /// Delete a RUM retention filter for a RUM application.
     pub async fn delete_retention_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         rf_id: String,
     ) -> Result<(), datadog::Error<DeleteRetentionFilterError>> {
         match self
@@ -652,7 +652,7 @@ impl RumRetentionFiltersAPI {
     /// Delete a RUM retention filter for a RUM application.
     pub async fn delete_retention_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         rf_id: String,
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteRetentionFilterError>> {
         let local_configuration = &self.config;
@@ -663,7 +663,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/{rf_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             rf_id = datadog::urlencode(rf_id)
         );
         let mut local_req_builder =
@@ -731,7 +731,7 @@ impl RumRetentionFiltersAPI {
     /// Get a single exclusion filter for a RUM application.
     pub async fn get_exclusion_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         ef_id: String,
     ) -> Result<
         crate::datadogV2::model::RumExclusionFilterResponse,
@@ -757,7 +757,7 @@ impl RumRetentionFiltersAPI {
     /// Get a single exclusion filter for a RUM application.
     pub async fn get_exclusion_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         ef_id: String,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumExclusionFilterResponse>,
@@ -771,7 +771,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/exclusion/{ef_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             ef_id = datadog::urlencode(ef_id)
         );
         let mut local_req_builder =
@@ -846,7 +846,7 @@ impl RumRetentionFiltersAPI {
     /// Get a permanent RUM retention filter for a RUM application by its identifier.
     pub async fn get_permanent_retention_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         permanent_rf_id: crate::datadogV2::model::RumPermanentRetentionFilterID,
     ) -> Result<
         crate::datadogV2::model::RumPermanentRetentionFilterResponse,
@@ -872,7 +872,7 @@ impl RumRetentionFiltersAPI {
     /// Get a permanent RUM retention filter for a RUM application by its identifier.
     pub async fn get_permanent_retention_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         permanent_rf_id: crate::datadogV2::model::RumPermanentRetentionFilterID,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumPermanentRetentionFilterResponse>,
@@ -886,7 +886,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/permanent/{permanent_rf_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             permanent_rf_id = datadog::urlencode(permanent_rf_id.to_string())
         );
         let mut local_req_builder =
@@ -961,7 +961,7 @@ impl RumRetentionFiltersAPI {
     /// Get a RUM retention filter for a RUM application.
     pub async fn get_retention_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         rf_id: String,
     ) -> Result<
         crate::datadogV2::model::RumRetentionFilterResponse,
@@ -987,7 +987,7 @@ impl RumRetentionFiltersAPI {
     /// Get a RUM retention filter for a RUM application.
     pub async fn get_retention_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         rf_id: String,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumRetentionFilterResponse>,
@@ -1001,7 +1001,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/{rf_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             rf_id = datadog::urlencode(rf_id)
         );
         let mut local_req_builder =
@@ -1077,7 +1077,7 @@ impl RumRetentionFiltersAPI {
     /// The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.
     pub async fn list_exclusion_filters(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
     ) -> Result<
         crate::datadogV2::model::RumExclusionFiltersResponse,
         datadog::Error<ListExclusionFiltersError>,
@@ -1100,7 +1100,7 @@ impl RumRetentionFiltersAPI {
     /// The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.
     pub async fn list_exclusion_filters_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumExclusionFiltersResponse>,
         datadog::Error<ListExclusionFiltersError>,
@@ -1113,7 +1113,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/exclusion",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string())
+            app_id = datadog::urlencode(app_id)
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
@@ -1189,7 +1189,7 @@ impl RumRetentionFiltersAPI {
     /// For each filter, the `editability` block indicates which cross-product fields can be updated.
     pub async fn list_permanent_retention_filters(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
     ) -> Result<
         crate::datadogV2::model::RumPermanentRetentionFiltersResponse,
         datadog::Error<ListPermanentRetentionFiltersError>,
@@ -1216,7 +1216,7 @@ impl RumRetentionFiltersAPI {
     /// For each filter, the `editability` block indicates which cross-product fields can be updated.
     pub async fn list_permanent_retention_filters_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumPermanentRetentionFiltersResponse>,
         datadog::Error<ListPermanentRetentionFiltersError>,
@@ -1229,7 +1229,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/permanent",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string())
+            app_id = datadog::urlencode(app_id)
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
@@ -1304,7 +1304,7 @@ impl RumRetentionFiltersAPI {
     /// Get the list of RUM retention filters for a RUM application.
     pub async fn list_retention_filters(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
     ) -> Result<
         crate::datadogV2::model::RumRetentionFiltersResponse,
         datadog::Error<ListRetentionFiltersError>,
@@ -1326,7 +1326,7 @@ impl RumRetentionFiltersAPI {
     /// Get the list of RUM retention filters for a RUM application.
     pub async fn list_retention_filters_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumRetentionFiltersResponse>,
         datadog::Error<ListRetentionFiltersError>,
@@ -1339,7 +1339,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string())
+            app_id = datadog::urlencode(app_id)
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
@@ -1414,7 +1414,7 @@ impl RumRetentionFiltersAPI {
     /// Returns RUM retention filter objects without attributes from the request body when the request is successful.
     pub async fn order_retention_filters(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         body: crate::datadogV2::model::RumRetentionFiltersOrderRequest,
     ) -> Result<
         crate::datadogV2::model::RumRetentionFiltersOrderResponse,
@@ -1441,7 +1441,7 @@ impl RumRetentionFiltersAPI {
     /// Returns RUM retention filter objects without attributes from the request body when the request is successful.
     pub async fn order_retention_filters_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         body: crate::datadogV2::model::RumRetentionFiltersOrderRequest,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RumRetentionFiltersOrderResponse>,
@@ -1455,7 +1455,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/relationships/retention_filters",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string())
+            app_id = datadog::urlencode(app_id)
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
@@ -1579,7 +1579,7 @@ impl RumRetentionFiltersAPI {
     /// Returns the updated exclusion filter when the request is successful.
     pub async fn update_exclusion_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         ef_id: String,
         body: crate::datadogV2::model::RumExclusionFilterUpdateRequest,
     ) -> Result<
@@ -1609,7 +1609,7 @@ impl RumRetentionFiltersAPI {
     /// Returns the updated exclusion filter when the request is successful.
     pub async fn update_exclusion_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         ef_id: String,
         body: crate::datadogV2::model::RumExclusionFilterUpdateRequest,
     ) -> Result<
@@ -1624,7 +1624,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/exclusion/{ef_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             ef_id = datadog::urlencode(ef_id)
         );
         let mut local_req_builder =
@@ -1748,7 +1748,7 @@ impl RumRetentionFiltersAPI {
     /// Updating a non-editable field returns a `400` response.
     pub async fn update_permanent_retention_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         permanent_rf_id: crate::datadogV2::model::RumPermanentRetentionFilterID,
         body: crate::datadogV2::model::RumPermanentRetentionFilterUpdateRequest,
     ) -> Result<
@@ -1777,7 +1777,7 @@ impl RumRetentionFiltersAPI {
     /// Updating a non-editable field returns a `400` response.
     pub async fn update_permanent_retention_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         permanent_rf_id: crate::datadogV2::model::RumPermanentRetentionFilterID,
         body: crate::datadogV2::model::RumPermanentRetentionFilterUpdateRequest,
     ) -> Result<
@@ -1792,7 +1792,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/permanent/{permanent_rf_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             permanent_rf_id = datadog::urlencode(permanent_rf_id.to_string())
         );
         let mut local_req_builder =
@@ -1915,7 +1915,7 @@ impl RumRetentionFiltersAPI {
     /// Returns RUM retention filter objects from the request body when the request is successful.
     pub async fn update_retention_filter(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         rf_id: String,
         body: crate::datadogV2::model::RumRetentionFilterUpdateRequest,
     ) -> Result<
@@ -1943,7 +1943,7 @@ impl RumRetentionFiltersAPI {
     /// Returns RUM retention filter objects from the request body when the request is successful.
     pub async fn update_retention_filter_with_http_info(
         &self,
-        app_id: uuid::Uuid,
+        app_id: String,
         rf_id: String,
         body: crate::datadogV2::model::RumRetentionFilterUpdateRequest,
     ) -> Result<
@@ -1958,7 +1958,7 @@ impl RumRetentionFiltersAPI {
         let local_uri_str = format!(
             "{}/api/v2/rum/applications/{app_id}/retention_filters/{rf_id}",
             local_configuration.get_operation_host(local_operation_id),
-            app_id = datadog::urlencode(app_id.to_string()),
+            app_id = datadog::urlencode(app_id),
             rf_id = datadog::urlencode(rf_id)
         );
         let mut local_req_builder =

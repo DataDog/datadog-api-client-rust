@@ -6,13 +6,12 @@ use datadog_api_client::datadogV2::model::Watch;
 use datadog_api_client::datadogV2::model::WatchData;
 use datadog_api_client::datadogV2::model::WatchDataAttributes;
 use datadog_api_client::datadogV2::model::WatchDataType;
-use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
     let body = Watch::new(
         WatchData::new(WatchDataType::RUM_REPLAY_WATCH).attributes(WatchDataAttributes::new(
-            Uuid::parse_str("abcd1234-0000-0000-abcd-1234abcd5678").expect("invalid UUID"),
+            "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb".to_string(),
             "11111111-2222-3333-4444-555555555555".to_string(),
             DateTime::parse_from_rfc3339("2026-01-13T17:15:53.208340+00:00")
                 .expect("Failed to parse datetime")

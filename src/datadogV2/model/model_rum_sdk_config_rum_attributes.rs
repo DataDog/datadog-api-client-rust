@@ -17,9 +17,9 @@ pub struct RumSdkConfigRumAttributes {
     /// A list of origin patterns allowed for cross-origin session tracking.
     #[serde(rename = "allowed_tracking_origins")]
     pub allowed_tracking_origins: Option<Vec<crate::datadogV2::model::RumSdkConfigMatchOption>>,
-    /// RUM application ID.
+    /// The ID of the RUM application this configuration belongs to.
     #[serde(rename = "application_id")]
-    pub application_id: uuid::Uuid,
+    pub application_id: String,
     /// A list of dynamic option key-value pairs.
     #[serde(rename = "context")]
     pub context: Option<Vec<crate::datadogV2::model::RumSdkConfigDynamicOptionPair>>,
@@ -62,7 +62,7 @@ pub struct RumSdkConfigRumAttributes {
 
 impl RumSdkConfigRumAttributes {
     pub fn new(
-        application_id: uuid::Uuid,
+        application_id: String,
         default_privacy_level: String,
         enable_privacy_for_action_name: bool,
         session_replay_sample_rate: i64,
@@ -177,7 +177,7 @@ impl<'de> Deserialize<'de> for RumSdkConfigRumAttributes {
                 let mut allowed_tracking_origins: Option<
                     Vec<crate::datadogV2::model::RumSdkConfigMatchOption>,
                 > = None;
-                let mut application_id: Option<uuid::Uuid> = None;
+                let mut application_id: Option<String> = None;
                 let mut context: Option<
                     Vec<crate::datadogV2::model::RumSdkConfigDynamicOptionPair>,
                 > = None;

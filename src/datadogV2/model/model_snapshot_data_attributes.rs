@@ -11,9 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SnapshotDataAttributes {
-    /// RUM application ID.
+    /// Unique identifier of the RUM application.
     #[serde(rename = "application_id")]
-    pub application_id: Option<uuid::Uuid>,
+    pub application_id: Option<String>,
     /// Timestamp when the snapshot was created.
     #[serde(rename = "created_at")]
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
@@ -86,7 +86,7 @@ impl SnapshotDataAttributes {
         }
     }
 
-    pub fn application_id(mut self, value: uuid::Uuid) -> Self {
+    pub fn application_id(mut self, value: String) -> Self {
         self.application_id = Some(value);
         self
     }
@@ -193,7 +193,7 @@ impl<'de> Deserialize<'de> for SnapshotDataAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut application_id: Option<uuid::Uuid> = None;
+                let mut application_id: Option<String> = None;
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut created_by: Option<String> = None;
                 let mut created_by_handle: Option<String> = None;

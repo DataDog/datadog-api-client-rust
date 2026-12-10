@@ -11,14 +11,14 @@ use uuid::Uuid;
 async fn main() {
     let body = RumArchiveConfigUpsertRequest::new(RumArchiveConfigUpsertData::new(
         RumArchiveConfigUpsertAttributes::new(true).retention_days(90),
-        Uuid::parse_str("abcd1234-0000-0000-abcd-1234abcd5678").expect("invalid UUID"),
+        "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690".to_string(),
         RumArchiveConfigType::RUM_ARCHIVE_CONFIG,
     ));
     let configuration = datadog::Configuration::new();
     let api = RUMManagedArchivesAPI::with_config(configuration);
     let resp = api
         .update_rum_archive_config(
-            Uuid::parse_str("00000000-0000-0000-0000-000000000000").expect("invalid UUID"),
+            Uuid::parse_str("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690").expect("invalid UUID"),
             body,
         )
         .await;

@@ -9,7 +9,7 @@ async fn main() {
     let api = RUMManagedArchivesAPI::with_config(configuration);
     let resp = api
         .get_rum_archive_config(
-            Uuid::parse_str("00000000-0000-0000-0000-000000000000").expect("invalid UUID"),
+            Uuid::parse_str("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690").expect("invalid UUID"),
         )
         .await;
     if let Ok(value) = resp {

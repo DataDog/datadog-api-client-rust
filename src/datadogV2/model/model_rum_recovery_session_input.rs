@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RumRecoverySessionInput {
-    /// RUM application ID.
+    /// Application UUID.
     #[serde(rename = "application_id")]
     pub application_id: uuid::Uuid,
     /// Session UUID.
