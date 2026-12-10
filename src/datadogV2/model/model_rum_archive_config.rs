@@ -14,9 +14,9 @@ pub struct RumArchiveConfig {
     /// Archive configuration.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::RumArchiveConfigAttributes,
-    /// Resource identifier.
+    /// RUM application ID.
     #[serde(rename = "id")]
-    pub id: String,
+    pub id: uuid::Uuid,
     /// JSON:API resource type.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::RumArchiveConfigType,
@@ -30,7 +30,7 @@ pub struct RumArchiveConfig {
 impl RumArchiveConfig {
     pub fn new(
         attributes: crate::datadogV2::model::RumArchiveConfigAttributes,
-        id: String,
+        id: uuid::Uuid,
         type_: crate::datadogV2::model::RumArchiveConfigType,
     ) -> RumArchiveConfig {
         RumArchiveConfig {
@@ -70,7 +70,7 @@ impl<'de> Deserialize<'de> for RumArchiveConfig {
             {
                 let mut attributes: Option<crate::datadogV2::model::RumArchiveConfigAttributes> =
                     None;
-                let mut id: Option<String> = None;
+                let mut id: Option<uuid::Uuid> = None;
                 let mut type_: Option<crate::datadogV2::model::RumArchiveConfigType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,

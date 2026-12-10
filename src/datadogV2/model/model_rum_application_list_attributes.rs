@@ -20,9 +20,9 @@ pub struct RUMApplicationListAttributes {
     /// Fraction (0 to 1) of APM-correlated RUM sessions with Session Replay when flat sampling is enabled.
     #[serde(rename = "apm_rum_flat_sampling_replay_sample_rate")]
     pub apm_rum_flat_sampling_replay_sample_rate: Option<f64>,
-    /// ID of the RUM application.
+    /// RUM application ID.
     #[serde(rename = "application_id")]
-    pub application_id: String,
+    pub application_id: uuid::Uuid,
     /// Timestamp in ms of the creation date.
     #[serde(rename = "created_at")]
     pub created_at: i64,
@@ -92,7 +92,7 @@ pub struct RUMApplicationListAttributes {
 
 impl RUMApplicationListAttributes {
     pub fn new(
-        application_id: String,
+        application_id: uuid::Uuid,
         created_at: i64,
         created_by_handle: String,
         name: String,
@@ -240,7 +240,7 @@ impl<'de> Deserialize<'de> for RUMApplicationListAttributes {
                 let mut api_key_id: Option<i32> = None;
                 let mut apm_rum_flat_sampling_replay_enabled: Option<bool> = None;
                 let mut apm_rum_flat_sampling_replay_sample_rate: Option<f64> = None;
-                let mut application_id: Option<String> = None;
+                let mut application_id: Option<uuid::Uuid> = None;
                 let mut created_at: Option<i64> = None;
                 let mut created_by_handle: Option<String> = None;
                 let mut disabled_at: Option<i64> = None;
