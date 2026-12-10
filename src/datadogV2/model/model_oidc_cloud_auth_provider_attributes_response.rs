@@ -26,7 +26,7 @@ pub struct OIDCCloudAuthProviderAttributesResponse {
     /// Claim used by legacy identity_pattern mappings and in identity logs.
     #[serde(rename = "identity_claim_name")]
     pub identity_claim_name: Option<String>,
-    /// HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+    /// HTTPS issuer URL that must match the token issuer. For `oidc_discovery`, signing keys are located through the issuer discovery document.
     #[serde(rename = "issuer_url")]
     pub issuer_url: Option<String>,
     /// HTTPS JSON Web Key Set URL. Required when `discovery_type` is `direct_jwks`.
