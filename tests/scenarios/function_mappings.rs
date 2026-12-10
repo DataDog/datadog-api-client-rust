@@ -106,6 +106,7 @@ pub struct ApiInstances {
     pub v2_api_organizations: Option<datadogV2::api_organizations::OrganizationsAPI>,
     pub v2_api_governance_console: Option<datadogV2::api_governance_console::GovernanceConsoleAPI>,
     pub v2_api_tag_rules: Option<datadogV2::api_tag_rules::TagRulesAPI>,
+    pub v2_api_gpu_benchmarks: Option<datadogV2::api_gpu_benchmarks::GPUBenchmarksAPI>,
     pub v2_api_high_availability_multi_region: Option<datadogV2::api_high_availability_multi_region::HighAvailabilityMultiRegionAPI>,
     pub v2_api_identity_providers: Option<datadogV2::api_identity_providers::IdentityProvidersAPI>,
     pub v2_api_entity_integration_configs: Option<datadogV2::api_entity_integration_configs::EntityIntegrationConfigsAPI>,
@@ -970,6 +971,14 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "TagRules" => {
             world.api_instances.v2_api_tag_rules = Some(
                 datadogV2::api_tag_rules::TagRulesAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
+        }
+        "GPUBenchmarks" => {
+            world.api_instances.v2_api_gpu_benchmarks = Some(
+                datadogV2::api_gpu_benchmarks::GPUBenchmarksAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -6135,6 +6144,93 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v2.GetTagRuleScore".into(), test_v2_get_tag_rule_score);
+    world
+        .function_mappings
+        .insert("v2.ListGPUBenchmarks".into(), test_v2_list_gpu_benchmarks);
+    world
+        .function_mappings
+        .insert("v2.CreateGPUBenchmark".into(), test_v2_create_gpu_benchmark);
+    world.function_mappings.insert(
+        "v2.ListGPUBenchmarkDatasets".into(),
+        test_v2_list_gpu_benchmark_datasets,
+    );
+    world.function_mappings.insert(
+        "v2.CreateGPUBenchmarkDataset".into(),
+        test_v2_create_gpu_benchmark_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteGPUBenchmarkDataset".into(),
+        test_v2_delete_gpu_benchmark_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.GetGPUBenchmarkDataset".into(),
+        test_v2_get_gpu_benchmark_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.CompleteGPUBenchmarkDataset".into(),
+        test_v2_complete_gpu_benchmark_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.UploadGPUBenchmarkDatasetPart".into(),
+        test_v2_upload_gpu_benchmark_dataset_part,
+    );
+    world.function_mappings.insert(
+        "v2.GetGPUBenchmarkRun".into(),
+        test_v2_get_gpu_benchmark_run,
+    );
+    world.function_mappings.insert(
+        "v2.CancelGPUBenchmarkRun".into(),
+        test_v2_cancel_gpu_benchmark_run,
+    );
+    world.function_mappings.insert(
+        "v2.CompareGPUBenchmarkRun".into(),
+        test_v2_compare_gpu_benchmark_run,
+    );
+    world.function_mappings.insert(
+        "v2.DeclareGPUBenchmarkRunEndpointConfig".into(),
+        test_v2_declare_gpu_benchmark_run_endpoint_config,
+    );
+    world.function_mappings.insert(
+        "v2.GetGPUBenchmarkSweep".into(),
+        test_v2_get_gpu_benchmark_sweep,
+    );
+    world.function_mappings.insert(
+        "v2.CancelGPUBenchmarkSweep".into(),
+        test_v2_cancel_gpu_benchmark_sweep,
+    );
+    world.function_mappings.insert(
+        "v2.CompareGPUBenchmarkSweep".into(),
+        test_v2_compare_gpu_benchmark_sweep,
+    );
+    world.function_mappings.insert(
+        "v2.TestGPUBenchmarkConnection".into(),
+        test_v2_test_gpu_benchmark_connection,
+    );
+    world
+        .function_mappings
+        .insert("v2.DeleteGPUBenchmark".into(), test_v2_delete_gpu_benchmark);
+    world
+        .function_mappings
+        .insert("v2.GetGPUBenchmark".into(), test_v2_get_gpu_benchmark);
+    world
+        .function_mappings
+        .insert("v2.UpdateGPUBenchmark".into(), test_v2_update_gpu_benchmark);
+    world.function_mappings.insert(
+        "v2.ListGPUBenchmarkRuns".into(),
+        test_v2_list_gpu_benchmark_runs,
+    );
+    world.function_mappings.insert(
+        "v2.CreateGPUBenchmarkRun".into(),
+        test_v2_create_gpu_benchmark_run,
+    );
+    world.function_mappings.insert(
+        "v2.ListGPUBenchmarkSweeps".into(),
+        test_v2_list_gpu_benchmark_sweeps,
+    );
+    world.function_mappings.insert(
+        "v2.CreateGPUBenchmarkSweep".into(),
+        test_v2_create_gpu_benchmark_sweep,
+    );
     world.function_mappings.insert(
         "v2.GetHamrOrgConnection".into(),
         test_v2_get_hamr_org_connection,
@@ -48959,6 +49055,747 @@ fn test_v2_get_tag_rule_score(world: &mut DatadogWorld, _parameters: &HashMap<St
             };
         }
     };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_gpu_benchmarks(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let filter_name = _parameters
+        .get("filter[name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_deployment_source = _parameters
+        .get("filter[deployment.source]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_deployment_tag_key = _parameters
+        .get("filter[deployment.tag_key]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_deployment_name = _parameters
+        .get("filter[deployment.name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_deployment_env = _parameters
+        .get("filter[deployment.env]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_deployment_namespace = _parameters
+        .get("filter[deployment.namespace]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_deployment_datacenter = _parameters
+        .get("filter[deployment.datacenter]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_offset = _parameters
+        .get("page[offset]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_gpu_benchmarks::ListGPUBenchmarksOptionalParams::default();
+    params.filter_name = filter_name;
+    params.filter_deployment_source = filter_deployment_source;
+    params.filter_deployment_tag_key = filter_deployment_tag_key;
+    params.filter_deployment_name = filter_deployment_name;
+    params.filter_deployment_env = filter_deployment_env;
+    params.filter_deployment_namespace = filter_deployment_namespace;
+    params.filter_deployment_datacenter = filter_deployment_datacenter;
+    params.page_limit = page_limit;
+    params.page_offset = page_offset;
+    let response = match block_on(api.list_gpu_benchmarks_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_gpu_benchmark(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_gpu_benchmark_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_gpu_benchmark_datasets(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_offset = _parameters
+        .get("page[offset]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_gpu_benchmarks::ListGPUBenchmarkDatasetsOptionalParams::default();
+    params.page_limit = page_limit;
+    params.page_offset = page_offset;
+    let response = match block_on(api.list_gpu_benchmark_datasets_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_gpu_benchmark_dataset(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_gpu_benchmark_dataset_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_gpu_benchmark_dataset(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_gpu_benchmark_dataset_with_http_info(dataset_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_gpu_benchmark_dataset(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_gpu_benchmark_dataset_with_http_info(dataset_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_complete_gpu_benchmark_dataset(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.complete_gpu_benchmark_dataset_with_http_info(dataset_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_upload_gpu_benchmark_dataset_part(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let part = serde_json::from_value(_parameters.get("part").unwrap().clone()).unwrap();
+    let file = std::fs::read(format!(
+        "tests/scenarios/features/v{}/{}",
+        world.api_version,
+        _parameters.get("file").unwrap().as_str().unwrap()
+    ))
+    .unwrap();
+    let response = match block_on(
+        api.upload_gpu_benchmark_dataset_part_with_http_info(dataset_id, part, file),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_gpu_benchmark_run(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let run_id = serde_json::from_value(_parameters.get("run_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_gpu_benchmark_run_with_http_info(run_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_cancel_gpu_benchmark_run(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let run_id = serde_json::from_value(_parameters.get("run_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.cancel_gpu_benchmark_run_with_http_info(run_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_compare_gpu_benchmark_run(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let run_id = serde_json::from_value(_parameters.get("run_id").unwrap().clone()).unwrap();
+    let with = _parameters
+        .get("with")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_gpu_benchmarks::CompareGPUBenchmarkRunOptionalParams::default();
+    params.with = with;
+    let response = match block_on(api.compare_gpu_benchmark_run_with_http_info(run_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_declare_gpu_benchmark_run_endpoint_config(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let run_id = serde_json::from_value(_parameters.get("run_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.declare_gpu_benchmark_run_endpoint_config_with_http_info(run_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_gpu_benchmark_sweep(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let sweep_id = serde_json::from_value(_parameters.get("sweep_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_gpu_benchmark_sweep_with_http_info(sweep_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_cancel_gpu_benchmark_sweep(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let sweep_id = serde_json::from_value(_parameters.get("sweep_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.cancel_gpu_benchmark_sweep_with_http_info(sweep_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_compare_gpu_benchmark_sweep(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let sweep_id = serde_json::from_value(_parameters.get("sweep_id").unwrap().clone()).unwrap();
+    let with = _parameters
+        .get("with")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_gpu_benchmarks::CompareGPUBenchmarkSweepOptionalParams::default();
+    params.with = with;
+    let response = match block_on(api.compare_gpu_benchmark_sweep_with_http_info(sweep_id, params))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_test_gpu_benchmark_connection(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.test_gpu_benchmark_connection_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_gpu_benchmark(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_gpu_benchmark_with_http_info(benchmark_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_gpu_benchmark(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_gpu_benchmark_with_http_info(benchmark_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_gpu_benchmark(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_gpu_benchmark_with_http_info(benchmark_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_gpu_benchmark_runs(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let filter_sweep_id = _parameters
+        .get("filter[sweep_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_offset = _parameters
+        .get("page[offset]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_gpu_benchmarks::ListGPUBenchmarkRunsOptionalParams::default();
+    params.filter_sweep_id = filter_sweep_id;
+    params.page_limit = page_limit;
+    params.page_offset = page_offset;
+    let response = match block_on(api.list_gpu_benchmark_runs_with_http_info(benchmark_id, params))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_gpu_benchmark_run(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let idempotency_key = _parameters
+        .get("Idempotency-Key")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_gpu_benchmarks::CreateGPUBenchmarkRunOptionalParams::default();
+    params.idempotency_key = idempotency_key;
+    let response = match block_on(api.create_gpu_benchmark_run_with_http_info(benchmark_id, params))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_gpu_benchmark_sweeps(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_offset = _parameters
+        .get("page[offset]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_gpu_benchmarks::ListGPUBenchmarkSweepsOptionalParams::default();
+    params.page_limit = page_limit;
+    params.page_offset = page_offset;
+    let response =
+        match block_on(api.list_gpu_benchmark_sweeps_with_http_info(benchmark_id, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_gpu_benchmark_sweep(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let idempotency_key = _parameters
+        .get("Idempotency-Key")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_gpu_benchmarks::CreateGPUBenchmarkSweepOptionalParams::default();
+    params.idempotency_key = idempotency_key;
+    let response =
+        match block_on(api.create_gpu_benchmark_sweep_with_http_info(benchmark_id, body, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }

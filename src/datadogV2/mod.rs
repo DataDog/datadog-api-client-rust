@@ -81,6 +81,7 @@ pub use self::api::api_gcp_integration;
 pub use self::api::api_git_hub_costs_integration;
 pub use self::api::api_google_chat_integration;
 pub use self::api::api_governance_console;
+pub use self::api::api_gpu_benchmarks;
 pub use self::api::api_high_availability_multi_region;
 pub use self::api::api_identity_providers;
 pub use self::api::api_incidents;
