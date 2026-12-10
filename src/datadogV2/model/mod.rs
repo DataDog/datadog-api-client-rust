@@ -14130,6 +14130,8 @@ pub mod model_ai_gateway_routing_rule_resource;
 pub use self::model_ai_gateway_routing_rule_resource::AiGatewayRoutingRuleResource;
 pub mod model_ai_gateway_routing_rule_attributes;
 pub use self::model_ai_gateway_routing_rule_attributes::AiGatewayRoutingRuleAttributes;
+pub mod model_ai_gateway_routing_rule_fallback_status_code;
+pub use self::model_ai_gateway_routing_rule_fallback_status_code::AiGatewayRoutingRuleFallbackStatusCode;
 pub mod model_ai_gateway_routing_rule_tier;
 pub use self::model_ai_gateway_routing_rule_tier::AiGatewayRoutingRuleTier;
 pub mod model_ai_gateway_routing_classifier;
