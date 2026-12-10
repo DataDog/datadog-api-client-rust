@@ -14,6 +14,9 @@ pub struct AWSCloudAuthIntakeMappingCreateAttributes {
     /// AWS caller ARN pattern allowed to authenticate for telemetry submission. ARN syntax and AWS integration membership are validated by the server. For an assumed role, use the STS assumed-role ARN with a trailing /* wildcard to match its sessions.
     #[serde(rename = "arn_pattern")]
     pub arn_pattern: String,
+    /// Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+    #[serde(rename = "capabilities")]
+    pub capabilities: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,9 +28,15 @@ impl AWSCloudAuthIntakeMappingCreateAttributes {
     pub fn new(arn_pattern: String) -> AWSCloudAuthIntakeMappingCreateAttributes {
         AWSCloudAuthIntakeMappingCreateAttributes {
             arn_pattern,
+            capabilities: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn capabilities(mut self, value: Vec<String>) -> Self {
+        self.capabilities = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -57,6 +66,7 @@ impl<'de> Deserialize<'de> for AWSCloudAuthIntakeMappingCreateAttributes {
                 M: MapAccess<'a>,
             {
                 let mut arn_pattern: Option<String> = None;
+                let mut capabilities: Option<Vec<String>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -67,6 +77,13 @@ impl<'de> Deserialize<'de> for AWSCloudAuthIntakeMappingCreateAttributes {
                     match k.as_str() {
                         "arn_pattern" => {
                             arn_pattern =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "capabilities" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            capabilities =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -81,6 +98,7 @@ impl<'de> Deserialize<'de> for AWSCloudAuthIntakeMappingCreateAttributes {
 
                 let content = AWSCloudAuthIntakeMappingCreateAttributes {
                     arn_pattern,
+                    capabilities,
                     additional_properties,
                     _unparsed,
                 };
