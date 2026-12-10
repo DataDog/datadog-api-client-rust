@@ -16,7 +16,7 @@ pub struct RUMApplicationList {
     pub attributes: crate::datadogV2::model::RUMApplicationListAttributes,
     /// RUM application ID.
     #[serde(rename = "id")]
-    pub id: Option<String>,
+    pub id: Option<uuid::Uuid>,
     /// RUM application list type.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::RUMApplicationListType,
@@ -41,7 +41,7 @@ impl RUMApplicationList {
         }
     }
 
-    pub fn id(mut self, value: String) -> Self {
+    pub fn id(mut self, value: uuid::Uuid) -> Self {
         self.id = Some(value);
         self
     }
@@ -74,7 +74,7 @@ impl<'de> Deserialize<'de> for RUMApplicationList {
             {
                 let mut attributes: Option<crate::datadogV2::model::RUMApplicationListAttributes> =
                     None;
-                let mut id: Option<String> = None;
+                let mut id: Option<uuid::Uuid> = None;
                 let mut type_: Option<crate::datadogV2::model::RUMApplicationListType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,

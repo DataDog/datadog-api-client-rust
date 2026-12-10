@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RUMOperationStrongLinkCreateRequestAttributes {
-    /// The RUM application ID used when creating a stub operation from `operation_name`.
+    /// RUM application ID.
     #[serde(rename = "application_id")]
     pub application_id: Option<uuid::Uuid>,
     /// A description of the link.

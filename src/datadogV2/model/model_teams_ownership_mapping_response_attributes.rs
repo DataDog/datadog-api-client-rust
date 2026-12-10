@@ -15,7 +15,7 @@ pub struct TeamsOwnershipMappingResponseAttributes {
     /// For browser applications, this is the real application UUID.
     /// For mobile applications, this is the nil UUID `00000000-0000-0000-0000-000000000000` (wildcard), meaning the ownership applies across all applications.
     #[serde(rename = "application_id")]
-    pub application_id: String,
+    pub application_id: uuid::Uuid,
     /// Timestamp when the mapping was created.
     #[serde(rename = "created_at")]
     pub created_at: chrono::DateTime<chrono::Utc>,
@@ -46,7 +46,7 @@ pub struct TeamsOwnershipMappingResponseAttributes {
 
 impl TeamsOwnershipMappingResponseAttributes {
     pub fn new(
-        application_id: String,
+        application_id: uuid::Uuid,
         created_at: chrono::DateTime<chrono::Utc>,
         created_by: String,
         match_type: crate::datadogV2::model::TeamsOwnershipMatchType,
@@ -95,7 +95,7 @@ impl<'de> Deserialize<'de> for TeamsOwnershipMappingResponseAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut application_id: Option<String> = None;
+                let mut application_id: Option<uuid::Uuid> = None;
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut created_by: Option<String> = None;
                 let mut match_type: Option<crate::datadogV2::model::TeamsOwnershipMatchType> = None;

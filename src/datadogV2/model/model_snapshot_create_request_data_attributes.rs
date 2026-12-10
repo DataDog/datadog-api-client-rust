@@ -11,9 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SnapshotCreateRequestDataAttributes {
-    /// Unique identifier of the RUM application.
+    /// RUM application ID.
     #[serde(rename = "application_id")]
-    pub application_id: String,
+    pub application_id: uuid::Uuid,
     /// Device type used when capturing the snapshot (e.g., desktop, mobile, tablet).
     #[serde(rename = "device_type")]
     pub device_type: String,
@@ -47,7 +47,7 @@ pub struct SnapshotCreateRequestDataAttributes {
 
 impl SnapshotCreateRequestDataAttributes {
     pub fn new(
-        application_id: String,
+        application_id: uuid::Uuid,
         device_type: String,
         event_id: String,
         is_device_type_selected_by_user: bool,
@@ -106,7 +106,7 @@ impl<'de> Deserialize<'de> for SnapshotCreateRequestDataAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut application_id: Option<String> = None;
+                let mut application_id: Option<uuid::Uuid> = None;
                 let mut device_type: Option<String> = None;
                 let mut event_id: Option<String> = None;
                 let mut is_device_type_selected_by_user: Option<bool> = None;
