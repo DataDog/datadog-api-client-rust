@@ -110,13 +110,15 @@ impl CountSecurityAgentInvestigationsOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetSecurityAgentInvestigationOptionalParams {
-    /// Attributes to return, comma-separated. Defaults to all attributes.
+    /// Attributes to return, comma-separated. Defaults to every attribute except `verdict_reasoning`,
+    /// `step_details`, `process_lineage`, and `context_knowledge`, which are only returned when requested.
     pub fields_investigations:
         Option<Vec<crate::datadogV2::model::SecurityAgentInvestigationField>>,
 }
 
 impl GetSecurityAgentInvestigationOptionalParams {
-    /// Attributes to return, comma-separated. Defaults to all attributes.
+    /// Attributes to return, comma-separated. Defaults to every attribute except `verdict_reasoning`,
+    /// `step_details`, `process_lineage`, and `context_knowledge`, which are only returned when requested.
     pub fn fields_investigations(
         mut self,
         value: Vec<crate::datadogV2::model::SecurityAgentInvestigationField>,
@@ -961,7 +963,10 @@ impl BitsSecurityAnalystAPI {
     }
 
     /// Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence, steps, and
-    /// response suggestions. While the investigation is running, the response has a `Retry-After` header.
+    /// response suggestions. To also get the full reasoning behind the verdict, the analysis of each step, the
+    /// process trees, or the context knowledge the verdict used, request `verdict_reasoning`, `step_details`,
+    /// `process_lineage`, or `context_knowledge` in `fields[investigations]`. While the investigation is running,
+    /// the response has a `Retry-After` header.
     pub async fn get_security_agent_investigation(
         &self,
         investigation_id: String,
@@ -988,7 +993,10 @@ impl BitsSecurityAnalystAPI {
     }
 
     /// Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence, steps, and
-    /// response suggestions. While the investigation is running, the response has a `Retry-After` header.
+    /// response suggestions. To also get the full reasoning behind the verdict, the analysis of each step, the
+    /// process trees, or the context knowledge the verdict used, request `verdict_reasoning`, `step_details`,
+    /// `process_lineage`, or `context_knowledge` in `fields[investigations]`. While the investigation is running,
+    /// the response has a `Retry-After` header.
     pub async fn get_security_agent_investigation_with_http_info(
         &self,
         investigation_id: String,
