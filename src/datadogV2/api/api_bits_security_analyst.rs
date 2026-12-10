@@ -106,6 +106,24 @@ impl CountSecurityAgentInvestigationsOptionalParams {
     }
 }
 
+/// DeleteSecurityAgentSituationalKnowledgeOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::delete_security_agent_situational_knowledge`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct DeleteSecurityAgentSituationalKnowledgeOptionalParams {
+    /// The version of the entry the caller reviewed. When set, the request fails with `409` if the entry changed
+    /// since.
+    pub expected_version: Option<i64>,
+}
+
+impl DeleteSecurityAgentSituationalKnowledgeOptionalParams {
+    /// The version of the entry the caller reviewed. When set, the request fails with `409` if the entry changed
+    /// since.
+    pub fn expected_version(mut self, value: i64) -> Self {
+        self.expected_version = Some(value);
+        self
+    }
+}
+
 /// GetSecurityAgentInvestigationOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::get_security_agent_investigation`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -124,6 +142,64 @@ impl GetSecurityAgentInvestigationOptionalParams {
         value: Vec<crate::datadogV2::model::SecurityAgentInvestigationField>,
     ) -> Self {
         self.fields_investigations = Some(value);
+        self
+    }
+}
+
+/// GetSecurityAgentSituationalKnowledgeCountsOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::get_security_agent_situational_knowledge_counts`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetSecurityAgentSituationalKnowledgeCountsOptionalParams {
+    /// Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+    /// typos.
+    pub q: Option<String>,
+    /// Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+    pub status: Option<crate::datadogV2::model::SecurityAgentSituationalKnowledgeNonDeletedStatus>,
+    /// Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+    pub author_uuid: Option<Vec<String>>,
+    /// Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+    /// matching entry are left out.
+    pub knowledge_id: Option<Vec<String>>,
+    /// Only return entries that expire strictly before this time. Entries that never expire are left out.
+    pub expires_before: Option<chrono::DateTime<chrono::Utc>>,
+    /// Only return entries that expire at or after this time, and entries that never expire.
+    pub expires_after: Option<chrono::DateTime<chrono::Utc>>,
+}
+
+impl GetSecurityAgentSituationalKnowledgeCountsOptionalParams {
+    /// Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+    /// typos.
+    pub fn q(mut self, value: String) -> Self {
+        self.q = Some(value);
+        self
+    }
+    /// Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+    pub fn status(
+        mut self,
+        value: crate::datadogV2::model::SecurityAgentSituationalKnowledgeNonDeletedStatus,
+    ) -> Self {
+        self.status = Some(value);
+        self
+    }
+    /// Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+    pub fn author_uuid(mut self, value: Vec<String>) -> Self {
+        self.author_uuid = Some(value);
+        self
+    }
+    /// Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+    /// matching entry are left out.
+    pub fn knowledge_id(mut self, value: Vec<String>) -> Self {
+        self.knowledge_id = Some(value);
+        self
+    }
+    /// Only return entries that expire strictly before this time. Entries that never expire are left out.
+    pub fn expires_before(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.expires_before = Some(value);
+        self
+    }
+    /// Only return entries that expire at or after this time, and entries that never expire.
+    pub fn expires_after(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.expires_after = Some(value);
         self
     }
 }
@@ -268,6 +344,89 @@ impl ListSecurityAgentInvestigationsOptionalParams {
     }
 }
 
+/// ListSecurityAgentSituationalKnowledgeOptionalParams is a struct for passing parameters to the method [`BitsSecurityAnalystAPI::list_security_agent_situational_knowledge`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSecurityAgentSituationalKnowledgeOptionalParams {
+    /// Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+    /// typos.
+    pub q: Option<String>,
+    /// Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+    pub status: Option<crate::datadogV2::model::SecurityAgentSituationalKnowledgeNonDeletedStatus>,
+    /// Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+    pub author_uuid: Option<Vec<String>>,
+    /// Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+    /// matching entry are left out.
+    pub knowledge_id: Option<Vec<String>>,
+    /// Only return entries that expire strictly before this time. Entries that never expire are left out.
+    pub expires_before: Option<chrono::DateTime<chrono::Utc>>,
+    /// Only return entries that expire at or after this time, and entries that never expire.
+    pub expires_after: Option<chrono::DateTime<chrono::Utc>>,
+    /// Comma-separated sort keys; prefix a key with `-` for descending order, like `status,-modified_at`. Allowed
+    /// keys: `modified_at`, `created_at`, `expiration_time`, `status`, `author_uuid`, `description`. Defaults to
+    /// `-modified_at`.
+    pub sort: Option<String>,
+    /// The 1-indexed page to return. Defaults to 1.
+    pub page_number: Option<i64>,
+    /// The maximum number of entries per page. Defaults to 10; values above 50 are capped at 50.
+    pub page_size: Option<i64>,
+}
+
+impl ListSecurityAgentSituationalKnowledgeOptionalParams {
+    /// Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+    /// typos.
+    pub fn q(mut self, value: String) -> Self {
+        self.q = Some(value);
+        self
+    }
+    /// Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+    pub fn status(
+        mut self,
+        value: crate::datadogV2::model::SecurityAgentSituationalKnowledgeNonDeletedStatus,
+    ) -> Self {
+        self.status = Some(value);
+        self
+    }
+    /// Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+    pub fn author_uuid(mut self, value: Vec<String>) -> Self {
+        self.author_uuid = Some(value);
+        self
+    }
+    /// Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+    /// matching entry are left out.
+    pub fn knowledge_id(mut self, value: Vec<String>) -> Self {
+        self.knowledge_id = Some(value);
+        self
+    }
+    /// Only return entries that expire strictly before this time. Entries that never expire are left out.
+    pub fn expires_before(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.expires_before = Some(value);
+        self
+    }
+    /// Only return entries that expire at or after this time, and entries that never expire.
+    pub fn expires_after(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.expires_after = Some(value);
+        self
+    }
+    /// Comma-separated sort keys; prefix a key with `-` for descending order, like `status,-modified_at`. Allowed
+    /// keys: `modified_at`, `created_at`, `expiration_time`, `status`, `author_uuid`, `description`. Defaults to
+    /// `-modified_at`.
+    pub fn sort(mut self, value: String) -> Self {
+        self.sort = Some(value);
+        self
+    }
+    /// The 1-indexed page to return. Defaults to 1.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// The maximum number of entries per page. Defaults to 10; values above 50 are capped at 50.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
 /// AddSecurityAgentOutreachPolicyDomainError is a struct for typed errors of method [`BitsSecurityAnalystAPI::add_security_agent_outreach_policy_domain`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -292,6 +451,22 @@ pub enum CreateSecurityAgentInvestigationError {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::create_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DeleteSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::delete_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// GetSecurityAgentInvestigationError is a struct for typed errors of method [`BitsSecurityAnalystAPI::get_security_agent_investigation`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -308,10 +483,34 @@ pub enum GetSecurityAgentOutreachPolicyError {
     UnknownValue(serde_json::Value),
 }
 
+/// GetSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::get_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSecurityAgentSituationalKnowledgeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetSecurityAgentSituationalKnowledgeCountsError is a struct for typed errors of method [`BitsSecurityAnalystAPI::get_security_agent_situational_knowledge_counts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSecurityAgentSituationalKnowledgeCountsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ListSecurityAgentInvestigationsError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_investigations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListSecurityAgentInvestigationsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::list_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSecurityAgentSituationalKnowledgeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -336,6 +535,14 @@ pub enum UpdateSecurityAgentOutreachModeError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateSecurityAgentOutreachPolicyRulesError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateSecurityAgentSituationalKnowledgeError is a struct for typed errors of method [`BitsSecurityAnalystAPI::update_security_agent_situational_knowledge`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateSecurityAgentSituationalKnowledgeError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -962,6 +1169,314 @@ impl BitsSecurityAnalystAPI {
         }
     }
 
+    /// Create a situational knowledge entry. The server assigns its `knowledge_id`. A new entry's `status` must be
+    /// `enabled` or `disabled`.
+    pub async fn create_security_agent_situational_knowledge(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        datadog::Error<CreateSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .create_security_agent_situational_knowledge_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a situational knowledge entry. The server assigns its `knowledge_id`. A new entry's `status` must be
+    /// `enabled` or `disabled`.
+    pub async fn create_security_agent_situational_knowledge_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeRequest,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        >,
+        datadog::Error<CreateSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/analyst_situational_knowledge",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateSecurityAgentSituationalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Delete a situational knowledge entry and return it with status `deleted`. Deleting a deleted entry changes
+    /// nothing.
+    pub async fn delete_security_agent_situational_knowledge(
+        &self,
+        knowledge_id: String,
+        params: DeleteSecurityAgentSituationalKnowledgeOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        datadog::Error<DeleteSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .delete_security_agent_situational_knowledge_with_http_info(knowledge_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete a situational knowledge entry and return it with status `deleted`. Deleting a deleted entry changes
+    /// nothing.
+    pub async fn delete_security_agent_situational_knowledge_with_http_info(
+        &self,
+        knowledge_id: String,
+        params: DeleteSecurityAgentSituationalKnowledgeOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        >,
+        datadog::Error<DeleteSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let expected_version = params.expected_version;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            knowledge_id = datadog::urlencode(knowledge_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = expected_version {
+            local_req_builder =
+                local_req_builder.query(&[("expected_version", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<DeleteSecurityAgentSituationalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence, steps, and
     /// response suggestions. To also get the full reasoning behind the verdict, the analysis of each step, the
     /// process trees, or the context knowledge the verdict used, request `verdict_reasoning`, `step_details`,
@@ -1228,6 +1743,308 @@ impl BitsSecurityAnalystAPI {
         }
     }
 
+    /// Get one situational knowledge entry. Returns `404` for an entry the list does not return, such as a deleted
+    /// entry.
+    pub async fn get_security_agent_situational_knowledge(
+        &self,
+        knowledge_id: String,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        datadog::Error<GetSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .get_security_agent_situational_knowledge_with_http_info(knowledge_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get one situational knowledge entry. Returns `404` for an entry the list does not return, such as a deleted
+    /// entry.
+    pub async fn get_security_agent_situational_knowledge_with_http_info(
+        &self,
+        knowledge_id: String,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        >,
+        datadog::Error<GetSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            knowledge_id = datadog::urlencode(knowledge_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSecurityAgentSituationalKnowledgeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Count the organization's situational knowledge entries that match the filters, grouped by the `group_by`
+    /// fields. Returns one bucket per combination of the grouped values, at most 50 buckets, largest first.
+    pub async fn get_security_agent_situational_knowledge_counts(
+        &self,
+        group_by: Vec<crate::datadogV2::model::SecurityAgentSituationalKnowledgeGroupBy>,
+        params: GetSecurityAgentSituationalKnowledgeCountsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeCountsResponse,
+        datadog::Error<GetSecurityAgentSituationalKnowledgeCountsError>,
+    > {
+        match self
+            .get_security_agent_situational_knowledge_counts_with_http_info(group_by, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Count the organization's situational knowledge entries that match the filters, grouped by the `group_by`
+    /// fields. Returns one bucket per combination of the grouped values, at most 50 buckets, largest first.
+    pub async fn get_security_agent_situational_knowledge_counts_with_http_info(
+        &self,
+        group_by: Vec<crate::datadogV2::model::SecurityAgentSituationalKnowledgeGroupBy>,
+        params: GetSecurityAgentSituationalKnowledgeCountsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeCountsResponse,
+        >,
+        datadog::Error<GetSecurityAgentSituationalKnowledgeCountsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_security_agent_situational_knowledge_counts";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg:
+                    "Operation 'v2.get_security_agent_situational_knowledge_counts' is not enabled"
+                        .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let q = params.q;
+        let status = params.status;
+        let author_uuid = params.author_uuid;
+        let knowledge_id = params.knowledge_id;
+        let expires_before = params.expires_before;
+        let expires_after = params.expires_after;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/analyst_situational_knowledge/counts",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[(
+            "group_by",
+            &group_by
+                .iter()
+                .map(|p| p.to_string())
+                .collect::<Vec<String>>()
+                .join(",")
+                .to_string(),
+        )]);
+        if let Some(ref local_query_param) = q {
+            local_req_builder = local_req_builder.query(&[("q", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = status {
+            local_req_builder =
+                local_req_builder.query(&[("status", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = author_uuid {
+            for param in local {
+                local_req_builder = local_req_builder.query(&[("author_uuid", &param.to_string())]);
+            }
+        };
+        if let Some(ref local) = knowledge_id {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("knowledge_id", &param.to_string())]);
+            }
+        };
+        if let Some(ref local_query_param) = expires_before {
+            local_req_builder = local_req_builder.query(&[(
+                "expires_before",
+                &local_query_param.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+            )]);
+        };
+        if let Some(ref local_query_param) = expires_after {
+            local_req_builder = local_req_builder.query(&[(
+                "expires_after",
+                &local_query_param.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+            )]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeCountsResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSecurityAgentSituationalKnowledgeCountsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// List Bits Security Analyst investigations.
     ///
     /// Without `filter[signal_id]`, returns the latest investigation of each signal, filtered, sorted, and paginated.
@@ -1424,6 +2241,187 @@ impl BitsSecurityAnalystAPI {
             };
         } else {
             let local_entity: Option<ListSecurityAgentInvestigationsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the organization's situational knowledge: short notes that Bits Security Analyst reads in the
+    /// investigations they apply to. Entries are filtered, sorted, and paginated; `meta.total_count` is the size of
+    /// the filtered set. Deleted entries are never returned.
+    pub async fn list_security_agent_situational_knowledge(
+        &self,
+        params: ListSecurityAgentSituationalKnowledgeOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeListResponse,
+        datadog::Error<ListSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .list_security_agent_situational_knowledge_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the organization's situational knowledge: short notes that Bits Security Analyst reads in the
+    /// investigations they apply to. Entries are filtered, sorted, and paginated; `meta.total_count` is the size of
+    /// the filtered set. Deleted entries are never returned.
+    pub async fn list_security_agent_situational_knowledge_with_http_info(
+        &self,
+        params: ListSecurityAgentSituationalKnowledgeOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeListResponse,
+        >,
+        datadog::Error<ListSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let q = params.q;
+        let status = params.status;
+        let author_uuid = params.author_uuid;
+        let knowledge_id = params.knowledge_id;
+        let expires_before = params.expires_before;
+        let expires_after = params.expires_after;
+        let sort = params.sort;
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/analyst_situational_knowledge",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = q {
+            local_req_builder = local_req_builder.query(&[("q", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = status {
+            local_req_builder =
+                local_req_builder.query(&[("status", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = author_uuid {
+            for param in local {
+                local_req_builder = local_req_builder.query(&[("author_uuid", &param.to_string())]);
+            }
+        };
+        if let Some(ref local) = knowledge_id {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("knowledge_id", &param.to_string())]);
+            }
+        };
+        if let Some(ref local_query_param) = expires_before {
+            local_req_builder = local_req_builder.query(&[(
+                "expires_before",
+                &local_query_param.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+            )]);
+        };
+        if let Some(ref local_query_param) = expires_after {
+            local_req_builder = local_req_builder.query(&[(
+                "expires_after",
+                &local_query_param.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+            )]);
+        };
+        if let Some(ref local_query_param) = sort {
+            local_req_builder =
+                local_req_builder.query(&[("sort", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeListResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSecurityAgentSituationalKnowledgeError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -1887,6 +2885,189 @@ impl BitsSecurityAnalystAPI {
             };
         } else {
             let local_entity: Option<UpdateSecurityAgentOutreachPolicyRulesError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Replace a situational knowledge entry with the given fields. Each change increments `version`; sending the
+    /// current fields again changes nothing.
+    ///
+    /// To approve an entry Bits Security Analyst suggested (status `pending_approval`), send the reviewed fields
+    /// with `approve: true`, `status: enabled`, and the reviewed `expected_version`. Editing a pending entry also
+    /// requires `expected_version`.
+    pub async fn update_security_agent_situational_knowledge(
+        &self,
+        knowledge_id: String,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        datadog::Error<UpdateSecurityAgentSituationalKnowledgeError>,
+    > {
+        match self
+            .update_security_agent_situational_knowledge_with_http_info(knowledge_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Replace a situational knowledge entry with the given fields. Each change increments `version`; sending the
+    /// current fields again changes nothing.
+    ///
+    /// To approve an entry Bits Security Analyst suggested (status `pending_approval`), send the reviewed fields
+    /// with `approve: true`, `status: enabled`, and the reviewed `expected_version`. Editing a pending entry also
+    /// requires `expected_version`.
+    pub async fn update_security_agent_situational_knowledge_with_http_info(
+        &self,
+        knowledge_id: String,
+        body: crate::datadogV2::model::SecurityAgentSituationalKnowledgeRequest,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+        >,
+        datadog::Error<UpdateSecurityAgentSituationalKnowledgeError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_security_agent_situational_knowledge";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_security_agent_situational_knowledge' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            knowledge_id = datadog::urlencode(knowledge_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityAgentSituationalKnowledgeResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateSecurityAgentSituationalKnowledgeError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
