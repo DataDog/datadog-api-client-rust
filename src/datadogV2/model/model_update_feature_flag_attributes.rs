@@ -31,6 +31,12 @@ pub struct UpdateFeatureFlagAttributes {
     /// Feature Flag Approvals Override permission.
     #[serde(rename = "require_approval")]
     pub require_approval: Option<bool>,
+    /// The lifecycle to set. `ACTIVE` makes the flag temporary; `PERMANENT` excludes it from
+    /// staleness detection. Either value clears any snooze; omit the field to keep the lifecycle.
+    /// Do not copy the top-level `staleness_status` from a response into this field: that legacy
+    /// response field is always `ACTIVE`.
+    #[serde(rename = "staleness_status")]
+    pub staleness_status: Option<crate::datadogV2::model::UpdateFeatureFlagStalenessStatus>,
     /// Tags associated with the feature flag. This field replaces the full set of
     /// existing tags; omit it to leave tags unchanged, or pass an empty array to
     /// clear all tags. The owning team is set by including a tag of the form
@@ -60,6 +66,7 @@ impl UpdateFeatureFlagAttributes {
             json_schema: None,
             name: None,
             require_approval: None,
+            staleness_status: None,
             tags: None,
             variants: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -92,6 +99,14 @@ impl UpdateFeatureFlagAttributes {
 
     pub fn require_approval(mut self, value: bool) -> Self {
         self.require_approval = Some(value);
+        self
+    }
+
+    pub fn staleness_status(
+        mut self,
+        value: crate::datadogV2::model::UpdateFeatureFlagStalenessStatus,
+    ) -> Self {
+        self.staleness_status = Some(value);
         self
     }
 
@@ -144,6 +159,9 @@ impl<'de> Deserialize<'de> for UpdateFeatureFlagAttributes {
                 let mut json_schema: Option<Option<String>> = None;
                 let mut name: Option<String> = None;
                 let mut require_approval: Option<bool> = None;
+                let mut staleness_status: Option<
+                    crate::datadogV2::model::UpdateFeatureFlagStalenessStatus,
+                > = None;
                 let mut tags: Option<Vec<String>> = None;
                 let mut variants: Option<Vec<crate::datadogV2::model::CreateVariant>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -193,6 +211,21 @@ impl<'de> Deserialize<'de> for UpdateFeatureFlagAttributes {
                             require_approval =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "staleness_status" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            staleness_status =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _staleness_status) = staleness_status {
+                                match _staleness_status {
+                                    crate::datadogV2::model::UpdateFeatureFlagStalenessStatus::UnparsedObject(_staleness_status) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
                         "tags" => {
                             if v.is_null() {
                                 continue;
@@ -219,6 +252,7 @@ impl<'de> Deserialize<'de> for UpdateFeatureFlagAttributes {
                     json_schema,
                     name,
                     require_approval,
+                    staleness_status,
                     tags,
                     variants,
                     additional_properties,
