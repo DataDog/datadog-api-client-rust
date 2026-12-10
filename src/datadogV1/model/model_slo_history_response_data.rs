@@ -38,7 +38,7 @@ pub struct SLOHistoryResponseData {
     /// This is not included in responses for `monitor` based SLOs.
     #[serde(rename = "series")]
     pub series: Option<crate::datadogV1::model::SLOHistoryMetrics>,
-    /// mapping of string timeframe to the SLO threshold.
+    /// Mapping of string timeframe to the SLO threshold.
     #[serde(rename = "thresholds")]
     pub thresholds:
         Option<std::collections::BTreeMap<String, crate::datadogV1::model::SLOThreshold>>,
