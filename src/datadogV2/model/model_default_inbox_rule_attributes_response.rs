@@ -14,7 +14,7 @@ pub struct DefaultInboxRuleAttributesResponse {
     /// The action to take when the inbox rule matches a finding.
     #[serde(rename = "action")]
     pub action: crate::datadogV2::model::InboxRuleAction,
-    /// The Unix timestamp in milliseconds when the rule definition was created. The definition is authored by Datadog.
+    /// The Unix timestamp in milliseconds (UTC) when the rule definition was created. The definition is authored by Datadog.
     #[serde(rename = "created_at")]
     pub created_at: i64,
     /// The user or Datadog system who created the rule.
@@ -23,7 +23,7 @@ pub struct DefaultInboxRuleAttributesResponse {
     /// Whether the default inbox rule is enabled for the organization.
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    /// The Unix timestamp in milliseconds when the rule was last modified.
+    /// The Unix timestamp in milliseconds (UTC) when the rule was last modified.
     #[serde(rename = "modified_at")]
     pub modified_at: i64,
     /// The user or Datadog system who last modified the rule.
