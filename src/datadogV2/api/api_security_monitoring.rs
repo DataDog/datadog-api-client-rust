@@ -362,6 +362,29 @@ impl GetSecurityMonitoringHistsignalsByJobIdOptionalParams {
     }
 }
 
+/// GetSecurityMonitoringRuleHealthOptionalParams is a struct for passing parameters to the method [`SecurityMonitoringAPI::get_security_monitoring_rule_health`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetSecurityMonitoringRuleHealthOptionalParams {
+    /// Set to `true` to include each field's 30-day log count history (`logCounts`) in `fieldPresence`.
+    pub include_log_counts: Option<bool>,
+    /// Set to `true` to include each field's drift gates (`gates`) in `fieldPresence`.
+    pub include_field_gates: Option<bool>,
+}
+
+impl GetSecurityMonitoringRuleHealthOptionalParams {
+    /// Set to `true` to include each field's 30-day log count history (`logCounts`) in `fieldPresence`.
+    pub fn include_log_counts(mut self, value: bool) -> Self {
+        self.include_log_counts = Some(value);
+        self
+    }
+    /// Set to `true` to include each field's drift gates (`gates`) in `fieldPresence`.
+    pub fn include_field_gates(mut self, value: bool) -> Self {
+        self.include_field_gates = Some(value);
+        self
+    }
+}
+
 /// GetSignalEntitiesOptionalParams is a struct for passing parameters to the method [`SecurityMonitoringAPI::get_signal_entities`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -1202,6 +1225,27 @@ impl ListSecurityMonitoringIntegrationConfigsOptionalParams {
     }
 }
 
+/// ListSecurityMonitoringRuleHealthOptionalParams is a struct for passing parameters to the method [`SecurityMonitoringAPI::list_security_monitoring_rule_health`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSecurityMonitoringRuleHealthOptionalParams {
+    /// Filter rules by health status, case-insensitive. Filters on the status returned in the
+    /// response, after any `MUTED` or `ACK` override.
+    pub status: Option<crate::datadogV2::model::SecurityMonitoringRuleHealthStatus>,
+}
+
+impl ListSecurityMonitoringRuleHealthOptionalParams {
+    /// Filter rules by health status, case-insensitive. Filters on the status returned in the
+    /// response, after any `MUTED` or `ACK` override.
+    pub fn status(
+        mut self,
+        value: crate::datadogV2::model::SecurityMonitoringRuleHealthStatus,
+    ) -> Self {
+        self.status = Some(value);
+        self
+    }
+}
+
 /// ListSecurityMonitoringRulesOptionalParams is a struct for passing parameters to the method [`SecurityMonitoringAPI::list_security_monitoring_rules`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -1970,6 +2014,22 @@ pub enum AttachServiceNowTicketError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum BatchGetSecurityMonitoringDatasetDependenciesError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// BatchGetSecurityMonitoringRuleHealthError is a struct for typed errors of method [`SecurityMonitoringAPI::batch_get_security_monitoring_rule_health`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum BatchGetSecurityMonitoringRuleHealthError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// BatchRecordSecurityMonitoringRuleHygieneActionsError is a struct for typed errors of method [`SecurityMonitoringAPI::batch_record_security_monitoring_rule_hygiene_actions`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum BatchRecordSecurityMonitoringRuleHygieneActionsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -2853,6 +2913,22 @@ pub enum GetSecurityMonitoringRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// GetSecurityMonitoringRuleHealthError is a struct for typed errors of method [`SecurityMonitoringAPI::get_security_monitoring_rule_health`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSecurityMonitoringRuleHealthError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetSecurityMonitoringRuleHygieneActionError is a struct for typed errors of method [`SecurityMonitoringAPI::get_security_monitoring_rule_hygiene_action`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSecurityMonitoringRuleHygieneActionError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// GetSecurityMonitoringRuleProposalError is a struct for typed errors of method [`SecurityMonitoringAPI::get_security_monitoring_rule_proposal`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3210,6 +3286,14 @@ pub enum ListSecurityMonitoringIntegrationConfigsError {
     UnknownValue(serde_json::Value),
 }
 
+/// ListSecurityMonitoringRuleHealthError is a struct for typed errors of method [`SecurityMonitoringAPI::list_security_monitoring_rule_health`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSecurityMonitoringRuleHealthError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ListSecurityMonitoringRulesError is a struct for typed errors of method [`SecurityMonitoringAPI::list_security_monitoring_rules`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3292,6 +3376,14 @@ pub enum PatchVulnerabilityNotificationRuleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PublishSecurityMonitoringBatchMigrationError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// RecordSecurityMonitoringRuleHygieneActionError is a struct for typed errors of method [`SecurityMonitoringAPI::record_security_monitoring_rule_hygiene_action`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RecordSecurityMonitoringRuleHygieneActionError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -4784,6 +4876,332 @@ impl SecurityMonitoringAPI {
             };
         } else {
             let local_entity: Option<BatchGetSecurityMonitoringDatasetDependenciesError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the health status of up to 500 Cloud SIEM detection rules, in the order of the
+    /// requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.
+    pub async fn batch_get_security_monitoring_rule_health(
+        &self,
+        body: crate::datadogV2::model::SecurityMonitoringRuleHealthBatchGetRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityMonitoringRuleHealthListResponse,
+        datadog::Error<BatchGetSecurityMonitoringRuleHealthError>,
+    > {
+        match self
+            .batch_get_security_monitoring_rule_health_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the health status of up to 500 Cloud SIEM detection rules, in the order of the
+    /// requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.
+    pub async fn batch_get_security_monitoring_rule_health_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SecurityMonitoringRuleHealthBatchGetRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityMonitoringRuleHealthListResponse>,
+        datadog::Error<BatchGetSecurityMonitoringRuleHealthError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.batch_get_security_monitoring_rule_health";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/rules/health/batch",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityMonitoringRuleHealthListResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<BatchGetSecurityMonitoringRuleHealthError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Record a hygiene action for each of up to 500 Cloud SIEM detection rules. Each rule ID
+    /// can appear only once per request. If any rule has no health data, no action is recorded
+    /// and the request fails with a `404`.
+    pub async fn batch_record_security_monitoring_rule_hygiene_actions(
+        &self,
+        body: crate::datadogV2::model::SecurityMonitoringRuleHygieneActionBatchRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityMonitoringRuleHygieneActionListResponse,
+        datadog::Error<BatchRecordSecurityMonitoringRuleHygieneActionsError>,
+    > {
+        match self
+            .batch_record_security_monitoring_rule_hygiene_actions_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Record a hygiene action for each of up to 500 Cloud SIEM detection rules. Each rule ID
+    /// can appear only once per request. If any rule has no health data, no action is recorded
+    /// and the request fails with a `404`.
+    pub async fn batch_record_security_monitoring_rule_hygiene_actions_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SecurityMonitoringRuleHygieneActionBatchRequest,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityMonitoringRuleHygieneActionListResponse,
+        >,
+        datadog::Error<BatchRecordSecurityMonitoringRuleHygieneActionsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.batch_record_security_monitoring_rule_hygiene_actions";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/rules/hygiene/actions/batch",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityMonitoringRuleHygieneActionListResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<BatchRecordSecurityMonitoringRuleHygieneActionsError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -18618,6 +19036,255 @@ impl SecurityMonitoringAPI {
         }
     }
 
+    /// Get the health detail of a Cloud SIEM detection rule, including the presence of each
+    /// field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene
+    /// action recorded on the rule.
+    pub async fn get_security_monitoring_rule_health(
+        &self,
+        rule_id: String,
+        params: GetSecurityMonitoringRuleHealthOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityMonitoringRuleHealthResponse,
+        datadog::Error<GetSecurityMonitoringRuleHealthError>,
+    > {
+        match self
+            .get_security_monitoring_rule_health_with_http_info(rule_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the health detail of a Cloud SIEM detection rule, including the presence of each
+    /// field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene
+    /// action recorded on the rule.
+    pub async fn get_security_monitoring_rule_health_with_http_info(
+        &self,
+        rule_id: String,
+        params: GetSecurityMonitoringRuleHealthOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityMonitoringRuleHealthResponse>,
+        datadog::Error<GetSecurityMonitoringRuleHealthError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_security_monitoring_rule_health";
+
+        // unbox and build optional parameters
+        let include_log_counts = params.include_log_counts;
+        let include_field_gates = params.include_field_gates;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/rules/{rule_id}/health",
+            local_configuration.get_operation_host(local_operation_id),
+            rule_id = datadog::urlencode(rule_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include_log_counts {
+            local_req_builder =
+                local_req_builder.query(&[("includeLogCounts", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = include_field_gates {
+            local_req_builder =
+                local_req_builder.query(&[("includeFieldGates", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityMonitoringRuleHealthResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSecurityMonitoringRuleHealthError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the latest hygiene action recorded on a Cloud SIEM detection rule. A rule without
+    /// any recorded action is returned with the action `NO_ACTION`.
+    pub async fn get_security_monitoring_rule_hygiene_action(
+        &self,
+        rule_id: String,
+    ) -> Result<
+        crate::datadogV2::model::SecurityMonitoringRuleHygieneActionResponse,
+        datadog::Error<GetSecurityMonitoringRuleHygieneActionError>,
+    > {
+        match self
+            .get_security_monitoring_rule_hygiene_action_with_http_info(rule_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the latest hygiene action recorded on a Cloud SIEM detection rule. A rule without
+    /// any recorded action is returned with the action `NO_ACTION`.
+    pub async fn get_security_monitoring_rule_hygiene_action_with_http_info(
+        &self,
+        rule_id: String,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityMonitoringRuleHygieneActionResponse,
+        >,
+        datadog::Error<GetSecurityMonitoringRuleHygieneActionError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_security_monitoring_rule_hygiene_action";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions",
+            local_configuration.get_operation_host(local_operation_id),
+            rule_id = datadog::urlencode(rule_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityMonitoringRuleHygieneActionResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSecurityMonitoringRuleHygieneActionError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Get the status of a rule proposal started with the start-a-rule-proposal endpoint.
     /// While the status is `pending` or `in_progress`, the proposed rule is still being
     /// generated. Poll this endpoint again later. If the status is `completed`, the response's `rule` field contains
@@ -24508,6 +25175,128 @@ impl SecurityMonitoringAPI {
         }
     }
 
+    /// List the health status of your organization's Cloud SIEM detection rules. The status
+    /// reflects any `MUTED` or `ACK` hygiene action recorded on the rule.
+    pub async fn list_security_monitoring_rule_health(
+        &self,
+        params: ListSecurityMonitoringRuleHealthOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SecurityMonitoringRuleHealthListResponse,
+        datadog::Error<ListSecurityMonitoringRuleHealthError>,
+    > {
+        match self
+            .list_security_monitoring_rule_health_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the health status of your organization's Cloud SIEM detection rules. The status
+    /// reflects any `MUTED` or `ACK` hygiene action recorded on the rule.
+    pub async fn list_security_monitoring_rule_health_with_http_info(
+        &self,
+        params: ListSecurityMonitoringRuleHealthOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SecurityMonitoringRuleHealthListResponse>,
+        datadog::Error<ListSecurityMonitoringRuleHealthError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_security_monitoring_rule_health";
+
+        // unbox and build optional parameters
+        let status = params.status;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/rules/health",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = status {
+            local_req_builder =
+                local_req_builder.query(&[("status", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityMonitoringRuleHealthListResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSecurityMonitoringRuleHealthError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// List rules.
     pub async fn list_security_monitoring_rules(
         &self,
@@ -26639,6 +27428,178 @@ impl SecurityMonitoringAPI {
             };
         } else {
             let local_entity: Option<PublishSecurityMonitoringBatchMigrationError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Record a hygiene action on a Cloud SIEM detection rule. `MUTED` overrides the rule's
+    /// health status for 30 days. `ACK` overrides it until the rule's detection logic changes and
+    /// the rule has health data for the new version. Updates that only change the rule's name,
+    /// message, tags, or notifications do not end an `ACK`. `NO_ACTION` clears any previous
+    /// override.
+    pub async fn record_security_monitoring_rule_hygiene_action(
+        &self,
+        rule_id: String,
+        body: crate::datadogV2::model::SecurityMonitoringRuleHygieneActionRequest,
+    ) -> Result<
+        crate::datadogV2::model::SecurityMonitoringRuleHygieneActionResponse,
+        datadog::Error<RecordSecurityMonitoringRuleHygieneActionError>,
+    > {
+        match self
+            .record_security_monitoring_rule_hygiene_action_with_http_info(rule_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Record a hygiene action on a Cloud SIEM detection rule. `MUTED` overrides the rule's
+    /// health status for 30 days. `ACK` overrides it until the rule's detection logic changes and
+    /// the rule has health data for the new version. Updates that only change the rule's name,
+    /// message, tags, or notifications do not end an `ACK`. `NO_ACTION` clears any previous
+    /// override.
+    pub async fn record_security_monitoring_rule_hygiene_action_with_http_info(
+        &self,
+        rule_id: String,
+        body: crate::datadogV2::model::SecurityMonitoringRuleHygieneActionRequest,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SecurityMonitoringRuleHygieneActionResponse,
+        >,
+        datadog::Error<RecordSecurityMonitoringRuleHygieneActionError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.record_security_monitoring_rule_hygiene_action";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions",
+            local_configuration.get_operation_host(local_operation_id),
+            rule_id = datadog::urlencode(rule_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SecurityMonitoringRuleHygieneActionResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<RecordSecurityMonitoringRuleHygieneActionError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
