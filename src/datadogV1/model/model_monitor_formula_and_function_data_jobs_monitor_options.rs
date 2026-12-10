@@ -11,10 +11,14 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct MonitorFormulaAndFunctionDataJobsMonitorOptions {
+    /// Deprecated compatibility option retained for existing configurations.
+    /// Has no effect without organization-level enablement; contact Datadog Support before new use.
+    /// Preserve existing values until a coordinated migration is available.
     /// Alert separately for each failed run instead of on the count of trailing failures.
     /// Only supported for `failed_runs` monitors with the `aastra` query dialect. It requires
     /// a `> 0` threshold with no warning threshold, an evaluation window of at most two days,
     /// and renotification disabled.
+    #[deprecated]
     #[serde(rename = "alert_on_every_failure")]
     pub alert_on_every_failure: Option<bool>,
     #[serde(flatten)]
@@ -26,6 +30,7 @@ pub struct MonitorFormulaAndFunctionDataJobsMonitorOptions {
 
 impl MonitorFormulaAndFunctionDataJobsMonitorOptions {
     pub fn new() -> MonitorFormulaAndFunctionDataJobsMonitorOptions {
+        #[allow(deprecated)]
         MonitorFormulaAndFunctionDataJobsMonitorOptions {
             alert_on_every_failure: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -33,6 +38,7 @@ impl MonitorFormulaAndFunctionDataJobsMonitorOptions {
         }
     }
 
+    #[allow(deprecated)]
     pub fn alert_on_every_failure(mut self, value: bool) -> Self {
         self.alert_on_every_failure = Some(value);
         self
@@ -94,6 +100,7 @@ impl<'de> Deserialize<'de> for MonitorFormulaAndFunctionDataJobsMonitorOptions {
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = MonitorFormulaAndFunctionDataJobsMonitorOptions {
                     alert_on_every_failure,
                     additional_properties,
