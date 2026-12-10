@@ -23,7 +23,7 @@ pub struct ListEntityRiskScoresOptionalParams {
     /// Sort order for results. Format: `field:direction` where direction is `asc` or `desc`.
     /// Supported fields: `riskScore`, `lastDetected`, `firstDetected`, `entityName`, `signalsDetected`.
     pub filter_sort: Option<String>,
-    /// Supports filtering by entity attributes, risk scores, severity, and more.
+    /// Supports filtering by entity attributes, risk scores, severity, and more. Terms take the form `field:value` and can be combined with the boolean operators `AND` and `OR`.
     /// Example: `severity:critical AND entityType:aws_iam_user`
     pub filter_query: Option<String>,
     /// Filter by entity type(s). Can specify multiple values.
@@ -62,7 +62,7 @@ impl ListEntityRiskScoresOptionalParams {
         self.filter_sort = Some(value);
         self
     }
-    /// Supports filtering by entity attributes, risk scores, severity, and more.
+    /// Supports filtering by entity attributes, risk scores, severity, and more. Terms take the form `field:value` and can be combined with the boolean operators `AND` and `OR`.
     /// Example: `severity:critical AND entityType:aws_iam_user`
     pub fn filter_query(mut self, value: String) -> Self {
         self.filter_query = Some(value);
