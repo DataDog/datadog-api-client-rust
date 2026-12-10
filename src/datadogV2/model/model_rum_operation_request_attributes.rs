@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RUMOperationRequestAttributes {
-    /// RUM application ID.
+    /// The RUM application ID the operation belongs to.
     #[serde(rename = "application_id")]
     pub application_id: Option<uuid::Uuid>,
     /// The category of the RUM operation.

@@ -10,9 +10,7 @@ use datadog_api_client::datadogV2::model::RUMApplicationUpdateType;
 #[tokio::main]
 async fn main() {
     // there is a valid "rum_application" in the system
-    let rum_application_data_id =
-        uuid::Uuid::parse_str(&std::env::var("RUM_APPLICATION_DATA_ID").unwrap())
-            .expect("Invalid UUID");
+    let rum_application_data_id = std::env::var("RUM_APPLICATION_DATA_ID").unwrap();
     let body = RUMApplicationUpdateRequest::new(
         RUMApplicationUpdate::new(
             rum_application_data_id.clone(),

@@ -15,7 +15,7 @@ pub struct TeamsOwnershipRuleResponseAttributes {
     /// For browser applications, this is the real application UUID.
     /// For mobile applications, this is the nil UUID `00000000-0000-0000-0000-000000000000` (wildcard), meaning the ownership applies across all applications.
     #[serde(rename = "application_id")]
-    pub application_id: uuid::Uuid,
+    pub application_id: String,
     /// How the `view_name` is matched against RUM view names.
     #[serde(rename = "match_type")]
     pub match_type: crate::datadogV2::model::TeamsOwnershipMatchType,
@@ -37,7 +37,7 @@ pub struct TeamsOwnershipRuleResponseAttributes {
 
 impl TeamsOwnershipRuleResponseAttributes {
     pub fn new(
-        application_id: uuid::Uuid,
+        application_id: String,
         match_type: crate::datadogV2::model::TeamsOwnershipMatchType,
         service: String,
         teams: Vec<crate::datadogV2::model::TeamsOwnershipRuleTeamMapping>,
@@ -80,7 +80,7 @@ impl<'de> Deserialize<'de> for TeamsOwnershipRuleResponseAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut application_id: Option<uuid::Uuid> = None;
+                let mut application_id: Option<String> = None;
                 let mut match_type: Option<crate::datadogV2::model::TeamsOwnershipMatchType> = None;
                 let mut service: Option<String> = None;
                 let mut teams: Option<Vec<crate::datadogV2::model::TeamsOwnershipRuleTeamMapping>> =

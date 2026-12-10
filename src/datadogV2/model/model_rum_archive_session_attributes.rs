@@ -19,7 +19,7 @@ pub struct RumArchiveSessionAttributes {
     #[serialize_always]
     #[serde(rename = "anonymous_id")]
     pub anonymous_id: Option<String>,
-    /// RUM application ID.
+    /// Application UUID.
     #[serde(rename = "application_id")]
     pub application_id: uuid::Uuid,
     /// Session country, or null when unavailable.

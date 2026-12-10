@@ -11,9 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct WatchDataAttributes {
-    /// RUM application ID.
+    /// Unique identifier of the RUM application containing the session.
     #[serde(rename = "application_id")]
-    pub application_id: uuid::Uuid,
+    pub application_id: String,
     /// Data source type indicating the origin of the session data (e.g., rum or product_analytics).
     #[serde(rename = "data_source")]
     pub data_source: Option<String>,
@@ -32,7 +32,7 @@ pub struct WatchDataAttributes {
 
 impl WatchDataAttributes {
     pub fn new(
-        application_id: uuid::Uuid,
+        application_id: String,
         event_id: String,
         timestamp: chrono::DateTime<chrono::Utc>,
     ) -> WatchDataAttributes {
@@ -77,7 +77,7 @@ impl<'de> Deserialize<'de> for WatchDataAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut application_id: Option<uuid::Uuid> = None;
+                let mut application_id: Option<String> = None;
                 let mut data_source: Option<String> = None;
                 let mut event_id: Option<String> = None;
                 let mut timestamp: Option<chrono::DateTime<chrono::Utc>> = None;
