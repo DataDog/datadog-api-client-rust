@@ -187,7 +187,7 @@ impl SpansAPI {
     }
 
     /// The API endpoint to aggregate spans into buckets and compute metrics and timeseries.
-    /// This endpoint is rate limited to `50` requests per minute per organization.
+    /// This endpoint is rate limited to `300` requests per minute per organization.
     ///
     /// A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups
     /// including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry
@@ -213,7 +213,7 @@ impl SpansAPI {
     }
 
     /// The API endpoint to aggregate spans into buckets and compute metrics and timeseries.
-    /// This endpoint is rate limited to `50` requests per minute per organization.
+    /// This endpoint is rate limited to `300` requests per minute per organization.
     ///
     /// A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups
     /// including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry
@@ -358,7 +358,7 @@ impl SpansAPI {
     /// Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
     /// Omit `page.cursor` for the first page. For subsequent pages, pass the response
     /// `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
-    /// This endpoint is rate limited to `50` requests per minute per organization.
+    /// This endpoint is rate limited to `300` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
     pub async fn list_spans(
@@ -428,7 +428,7 @@ impl SpansAPI {
     /// Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
     /// Omit `page.cursor` for the first page. For subsequent pages, pass the response
     /// `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
-    /// This endpoint is rate limited to `50` requests per minute per organization.
+    /// This endpoint is rate limited to `300` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
     pub async fn list_spans_with_http_info(
@@ -567,7 +567,7 @@ impl SpansAPI {
     /// Use this endpoint to see your latest spans.
     /// Omit `page[cursor]` for the first page. For subsequent pages, pass the response
     /// `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
-    /// This endpoint is rate limited to `50` requests per minute per organization.
+    /// This endpoint is rate limited to `300` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
     pub async fn list_spans_get(
@@ -627,7 +627,7 @@ impl SpansAPI {
     /// Use this endpoint to see your latest spans.
     /// Omit `page[cursor]` for the first page. For subsequent pages, pass the response
     /// `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
-    /// This endpoint is rate limited to `50` requests per minute per organization.
+    /// This endpoint is rate limited to `300` requests per minute per organization.
     ///
     /// [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
     pub async fn list_spans_get_with_http_info(
