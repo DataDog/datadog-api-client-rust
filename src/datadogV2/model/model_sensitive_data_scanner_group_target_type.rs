@@ -9,6 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum SensitiveDataScannerGroupTargetType {
     LLM_OBSERVABILITY,
     AI_GUARD,
+    CODE,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -17,6 +18,7 @@ impl ToString for SensitiveDataScannerGroupTargetType {
         match self {
             Self::LLM_OBSERVABILITY => String::from("llm_observability"),
             Self::AI_GUARD => String::from("ai_guard"),
+            Self::CODE => String::from("code"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -43,6 +45,7 @@ impl<'de> Deserialize<'de> for SensitiveDataScannerGroupTargetType {
         Ok(match s.as_str() {
             "llm_observability" => Self::LLM_OBSERVABILITY,
             "ai_guard" => Self::AI_GUARD,
+            "code" => Self::CODE,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

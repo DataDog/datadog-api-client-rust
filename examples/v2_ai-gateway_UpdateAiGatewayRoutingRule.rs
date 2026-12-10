@@ -5,6 +5,7 @@ use datadog_api_client::datadogV2::api_ai_gateway::AIGatewayAPI;
 use datadog_api_client::datadogV2::model::AiGatewayNullableRoutingRuleTierOrdering;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingClassifierRequest;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingReasoningLevel;
+use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleReplaceAttributes;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleReplaceData;
 use datadog_api_client::datadogV2::model::AiGatewayRoutingRuleReplaceRequest;
@@ -26,6 +27,9 @@ async fn main() {
                     .expect("Failed to parse datetime")
                     .with_timezone(&Utc),
             )
+            .fallback_status_codes(Some(vec![
+                AiGatewayRoutingRuleFallbackStatusCode::BAD_REQUEST,
+            ]))
             .removed_target_ids(vec![901])
             .tiers(vec![AiGatewayRoutingRuleTierRequest::new(vec![
                 AiGatewayRoutingRuleTargetRequest::new(AiGatewayRoutingRuleTargetType::MODEL)
