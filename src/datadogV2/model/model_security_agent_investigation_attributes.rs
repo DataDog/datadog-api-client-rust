@@ -15,6 +15,11 @@ pub struct SecurityAgentInvestigationAttributes {
     /// Summary of the investigation's findings.
     #[serde(rename = "conclusion")]
     pub conclusion: Option<String>,
+    /// The organization's context knowledge that the verdict relied on. Only returned when requested in
+    /// `fields[investigations]`.
+    #[serde(rename = "context_knowledge")]
+    pub context_knowledge:
+        Option<Vec<crate::datadogV2::model::SecurityAgentInvestigationContextKnowledge>>,
     /// When the investigation started.
     #[serde(rename = "created_at")]
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
@@ -24,6 +29,11 @@ pub struct SecurityAgentInvestigationAttributes {
     /// The evidence the verdict rests on.
     #[serde(rename = "key_evidence")]
     pub key_evidence: Option<Vec<crate::datadogV2::model::SecurityAgentInvestigationKeyEvidence>>,
+    /// Process trees around the processes the alert was raised on, for endpoint detection signals. Only
+    /// returned when requested in `fields[investigations]`.
+    #[serde(rename = "process_lineage")]
+    pub process_lineage:
+        Option<Vec<crate::datadogV2::model::SecurityAgentInvestigationProcessLineage>>,
     /// Suggested responses to the signal.
     #[serde(rename = "response_suggestions")]
     pub response_suggestions:
@@ -37,10 +47,19 @@ pub struct SecurityAgentInvestigationAttributes {
     /// ID of the signal, in its V1 form.
     #[serde(rename = "signal_id")]
     pub signal_id: Option<String>,
+    /// Signals the same detection rule generated in the 30 days up to the investigation, including this one.
+    /// Absent when the count is unavailable.
+    #[serde(rename = "signal_occurrences")]
+    pub signal_occurrences:
+        Option<crate::datadogV2::model::SecurityAgentInvestigationSignalOccurrences>,
     /// State of the investigation: `investigating` while it runs, `completed` after it has a result, or `failed`
     /// when it produced no result before its timeout.
     #[serde(rename = "state")]
     pub state: Option<crate::datadogV2::model::SecurityAgentInvestigationState>,
+    /// The full analysis of each step and the entities it looked at, in the order of `steps`. Only returned
+    /// when requested in `fields[investigations]`.
+    #[serde(rename = "step_details")]
+    pub step_details: Option<Vec<crate::datadogV2::model::SecurityAgentInvestigationStepDetail>>,
     /// The steps of the investigation, in order.
     #[serde(rename = "steps")]
     pub steps: Option<Vec<crate::datadogV2::model::SecurityAgentInvestigationStep>>,
@@ -50,6 +69,13 @@ pub struct SecurityAgentInvestigationAttributes {
     /// Verdict of the investigation. Only completed investigations have one.
     #[serde(rename = "verdict")]
     pub verdict: Option<crate::datadogV2::model::SecurityAgentInvestigationVerdict>,
+    /// Subcategory of the verdict, such as `sample_or_testing_activity` or `spam`. Absent when none applies,
+    /// or when it only repeats the verdict.
+    #[serde(rename = "verdict_category")]
+    pub verdict_category: Option<String>,
+    /// The full reasoning behind the verdict. Only returned when requested in `fields[investigations]`.
+    #[serde(rename = "verdict_reasoning")]
+    pub verdict_reasoning: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -61,17 +87,23 @@ impl SecurityAgentInvestigationAttributes {
     pub fn new() -> SecurityAgentInvestigationAttributes {
         SecurityAgentInvestigationAttributes {
             conclusion: None,
+            context_knowledge: None,
             created_at: None,
             key_entities: None,
             key_evidence: None,
+            process_lineage: None,
             response_suggestions: None,
             rule_id: None,
             signal: None,
             signal_id: None,
+            signal_occurrences: None,
             state: None,
+            step_details: None,
             steps: None,
             updated_at: None,
             verdict: None,
+            verdict_category: None,
+            verdict_reasoning: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -79,6 +111,14 @@ impl SecurityAgentInvestigationAttributes {
 
     pub fn conclusion(mut self, value: String) -> Self {
         self.conclusion = Some(value);
+        self
+    }
+
+    pub fn context_knowledge(
+        mut self,
+        value: Vec<crate::datadogV2::model::SecurityAgentInvestigationContextKnowledge>,
+    ) -> Self {
+        self.context_knowledge = Some(value);
         self
     }
 
@@ -100,6 +140,14 @@ impl SecurityAgentInvestigationAttributes {
         value: Vec<crate::datadogV2::model::SecurityAgentInvestigationKeyEvidence>,
     ) -> Self {
         self.key_evidence = Some(value);
+        self
+    }
+
+    pub fn process_lineage(
+        mut self,
+        value: Vec<crate::datadogV2::model::SecurityAgentInvestigationProcessLineage>,
+    ) -> Self {
+        self.process_lineage = Some(value);
         self
     }
 
@@ -129,11 +177,27 @@ impl SecurityAgentInvestigationAttributes {
         self
     }
 
+    pub fn signal_occurrences(
+        mut self,
+        value: crate::datadogV2::model::SecurityAgentInvestigationSignalOccurrences,
+    ) -> Self {
+        self.signal_occurrences = Some(value);
+        self
+    }
+
     pub fn state(
         mut self,
         value: crate::datadogV2::model::SecurityAgentInvestigationState,
     ) -> Self {
         self.state = Some(value);
+        self
+    }
+
+    pub fn step_details(
+        mut self,
+        value: Vec<crate::datadogV2::model::SecurityAgentInvestigationStepDetail>,
+    ) -> Self {
+        self.step_details = Some(value);
         self
     }
 
@@ -155,6 +219,16 @@ impl SecurityAgentInvestigationAttributes {
         value: crate::datadogV2::model::SecurityAgentInvestigationVerdict,
     ) -> Self {
         self.verdict = Some(value);
+        self
+    }
+
+    pub fn verdict_category(mut self, value: String) -> Self {
+        self.verdict_category = Some(value);
+        self
+    }
+
+    pub fn verdict_reasoning(mut self, value: String) -> Self {
+        self.verdict_reasoning = Some(value);
         self
     }
 
@@ -191,12 +265,18 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                 M: MapAccess<'a>,
             {
                 let mut conclusion: Option<String> = None;
+                let mut context_knowledge: Option<
+                    Vec<crate::datadogV2::model::SecurityAgentInvestigationContextKnowledge>,
+                > = None;
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut key_entities: Option<
                     crate::datadogV2::model::SecurityAgentInvestigationKeyEntities,
                 > = None;
                 let mut key_evidence: Option<
                     Vec<crate::datadogV2::model::SecurityAgentInvestigationKeyEvidence>,
+                > = None;
+                let mut process_lineage: Option<
+                    Vec<crate::datadogV2::model::SecurityAgentInvestigationProcessLineage>,
                 > = None;
                 let mut response_suggestions: Option<
                     crate::datadogV2::model::SecurityAgentInvestigationResponseSuggestions,
@@ -205,8 +285,14 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                 let mut signal: Option<crate::datadogV2::model::SecurityAgentInvestigationSignal> =
                     None;
                 let mut signal_id: Option<String> = None;
+                let mut signal_occurrences: Option<
+                    crate::datadogV2::model::SecurityAgentInvestigationSignalOccurrences,
+                > = None;
                 let mut state: Option<crate::datadogV2::model::SecurityAgentInvestigationState> =
                     None;
+                let mut step_details: Option<
+                    Vec<crate::datadogV2::model::SecurityAgentInvestigationStepDetail>,
+                > = None;
                 let mut steps: Option<
                     Vec<crate::datadogV2::model::SecurityAgentInvestigationStep>,
                 > = None;
@@ -214,6 +300,8 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                 let mut verdict: Option<
                     crate::datadogV2::model::SecurityAgentInvestigationVerdict,
                 > = None;
+                let mut verdict_category: Option<String> = None;
+                let mut verdict_reasoning: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -227,6 +315,13 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                                 continue;
                             }
                             conclusion = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "context_knowledge" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            context_knowledge =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "created_at" => {
                             if v.is_null() {
@@ -246,6 +341,13 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                                 continue;
                             }
                             key_evidence =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "process_lineage" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            process_lineage =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "response_suggestions" => {
@@ -273,6 +375,13 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                             }
                             signal_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "signal_occurrences" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            signal_occurrences =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "state" => {
                             if v.is_null() {
                                 continue;
@@ -286,6 +395,13 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                                     _ => {}
                                 }
                             }
+                        }
+                        "step_details" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            step_details =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "steps" => {
                             if v.is_null() {
@@ -313,6 +429,20 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
                                 }
                             }
                         }
+                        "verdict_category" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            verdict_category =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "verdict_reasoning" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            verdict_reasoning =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -323,17 +453,23 @@ impl<'de> Deserialize<'de> for SecurityAgentInvestigationAttributes {
 
                 let content = SecurityAgentInvestigationAttributes {
                     conclusion,
+                    context_knowledge,
                     created_at,
                     key_entities,
                     key_evidence,
+                    process_lineage,
                     response_suggestions,
                     rule_id,
                     signal,
                     signal_id,
+                    signal_occurrences,
                     state,
+                    step_details,
                     steps,
                     updated_at,
                     verdict,
+                    verdict_category,
+                    verdict_reasoning,
                     additional_properties,
                     _unparsed,
                 };
