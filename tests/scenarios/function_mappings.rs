@@ -4247,6 +4247,30 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_mute_security_findings,
     );
     world.function_mappings.insert(
+        "v2.ListSecurityFindingsNotificationRules".into(),
+        test_v2_list_security_findings_notification_rules,
+    );
+    world.function_mappings.insert(
+        "v2.CreateSecurityFindingsNotificationRule".into(),
+        test_v2_create_security_findings_notification_rule,
+    );
+    world.function_mappings.insert(
+        "v2.SendSecurityFindingsNotificationPreview".into(),
+        test_v2_send_security_findings_notification_preview,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteSecurityFindingsNotificationRule".into(),
+        test_v2_delete_security_findings_notification_rule,
+    );
+    world.function_mappings.insert(
+        "v2.GetSecurityFindingsNotificationRule".into(),
+        test_v2_get_security_findings_notification_rule,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateSecurityFindingsNotificationRule".into(),
+        test_v2_update_security_findings_notification_rule,
+    );
+    world.function_mappings.insert(
         "v2.SearchSecurityFindings".into(),
         test_v2_search_security_findings,
     );
@@ -4606,6 +4630,18 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_bulk_convert_existing_security_monitoring_rules,
     );
     world.function_mappings.insert(
+        "v2.ListSecurityMonitoringRuleHealth".into(),
+        test_v2_list_security_monitoring_rule_health,
+    );
+    world.function_mappings.insert(
+        "v2.BatchGetSecurityMonitoringRuleHealth".into(),
+        test_v2_batch_get_security_monitoring_rule_health,
+    );
+    world.function_mappings.insert(
+        "v2.BatchRecordSecurityMonitoringRuleHygieneActions".into(),
+        test_v2_batch_record_security_monitoring_rule_hygiene_actions,
+    );
+    world.function_mappings.insert(
         "v2.StartSecurityMonitoringRuleProposal".into(),
         test_v2_start_security_monitoring_rule_proposal,
     );
@@ -4636,6 +4672,18 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.ConvertExistingSecurityMonitoringRule".into(),
         test_v2_convert_existing_security_monitoring_rule,
+    );
+    world.function_mappings.insert(
+        "v2.GetSecurityMonitoringRuleHealth".into(),
+        test_v2_get_security_monitoring_rule_health,
+    );
+    world.function_mappings.insert(
+        "v2.GetSecurityMonitoringRuleHygieneAction".into(),
+        test_v2_get_security_monitoring_rule_hygiene_action,
+    );
+    world.function_mappings.insert(
+        "v2.RecordSecurityMonitoringRuleHygieneAction".into(),
+        test_v2_record_security_monitoring_rule_hygiene_action,
     );
     world.function_mappings.insert(
         "v2.RestoreSecurityMonitoringRule".into(),
@@ -32048,6 +32096,195 @@ fn test_v2_mute_security_findings(world: &mut DatadogWorld, _parameters: &HashMa
     world.response.code = response.status.as_u16();
 }
 
+fn test_v2_list_security_findings_notification_rules(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_security_monitoring::ListSecurityFindingsNotificationRulesOptionalParams::default();
+    params.page_size = page_size;
+    params.page_number = page_number;
+    let response =
+        match block_on(api.list_security_findings_notification_rules_with_http_info(params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_security_findings_notification_rule(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.create_security_findings_notification_rule_with_http_info(body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_send_security_findings_notification_preview(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.send_security_findings_notification_preview_with_http_info(body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_security_findings_notification_rule(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let notification_rule_id =
+        serde_json::from_value(_parameters.get("notification_rule_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.delete_security_findings_notification_rule_with_http_info(notification_rule_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_security_findings_notification_rule(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let notification_rule_id =
+        serde_json::from_value(_parameters.get("notification_rule_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.get_security_findings_notification_rule_with_http_info(notification_rule_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_security_findings_notification_rule(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let notification_rule_id =
+        serde_json::from_value(_parameters.get("notification_rule_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_security_findings_notification_rule_with_http_info(notification_rule_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_search_security_findings(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -35273,6 +35510,99 @@ fn test_v2_bulk_convert_existing_security_monitoring_rules(
     world.response.code = response.status.as_u16();
 }
 
+fn test_v2_list_security_monitoring_rule_health(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let status = _parameters
+        .get("status")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_security_monitoring::ListSecurityMonitoringRuleHealthOptionalParams::default(
+        );
+    params.status = status;
+    let response = match block_on(api.list_security_monitoring_rule_health_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_batch_get_security_monitoring_rule_health(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.batch_get_security_monitoring_rule_health_with_http_info(body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_batch_record_security_monitoring_rule_hygiene_actions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.batch_record_security_monitoring_rule_hygiene_actions_with_http_info(body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_start_security_monitoring_rule_proposal(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -35499,6 +35829,106 @@ fn test_v2_convert_existing_security_monitoring_rule(
                 };
             }
         };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_security_monitoring_rule_health(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let rule_id = serde_json::from_value(_parameters.get("rule_id").unwrap().clone()).unwrap();
+    let include_log_counts = _parameters
+        .get("includeLogCounts")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_field_gates = _parameters
+        .get("includeFieldGates")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_security_monitoring::GetSecurityMonitoringRuleHealthOptionalParams::default(
+        );
+    params.include_log_counts = include_log_counts;
+    params.include_field_gates = include_field_gates;
+    let response =
+        match block_on(api.get_security_monitoring_rule_health_with_http_info(rule_id, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_security_monitoring_rule_hygiene_action(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let rule_id = serde_json::from_value(_parameters.get("rule_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.get_security_monitoring_rule_hygiene_action_with_http_info(rule_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_record_security_monitoring_rule_hygiene_action(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let rule_id = serde_json::from_value(_parameters.get("rule_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.record_security_monitoring_rule_hygiene_action_with_http_info(rule_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }
