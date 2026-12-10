@@ -4,6 +4,7 @@ use datadog_api_client::datadogV2::api_rum_retention_filters::RumRetentionFilter
 use datadog_api_client::datadogV2::model::RumRetentionFilterType;
 use datadog_api_client::datadogV2::model::RumRetentionFiltersOrderData;
 use datadog_api_client::datadogV2::model::RumRetentionFiltersOrderRequest;
+use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
@@ -24,7 +25,10 @@ async fn main() {
     let configuration = datadog::Configuration::new();
     let api = RumRetentionFiltersAPI::with_config(configuration);
     let resp = api
-        .order_retention_filters("1d4b9c34-7ac4-423a-91cf-9902d926e9b3".to_string(), body)
+        .order_retention_filters(
+            Uuid::parse_str("1d4b9c34-7ac4-423a-91cf-9902d926e9b3").expect("invalid UUID"),
+            body,
+        )
         .await;
     if let Ok(value) = resp {
         println!("{:#?}", value);

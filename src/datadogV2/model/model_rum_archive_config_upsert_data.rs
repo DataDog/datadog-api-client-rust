@@ -14,9 +14,9 @@ pub struct RumArchiveConfigUpsertData {
     /// Archive configuration to save. When enabled is true, retention_days is required and must be 30, 90, or 180. When disabled, retention_days can be omitted.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::RumArchiveConfigUpsertAttributes,
-    /// Resource identifier.
+    /// RUM application ID.
     #[serde(rename = "id")]
-    pub id: String,
+    pub id: uuid::Uuid,
     /// JSON:API resource type.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::RumArchiveConfigType,
@@ -30,7 +30,7 @@ pub struct RumArchiveConfigUpsertData {
 impl RumArchiveConfigUpsertData {
     pub fn new(
         attributes: crate::datadogV2::model::RumArchiveConfigUpsertAttributes,
-        id: String,
+        id: uuid::Uuid,
         type_: crate::datadogV2::model::RumArchiveConfigType,
     ) -> RumArchiveConfigUpsertData {
         RumArchiveConfigUpsertData {
@@ -71,7 +71,7 @@ impl<'de> Deserialize<'de> for RumArchiveConfigUpsertData {
                 let mut attributes: Option<
                     crate::datadogV2::model::RumArchiveConfigUpsertAttributes,
                 > = None;
-                let mut id: Option<String> = None;
+                let mut id: Option<uuid::Uuid> = None;
                 let mut type_: Option<crate::datadogV2::model::RumArchiveConfigType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
