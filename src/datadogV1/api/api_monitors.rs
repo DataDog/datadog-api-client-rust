@@ -1300,7 +1300,8 @@ impl MonitorsAPI {
         }
     }
 
-    /// Get details about the specified monitor from your organization.
+    /// Get a monitor’s configuration and current status. To see when it alerted, recovered, or recorded a
+    /// re-notification, use the Search events endpoint and filter by `@monitor.id`.
     pub async fn get_monitor(
         &self,
         monitor_id: i64,
@@ -1320,7 +1321,8 @@ impl MonitorsAPI {
         }
     }
 
-    /// Get details about the specified monitor from your organization.
+    /// Get a monitor’s configuration and current status. To see when it alerted, recovered, or recorded a
+    /// re-notification, use the Search events endpoint and filter by `@monitor.id`.
     pub async fn get_monitor_with_http_info(
         &self,
         monitor_id: i64,
