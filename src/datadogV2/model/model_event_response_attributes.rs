@@ -29,6 +29,9 @@ pub struct EventResponseAttributes {
     #[serde(rename = "status")]
     pub status: Option<crate::datadogV2::model::EventStatusType>,
     /// An array of tags associated with the event.
+    /// The event's source is in this list as `source:<name>`, the same value the query syntax
+    /// `source:` matches. An event can carry more than one `source:` tag, and a `source:` query
+    /// matches any of them.
     #[serde(rename = "tags")]
     pub tags: Option<Vec<String>>,
     /// The timestamp of the event.
