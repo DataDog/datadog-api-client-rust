@@ -36,6 +36,16 @@ pub struct AiGatewayBudgetAttributes {
     /// Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
     #[serde(rename = "scope_restricted")]
     pub scope_restricted: bool,
+    /// Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+    /// has not changed since the budget was created. Send it back as `expected_scope_updated_at`, or send an empty
+    /// string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+    /// date type with millisecond precision still matches.
+    #[serde(
+        rename = "scope_updated_at",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub scope_updated_at: Option<Option<chrono::DateTime<chrono::Utc>>>,
     /// Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
     #[serde(
         rename = "selector",
@@ -49,6 +59,11 @@ pub struct AiGatewayBudgetAttributes {
     /// Optional Datadog Team scope.
     #[serde(rename = "team_id")]
     pub team_id: Option<uuid::Uuid>,
+    /// Result of the `track_existing` recount. Present on update responses only when the request sets
+    /// `track_existing` to `true`. A failed recount leaves the other changes, including a scope change, saved.
+    /// Retry it with another update.
+    #[serde(rename = "track_existing_status")]
+    pub track_existing_status: Option<crate::datadogV2::model::AiGatewayBudgetTrackExistingStatus>,
     /// Time when the resource was last updated.
     #[serde(rename = "updated_at")]
     pub updated_at: chrono::DateTime<chrono::Utc>,
@@ -92,9 +107,11 @@ impl AiGatewayBudgetAttributes {
             monitor_id,
             name,
             scope_restricted,
+            scope_updated_at: None,
             selector: None,
             tags,
             team_id: None,
+            track_existing_status: None,
             updated_at,
             user_id: None,
             warning_threshold,
@@ -102,6 +119,11 @@ impl AiGatewayBudgetAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn scope_updated_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.scope_updated_at = Some(value);
+        self
     }
 
     pub fn selector(
@@ -114,6 +136,14 @@ impl AiGatewayBudgetAttributes {
 
     pub fn team_id(mut self, value: uuid::Uuid) -> Self {
         self.team_id = Some(value);
+        self
+    }
+
+    pub fn track_existing_status(
+        mut self,
+        value: crate::datadogV2::model::AiGatewayBudgetTrackExistingStatus,
+    ) -> Self {
+        self.track_existing_status = Some(value);
         self
     }
 
@@ -157,11 +187,15 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetAttributes {
                 let mut monitor_id: Option<Option<i64>> = None;
                 let mut name: Option<String> = None;
                 let mut scope_restricted: Option<bool> = None;
+                let mut scope_updated_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut selector: Option<
                     Option<Vec<crate::datadogV2::model::AiGatewayBudgetSelectorEntry>>,
                 > = None;
                 let mut tags: Option<std::collections::BTreeMap<String, String>> = None;
                 let mut team_id: Option<uuid::Uuid> = None;
+                let mut track_existing_status: Option<
+                    crate::datadogV2::model::AiGatewayBudgetTrackExistingStatus,
+                > = None;
                 let mut updated_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut user_id: Option<uuid::Uuid> = None;
                 let mut warning_threshold: Option<f64> = None;
@@ -211,6 +245,10 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetAttributes {
                             scope_restricted =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "scope_updated_at" => {
+                            scope_updated_at =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "selector" => {
                             selector = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -222,6 +260,21 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetAttributes {
                                 continue;
                             }
                             team_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "track_existing_status" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            track_existing_status =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _track_existing_status) = track_existing_status {
+                                match _track_existing_status {
+                                    crate::datadogV2::model::AiGatewayBudgetTrackExistingStatus::UnparsedObject(_track_existing_status) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
                         }
                         "updated_at" => {
                             updated_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -282,9 +335,11 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetAttributes {
                     monitor_id,
                     name,
                     scope_restricted,
+                    scope_updated_at,
                     selector,
                     tags,
                     team_id,
+                    track_existing_status,
                     updated_at,
                     user_id,
                     warning_threshold,

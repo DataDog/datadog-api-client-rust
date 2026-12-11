@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Mutable attributes of an AI Gateway budget.
+/// Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -23,15 +23,50 @@ pub struct AiGatewayBudgetUpdateAttributes {
     /// Action taken when spend exceeds the budget.
     #[serde(rename = "enforcement")]
     pub enforcement: Option<crate::datadogV2::model::AiGatewayBudgetEnforcement>,
+    /// The `scope_updated_at` value the client last read, in RFC 3339 format, or an empty string if the scope has
+    /// never changed. Omit to skip the check. The comparison uses millisecond precision, so a value that
+    /// round-trips through a date type with millisecond precision still matches. When the update sends a scope
+    /// attribute or sets `track_existing` to `true`, and the saved scope has changed since, the update returns 409.
+    /// The check detects only scope changes whose timestamps differ at millisecond precision.
+    #[serde(rename = "expected_scope_updated_at")]
+    pub expected_scope_updated_at: Option<String>,
     /// Human-readable resource name.
     #[serde(rename = "name")]
     pub name: Option<String>,
     /// Optional reason recorded with an active-period capacity adjustment.
     #[serde(rename = "reason")]
     pub reason: Option<String>,
-    /// Initialize current-period spend from historical priced LLM Observability spans. Defaults to false. Unsupported for template budgets; failures can be retried with an update.
+    /// Replaces the selector of a template budget. Applies only to budgets with a selector. Send the same
+    /// dimensions with the same `per_value` flags as the saved selector; only the `values` of each entry can
+    /// change. An entry with `per_value` set to `true` can switch between a list and any value (`values`
+    /// omitted), and its list must keep at least two values. An entry with `per_value` set to `false` that lists
+    /// values must keep a list. Omit to keep the current selector.
+    #[serde(rename = "selector")]
+    pub selector: Option<Vec<crate::datadogV2::model::AiGatewayBudgetSelectorEntry>>,
+    /// Replaces all scope tags of a budget without a selector. An empty object clears them. Omit to keep the
+    /// current tags. Keys must be nonempty and at most 256 characters, and reserved metadata keys are rejected.
+    #[serde(rename = "tags")]
+    pub tags: Option<std::collections::BTreeMap<String, String>>,
+    /// Replaces the Datadog Team scope with a Team UUID. An empty string clears it. Omit to keep the current
+    /// Team scope. Applies only to budgets without a selector.
+    #[serde(rename = "team_id")]
+    pub team_id: Option<String>,
+    /// Recount current-period spend from historical priced LLM Observability spans. Each counter is adjusted by
+    /// the difference between the spend that matches the budget's current scope this period and the spend already
+    /// charged to the budget, and never goes below zero. Charges recorded after the recount starts are kept. After
+    /// a scope change, the recount adds earlier spend that now matches and removes spend that no longer matches,
+    /// down to zero when the new scope has none. For a template budget, each counter is recounted. Defaults to
+    /// false. When false, spend already counted in the current period is kept. The response's
+    /// `track_existing_status` reports whether the recount succeeded. To retry a failed recount, including one that
+    /// followed a scope change, send an update with `track_existing` set to `true` and the `scope_updated_at` from
+    /// the failed recount's response as `expected_scope_updated_at`, so the retry recounts the same scope. A 409
+    /// means the scope changed since; read the budget again before retrying.
     #[serde(rename = "track_existing")]
     pub track_existing: Option<bool>,
+    /// Replaces the user scope with a user UUID. An empty string clears it. Omit to keep the current user scope.
+    /// Applies only to budgets without a selector.
+    #[serde(rename = "user_id")]
+    pub user_id: Option<String>,
     /// Fraction of capacity at which to issue a warning.
     #[serde(rename = "warning_threshold")]
     pub warning_threshold: Option<f64>,
@@ -49,9 +84,14 @@ impl AiGatewayBudgetUpdateAttributes {
             capacity_microcents: None,
             enabled: None,
             enforcement: None,
+            expected_scope_updated_at: None,
             name: None,
             reason: None,
+            selector: None,
+            tags: None,
+            team_id: None,
             track_existing: None,
+            user_id: None,
             warning_threshold: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -81,6 +121,11 @@ impl AiGatewayBudgetUpdateAttributes {
         self
     }
 
+    pub fn expected_scope_updated_at(mut self, value: String) -> Self {
+        self.expected_scope_updated_at = Some(value);
+        self
+    }
+
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
@@ -91,8 +136,31 @@ impl AiGatewayBudgetUpdateAttributes {
         self
     }
 
+    pub fn selector(
+        mut self,
+        value: Vec<crate::datadogV2::model::AiGatewayBudgetSelectorEntry>,
+    ) -> Self {
+        self.selector = Some(value);
+        self
+    }
+
+    pub fn tags(mut self, value: std::collections::BTreeMap<String, String>) -> Self {
+        self.tags = Some(value);
+        self
+    }
+
+    pub fn team_id(mut self, value: String) -> Self {
+        self.team_id = Some(value);
+        self
+    }
+
     pub fn track_existing(mut self, value: bool) -> Self {
         self.track_existing = Some(value);
+        self
+    }
+
+    pub fn user_id(mut self, value: String) -> Self {
+        self.user_id = Some(value);
         self
     }
 
@@ -138,9 +206,16 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetUpdateAttributes {
                 let mut enabled: Option<bool> = None;
                 let mut enforcement: Option<crate::datadogV2::model::AiGatewayBudgetEnforcement> =
                     None;
+                let mut expected_scope_updated_at: Option<String> = None;
                 let mut name: Option<String> = None;
                 let mut reason: Option<String> = None;
+                let mut selector: Option<
+                    Vec<crate::datadogV2::model::AiGatewayBudgetSelectorEntry>,
+                > = None;
+                let mut tags: Option<std::collections::BTreeMap<String, String>> = None;
+                let mut team_id: Option<String> = None;
                 let mut track_existing: Option<bool> = None;
+                let mut user_id: Option<String> = None;
                 let mut warning_threshold: Option<f64> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -185,6 +260,13 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetUpdateAttributes {
                                 }
                             }
                         }
+                        "expected_scope_updated_at" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            expected_scope_updated_at =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "name" => {
                             if v.is_null() {
                                 continue;
@@ -197,12 +279,36 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetUpdateAttributes {
                             }
                             reason = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "selector" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            selector = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "tags" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            tags = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "team_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            team_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "track_existing" => {
                             if v.is_null() {
                                 continue;
                             }
                             track_existing =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "user_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            user_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "warning_threshold" => {
                             if v.is_null() || v.as_str() == Some("") {
@@ -224,9 +330,14 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetUpdateAttributes {
                     capacity_microcents,
                     enabled,
                     enforcement,
+                    expected_scope_updated_at,
                     name,
                     reason,
+                    selector,
+                    tags,
+                    team_id,
                     track_existing,
+                    user_id,
                     warning_threshold,
                     additional_properties,
                     _unparsed,
