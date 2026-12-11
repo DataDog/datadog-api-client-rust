@@ -38,6 +38,11 @@ pub struct ObservabilityPipelineConfig {
     /// A list of configured data sources for the pipeline.
     #[serde(rename = "sources")]
     pub sources: Vec<crate::datadogV2::model::ObservabilityPipelineConfigSourceItem>,
+    /// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually.
+    /// Preserve the exact value returned by the API when updating a pipeline. Omit it to remove the UI rendering hints.
+    /// The decoded JSON object must not exceed 10,240 bytes. Invalid metadata is discarded without rejecting an otherwise valid pipeline.
+    #[serde(rename = "ui_metadata")]
+    pub ui_metadata: Option<String>,
     /// Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`.
     /// The legacy syntax is deprecated and will eventually be removed.
     /// Requires Observability Pipelines Worker 2.11 or later.
@@ -66,6 +71,7 @@ impl ObservabilityPipelineConfig {
             processor_groups: None,
             processors: None,
             sources,
+            ui_metadata: None,
             use_legacy_search_syntax: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -111,6 +117,12 @@ impl ObservabilityPipelineConfig {
         value: Vec<crate::datadogV2::model::ObservabilityPipelineConfigProcessorGroup>,
     ) -> Self {
         self.processors = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn ui_metadata(mut self, value: String) -> Self {
+        self.ui_metadata = Some(value);
         self
     }
 
@@ -165,6 +177,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineConfig {
                 let mut sources: Option<
                     Vec<crate::datadogV2::model::ObservabilityPipelineConfigSourceItem>,
                 > = None;
+                let mut ui_metadata: Option<String> = None;
                 let mut use_legacy_search_syntax: Option<bool> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -223,6 +236,13 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineConfig {
                         "sources" => {
                             sources = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "ui_metadata" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            ui_metadata =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "use_legacy_search_syntax" => {
                             if v.is_null() {
                                 continue;
@@ -250,6 +270,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineConfig {
                     processor_groups,
                     processors,
                     sources,
+                    ui_metadata,
                     use_legacy_search_syntax,
                     additional_properties,
                     _unparsed,
