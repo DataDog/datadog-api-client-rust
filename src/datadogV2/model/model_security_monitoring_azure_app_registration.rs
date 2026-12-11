@@ -14,6 +14,9 @@ pub struct SecurityMonitoringAzureAppRegistration {
     /// The client ID of the App Registration.
     #[serde(rename = "client_id")]
     pub client_id: String,
+    /// The display name of the App Registration, if known.
+    #[serde(rename = "display_name")]
+    pub display_name: Option<String>,
     /// The number of errors encountered while crawling resources for this App Registration.
     #[serde(rename = "error_count")]
     pub error_count: i64,
@@ -43,6 +46,7 @@ impl SecurityMonitoringAzureAppRegistration {
     ) -> SecurityMonitoringAzureAppRegistration {
         SecurityMonitoringAzureAppRegistration {
             client_id,
+            display_name: None,
             error_count,
             resource_collection_enabled,
             subscription_count,
@@ -50,6 +54,11 @@ impl SecurityMonitoringAzureAppRegistration {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn display_name(mut self, value: String) -> Self {
+        self.display_name = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -79,6 +88,7 @@ impl<'de> Deserialize<'de> for SecurityMonitoringAzureAppRegistration {
                 M: MapAccess<'a>,
             {
                 let mut client_id: Option<String> = None;
+                let mut display_name: Option<String> = None;
                 let mut error_count: Option<i64> = None;
                 let mut resource_collection_enabled: Option<bool> = None;
                 let mut subscription_count: Option<i64> = None;
@@ -93,6 +103,13 @@ impl<'de> Deserialize<'de> for SecurityMonitoringAzureAppRegistration {
                     match k.as_str() {
                         "client_id" => {
                             client_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "display_name" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            display_name =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "error_count" => {
                             error_count =
@@ -127,6 +144,7 @@ impl<'de> Deserialize<'de> for SecurityMonitoringAzureAppRegistration {
 
                 let content = SecurityMonitoringAzureAppRegistration {
                     client_id,
+                    display_name,
                     error_count,
                     resource_collection_enabled,
                     subscription_count,
