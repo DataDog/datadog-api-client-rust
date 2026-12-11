@@ -23,6 +23,8 @@ pub struct LogsListRequest {
     #[serde(rename = "page")]
     pub page: Option<crate::datadogV2::model::LogsListRequestPage>,
     /// Sort parameters when querying logs.
+    /// The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+    /// so one page may not reach the end of the time range.
     #[serde(rename = "sort")]
     pub sort: Option<crate::datadogV2::model::LogsSort>,
     #[serde(flatten)]
