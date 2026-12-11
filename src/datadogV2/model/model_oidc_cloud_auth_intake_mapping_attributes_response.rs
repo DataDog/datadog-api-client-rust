@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct OIDCCloudAuthIntakeMappingAttributesResponse {
+    /// Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+    #[serde(rename = "capabilities")]
+    pub capabilities: Option<Vec<String>>,
     /// Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
     #[serde(rename = "claim_matchers")]
     pub claim_matchers: Option<Vec<crate::datadogV2::model::OIDCCloudAuthClaimMatcher>>,
@@ -43,6 +46,7 @@ pub struct OIDCCloudAuthIntakeMappingAttributesResponse {
 impl OIDCCloudAuthIntakeMappingAttributesResponse {
     pub fn new() -> OIDCCloudAuthIntakeMappingAttributesResponse {
         OIDCCloudAuthIntakeMappingAttributesResponse {
+            capabilities: None,
             claim_matchers: None,
             created_at: None,
             created_by: None,
@@ -53,6 +57,11 @@ impl OIDCCloudAuthIntakeMappingAttributesResponse {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn capabilities(mut self, value: Vec<String>) -> Self {
+        self.capabilities = Some(value);
+        self
     }
 
     pub fn claim_matchers(
@@ -125,6 +134,7 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthIntakeMappingAttributesResponse {
             where
                 M: MapAccess<'a>,
             {
+                let mut capabilities: Option<Vec<String>> = None;
                 let mut claim_matchers: Option<
                     Vec<crate::datadogV2::model::OIDCCloudAuthClaimMatcher>,
                 > = None;
@@ -142,6 +152,13 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthIntakeMappingAttributesResponse {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "capabilities" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            capabilities =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "claim_matchers" => {
                             if v.is_null() {
                                 continue;
@@ -196,6 +213,7 @@ impl<'de> Deserialize<'de> for OIDCCloudAuthIntakeMappingAttributesResponse {
                 }
 
                 let content = OIDCCloudAuthIntakeMappingAttributesResponse {
+                    capabilities,
                     claim_matchers,
                     created_at,
                     created_by,

@@ -1359,6 +1359,7 @@ impl Default for Configuration {
                 "v2.list_terraform_cloud_auth_persona_mappings".to_owned(),
                 false,
             ),
+            ("v2.update_aws_cloud_auth_intake_mapping".to_owned(), false),
         ]);
         let mut auth_keys: HashMap<String, APIKey> = HashMap::new();
         auth_keys.insert(
