@@ -34,7 +34,7 @@ pub struct ApplicationSecurityPolicyUpdateAttributes {
     /// The scope of the WAF policy.
     #[serde(rename = "scope")]
     pub scope: Vec<crate::datadogV2::model::ApplicationSecurityPolicyScope>,
-    /// Version of the WAF ruleset maintained by Datadog used by this policy. 0 is the default value.
+    /// Version of the WAF ruleset maintained by Datadog used by this policy. `0`, the default, uses the latest release. A negative value returns a `400` error.
     #[serde(rename = "version")]
     pub version: i64,
     #[serde(flatten)]
