@@ -1,0 +1,99 @@
+[package]
+edition = "2021"
+license = "Apache-2.0"
+name = "datadog-api-client-scenarios"
+publish = false
+version = "0.0.0"
+
+[lib]
+path = "lib.rs"
+
+[[test]]
+harness = false # allows Cucumber to print output instead of libtest
+name = "main"
+path = "main.rs"
+
+[dependencies]
+# Split packages: written by scripts/tidy-tests.sh
+datadog-api-client-account-management = { path = "../packages/account-management" }
+datadog-api-client-actions = { path = "../packages/actions" }
+datadog-api-client-ai-gateway = { path = "../packages/ai-gateway" }
+datadog-api-client-ai-guard = { path = "../packages/ai-guard" }
+datadog-api-client-ai-observability = { path = "../packages/ai-observability" }
+datadog-api-client-apm = { path = "../packages/apm" }
+datadog-api-client-app-api-protection = { path = "../packages/app-api-protection" }
+datadog-api-client-bits-ai = { path = "../packages/bits-ai" }
+datadog-api-client-case-management = { path = "../packages/case-management" }
+datadog-api-client-ci-visibility = { path = "../packages/ci-visibility" }
+datadog-api-client-cloud-cost-management = { path = "../packages/cloud-cost-management" }
+datadog-api-client-cloud-integrations = { path = "../packages/cloud-integrations" }
+datadog-api-client-cloud-security = { path = "../packages/cloud-security" }
+datadog-api-client-code-security = { path = "../packages/code-security" }
+datadog-api-client-containers = { path = "../packages/containers" }
+datadog-api-client-core = { path = "../packages/core" }
+datadog-api-client-dashboards = { path = "../packages/dashboards" }
+datadog-api-client-data-quality-monitoring = { path = "../packages/data-quality-monitoring" }
+datadog-api-client-ddsql = { path = "../packages/ddsql" }
+datadog-api-client-delivery-performance = { path = "../packages/delivery-performance" }
+datadog-api-client-deployment-gates = { path = "../packages/deployment-gates" }
+datadog-api-client-device-monitoring = { path = "../packages/device-monitoring" }
+datadog-api-client-error-tracking = { path = "../packages/error-tracking" }
+datadog-api-client-events = { path = "../packages/events" }
+datadog-api-client-experiments = { path = "../packages/experiments" }
+datadog-api-client-feature-flags = { path = "../packages/feature-flags" }
+datadog-api-client-fleet-automation = { path = "../packages/fleet-automation" }
+datadog-api-client-governance = { path = "../packages/governance" }
+datadog-api-client-host-monitoring = { path = "../packages/host-monitoring" }
+datadog-api-client-incident-response = { path = "../packages/incident-response" }
+datadog-api-client-integrations = { path = "../packages/integrations" }
+datadog-api-client-logs = { path = "../packages/logs" }
+datadog-api-client-metrics = { path = "../packages/metrics" }
+datadog-api-client-monitors = { path = "../packages/monitors" }
+datadog-api-client-multi-org = { path = "../packages/multi-org" }
+datadog-api-client-network-monitoring = { path = "../packages/network-monitoring" }
+datadog-api-client-notebooks = { path = "../packages/notebooks" }
+datadog-api-client-observability-pipelines = { path = "../packages/observability-pipelines" }
+datadog-api-client-product-analytics = { path = "../packages/product-analytics" }
+datadog-api-client-reference-tables = { path = "../packages/reference-tables" }
+datadog-api-client-rum = { path = "../packages/rum" }
+datadog-api-client-security-detection = { path = "../packages/security-detection" }
+datadog-api-client-security-findings = { path = "../packages/security-findings" }
+datadog-api-client-sensitive-data-scanner = { path = "../packages/sensitive-data-scanner" }
+datadog-api-client-service-level-objectives = { path = "../packages/service-level-objectives" }
+datadog-api-client-session-replay = { path = "../packages/session-replay" }
+datadog-api-client-software-catalog = { path = "../packages/software-catalog" }
+datadog-api-client-status-pages = { path = "../packages/status-pages" }
+datadog-api-client-storage-management = { path = "../packages/storage-management" }
+datadog-api-client-synthetics = { path = "../packages/synthetics" }
+datadog-api-client-teams = { path = "../packages/teams" }
+datadog-api-client-test-optimization = { path = "../packages/test-optimization" }
+datadog-api-client-usage-metering = { path = "../packages/usage-metering" }
+datadog-api-client-widgets = { path = "../packages/widgets" }
+datadog-api-client-workload-protection = { path = "../packages/workload-protection" }
+# End of split packages
+zstd = { version = "0.13.3", optional = true }
+
+[dev-dependencies]
+chrono = "0.4.44"
+convert_case = "0.11.0"
+cucumber = "0.22.1"
+env_logger = "0.11.10"
+flate2 = "1.1.9"
+futures = "0.3.32"
+futures-util = "0.3.32"
+lazy_static = "1.5.0"
+minijinja = "2.18.0"
+regex = "1.12.3"
+reqwest = { version = "0.13.2", features = ["multipart", "query"], default-features = false }
+reqwest-middleware = { version = "0.5.1", features = ["query"] }
+reqwest-retry = "0.9.1"
+rvcr = { path = "../patches/rvcr" }
+serde_json = "1.0.149"
+sha256 = "1.6.0"
+tokio = { version = "1.50", features = ["macros", "rt-multi-thread", "time"] }
+urlencoding = "2.1.3"
+vcr-cassette = "2.0.1"
+
+[features]
+default = ["zstd"]
+zstd = ["dep:zstd"]

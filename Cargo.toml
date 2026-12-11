@@ -1,5 +1,6 @@
 [workspace]
-members = ["packages/*"]
+members = ["packages/*", "tests"]
+exclude = ["patches/rvcr"]
 resolver = "2"
 
 # Generated package manifests require the core from crates.io; inside this repository they build

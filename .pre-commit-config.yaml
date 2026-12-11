@@ -1,6 +1,11 @@
 repos:
 - repo: local
   hooks:
+  - id: tidy-tests
+    name: Tidy the scenario crate
+    language: system
+    entry: scripts/tidy-tests.sh
+    pass_filenames: false
   - id: format
     name: Format
     language: system
