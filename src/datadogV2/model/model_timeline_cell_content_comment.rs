@@ -13,7 +13,7 @@ use std::fmt::{self, Formatter};
 pub struct TimelineCellContentComment {
     /// The text content of the comment. Supports Markdown formatting.
     #[serde(rename = "message")]
-    pub message: Option<String>,
+    pub message: String,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -22,17 +22,12 @@ pub struct TimelineCellContentComment {
 }
 
 impl TimelineCellContentComment {
-    pub fn new() -> TimelineCellContentComment {
+    pub fn new(message: String) -> TimelineCellContentComment {
         TimelineCellContentComment {
-            message: None,
+            message,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
-    }
-
-    pub fn message(mut self, value: String) -> Self {
-        self.message = Some(value);
-        self
     }
 
     pub fn additional_properties(
@@ -41,12 +36,6 @@ impl TimelineCellContentComment {
     ) -> Self {
         self.additional_properties = value;
         self
-    }
-}
-
-impl Default for TimelineCellContentComment {
-    fn default() -> Self {
-        Self::new()
     }
 }
 
@@ -77,9 +66,6 @@ impl<'de> Deserialize<'de> for TimelineCellContentComment {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "message" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             message = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -89,6 +75,7 @@ impl<'de> Deserialize<'de> for TimelineCellContentComment {
                         }
                     }
                 }
+                let message = message.ok_or_else(|| M::Error::missing_field("message"))?;
 
                 let content = TimelineCellContentComment {
                     message,
