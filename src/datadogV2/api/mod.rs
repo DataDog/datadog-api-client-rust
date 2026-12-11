@@ -69,6 +69,7 @@ pub mod api_end_user_device_monitoring;
 pub mod api_entity_integration_configs;
 pub mod api_entity_risk_scores;
 pub mod api_error_tracking;
+pub mod api_event_pipelines;
 pub mod api_events;
 pub mod api_execution_policy;
 pub mod api_experiments;

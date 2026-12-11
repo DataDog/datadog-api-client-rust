@@ -100,6 +100,7 @@ pub struct ApiInstances {
     pub v2_api_error_tracking: Option<datadogV2::api_error_tracking::ErrorTrackingAPI>,
     pub v2_api_end_user_device_monitoring: Option<datadogV2::api_end_user_device_monitoring::EndUserDeviceMonitoringAPI>,
     pub v2_api_events: Option<datadogV2::api_events::EventsAPI>,
+    pub v2_api_event_pipelines: Option<datadogV2::api_event_pipelines::EventPipelinesAPI>,
     pub v2_api_experiments: Option<datadogV2::api_experiments::ExperimentsAPI>,
     pub v2_api_feature_flags: Option<datadogV2::api_feature_flags::FeatureFlagsAPI>,
     pub v2_api_forms: Option<datadogV2::api_forms::FormsAPI>,
@@ -936,6 +937,14 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
                 world.config.clone(),
                 world.http_client.as_ref().unwrap().clone()
             ));
+        }
+        "EventPipelines" => {
+            world.api_instances.v2_api_event_pipelines = Some(
+                datadogV2::api_event_pipelines::EventPipelinesAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
         }
         "Experiments" => {
             world.api_instances.v2_api_experiments = Some(
@@ -5662,6 +5671,32 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v2.GetEvent".into(), test_v2_get_event);
+    world.function_mappings.insert(
+        "v2.GetEventPipelineOrder".into(),
+        test_v2_get_event_pipeline_order,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateEventPipelineOrder".into(),
+        test_v2_update_event_pipeline_order,
+    );
+    world
+        .function_mappings
+        .insert("v2.ListEventPipelines".into(), test_v2_list_event_pipelines);
+    world.function_mappings.insert(
+        "v2.CreateEventPipeline".into(),
+        test_v2_create_event_pipeline,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteEventPipeline".into(),
+        test_v2_delete_event_pipeline,
+    );
+    world
+        .function_mappings
+        .insert("v2.GetEventPipeline".into(), test_v2_get_event_pipeline);
+    world.function_mappings.insert(
+        "v2.UpdateEventPipeline".into(),
+        test_v2_update_event_pipeline,
+    );
     world
         .function_mappings
         .insert("v2.ListExperiments".into(), test_v2_list_experiments);
@@ -44738,6 +44773,189 @@ fn test_v2_get_event(world: &mut DatadogWorld, _parameters: &HashMap<String, Val
         .expect("api instance not found");
     let event_id = serde_json::from_value(_parameters.get("event_id").unwrap().clone()).unwrap();
     let response = match block_on(api.get_event_with_http_info(event_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_event_pipeline_order(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_event_pipelines
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.get_event_pipeline_order_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_event_pipeline_order(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_event_pipelines
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_event_pipeline_order_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_event_pipelines(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_event_pipelines
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.list_event_pipelines_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_event_pipeline(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_event_pipelines
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_event_pipeline_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_event_pipeline(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_event_pipelines
+        .as_ref()
+        .expect("api instance not found");
+    let pipeline_id =
+        serde_json::from_value(_parameters.get("pipeline_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_event_pipeline_with_http_info(pipeline_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_event_pipeline(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_event_pipelines
+        .as_ref()
+        .expect("api instance not found");
+    let pipeline_id =
+        serde_json::from_value(_parameters.get("pipeline_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_event_pipeline_with_http_info(pipeline_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_event_pipeline(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_event_pipelines
+        .as_ref()
+        .expect("api instance not found");
+    let pipeline_id =
+        serde_json::from_value(_parameters.get("pipeline_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_event_pipeline_with_http_info(pipeline_id, body)) {
         Ok(response) => response,
         Err(error) => {
             return match error {

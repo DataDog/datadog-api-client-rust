@@ -70,6 +70,7 @@ pub use self::api::api_end_user_device_monitoring;
 pub use self::api::api_entity_integration_configs;
 pub use self::api::api_entity_risk_scores;
 pub use self::api::api_error_tracking;
+pub use self::api::api_event_pipelines;
 pub use self::api::api_events;
 pub use self::api::api_execution_policy;
 pub use self::api::api_experiments;
