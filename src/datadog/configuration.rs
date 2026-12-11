@@ -259,12 +259,6 @@ impl Default for Configuration {
             ("v2.update_ai_gateway_rate_limit".to_owned(), false),
             ("v2.update_ai_gateway_routing_rule".to_owned(), false),
             ("v2.upsert_ai_gateway_policy".to_owned(), false),
-            ("v2.create_change_request".to_owned(), false),
-            ("v2.create_change_request_branch".to_owned(), false),
-            ("v2.delete_change_request_decision".to_owned(), false),
-            ("v2.get_change_request".to_owned(), false),
-            ("v2.update_change_request".to_owned(), false),
-            ("v2.update_change_request_decision".to_owned(), false),
             ("v2.activate_content_pack".to_owned(), false),
             ("v2.activate_integration".to_owned(), false),
             (
