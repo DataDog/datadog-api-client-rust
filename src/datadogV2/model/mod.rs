@@ -1762,6 +1762,8 @@ pub mod model_ai_gateway_budget_resource;
 pub use self::model_ai_gateway_budget_resource::AiGatewayBudgetResource;
 pub mod model_ai_gateway_budget_attributes;
 pub use self::model_ai_gateway_budget_attributes::AiGatewayBudgetAttributes;
+pub mod model_ai_gateway_budget_track_existing_status;
+pub use self::model_ai_gateway_budget_track_existing_status::AiGatewayBudgetTrackExistingStatus;
 pub mod model_ai_gateway_budget_update_request;
 pub use self::model_ai_gateway_budget_update_request::AiGatewayBudgetUpdateRequest;
 pub mod model_ai_gateway_budget_update_data;

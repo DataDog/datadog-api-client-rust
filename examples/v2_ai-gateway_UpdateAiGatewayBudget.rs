@@ -2,6 +2,7 @@
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_ai_gateway::AIGatewayAPI;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetEnforcement;
+use datadog_api_client::datadogV2::model::AiGatewayBudgetSelectorEntry;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetType;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetUpdateAttributes;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetUpdateData;
@@ -18,6 +19,14 @@ async fn main() {
             .enforcement(AiGatewayBudgetEnforcement::BLOCK)
             .name("Coding agents".to_string())
             .reason("Temporary capacity increase approved for an incident".to_string())
+            .selector(vec![AiGatewayBudgetSelectorEntry::new(
+                "user_id".to_string(),
+                true,
+            )
+            .values(vec![
+                "11111111-1111-1111-1111-111111111111".to_string(),
+                "33333333-3333-3333-3333-333333333333".to_string(),
+            ])])
             .track_existing(false)
             .warning_threshold(0.8 as f64),
         Uuid::parse_str("11111111-1111-1111-1111-111111111111").expect("invalid UUID"),

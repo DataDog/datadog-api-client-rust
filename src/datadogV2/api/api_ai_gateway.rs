@@ -7546,8 +7546,24 @@ impl AIGatewayAPI {
         }
     }
 
-    /// Update a budget's mutable definition. Capacity changes apply to future accounting periods
-    /// unless `apply_to_current_period` is true.
+    /// Update a budget's mutable definition. Only the attributes sent are changed. Capacity changes apply to future
+    /// accounting periods unless `apply_to_current_period` is true.
+    ///
+    /// You can change the budget's scope (the requests it covers): `user_id`, `team_id`, and `tags` on a budget
+    /// without a selector, or the `values` of each `selector` entry on a template budget. New requests match the
+    /// new scope shortly after the update. Spend already counted in the current period is kept unless
+    /// `track_existing` is true, which recounts the period with the new scope. If the scope change is saved but its
+    /// recount fails (`track_existing_status` is `failed`), finish it with an update that sets `track_existing` to
+    /// `true` and passes the `scope_updated_at` from that response as `expected_scope_updated_at`, so the retry
+    /// recounts the same scope. The window policy and a template budget's dimensions and `per_value` splits cannot change. To
+    /// change them, create a new budget.
+    ///
+    /// Returns 400 when a scope attribute does not apply to the budget or a selector change alters its dimensions
+    /// or `per_value` flags or breaks the list rules described on `selector`. If the request sends a scope
+    /// attribute, returns 403 when the current or new scope names a provider or model you cannot view. Returns 409
+    /// when the new scope duplicates another budget or the scope changed concurrently, including when
+    /// `expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ
+    /// at millisecond precision.
     pub async fn update_ai_gateway_budget(
         &self,
         id: uuid::Uuid,
@@ -7570,8 +7586,24 @@ impl AIGatewayAPI {
         }
     }
 
-    /// Update a budget's mutable definition. Capacity changes apply to future accounting periods
-    /// unless `apply_to_current_period` is true.
+    /// Update a budget's mutable definition. Only the attributes sent are changed. Capacity changes apply to future
+    /// accounting periods unless `apply_to_current_period` is true.
+    ///
+    /// You can change the budget's scope (the requests it covers): `user_id`, `team_id`, and `tags` on a budget
+    /// without a selector, or the `values` of each `selector` entry on a template budget. New requests match the
+    /// new scope shortly after the update. Spend already counted in the current period is kept unless
+    /// `track_existing` is true, which recounts the period with the new scope. If the scope change is saved but its
+    /// recount fails (`track_existing_status` is `failed`), finish it with an update that sets `track_existing` to
+    /// `true` and passes the `scope_updated_at` from that response as `expected_scope_updated_at`, so the retry
+    /// recounts the same scope. The window policy and a template budget's dimensions and `per_value` splits cannot change. To
+    /// change them, create a new budget.
+    ///
+    /// Returns 400 when a scope attribute does not apply to the budget or a selector change alters its dimensions
+    /// or `per_value` flags or breaks the list rules described on `selector`. If the request sends a scope
+    /// attribute, returns 403 when the current or new scope names a provider or model you cannot view. Returns 409
+    /// when the new scope duplicates another budget or the scope changed concurrently, including when
+    /// `expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ
+    /// at millisecond precision.
     pub async fn update_ai_gateway_budget_with_http_info(
         &self,
         id: uuid::Uuid,

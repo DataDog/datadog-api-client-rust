@@ -45,6 +45,16 @@ pub struct AiGatewayBudgetListAttributes {
     /// Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
     #[serde(rename = "scope_restricted")]
     pub scope_restricted: bool,
+    /// Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+    /// has not changed since the budget was created. Send it back as `expected_scope_updated_at`, or send an empty
+    /// string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+    /// date type with millisecond precision still matches.
+    #[serde(
+        rename = "scope_updated_at",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub scope_updated_at: Option<Option<chrono::DateTime<chrono::Utc>>>,
     /// Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
     #[serde(
         rename = "selector",
@@ -114,6 +124,7 @@ impl AiGatewayBudgetListAttributes {
             name,
             reporting_summary: None,
             scope_restricted,
+            scope_updated_at: None,
             selector: None,
             tags,
             team_id: None,
@@ -133,6 +144,11 @@ impl AiGatewayBudgetListAttributes {
         value: crate::datadogV2::model::AiGatewayBudgetReportingSummary,
     ) -> Self {
         self.reporting_summary = Some(value);
+        self
+    }
+
+    pub fn scope_updated_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.scope_updated_at = Some(value);
         self
     }
 
@@ -194,6 +210,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetListAttributes {
                     crate::datadogV2::model::AiGatewayBudgetReportingSummary,
                 > = None;
                 let mut scope_restricted: Option<bool> = None;
+                let mut scope_updated_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut selector: Option<
                     Option<Vec<crate::datadogV2::model::AiGatewayBudgetSelectorEntry>>,
                 > = None;
@@ -263,6 +280,10 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetListAttributes {
                         }
                         "scope_restricted" => {
                             scope_restricted =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "scope_updated_at" => {
+                            scope_updated_at =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "selector" => {
@@ -353,6 +374,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetListAttributes {
                     name,
                     reporting_summary,
                     scope_restricted,
+                    scope_updated_at,
                     selector,
                     tags,
                     team_id,

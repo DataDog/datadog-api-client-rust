@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct AiGatewayBudgetUpdateData {
-    /// Mutable attributes of an AI Gateway budget.
+    /// Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::AiGatewayBudgetUpdateAttributes,
     /// Resource identifier. Must match the budget ID in the path.
