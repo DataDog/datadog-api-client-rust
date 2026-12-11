@@ -9618,6 +9618,8 @@ pub mod model_llm_obs_span_attributes;
 pub use self::model_llm_obs_span_attributes::LLMObsSpanAttributes;
 pub mod model_llm_obs_span_evaluation_metric;
 pub use self::model_llm_obs_span_evaluation_metric::LLMObsSpanEvaluationMetric;
+pub mod model_llm_obs_span_evaluation_metric_error;
+pub use self::model_llm_obs_span_evaluation_metric_error::LLMObsSpanEvaluationMetricError;
 pub mod model_llm_obs_span_io;
 pub use self::model_llm_obs_span_io::LLMObsSpanIO;
 pub mod model_llm_obs_span_message;

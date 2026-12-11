@@ -11,12 +11,30 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct LLMObsSpanEvaluationMetric {
+    /// Action taken based on the evaluation result.
+    #[serde(rename = "action")]
+    pub action: Option<String>,
     /// Assessment result (e.g., pass or fail).
     #[serde(rename = "assessment")]
     pub assessment: Option<String>,
+    /// Error information for an evaluation that failed or was skipped.
+    #[serde(rename = "error")]
+    pub error: Option<crate::datadogV2::model::LLMObsSpanEvaluationMetricError>,
     /// Type of the evaluation metric (e.g., score, categorical, boolean).
     #[serde(rename = "eval_metric_type")]
     pub eval_metric_type: Option<String>,
+    /// Granularity of the evaluation (e.g., span, trace, session).
+    #[serde(rename = "eval_scope")]
+    pub eval_scope: Option<String>,
+    /// Version of the custom evaluator configuration that produced this result.
+    #[serde(rename = "eval_version")]
+    pub eval_version: Option<String>,
+    /// Raw output from the LLM call used to determine the evaluation result.
+    #[serde(rename = "llm_output")]
+    pub llm_output: Option<String>,
+    /// Arbitrary JSON data associated with the evaluation.
+    #[serde(rename = "metadata")]
+    pub metadata: Option<std::collections::BTreeMap<String, serde_json::Value>>,
     /// Human-readable reasoning for the evaluation result.
     #[serde(rename = "reasoning")]
     pub reasoning: Option<String>,
@@ -39,8 +57,14 @@ pub struct LLMObsSpanEvaluationMetric {
 impl LLMObsSpanEvaluationMetric {
     pub fn new() -> LLMObsSpanEvaluationMetric {
         LLMObsSpanEvaluationMetric {
+            action: None,
             assessment: None,
+            error: None,
             eval_metric_type: None,
+            eval_scope: None,
+            eval_version: None,
+            llm_output: None,
+            metadata: None,
             reasoning: None,
             status: None,
             tags: None,
@@ -50,13 +74,49 @@ impl LLMObsSpanEvaluationMetric {
         }
     }
 
+    pub fn action(mut self, value: String) -> Self {
+        self.action = Some(value);
+        self
+    }
+
     pub fn assessment(mut self, value: String) -> Self {
         self.assessment = Some(value);
         self
     }
 
+    pub fn error(
+        mut self,
+        value: crate::datadogV2::model::LLMObsSpanEvaluationMetricError,
+    ) -> Self {
+        self.error = Some(value);
+        self
+    }
+
     pub fn eval_metric_type(mut self, value: String) -> Self {
         self.eval_metric_type = Some(value);
+        self
+    }
+
+    pub fn eval_scope(mut self, value: String) -> Self {
+        self.eval_scope = Some(value);
+        self
+    }
+
+    pub fn eval_version(mut self, value: String) -> Self {
+        self.eval_version = Some(value);
+        self
+    }
+
+    pub fn llm_output(mut self, value: String) -> Self {
+        self.llm_output = Some(value);
+        self
+    }
+
+    pub fn metadata(
+        mut self,
+        value: std::collections::BTreeMap<String, serde_json::Value>,
+    ) -> Self {
+        self.metadata = Some(value);
         self
     }
 
@@ -112,8 +172,16 @@ impl<'de> Deserialize<'de> for LLMObsSpanEvaluationMetric {
             where
                 M: MapAccess<'a>,
             {
+                let mut action: Option<String> = None;
                 let mut assessment: Option<String> = None;
+                let mut error: Option<crate::datadogV2::model::LLMObsSpanEvaluationMetricError> =
+                    None;
                 let mut eval_metric_type: Option<String> = None;
+                let mut eval_scope: Option<String> = None;
+                let mut eval_version: Option<String> = None;
+                let mut llm_output: Option<String> = None;
+                let mut metadata: Option<std::collections::BTreeMap<String, serde_json::Value>> =
+                    None;
                 let mut reasoning: Option<String> = None;
                 let mut status: Option<String> = None;
                 let mut tags: Option<Vec<String>> = None;
@@ -126,11 +194,23 @@ impl<'de> Deserialize<'de> for LLMObsSpanEvaluationMetric {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "action" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            action = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "assessment" => {
                             if v.is_null() {
                                 continue;
                             }
                             assessment = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "error" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            error = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "eval_metric_type" => {
                             if v.is_null() {
@@ -138,6 +218,31 @@ impl<'de> Deserialize<'de> for LLMObsSpanEvaluationMetric {
                             }
                             eval_metric_type =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "eval_scope" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            eval_scope = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "eval_version" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            eval_version =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "llm_output" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            llm_output = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "metadata" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            metadata = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "reasoning" => {
                             if v.is_null() {
@@ -172,8 +277,14 @@ impl<'de> Deserialize<'de> for LLMObsSpanEvaluationMetric {
                 }
 
                 let content = LLMObsSpanEvaluationMetric {
+                    action,
                     assessment,
+                    error,
                     eval_metric_type,
+                    eval_scope,
+                    eval_version,
+                    llm_output,
+                    metadata,
                     reasoning,
                     status,
                     tags,
