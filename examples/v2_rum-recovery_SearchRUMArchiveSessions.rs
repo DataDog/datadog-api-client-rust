@@ -10,15 +10,12 @@ async fn main() {
     let body = RumArchiveSessionsSearchRequest::new(
         RumArchiveSessionsSearchData::new(
             RumArchiveSessionsSearchAttributes::new(
-                1789905600000,
-                "service:web".to_string(),
-                1789992000000,
+                1636024271000,
+                "service:rum18600-fixture".to_string(),
+                1636629071000,
             )
-            .cursor("example".to_string())
-            .hide_retained(false)
-            .limit(0),
+            .limit(1),
         )
-        .id("11111111-1111-4111-8111-111111111111".to_string())
         .type_("rum_archive_sessions_request".to_string()),
     );
     let configuration = datadog::Configuration::new();

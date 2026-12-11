@@ -11,7 +11,10 @@ async fn main() {
     let resp = api
         .list_rum_recovery_batch_requests(
             RumRecoveryBatchRequestType::BATCH,
-            ListRUMRecoveryBatchRequestsOptionalParams::default(),
+            ListRUMRecoveryBatchRequestsOptionalParams::default()
+                .from(1)
+                .to(2)
+                .query("service:rum18600-fixture AND @usr.id:(123 OR 456)".to_string()),
         )
         .await;
     if let Ok(value) = resp {
