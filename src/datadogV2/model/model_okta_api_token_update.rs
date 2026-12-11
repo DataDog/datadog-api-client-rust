@@ -11,10 +11,10 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct OktaAPITokenUpdate {
-    /// The `OktaAPITokenUpdate` `api_token`.
+    /// Your [Okta API token](<https://developer.okta.com/docs/guides/create-an-api-token/main/>). Note: don't provide the `SSWS ` prefix.
     #[serde(rename = "api_token")]
     pub api_token: Option<crate::datadogV2::model::OktaAPITokenUpdateApiToken>,
-    /// The `OktaAPITokenUpdate` `domain`.
+    /// [Locate the domain](<https://developer.okta.com/docs/guides/find-your-domain/main/>) associated with your Okta organization (e.g., `example.okta.com`)
     #[serde(rename = "domain")]
     pub domain: Option<crate::datadogV2::model::OktaAPITokenUpdateDomain>,
     /// The definition of the `OktaAPIToken` object.
