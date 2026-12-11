@@ -6,15 +6,15 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// The definition of `ApplicationSecurityWafCustomRuleAction` object.
+/// The action to take when the WAF custom rule blocks a request. Cannot be combined with `output`.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityWafCustomRuleAction {
-    /// Override the default action to take when the WAF custom rule would block.
+    /// The type of action to take when the WAF custom rule blocks a request.
     #[serde(rename = "action")]
-    pub action: Option<crate::datadogV2::model::ApplicationSecurityWafCustomRuleActionAction>,
-    /// The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
+    pub action: crate::datadogV2::model::ApplicationSecurityWafCustomRuleActionAction,
+    /// The parameters of the action. Required when the action is `block_request` or `redirect_request`.
     #[serde(rename = "parameters")]
     pub parameters:
         Option<crate::datadogV2::model::ApplicationSecurityWafCustomRuleActionParameters>,
@@ -26,21 +26,15 @@ pub struct ApplicationSecurityWafCustomRuleAction {
 }
 
 impl ApplicationSecurityWafCustomRuleAction {
-    pub fn new() -> ApplicationSecurityWafCustomRuleAction {
+    pub fn new(
+        action: crate::datadogV2::model::ApplicationSecurityWafCustomRuleActionAction,
+    ) -> ApplicationSecurityWafCustomRuleAction {
         ApplicationSecurityWafCustomRuleAction {
-            action: None,
+            action,
             parameters: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
-    }
-
-    pub fn action(
-        mut self,
-        value: crate::datadogV2::model::ApplicationSecurityWafCustomRuleActionAction,
-    ) -> Self {
-        self.action = Some(value);
-        self
     }
 
     pub fn parameters(
@@ -57,12 +51,6 @@ impl ApplicationSecurityWafCustomRuleAction {
     ) -> Self {
         self.additional_properties = value;
         self
-    }
-}
-
-impl Default for ApplicationSecurityWafCustomRuleAction {
-    fn default() -> Self {
-        Self::new()
     }
 }
 
@@ -98,9 +86,6 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleAction {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "action" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             action = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _action) = action {
                                 match _action {
@@ -124,6 +109,7 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleAction {
                         }
                     }
                 }
+                let action = action.ok_or_else(|| M::Error::missing_field("action"))?;
 
                 let content = ApplicationSecurityWafCustomRuleAction {
                     action,

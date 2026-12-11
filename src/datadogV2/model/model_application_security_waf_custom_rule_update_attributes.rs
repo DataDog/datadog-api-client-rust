@@ -11,10 +11,10 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityWafCustomRuleUpdateAttributes {
-    /// The definition of `ApplicationSecurityWafCustomRuleAction` object.
+    /// The action to take when the WAF custom rule blocks a request. Cannot be combined with `output`.
     #[serde(rename = "action")]
     pub action: Option<crate::datadogV2::model::ApplicationSecurityWafCustomRuleAction>,
-    /// Indicates whether the WAF custom rule will block the request.
+    /// Indicates whether the WAF custom rule will block the request. A `business_logic` rule cannot be blocking.
     #[serde(rename = "blocking")]
     pub blocking: bool,
     /// Conditions for which the WAF Custom Rule will triggers, all conditions needs to match in order for the WAF
@@ -24,12 +24,21 @@ pub struct ApplicationSecurityWafCustomRuleUpdateAttributes {
     /// Indicates whether the WAF custom rule is enabled.
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    /// The name of the WAF custom rule.
+    /// The Unix timestamp, in seconds, at which the WAF custom rule expires.
+    #[serde(rename = "expire_at_seconds")]
+    pub expire_at_seconds: Option<i64>,
+    /// The name of the WAF custom rule. If another rule has the same name, the rule is renamed to `<name> - N`, with `N` the first number that makes the name unique.
     #[serde(rename = "name")]
     pub name: String,
+    /// What the WAF custom rule produces when it matches, instead of an action. Cannot be combined with `action`.
+    #[serde(rename = "output")]
+    pub output: Option<crate::datadogV2::model::ApplicationSecurityWafCustomRuleOutput>,
     /// The path glob for the WAF custom rule.
     #[serde(rename = "path_glob")]
     pub path_glob: Option<String>,
+    /// Per-policy settings of the WAF custom rule.
+    #[serde(rename = "policies")]
+    pub policies: Option<Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRulePolicy>>,
     /// The scope of the WAF custom rule.
     #[serde(rename = "scope")]
     pub scope: Option<Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRuleScope>>,
@@ -37,6 +46,10 @@ pub struct ApplicationSecurityWafCustomRuleUpdateAttributes {
     /// activity field associated with the traces.
     #[serde(rename = "tags")]
     pub tags: crate::datadogV2::model::ApplicationSecurityWafCustomRuleTags,
+    /// The transformers applied to the inputs before the conditions are evaluated. At most 10.
+    #[serde(rename = "transformers")]
+    pub transformers:
+        Option<Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRuleTransformer>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -57,10 +70,14 @@ impl ApplicationSecurityWafCustomRuleUpdateAttributes {
             blocking,
             conditions,
             enabled,
+            expire_at_seconds: None,
             name,
+            output: None,
             path_glob: None,
+            policies: None,
             scope: None,
             tags,
+            transformers: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -74,8 +91,29 @@ impl ApplicationSecurityWafCustomRuleUpdateAttributes {
         self
     }
 
+    pub fn expire_at_seconds(mut self, value: i64) -> Self {
+        self.expire_at_seconds = Some(value);
+        self
+    }
+
+    pub fn output(
+        mut self,
+        value: crate::datadogV2::model::ApplicationSecurityWafCustomRuleOutput,
+    ) -> Self {
+        self.output = Some(value);
+        self
+    }
+
     pub fn path_glob(mut self, value: String) -> Self {
         self.path_glob = Some(value);
+        self
+    }
+
+    pub fn policies(
+        mut self,
+        value: Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRulePolicy>,
+    ) -> Self {
+        self.policies = Some(value);
         self
     }
 
@@ -84,6 +122,14 @@ impl ApplicationSecurityWafCustomRuleUpdateAttributes {
         value: Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRuleScope>,
     ) -> Self {
         self.scope = Some(value);
+        self
+    }
+
+    pub fn transformers(
+        mut self,
+        value: Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRuleTransformer>,
+    ) -> Self {
+        self.transformers = Some(value);
         self
     }
 
@@ -121,13 +167,23 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleUpdateAttributes 
                     Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRuleCondition>,
                 > = None;
                 let mut enabled: Option<bool> = None;
+                let mut expire_at_seconds: Option<i64> = None;
                 let mut name: Option<String> = None;
+                let mut output: Option<
+                    crate::datadogV2::model::ApplicationSecurityWafCustomRuleOutput,
+                > = None;
                 let mut path_glob: Option<String> = None;
+                let mut policies: Option<
+                    Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRulePolicy>,
+                > = None;
                 let mut scope: Option<
                     Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRuleScope>,
                 > = None;
                 let mut tags: Option<
                     crate::datadogV2::model::ApplicationSecurityWafCustomRuleTags,
+                > = None;
+                let mut transformers: Option<
+                    Vec<crate::datadogV2::model::ApplicationSecurityWafCustomRuleTransformer>,
                 > = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -152,14 +208,33 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleUpdateAttributes 
                         "enabled" => {
                             enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "expire_at_seconds" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            expire_at_seconds =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "output" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            output = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "path_glob" => {
                             if v.is_null() {
                                 continue;
                             }
                             path_glob = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "policies" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            policies = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "scope" => {
                             if v.is_null() {
@@ -169,6 +244,13 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleUpdateAttributes 
                         }
                         "tags" => {
                             tags = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "transformers" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            transformers =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
@@ -188,10 +270,14 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleUpdateAttributes 
                     blocking,
                     conditions,
                     enabled,
+                    expire_at_seconds,
                     name,
+                    output,
                     path_glob,
+                    policies,
                     scope,
                     tags,
+                    transformers,
                     additional_properties,
                     _unparsed,
                 };
