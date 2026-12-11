@@ -14,7 +14,7 @@ pub struct GithubPersonalAccessTokenUpdate {
     /// GitHub personal access token.
     #[serde(rename = "access_token")]
     pub access_token: Option<crate::datadogV2::model::GithubPersonalAccessTokenUpdateAccessToken>,
-    /// Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+    /// Override for GitHub Enterprise Server (leave blank for github.com).
     #[serde(rename = "hostname")]
     pub hostname: Option<crate::datadogV2::model::GithubPersonalAccessTokenUpdateHostname>,
     /// The credential type for `GithubPersonalAccessToken`.

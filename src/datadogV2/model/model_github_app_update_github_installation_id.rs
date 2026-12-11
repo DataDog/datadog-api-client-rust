@@ -3,7 +3,7 @@
 // Copyright 2019-Present Datadog, Inc.
 use serde::{Deserialize, Deserializer, Serialize};
 
-/// The installation ID of the GitHub App.
+/// The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]

@@ -11,16 +11,16 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct GithubApp {
-    /// The numeric ID of the GitHub App.
+    /// The numeric ID of your GitHub App, found on the app settings page.
     #[serde(rename = "github_app_id")]
     pub github_app_id: crate::datadogV2::model::GithubAppGithubAppId,
-    /// The installation ID of the GitHub App.
+    /// The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
     #[serde(rename = "github_installation_id")]
     pub github_installation_id: crate::datadogV2::model::GithubAppGithubInstallationId,
-    /// Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+    /// Override for GitHub Enterprise Server (leave blank for github.com).
     #[serde(rename = "hostname")]
     pub hostname: Option<crate::datadogV2::model::GithubAppHostname>,
-    /// PEM-encoded RSA private key for the GitHub App.
+    /// PEM-encoded RSA private key generated from the GitHub App settings page.
     #[serde(rename = "private_key")]
     pub private_key: crate::datadogV2::model::GithubAppPrivateKey,
     /// The credential type for `GithubApp`.
