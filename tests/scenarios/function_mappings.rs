@@ -5955,6 +5955,12 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     );
     world
         .function_mappings
+        .insert("v2.ListSavedFilters".into(), test_v2_list_saved_filters);
+    world
+        .function_mappings
+        .insert("v2.CreateSavedFilter".into(), test_v2_create_saved_filter);
+    world
+        .function_mappings
         .insert("v2.GetSavedFilter".into(), test_v2_get_saved_filter);
     world.function_mappings.insert(
         "v2.UpdateSavedFilterAttributes".into(),
@@ -47423,6 +47429,72 @@ fn test_v2_export_feature_flag_history(
     params.environment_id = environment_id;
     params.include_suggestion_events = include_suggestion_events;
     let response = match block_on(api.export_feature_flag_history_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_saved_filters(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_feature_flags
+        .as_ref()
+        .expect("api instance not found");
+    let search = _parameters
+        .get("search")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let offset = _parameters
+        .get("offset")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_archived = _parameters
+        .get("include_archived")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_rules = _parameters
+        .get("include_rules")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_feature_flags::ListSavedFiltersOptionalParams::default();
+    params.search = search;
+    params.offset = offset;
+    params.include_archived = include_archived;
+    params.include_rules = include_rules;
+    let response = match block_on(api.list_saved_filters_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_saved_filter(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_feature_flags
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_saved_filter_with_http_info(body)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
