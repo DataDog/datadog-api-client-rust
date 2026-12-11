@@ -4,7 +4,7 @@ use datadog_api_client::datadogV2::api_rum_operations::RUMOperationsAPI;
 use datadog_api_client::datadogV2::model::RUMOperationCreateRequest;
 use datadog_api_client::datadogV2::model::RUMOperationCreateRequestData;
 use datadog_api_client::datadogV2::model::RUMOperationJourneyNode;
-use datadog_api_client::datadogV2::model::RUMOperationJourneyRum;
+use datadog_api_client::datadogV2::model::RUMOperationJourneyRUM;
 use datadog_api_client::datadogV2::model::RUMOperationJourneyStep;
 use datadog_api_client::datadogV2::model::RUMOperationJourneyStepType;
 use datadog_api_client::datadogV2::model::RUMOperationRequestAttributes;
@@ -14,7 +14,7 @@ use datadog_api_client::datadogV2::model::RUMOperationType;
 async fn main() {
     let body = RUMOperationCreateRequest::new(RUMOperationCreateRequestData::new(
         RUMOperationRequestAttributes::new(
-            RUMOperationJourneyRum::new(Some(vec![
+            RUMOperationJourneyRUM::new(Some(vec![
                 RUMOperationJourneyStep::new(RUMOperationJourneyStepType::START).nodes(vec![
                     RUMOperationJourneyNode::new("@type:action @action.type:click".to_string()),
                 ]),
