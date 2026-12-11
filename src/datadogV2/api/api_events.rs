@@ -636,6 +636,12 @@ impl EventsAPI {
     /// [Results are paginated similarly to logs](<https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination>).
     ///
     /// Use this endpoint to build complex events filtering and search.
+    ///
+    /// To find a monitor’s events, set `filter.query` to `@monitor.id:<monitor_id>` and specify the time range
+    /// with `filter.from` and `filter.to`. A value of `renotify` in
+    /// `data[].attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.
+    /// When present, `data[].attributes.attributes.monitor_notifications` lists the destinations recorded for
+    /// the event. Confirm delivery separately.
     pub async fn search_events(
         &self,
         params: SearchEventsOptionalParams,
@@ -699,6 +705,12 @@ impl EventsAPI {
     /// [Results are paginated similarly to logs](<https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination>).
     ///
     /// Use this endpoint to build complex events filtering and search.
+    ///
+    /// To find a monitor’s events, set `filter.query` to `@monitor.id:<monitor_id>` and specify the time range
+    /// with `filter.from` and `filter.to`. A value of `renotify` in
+    /// `data[].attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.
+    /// When present, `data[].attributes.attributes.monitor_notifications` lists the destinations recorded for
+    /// the event. Confirm delivery separately.
     pub async fn search_events_with_http_info(
         &self,
         params: SearchEventsOptionalParams,
