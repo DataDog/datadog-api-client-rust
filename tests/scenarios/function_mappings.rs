@@ -43,7 +43,6 @@ pub struct ApiInstances {
     pub v1_api_users: Option<datadogV1::api_users::UsersAPI>,
     pub v1_api_authentication: Option<datadogV1::api_authentication::AuthenticationAPI>,
     pub v2_api_fleet_automation: Option<datadogV2::api_fleet_automation::FleetAutomationAPI>,
-    pub v2_api_agent_observability: Option<datadogV2::api_agent_observability::AgentObservabilityAPI>,
     pub v2_api_actions_datastores: Option<datadogV2::api_actions_datastores::ActionsDatastoresAPI>,
     pub v2_api_action_connection: Option<datadogV2::api_action_connection::ActionConnectionAPI>,
     pub v2_api_execution_policy: Option<datadogV2::api_execution_policy::ExecutionPolicyAPI>,
@@ -142,6 +141,7 @@ pub struct ApiInstances {
     pub v2_api_okta_integration: Option<datadogV2::api_okta_integration::OktaIntegrationAPI>,
     pub v2_api_ip_allowlist: Option<datadogV2::api_ip_allowlist::IPAllowlistAPI>,
     pub v2_api_orchestration: Option<datadogV2::api_orchestration::OrchestrationAPI>,
+    pub v2_api_agent_observability: Option<datadogV2::api_agent_observability::AgentObservabilityAPI>,
     pub v2_api_logs: Option<datadogV2::api_logs::LogsAPI>,
     pub v2_api_logs_archive_searches: Option<datadogV2::api_logs_archive_searches::LogsArchiveSearchesAPI>,
     pub v2_api_logs_archives: Option<datadogV2::api_logs_archives::LogsArchivesAPI>,
@@ -562,14 +562,6 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "FleetAutomation" => {
             world.api_instances.v2_api_fleet_automation = Some(
                 datadogV2::api_fleet_automation::FleetAutomationAPI::with_client_and_config(
-                    world.config.clone(),
-                    world.http_client.as_ref().unwrap().clone(),
-                ),
-            );
-        }
-        "AgentObservability" => {
-            world.api_instances.v2_api_agent_observability = Some(
-                datadogV2::api_agent_observability::AgentObservabilityAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -1183,6 +1175,14 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "Orchestration" => {
             world.api_instances.v2_api_orchestration = Some(
                 datadogV2::api_orchestration::OrchestrationAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
+        }
+        "AgentObservability" => {
+            world.api_instances.v2_api_agent_observability = Some(
+                datadogV2::api_agent_observability::AgentObservabilityAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -2563,302 +2563,6 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.GetFleetScheduleV2".into(),
         test_v2_get_fleet_schedule_v2,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsCustomEvalConfigs".into(),
-        test_v2_list_llm_obs_custom_eval_configs,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsCustomEvalConfig".into(),
-        test_v2_delete_llm_obs_custom_eval_config,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsCustomEvalConfig".into(),
-        test_v2_get_llm_obs_custom_eval_config,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsCustomEvalConfig".into(),
-        test_v2_update_llm_obs_custom_eval_config,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsAnnotatedInteractionsByTraceIDs".into(),
-        test_v2_get_llm_obs_annotated_interactions_by_trace_i_ds,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsAnnotationQueues".into(),
-        test_v2_list_llm_obs_annotation_queues,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsAnnotationQueue".into(),
-        test_v2_create_llm_obs_annotation_queue,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsAnnotationQueue".into(),
-        test_v2_delete_llm_obs_annotation_queue,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsAnnotationQueue".into(),
-        test_v2_update_llm_obs_annotation_queue,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsAnnotatedInteractions".into(),
-        test_v2_get_llm_obs_annotated_interactions,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsAnnotatedInteraction".into(),
-        test_v2_get_llm_obs_annotated_interaction,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsAnnotatedInteractionWithPagination".into(),
-        test_v2_get_llm_obs_annotated_interaction_with_pagination,
-    );
-    world.function_mappings.insert(
-        "v2.UpsertLLMObsAnnotations".into(),
-        test_v2_upsert_llm_obs_annotations,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsAnnotations".into(),
-        test_v2_delete_llm_obs_annotations,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsAnnotationQueueInteractions".into(),
-        test_v2_create_llm_obs_annotation_queue_interactions,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsAnnotationQueueInteractions".into(),
-        test_v2_delete_llm_obs_annotation_queue_interactions,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsAnnotationQueueLabelSchema".into(),
-        test_v2_get_llm_obs_annotation_queue_label_schema,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsAnnotationQueueLabelSchema".into(),
-        test_v2_update_llm_obs_annotation_queue_label_schema,
-    );
-    world.function_mappings.insert(
-        "v2.AggregateLLMObsExperimentation".into(),
-        test_v2_aggregate_llm_obs_experimentation,
-    );
-    world.function_mappings.insert(
-        "v2.SearchLLMObsExperimentation".into(),
-        test_v2_search_llm_obs_experimentation,
-    );
-    world.function_mappings.insert(
-        "v2.SimpleSearchLLMObsExperimentation".into(),
-        test_v2_simple_search_llm_obs_experimentation,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsExperiments".into(),
-        test_v2_list_llm_obs_experiments,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsExperiment".into(),
-        test_v2_create_llm_obs_experiment,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsExperiments".into(),
-        test_v2_delete_llm_obs_experiments,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsExperiment".into(),
-        test_v2_update_llm_obs_experiment,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsExperimentEventsV1".into(),
-        test_v2_list_llm_obs_experiment_events_v1,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsExperimentEvents".into(),
-        test_v2_create_llm_obs_experiment_events,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsIntegrationAccounts".into(),
-        test_v2_list_llm_obs_integration_accounts,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsIntegrationInference".into(),
-        test_v2_create_llm_obs_integration_inference,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsIntegrationModels".into(),
-        test_v2_list_llm_obs_integration_models,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsProjects".into(),
-        test_v2_list_llm_obs_projects,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsProject".into(),
-        test_v2_create_llm_obs_project,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsProjects".into(),
-        test_v2_delete_llm_obs_projects,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsProject".into(),
-        test_v2_update_llm_obs_project,
-    );
-    world
-        .function_mappings
-        .insert("v2.ListLLMObsPrompts".into(), test_v2_list_llm_obs_prompts);
-    world.function_mappings.insert(
-        "v2.CreateLLMObsPrompt".into(),
-        test_v2_create_llm_obs_prompt,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsPrompt".into(),
-        test_v2_delete_llm_obs_prompt,
-    );
-    world
-        .function_mappings
-        .insert("v2.GetLLMObsPrompt".into(), test_v2_get_llm_obs_prompt);
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsPrompt".into(),
-        test_v2_update_llm_obs_prompt,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsPromptVersions".into(),
-        test_v2_list_llm_obs_prompt_versions,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsPromptVersion".into(),
-        test_v2_create_llm_obs_prompt_version,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsPromptVersion".into(),
-        test_v2_get_llm_obs_prompt_version,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsPromptVersion".into(),
-        test_v2_update_llm_obs_prompt_version,
-    );
-    world
-        .function_mappings
-        .insert("v2.ListLLMObsSpans".into(), test_v2_list_llm_obs_spans);
-    world
-        .function_mappings
-        .insert("v2.SearchLLMObsSpans".into(), test_v2_search_llm_obs_spans);
-    world.function_mappings.insert(
-        "v2.ListLLMObsPatternsClusteredPoints".into(),
-        test_v2_list_llm_obs_patterns_clustered_points,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsPatternsConfigs".into(),
-        test_v2_list_llm_obs_patterns_configs,
-    );
-    world.function_mappings.insert(
-        "v2.UpsertLLMObsPatternsConfig".into(),
-        test_v2_upsert_llm_obs_patterns_config,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsPatternsConfig".into(),
-        test_v2_get_llm_obs_patterns_config,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsPatternsConfig".into(),
-        test_v2_delete_llm_obs_patterns_config,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsPatternsRuns".into(),
-        test_v2_list_llm_obs_patterns_runs,
-    );
-    world.function_mappings.insert(
-        "v2.TriggerLLMObsPatterns".into(),
-        test_v2_trigger_llm_obs_patterns,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsPatternsRunStatus".into(),
-        test_v2_get_llm_obs_patterns_run_status,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsPatternsTemplates".into(),
-        test_v2_list_llm_obs_patterns_templates,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsPatternsTopics".into(),
-        test_v2_list_llm_obs_patterns_topics,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsPatternsTopicsWithClusteredPoints".into(),
-        test_v2_list_llm_obs_patterns_topics_with_clustered_points,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsDatasets".into(),
-        test_v2_list_llm_obs_datasets,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsDataset".into(),
-        test_v2_create_llm_obs_dataset,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsDatasets".into(),
-        test_v2_delete_llm_obs_datasets,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsDataset".into(),
-        test_v2_update_llm_obs_dataset,
-    );
-    world.function_mappings.insert(
-        "v2.BatchUpdateLLMObsDataset".into(),
-        test_v2_batch_update_llm_obs_dataset,
-    );
-    world.function_mappings.insert(
-        "v2.CloneLLMObsDataset".into(),
-        test_v2_clone_llm_obs_dataset,
-    );
-    world.function_mappings.insert(
-        "v2.GetLLMObsDatasetDraftState".into(),
-        test_v2_get_llm_obs_dataset_draft_state,
-    );
-    world.function_mappings.insert(
-        "v2.LockLLMObsDatasetDraftState".into(),
-        test_v2_lock_llm_obs_dataset_draft_state,
-    );
-    world.function_mappings.insert(
-        "v2.UnlockLLMObsDatasetDraftState".into(),
-        test_v2_unlock_llm_obs_dataset_draft_state,
-    );
-    world.function_mappings.insert(
-        "v2.ExportLLMObsDataset".into(),
-        test_v2_export_llm_obs_dataset,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsDatasetRecords".into(),
-        test_v2_list_llm_obs_dataset_records,
-    );
-    world.function_mappings.insert(
-        "v2.UpdateLLMObsDatasetRecords".into(),
-        test_v2_update_llm_obs_dataset_records,
-    );
-    world.function_mappings.insert(
-        "v2.CreateLLMObsDatasetRecords".into(),
-        test_v2_create_llm_obs_dataset_records,
-    );
-    world.function_mappings.insert(
-        "v2.DeleteLLMObsDatasetRecords".into(),
-        test_v2_delete_llm_obs_dataset_records,
-    );
-    world.function_mappings.insert(
-        "v2.RestoreLLMObsDatasetVersion".into(),
-        test_v2_restore_llm_obs_dataset_version,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsDatasetVersions".into(),
-        test_v2_list_llm_obs_dataset_versions,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsExperimentEventsV2".into(),
-        test_v2_list_llm_obs_experiment_events_v2,
-    );
-    world.function_mappings.insert(
-        "v2.UploadLLMObsDatasetRecordsFile".into(),
-        test_v2_upload_llm_obs_dataset_records_file,
-    );
-    world.function_mappings.insert(
-        "v2.ListLLMObsExperimentEvents".into(),
-        test_v2_list_llm_obs_experiment_events,
     );
     world
         .function_mappings
@@ -7405,6 +7109,302 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.GetClusterAutoscalingPeriodicRecommendations".into(),
         test_v2_get_cluster_autoscaling_periodic_recommendations,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsAnnotatedInteractionsByTraceIDs".into(),
+        test_v2_get_llm_obs_annotated_interactions_by_trace_i_ds,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsAnnotationQueues".into(),
+        test_v2_list_llm_obs_annotation_queues,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsAnnotationQueue".into(),
+        test_v2_create_llm_obs_annotation_queue,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsAnnotationQueue".into(),
+        test_v2_delete_llm_obs_annotation_queue,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsAnnotationQueue".into(),
+        test_v2_update_llm_obs_annotation_queue,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsAnnotatedInteractions".into(),
+        test_v2_get_llm_obs_annotated_interactions,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsAnnotatedInteraction".into(),
+        test_v2_get_llm_obs_annotated_interaction,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsAnnotatedInteractionWithPagination".into(),
+        test_v2_get_llm_obs_annotated_interaction_with_pagination,
+    );
+    world.function_mappings.insert(
+        "v2.UpsertLLMObsAnnotations".into(),
+        test_v2_upsert_llm_obs_annotations,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsAnnotations".into(),
+        test_v2_delete_llm_obs_annotations,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsAnnotationQueueInteractions".into(),
+        test_v2_create_llm_obs_annotation_queue_interactions,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsAnnotationQueueInteractions".into(),
+        test_v2_delete_llm_obs_annotation_queue_interactions,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsAnnotationQueueLabelSchema".into(),
+        test_v2_get_llm_obs_annotation_queue_label_schema,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsAnnotationQueueLabelSchema".into(),
+        test_v2_update_llm_obs_annotation_queue_label_schema,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsCustomEvalConfigs".into(),
+        test_v2_list_llm_obs_custom_eval_configs,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsCustomEvalConfig".into(),
+        test_v2_delete_llm_obs_custom_eval_config,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsCustomEvalConfig".into(),
+        test_v2_get_llm_obs_custom_eval_config,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsCustomEvalConfig".into(),
+        test_v2_update_llm_obs_custom_eval_config,
+    );
+    world.function_mappings.insert(
+        "v2.AggregateLLMObsExperimentation".into(),
+        test_v2_aggregate_llm_obs_experimentation,
+    );
+    world.function_mappings.insert(
+        "v2.SearchLLMObsExperimentation".into(),
+        test_v2_search_llm_obs_experimentation,
+    );
+    world.function_mappings.insert(
+        "v2.SimpleSearchLLMObsExperimentation".into(),
+        test_v2_simple_search_llm_obs_experimentation,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsExperiments".into(),
+        test_v2_list_llm_obs_experiments,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsExperiment".into(),
+        test_v2_create_llm_obs_experiment,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsExperiments".into(),
+        test_v2_delete_llm_obs_experiments,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsExperiment".into(),
+        test_v2_update_llm_obs_experiment,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsExperimentEventsV1".into(),
+        test_v2_list_llm_obs_experiment_events_v1,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsExperimentEvents".into(),
+        test_v2_create_llm_obs_experiment_events,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsIntegrationAccounts".into(),
+        test_v2_list_llm_obs_integration_accounts,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsIntegrationInference".into(),
+        test_v2_create_llm_obs_integration_inference,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsIntegrationModels".into(),
+        test_v2_list_llm_obs_integration_models,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsProjects".into(),
+        test_v2_list_llm_obs_projects,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsProject".into(),
+        test_v2_create_llm_obs_project,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsProjects".into(),
+        test_v2_delete_llm_obs_projects,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsProject".into(),
+        test_v2_update_llm_obs_project,
+    );
+    world
+        .function_mappings
+        .insert("v2.ListLLMObsPrompts".into(), test_v2_list_llm_obs_prompts);
+    world.function_mappings.insert(
+        "v2.CreateLLMObsPrompt".into(),
+        test_v2_create_llm_obs_prompt,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsPrompt".into(),
+        test_v2_delete_llm_obs_prompt,
+    );
+    world
+        .function_mappings
+        .insert("v2.GetLLMObsPrompt".into(), test_v2_get_llm_obs_prompt);
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsPrompt".into(),
+        test_v2_update_llm_obs_prompt,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsPromptVersions".into(),
+        test_v2_list_llm_obs_prompt_versions,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsPromptVersion".into(),
+        test_v2_create_llm_obs_prompt_version,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsPromptVersion".into(),
+        test_v2_get_llm_obs_prompt_version,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsPromptVersion".into(),
+        test_v2_update_llm_obs_prompt_version,
+    );
+    world
+        .function_mappings
+        .insert("v2.ListLLMObsSpans".into(), test_v2_list_llm_obs_spans);
+    world
+        .function_mappings
+        .insert("v2.SearchLLMObsSpans".into(), test_v2_search_llm_obs_spans);
+    world.function_mappings.insert(
+        "v2.ListLLMObsPatternsClusteredPoints".into(),
+        test_v2_list_llm_obs_patterns_clustered_points,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsPatternsConfigs".into(),
+        test_v2_list_llm_obs_patterns_configs,
+    );
+    world.function_mappings.insert(
+        "v2.UpsertLLMObsPatternsConfig".into(),
+        test_v2_upsert_llm_obs_patterns_config,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsPatternsConfig".into(),
+        test_v2_get_llm_obs_patterns_config,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsPatternsConfig".into(),
+        test_v2_delete_llm_obs_patterns_config,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsPatternsRuns".into(),
+        test_v2_list_llm_obs_patterns_runs,
+    );
+    world.function_mappings.insert(
+        "v2.TriggerLLMObsPatterns".into(),
+        test_v2_trigger_llm_obs_patterns,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsPatternsRunStatus".into(),
+        test_v2_get_llm_obs_patterns_run_status,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsPatternsTemplates".into(),
+        test_v2_list_llm_obs_patterns_templates,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsPatternsTopics".into(),
+        test_v2_list_llm_obs_patterns_topics,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsPatternsTopicsWithClusteredPoints".into(),
+        test_v2_list_llm_obs_patterns_topics_with_clustered_points,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsDatasets".into(),
+        test_v2_list_llm_obs_datasets,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsDataset".into(),
+        test_v2_create_llm_obs_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsDatasets".into(),
+        test_v2_delete_llm_obs_datasets,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsDataset".into(),
+        test_v2_update_llm_obs_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.BatchUpdateLLMObsDataset".into(),
+        test_v2_batch_update_llm_obs_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.CloneLLMObsDataset".into(),
+        test_v2_clone_llm_obs_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.GetLLMObsDatasetDraftState".into(),
+        test_v2_get_llm_obs_dataset_draft_state,
+    );
+    world.function_mappings.insert(
+        "v2.LockLLMObsDatasetDraftState".into(),
+        test_v2_lock_llm_obs_dataset_draft_state,
+    );
+    world.function_mappings.insert(
+        "v2.UnlockLLMObsDatasetDraftState".into(),
+        test_v2_unlock_llm_obs_dataset_draft_state,
+    );
+    world.function_mappings.insert(
+        "v2.ExportLLMObsDataset".into(),
+        test_v2_export_llm_obs_dataset,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsDatasetRecords".into(),
+        test_v2_list_llm_obs_dataset_records,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateLLMObsDatasetRecords".into(),
+        test_v2_update_llm_obs_dataset_records,
+    );
+    world.function_mappings.insert(
+        "v2.CreateLLMObsDatasetRecords".into(),
+        test_v2_create_llm_obs_dataset_records,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLLMObsDatasetRecords".into(),
+        test_v2_delete_llm_obs_dataset_records,
+    );
+    world.function_mappings.insert(
+        "v2.RestoreLLMObsDatasetVersion".into(),
+        test_v2_restore_llm_obs_dataset_version,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsDatasetVersions".into(),
+        test_v2_list_llm_obs_dataset_versions,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsExperimentEventsV2".into(),
+        test_v2_list_llm_obs_experiment_events_v2,
+    );
+    world.function_mappings.insert(
+        "v2.UploadLLMObsDatasetRecordsFile".into(),
+        test_v2_upload_llm_obs_dataset_records_file,
+    );
+    world.function_mappings.insert(
+        "v2.ListLLMObsExperimentEvents".into(),
+        test_v2_list_llm_obs_experiment_events,
     );
     world
         .function_mappings
@@ -17754,2473 +17754,6 @@ fn test_v2_get_fleet_schedule_v2(world: &mut DatadogWorld, _parameters: &HashMap
             };
         }
     };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_custom_eval_configs(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let response = match block_on(api.list_llm_obs_custom_eval_configs_with_http_info()) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_custom_eval_config(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let eval_name = serde_json::from_value(_parameters.get("eval_name").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_custom_eval_config_with_http_info(eval_name)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_custom_eval_config(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let eval_name = serde_json::from_value(_parameters.get("eval_name").unwrap().clone()).unwrap();
-    let response = match block_on(api.get_llm_obs_custom_eval_config_with_http_info(eval_name)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_custom_eval_config(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let eval_name = serde_json::from_value(_parameters.get("eval_name").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.update_llm_obs_custom_eval_config_with_http_info(eval_name, body)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_annotated_interactions_by_trace_i_ds(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let content_ids =
-        serde_json::from_value(_parameters.get("contentIds").unwrap().clone()).unwrap();
-    let offset = _parameters
-        .get("offset")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let limit = _parameters
-        .get("limit")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV2::api_agent_observability::GetLLMObsAnnotatedInteractionsByTraceIDsOptionalParams::default();
-    params.offset = offset;
-    params.limit = limit;
-    let response = match block_on(
-        api.get_llm_obs_annotated_interactions_by_trace_i_ds_with_http_info(content_ids, params),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_annotation_queues(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id = _parameters
-        .get("projectId")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let queue_ids = _parameters
-        .get("queueIds")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ListLLMObsAnnotationQueuesOptionalParams::default();
-    params.project_id = project_id;
-    params.queue_ids = queue_ids;
-    let response = match block_on(api.list_llm_obs_annotation_queues_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_annotation_queue(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_llm_obs_annotation_queue_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_annotation_queue(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_annotation_queue_with_http_info(queue_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_annotation_queue(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.update_llm_obs_annotation_queue_with_http_info(queue_id, body)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_annotated_interactions(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.get_llm_obs_annotated_interactions_with_http_info(queue_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_annotated_interaction(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let interaction_id =
-        serde_json::from_value(_parameters.get("interaction_id").unwrap().clone()).unwrap();
-    let limit = _parameters
-        .get("limit")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let cursor = _parameters
-        .get("cursor")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::GetLLMObsAnnotatedInteractionOptionalParams::default();
-    params.limit = limit;
-    params.cursor = cursor;
-    let response = match block_on(api.get_llm_obs_annotated_interaction_with_http_info(
-        queue_id,
-        interaction_id,
-        params,
-    )) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-fn test_v2_get_llm_obs_annotated_interaction_with_pagination(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let interaction_id =
-        serde_json::from_value(_parameters.get("interaction_id").unwrap().clone()).unwrap();
-    let limit = _parameters
-        .get("limit")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let cursor = _parameters
-        .get("cursor")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::GetLLMObsAnnotatedInteractionOptionalParams::default();
-    params.limit = limit;
-    params.cursor = cursor;
-    let response =
-        api.get_llm_obs_annotated_interaction_with_pagination(queue_id, interaction_id, params);
-    let mut result = Vec::new();
-
-    block_on(async {
-        pin_mut!(response);
-
-        while let Some(resp) = response.next().await {
-            match resp {
-                Ok(response) => {
-                    result.push(response);
-                }
-                Err(error) => {
-                    return match error {
-                        Error::ResponseError(e) => {
-                            if let Some(entity) = e.entity {
-                                world.response.object = serde_json::to_value(entity).unwrap();
-                            }
-                        }
-                        _ => panic!("error parsing response: {}", error),
-                    };
-                }
-            }
-        }
-    });
-    world.response.object = serde_json::to_value(result).unwrap();
-    world.response.code = 200;
-}
-
-fn test_v2_upsert_llm_obs_annotations(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.upsert_llm_obs_annotations_with_http_info(queue_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_annotations(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_annotations_with_http_info(queue_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_annotation_queue_interactions(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.create_llm_obs_annotation_queue_interactions_with_http_info(queue_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_annotation_queue_interactions(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.delete_llm_obs_annotation_queue_interactions_with_http_info(queue_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_annotation_queue_label_schema(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.get_llm_obs_annotation_queue_label_schema_with_http_info(queue_id)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_annotation_queue_label_schema(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.update_llm_obs_annotation_queue_label_schema_with_http_info(queue_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_aggregate_llm_obs_experimentation(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.aggregate_llm_obs_experimentation_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_search_llm_obs_experimentation(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.search_llm_obs_experimentation_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_simple_search_llm_obs_experimentation(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.simple_search_llm_obs_experimentation_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_experiments(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let filter_project_id = _parameters
-        .get("filter[project_id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_dataset_id = _parameters
-        .get("filter[dataset_id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_id = _parameters
-        .get("filter[id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_name = _parameters
-        .get("filter[name]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_experiment = _parameters
-        .get("filter[experiment]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_metadata = _parameters
-        .get("filter[metadata]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_parent_experiment_id = _parameters
-        .get("filter[parent_experiment_id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_is_deleted = _parameters
-        .get("filter[is_deleted]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_user_data = _parameters
-        .get("include[user_data]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_dataset_names = _parameters
-        .get("include[dataset_names]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_cursor = _parameters
-        .get("page[cursor]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_limit = _parameters
-        .get("page[limit]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ListLLMObsExperimentsOptionalParams::default();
-    params.filter_project_id = filter_project_id;
-    params.filter_dataset_id = filter_dataset_id;
-    params.filter_id = filter_id;
-    params.filter_name = filter_name;
-    params.filter_experiment = filter_experiment;
-    params.filter_metadata = filter_metadata;
-    params.filter_parent_experiment_id = filter_parent_experiment_id;
-    params.filter_is_deleted = filter_is_deleted;
-    params.include_user_data = include_user_data;
-    params.include_dataset_names = include_dataset_names;
-    params.page_cursor = page_cursor;
-    params.page_limit = page_limit;
-    let response = match block_on(api.list_llm_obs_experiments_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_experiment(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_llm_obs_experiment_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_experiments(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_experiments_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_experiment(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let experiment_id =
-        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.update_llm_obs_experiment_with_http_info(experiment_id, body))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_experiment_events_v1(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let experiment_id =
-        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.list_llm_obs_experiment_events_v1_with_http_info(experiment_id)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_experiment_events(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let experiment_id =
-        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.create_llm_obs_experiment_events_with_http_info(experiment_id, body)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_integration_accounts(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let integration =
-        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
-    let response = match block_on(api.list_llm_obs_integration_accounts_with_http_info(integration))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_integration_inference(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let integration =
-        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
-    let account_id =
-        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_llm_obs_integration_inference_with_http_info(
-        integration,
-        account_id,
-        body,
-    )) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_integration_models(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let integration =
-        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
-    let account_id =
-        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.list_llm_obs_integration_models_with_http_info(integration, account_id))
-        {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_projects(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let filter_id = _parameters
-        .get("filter[id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_name = _parameters
-        .get("filter[name]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_cursor = _parameters
-        .get("page[cursor]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_limit = _parameters
-        .get("page[limit]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ListLLMObsProjectsOptionalParams::default();
-    params.filter_id = filter_id;
-    params.filter_name = filter_name;
-    params.page_cursor = page_cursor;
-    params.page_limit = page_limit;
-    let response = match block_on(api.list_llm_obs_projects_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_project(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_llm_obs_project_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_projects(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_projects_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_project(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.update_llm_obs_project_with_http_info(project_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_prompts(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let filter_prompt_id = _parameters
-        .get("filter[prompt_id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV2::api_agent_observability::ListLLMObsPromptsOptionalParams::default();
-    params.filter_prompt_id = filter_prompt_id;
-    let response = match block_on(api.list_llm_obs_prompts_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_llm_obs_prompt_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_prompt_with_http_info(prompt_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
-    let label = _parameters
-        .get("label")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV2::api_agent_observability::GetLLMObsPromptOptionalParams::default();
-    params.label = label;
-    let response = match block_on(api.get_llm_obs_prompt_with_http_info(prompt_id, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.update_llm_obs_prompt_with_http_info(prompt_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_prompt_versions(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.list_llm_obs_prompt_versions_with_http_info(prompt_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_prompt_version(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_llm_obs_prompt_version_with_http_info(prompt_id, body))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_prompt_version(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
-    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
-    let response = match block_on(api.get_llm_obs_prompt_version_with_http_info(prompt_id, version))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_prompt_version(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
-    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.update_llm_obs_prompt_version_with_http_info(prompt_id, version, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_spans(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let filter_from = _parameters
-        .get("filter[from]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_to = _parameters
-        .get("filter[to]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_query = _parameters
-        .get("filter[query]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_span_id = _parameters
-        .get("filter[span_id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_trace_id = _parameters
-        .get("filter[trace_id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_span_kind = _parameters
-        .get("filter[span_kind]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_span_name = _parameters
-        .get("filter[span_name]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_ml_app = _parameters
-        .get("filter[ml_app]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_limit = _parameters
-        .get("page[limit]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_cursor = _parameters
-        .get("page[cursor]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let sort = _parameters
-        .get("sort")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_attachments = _parameters
-        .get("include_attachments")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV2::api_agent_observability::ListLLMObsSpansOptionalParams::default();
-    params.filter_from = filter_from;
-    params.filter_to = filter_to;
-    params.filter_query = filter_query;
-    params.filter_span_id = filter_span_id;
-    params.filter_trace_id = filter_trace_id;
-    params.filter_span_kind = filter_span_kind;
-    params.filter_span_name = filter_span_name;
-    params.filter_ml_app = filter_ml_app;
-    params.page_limit = page_limit;
-    params.page_cursor = page_cursor;
-    params.sort = sort;
-    params.include_attachments = include_attachments;
-    let response = match block_on(api.list_llm_obs_spans_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_search_llm_obs_spans(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.search_llm_obs_spans_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_patterns_clustered_points(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let topic_id = serde_json::from_value(_parameters.get("topic_id").unwrap().clone()).unwrap();
-    let page_size = _parameters
-        .get("page_size")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_token = _parameters
-        .get("page_token")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV2::api_agent_observability::ListLLMObsPatternsClusteredPointsOptionalParams::default();
-    params.page_size = page_size;
-    params.page_token = page_token;
-    let response =
-        match block_on(api.list_llm_obs_patterns_clustered_points_with_http_info(topic_id, params))
-        {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_patterns_configs(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let response = match block_on(api.list_llm_obs_patterns_configs_with_http_info()) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_upsert_llm_obs_patterns_config(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.upsert_llm_obs_patterns_config_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_patterns_config(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let response = match block_on(api.get_llm_obs_patterns_config_with_http_info()) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_patterns_config(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_patterns_config_with_http_info(config_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_patterns_runs(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.list_llm_obs_patterns_runs_with_http_info(config_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_trigger_llm_obs_patterns(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.trigger_llm_obs_patterns_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_patterns_run_status(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.get_llm_obs_patterns_run_status_with_http_info(config_id)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_patterns_templates(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let response = match block_on(api.list_llm_obs_patterns_templates_with_http_info()) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_patterns_topics(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
-    let run_id = _parameters
-        .get("run_id")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ListLLMObsPatternsTopicsOptionalParams::default();
-    params.run_id = run_id;
-    let response =
-        match block_on(api.list_llm_obs_patterns_topics_with_http_info(config_id, params)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_patterns_topics_with_clustered_points(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
-    let run_id = _parameters
-        .get("run_id")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_metrics = _parameters
-        .get("include_metrics")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV2::api_agent_observability::ListLLMObsPatternsTopicsWithClusteredPointsOptionalParams::default();
-    params.run_id = run_id;
-    params.include_metrics = include_metrics;
-    let response = match block_on(
-        api.list_llm_obs_patterns_topics_with_clustered_points_with_http_info(config_id, params),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_datasets(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let filter_name = _parameters
-        .get("filter[name]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let filter_id = _parameters
-        .get("filter[id]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_cursor = _parameters
-        .get("page[cursor]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_limit = _parameters
-        .get("page[limit]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ListLLMObsDatasetsOptionalParams::default();
-    params.filter_name = filter_name;
-    params.filter_id = filter_id;
-    params.page_cursor = page_cursor;
-    params.page_limit = page_limit;
-    let response = match block_on(api.list_llm_obs_datasets_with_http_info(project_id, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_llm_obs_dataset_with_http_info(project_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_datasets(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.delete_llm_obs_datasets_with_http_info(project_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.update_llm_obs_dataset_with_http_info(project_id, dataset_id, body)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_batch_update_llm_obs_dataset(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.batch_update_llm_obs_dataset_with_http_info(project_id, dataset_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_clone_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.clone_llm_obs_dataset_with_http_info(project_id, dataset_id, body)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_llm_obs_dataset_draft_state(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.get_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_lock_llm_obs_dataset_draft_state(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.lock_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id))
-        {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_unlock_llm_obs_dataset_draft_state(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.unlock_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_export_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let format = _parameters
-        .get("format")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let version = _parameters
-        .get("version")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ExportLLMObsDatasetOptionalParams::default();
-    params.format = format;
-    params.version = version;
-    let response =
-        match block_on(api.export_llm_obs_dataset_with_http_info(project_id, dataset_id, params)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_dataset_records(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let filter_version = _parameters
-        .get("filter[version]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_cursor = _parameters
-        .get("page[cursor]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_limit = _parameters
-        .get("page[limit]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ListLLMObsDatasetRecordsOptionalParams::default();
-    params.filter_version = filter_version;
-    params.page_cursor = page_cursor;
-    params.page_limit = page_limit;
-    let response = match block_on(
-        api.list_llm_obs_dataset_records_with_http_info(project_id, dataset_id, params),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_update_llm_obs_dataset_records(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.update_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_create_llm_obs_dataset_records(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.create_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_delete_llm_obs_dataset_records(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.delete_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_restore_llm_obs_dataset_version(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(
-        api.restore_llm_obs_dataset_version_with_http_info(project_id, dataset_id, body),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_dataset_versions(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.list_llm_obs_dataset_versions_with_http_info(project_id, dataset_id)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_experiment_events_v2(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let experiment_id =
-        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.list_llm_obs_experiment_events_v2_with_http_info(experiment_id)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_upload_llm_obs_dataset_records_file(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let project_id =
-        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
-    let dataset_id =
-        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
-    let file = _parameters.get("file").and_then(|param| {
-        std::fs::read(format!(
-            "tests/scenarios/features/v{}/{}",
-            world.api_version,
-            param.as_str().unwrap()
-        ))
-        .ok()
-    });
-    let deduplicate = _parameters
-        .get("deduplicate")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let overwrite = _parameters
-        .get("overwrite")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let tags = _parameters
-        .get("tags")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_user_data = _parameters
-        .get("include[user_data]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::UploadLLMObsDatasetRecordsFileOptionalParams::default();
-    params.file = file;
-    params.deduplicate = deduplicate;
-    params.overwrite = overwrite;
-    params.tags = tags;
-    params.include_user_data = include_user_data;
-    let response = match block_on(
-        api.upload_llm_obs_dataset_records_file_with_http_info(project_id, dataset_id, params),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_list_llm_obs_experiment_events(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_agent_observability
-        .as_ref()
-        .expect("api instance not found");
-    let experiment_id =
-        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
-    let page_limit = _parameters
-        .get("page[limit]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_cursor = _parameters
-        .get("page[cursor]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_agent_observability::ListLLMObsExperimentEventsOptionalParams::default();
-    params.page_limit = page_limit;
-    params.page_cursor = page_cursor;
-    let response =
-        match block_on(api.list_llm_obs_experiment_events_with_http_info(experiment_id, params)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }
@@ -59066,6 +56599,2473 @@ fn test_v2_get_cluster_autoscaling_periodic_recommendations(
             };
         }
     };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_annotated_interactions_by_trace_i_ds(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let content_ids =
+        serde_json::from_value(_parameters.get("contentIds").unwrap().clone()).unwrap();
+    let offset = _parameters
+        .get("offset")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let limit = _parameters
+        .get("limit")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_agent_observability::GetLLMObsAnnotatedInteractionsByTraceIDsOptionalParams::default();
+    params.offset = offset;
+    params.limit = limit;
+    let response = match block_on(
+        api.get_llm_obs_annotated_interactions_by_trace_i_ds_with_http_info(content_ids, params),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_annotation_queues(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id = _parameters
+        .get("projectId")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let queue_ids = _parameters
+        .get("queueIds")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ListLLMObsAnnotationQueuesOptionalParams::default();
+    params.project_id = project_id;
+    params.queue_ids = queue_ids;
+    let response = match block_on(api.list_llm_obs_annotation_queues_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_annotation_queue(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_llm_obs_annotation_queue_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_annotation_queue(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_annotation_queue_with_http_info(queue_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_annotation_queue(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.update_llm_obs_annotation_queue_with_http_info(queue_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_annotated_interactions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_llm_obs_annotated_interactions_with_http_info(queue_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_annotated_interaction(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let interaction_id =
+        serde_json::from_value(_parameters.get("interaction_id").unwrap().clone()).unwrap();
+    let limit = _parameters
+        .get("limit")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let cursor = _parameters
+        .get("cursor")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::GetLLMObsAnnotatedInteractionOptionalParams::default();
+    params.limit = limit;
+    params.cursor = cursor;
+    let response = match block_on(api.get_llm_obs_annotated_interaction_with_http_info(
+        queue_id,
+        interaction_id,
+        params,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+fn test_v2_get_llm_obs_annotated_interaction_with_pagination(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let interaction_id =
+        serde_json::from_value(_parameters.get("interaction_id").unwrap().clone()).unwrap();
+    let limit = _parameters
+        .get("limit")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let cursor = _parameters
+        .get("cursor")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::GetLLMObsAnnotatedInteractionOptionalParams::default();
+    params.limit = limit;
+    params.cursor = cursor;
+    let response =
+        api.get_llm_obs_annotated_interaction_with_pagination(queue_id, interaction_id, params);
+    let mut result = Vec::new();
+
+    block_on(async {
+        pin_mut!(response);
+
+        while let Some(resp) = response.next().await {
+            match resp {
+                Ok(response) => {
+                    result.push(response);
+                }
+                Err(error) => {
+                    return match error {
+                        Error::ResponseError(e) => {
+                            if let Some(entity) = e.entity {
+                                world.response.object = serde_json::to_value(entity).unwrap();
+                            }
+                        }
+                        _ => panic!("error parsing response: {}", error),
+                    };
+                }
+            }
+        }
+    });
+    world.response.object = serde_json::to_value(result).unwrap();
+    world.response.code = 200;
+}
+
+fn test_v2_upsert_llm_obs_annotations(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.upsert_llm_obs_annotations_with_http_info(queue_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_annotations(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_annotations_with_http_info(queue_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_annotation_queue_interactions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.create_llm_obs_annotation_queue_interactions_with_http_info(queue_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_annotation_queue_interactions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.delete_llm_obs_annotation_queue_interactions_with_http_info(queue_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_annotation_queue_label_schema(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.get_llm_obs_annotation_queue_label_schema_with_http_info(queue_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_annotation_queue_label_schema(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let queue_id = serde_json::from_value(_parameters.get("queue_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_llm_obs_annotation_queue_label_schema_with_http_info(queue_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_custom_eval_configs(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.list_llm_obs_custom_eval_configs_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_custom_eval_config(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let eval_name = serde_json::from_value(_parameters.get("eval_name").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_custom_eval_config_with_http_info(eval_name)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_custom_eval_config(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let eval_name = serde_json::from_value(_parameters.get("eval_name").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_llm_obs_custom_eval_config_with_http_info(eval_name)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_custom_eval_config(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let eval_name = serde_json::from_value(_parameters.get("eval_name").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.update_llm_obs_custom_eval_config_with_http_info(eval_name, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_aggregate_llm_obs_experimentation(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.aggregate_llm_obs_experimentation_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_search_llm_obs_experimentation(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.search_llm_obs_experimentation_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_simple_search_llm_obs_experimentation(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.simple_search_llm_obs_experimentation_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_experiments(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let filter_project_id = _parameters
+        .get("filter[project_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_dataset_id = _parameters
+        .get("filter[dataset_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_id = _parameters
+        .get("filter[id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_name = _parameters
+        .get("filter[name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_experiment = _parameters
+        .get("filter[experiment]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_metadata = _parameters
+        .get("filter[metadata]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_parent_experiment_id = _parameters
+        .get("filter[parent_experiment_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_is_deleted = _parameters
+        .get("filter[is_deleted]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_user_data = _parameters
+        .get("include[user_data]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_dataset_names = _parameters
+        .get("include[dataset_names]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ListLLMObsExperimentsOptionalParams::default();
+    params.filter_project_id = filter_project_id;
+    params.filter_dataset_id = filter_dataset_id;
+    params.filter_id = filter_id;
+    params.filter_name = filter_name;
+    params.filter_experiment = filter_experiment;
+    params.filter_metadata = filter_metadata;
+    params.filter_parent_experiment_id = filter_parent_experiment_id;
+    params.filter_is_deleted = filter_is_deleted;
+    params.include_user_data = include_user_data;
+    params.include_dataset_names = include_dataset_names;
+    params.page_cursor = page_cursor;
+    params.page_limit = page_limit;
+    let response = match block_on(api.list_llm_obs_experiments_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_experiment(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_llm_obs_experiment_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_experiments(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_experiments_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_experiment(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_llm_obs_experiment_with_http_info(experiment_id, body))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_experiment_events_v1(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.list_llm_obs_experiment_events_v1_with_http_info(experiment_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_experiment_events(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.create_llm_obs_experiment_events_with_http_info(experiment_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_integration_accounts(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let response = match block_on(api.list_llm_obs_integration_accounts_with_http_info(integration))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_integration_inference(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_llm_obs_integration_inference_with_http_info(
+        integration,
+        account_id,
+        body,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_integration_models(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.list_llm_obs_integration_models_with_http_info(integration, account_id))
+        {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_projects(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let filter_id = _parameters
+        .get("filter[id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_name = _parameters
+        .get("filter[name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ListLLMObsProjectsOptionalParams::default();
+    params.filter_id = filter_id;
+    params.filter_name = filter_name;
+    params.page_cursor = page_cursor;
+    params.page_limit = page_limit;
+    let response = match block_on(api.list_llm_obs_projects_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_project(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_llm_obs_project_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_projects(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_projects_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_project(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_llm_obs_project_with_http_info(project_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_prompts(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let filter_prompt_id = _parameters
+        .get("filter[prompt_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_agent_observability::ListLLMObsPromptsOptionalParams::default();
+    params.filter_prompt_id = filter_prompt_id;
+    let response = match block_on(api.list_llm_obs_prompts_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_llm_obs_prompt_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_prompt_with_http_info(prompt_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
+    let label = _parameters
+        .get("label")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_agent_observability::GetLLMObsPromptOptionalParams::default();
+    params.label = label;
+    let response = match block_on(api.get_llm_obs_prompt_with_http_info(prompt_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_prompt(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_llm_obs_prompt_with_http_info(prompt_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_prompt_versions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.list_llm_obs_prompt_versions_with_http_info(prompt_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_prompt_version(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_llm_obs_prompt_version_with_http_info(prompt_id, body))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_prompt_version(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
+    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_llm_obs_prompt_version_with_http_info(prompt_id, version))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_prompt_version(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let prompt_id = serde_json::from_value(_parameters.get("prompt_id").unwrap().clone()).unwrap();
+    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_llm_obs_prompt_version_with_http_info(prompt_id, version, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_spans(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let filter_from = _parameters
+        .get("filter[from]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_to = _parameters
+        .get("filter[to]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_query = _parameters
+        .get("filter[query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_span_id = _parameters
+        .get("filter[span_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_trace_id = _parameters
+        .get("filter[trace_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_span_kind = _parameters
+        .get("filter[span_kind]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_span_name = _parameters
+        .get("filter[span_name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_ml_app = _parameters
+        .get("filter[ml_app]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_attachments = _parameters
+        .get("include_attachments")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_agent_observability::ListLLMObsSpansOptionalParams::default();
+    params.filter_from = filter_from;
+    params.filter_to = filter_to;
+    params.filter_query = filter_query;
+    params.filter_span_id = filter_span_id;
+    params.filter_trace_id = filter_trace_id;
+    params.filter_span_kind = filter_span_kind;
+    params.filter_span_name = filter_span_name;
+    params.filter_ml_app = filter_ml_app;
+    params.page_limit = page_limit;
+    params.page_cursor = page_cursor;
+    params.sort = sort;
+    params.include_attachments = include_attachments;
+    let response = match block_on(api.list_llm_obs_spans_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_search_llm_obs_spans(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.search_llm_obs_spans_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_patterns_clustered_points(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let topic_id = serde_json::from_value(_parameters.get("topic_id").unwrap().clone()).unwrap();
+    let page_size = _parameters
+        .get("page_size")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_token = _parameters
+        .get("page_token")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_agent_observability::ListLLMObsPatternsClusteredPointsOptionalParams::default();
+    params.page_size = page_size;
+    params.page_token = page_token;
+    let response =
+        match block_on(api.list_llm_obs_patterns_clustered_points_with_http_info(topic_id, params))
+        {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_patterns_configs(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.list_llm_obs_patterns_configs_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_upsert_llm_obs_patterns_config(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.upsert_llm_obs_patterns_config_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_patterns_config(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.get_llm_obs_patterns_config_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_patterns_config(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_patterns_config_with_http_info(config_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_patterns_runs(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.list_llm_obs_patterns_runs_with_http_info(config_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_trigger_llm_obs_patterns(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.trigger_llm_obs_patterns_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_patterns_run_status(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_llm_obs_patterns_run_status_with_http_info(config_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_patterns_templates(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.list_llm_obs_patterns_templates_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_patterns_topics(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
+    let run_id = _parameters
+        .get("run_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ListLLMObsPatternsTopicsOptionalParams::default();
+    params.run_id = run_id;
+    let response =
+        match block_on(api.list_llm_obs_patterns_topics_with_http_info(config_id, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_patterns_topics_with_clustered_points(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let config_id = serde_json::from_value(_parameters.get("config_id").unwrap().clone()).unwrap();
+    let run_id = _parameters
+        .get("run_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_metrics = _parameters
+        .get("include_metrics")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_agent_observability::ListLLMObsPatternsTopicsWithClusteredPointsOptionalParams::default();
+    params.run_id = run_id;
+    params.include_metrics = include_metrics;
+    let response = match block_on(
+        api.list_llm_obs_patterns_topics_with_clustered_points_with_http_info(config_id, params),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_datasets(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let filter_name = _parameters
+        .get("filter[name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_id = _parameters
+        .get("filter[id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ListLLMObsDatasetsOptionalParams::default();
+    params.filter_name = filter_name;
+    params.filter_id = filter_id;
+    params.page_cursor = page_cursor;
+    params.page_limit = page_limit;
+    let response = match block_on(api.list_llm_obs_datasets_with_http_info(project_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_llm_obs_dataset_with_http_info(project_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_datasets(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_llm_obs_datasets_with_http_info(project_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.update_llm_obs_dataset_with_http_info(project_id, dataset_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_batch_update_llm_obs_dataset(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.batch_update_llm_obs_dataset_with_http_info(project_id, dataset_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_clone_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.clone_llm_obs_dataset_with_http_info(project_id, dataset_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_llm_obs_dataset_draft_state(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.get_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_lock_llm_obs_dataset_draft_state(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.lock_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id))
+        {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_unlock_llm_obs_dataset_draft_state(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.unlock_llm_obs_dataset_draft_state_with_http_info(project_id, dataset_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_export_llm_obs_dataset(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let format = _parameters
+        .get("format")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let version = _parameters
+        .get("version")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ExportLLMObsDatasetOptionalParams::default();
+    params.format = format;
+    params.version = version;
+    let response =
+        match block_on(api.export_llm_obs_dataset_with_http_info(project_id, dataset_id, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_dataset_records(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let filter_version = _parameters
+        .get("filter[version]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ListLLMObsDatasetRecordsOptionalParams::default();
+    params.filter_version = filter_version;
+    params.page_cursor = page_cursor;
+    params.page_limit = page_limit;
+    let response = match block_on(
+        api.list_llm_obs_dataset_records_with_http_info(project_id, dataset_id, params),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_llm_obs_dataset_records(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_llm_obs_dataset_records(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.create_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_llm_obs_dataset_records(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.delete_llm_obs_dataset_records_with_http_info(project_id, dataset_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_restore_llm_obs_dataset_version(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.restore_llm_obs_dataset_version_with_http_info(project_id, dataset_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_dataset_versions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.list_llm_obs_dataset_versions_with_http_info(project_id, dataset_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_experiment_events_v2(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.list_llm_obs_experiment_events_v2_with_http_info(experiment_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_upload_llm_obs_dataset_records_file(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let project_id =
+        serde_json::from_value(_parameters.get("project_id").unwrap().clone()).unwrap();
+    let dataset_id =
+        serde_json::from_value(_parameters.get("dataset_id").unwrap().clone()).unwrap();
+    let file = _parameters.get("file").and_then(|param| {
+        std::fs::read(format!(
+            "tests/scenarios/features/v{}/{}",
+            world.api_version,
+            param.as_str().unwrap()
+        ))
+        .ok()
+    });
+    let deduplicate = _parameters
+        .get("deduplicate")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let overwrite = _parameters
+        .get("overwrite")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let tags = _parameters
+        .get("tags")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_user_data = _parameters
+        .get("include[user_data]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::UploadLLMObsDatasetRecordsFileOptionalParams::default();
+    params.file = file;
+    params.deduplicate = deduplicate;
+    params.overwrite = overwrite;
+    params.tags = tags;
+    params.include_user_data = include_user_data;
+    let response = match block_on(
+        api.upload_llm_obs_dataset_records_file_with_http_info(project_id, dataset_id, params),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_llm_obs_experiment_events(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_agent_observability
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_agent_observability::ListLLMObsExperimentEventsOptionalParams::default();
+    params.page_limit = page_limit;
+    params.page_cursor = page_cursor;
+    let response =
+        match block_on(api.list_llm_obs_experiment_events_with_http_info(experiment_id, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }

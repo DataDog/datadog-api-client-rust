@@ -113,8 +113,7 @@ async fn main() {
                 LLMObsCustomEvalConfigType::EVALUATOR_CONFIG,
             ).id("my-custom-evaluator".to_string()),
         );
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.update_llm_obs_custom_eval_config", true);
+    let configuration = datadog::Configuration::new();
     let api = AgentObservabilityAPI::with_config(configuration);
     let resp = api
         .update_llm_obs_custom_eval_config("eval_name".to_string(), body)
