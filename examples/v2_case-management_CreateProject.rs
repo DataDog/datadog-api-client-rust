@@ -10,6 +10,7 @@ use datadog_api_client::datadogV2::model::ProjectResourceType;
 async fn main() {
     let body = ProjectCreateRequest::new(ProjectCreate::new(
         ProjectCreateAttributes::new("SEC".to_string(), "Security Investigation".to_string())
+            .default_work_type_id("00000000-0000-0000-0000-000000000001".to_string())
             .enabled_custom_case_types(vec![]),
         ProjectResourceType::PROJECT,
     ));

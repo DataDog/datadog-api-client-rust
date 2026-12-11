@@ -30,7 +30,7 @@ pub struct CaseCreateAttributes {
     /// Title
     #[serde(rename = "title")]
     pub title: String,
-    /// Work item type UUID
+    /// Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
     #[serde(rename = "type_id")]
     pub type_id: String,
     #[serde(flatten)]
