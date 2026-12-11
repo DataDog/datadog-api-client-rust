@@ -3,7 +3,7 @@
 // Copyright 2019-Present Datadog, Inc.
 use serde::{Deserialize, Deserializer, Serialize};
 
-/// Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+/// Override for GitHub Enterprise Server (leave blank for github.com).
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
