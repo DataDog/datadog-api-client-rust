@@ -8,7 +8,6 @@ use flate2::{
     Compression,
 };
 use futures_core::stream::Stream;
-use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -3755,19 +3754,11 @@ impl AgentObservabilityAPI {
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_llm_obs_custom_eval_config";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_llm_obs_custom_eval_config' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
         let local_uri_str = format!(
-            "{}/api/unstable/llm-obs/config/evaluators/custom/{eval_name}",
+            "{}/api/v2/llm-obs/v1/evaluators/custom/{eval_name}",
             local_configuration.get_operation_host(local_operation_id),
             eval_name = datadog::urlencode(eval_name)
         );
@@ -5268,19 +5259,11 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_llm_obs_custom_eval_config";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_llm_obs_custom_eval_config' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
         let local_uri_str = format!(
-            "{}/api/unstable/llm-obs/config/evaluators/custom/{eval_name}",
+            "{}/api/v2/llm-obs/v1/evaluators/custom/{eval_name}",
             local_configuration.get_operation_host(local_operation_id),
             eval_name = datadog::urlencode(eval_name)
         );
@@ -6083,19 +6066,11 @@ impl AgentObservabilityAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_llm_obs_custom_eval_configs";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_llm_obs_custom_eval_configs' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
         let local_uri_str = format!(
-            "{}/api/unstable/llm-obs/config/evaluators/custom",
+            "{}/api/v2/llm-obs/v1/evaluators/custom",
             local_configuration.get_operation_host(local_operation_id)
         );
         let mut local_req_builder =
@@ -9898,19 +9873,11 @@ impl AgentObservabilityAPI {
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_llm_obs_custom_eval_config";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_llm_obs_custom_eval_config' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
         let local_uri_str = format!(
-            "{}/api/unstable/llm-obs/config/evaluators/custom/{eval_name}",
+            "{}/api/v2/llm-obs/v1/evaluators/custom/{eval_name}",
             local_configuration.get_operation_host(local_operation_id),
             eval_name = datadog::urlencode(eval_name)
         );
