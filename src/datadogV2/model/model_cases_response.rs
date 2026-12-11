@@ -14,6 +14,9 @@ pub struct CasesResponse {
     /// Work items response data
     #[serde(rename = "data")]
     pub data: Option<Vec<crate::datadogV2::model::Case>>,
+    /// Users referenced by the `assignee`, `created_by` and `modified_by` relationships of the work items, with their name, email and handle.
+    #[serde(rename = "included")]
+    pub included: Option<Vec<crate::datadogV2::model::CaseIncludedUser>>,
     /// Work items response metadata
     #[serde(rename = "meta")]
     pub meta: Option<crate::datadogV2::model::CasesResponseMeta>,
@@ -28,6 +31,7 @@ impl CasesResponse {
     pub fn new() -> CasesResponse {
         CasesResponse {
             data: None,
+            included: None,
             meta: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -36,6 +40,11 @@ impl CasesResponse {
 
     pub fn data(mut self, value: Vec<crate::datadogV2::model::Case>) -> Self {
         self.data = Some(value);
+        self
+    }
+
+    pub fn included(mut self, value: Vec<crate::datadogV2::model::CaseIncludedUser>) -> Self {
+        self.included = Some(value);
         self
     }
 
@@ -77,6 +86,7 @@ impl<'de> Deserialize<'de> for CasesResponse {
                 M: MapAccess<'a>,
             {
                 let mut data: Option<Vec<crate::datadogV2::model::Case>> = None;
+                let mut included: Option<Vec<crate::datadogV2::model::CaseIncludedUser>> = None;
                 let mut meta: Option<crate::datadogV2::model::CasesResponseMeta> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -91,6 +101,12 @@ impl<'de> Deserialize<'de> for CasesResponse {
                                 continue;
                             }
                             data = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "included" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            included = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "meta" => {
                             if v.is_null() {
@@ -108,6 +124,7 @@ impl<'de> Deserialize<'de> for CasesResponse {
 
                 let content = CasesResponse {
                     data,
+                    included,
                     meta,
                     additional_properties,
                     _unparsed,
