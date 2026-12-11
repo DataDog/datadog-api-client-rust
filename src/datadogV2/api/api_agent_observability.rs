@@ -8377,7 +8377,7 @@ impl AgentObservabilityAPI {
         }
     }
 
-    /// List Agent Observability spans matching the specified filters.
+    /// List Agent Observability spans matching the specified filters. To count, sum, rank, or join spans across many traces, avoid paging through this list when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets.
     pub async fn list_llm_obs_spans(
         &self,
         params: ListLLMObsSpansOptionalParams,
@@ -8397,7 +8397,7 @@ impl AgentObservabilityAPI {
         }
     }
 
-    /// List Agent Observability spans matching the specified filters.
+    /// List Agent Observability spans matching the specified filters. To count, sum, rank, or join spans across many traces, avoid paging through this list when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets.
     pub async fn list_llm_obs_spans_with_http_info(
         &self,
         params: ListLLMObsSpansOptionalParams,
@@ -8971,7 +8971,7 @@ impl AgentObservabilityAPI {
         }
     }
 
-    /// Search Agent Observability spans using structured filters in the request body.
+    /// Search Agent Observability spans using structured filters in the request body. Use it to read specific spans or traces. To count, sum, rank, or join spans across many traces (for example, conversations with a failed tool call and what they cost), avoid paging through results when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets. Queryable text fields, including those DDSQL reads, are truncated at 25,600 characters; this endpoint returns the full input and output.
     pub async fn search_llm_obs_spans(
         &self,
         body: crate::datadogV2::model::LLMObsSearchSpansRequest,
@@ -8991,7 +8991,7 @@ impl AgentObservabilityAPI {
         }
     }
 
-    /// Search Agent Observability spans using structured filters in the request body.
+    /// Search Agent Observability spans using structured filters in the request body. Use it to read specific spans or traces. To count, sum, rank, or join spans across many traces (for example, conversations with a failed tool call and what they cost), avoid paging through results when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets. Queryable text fields, including those DDSQL reads, are truncated at 25,600 characters; this endpoint returns the full input and output.
     pub async fn search_llm_obs_spans_with_http_info(
         &self,
         body: crate::datadogV2::model::LLMObsSearchSpansRequest,
