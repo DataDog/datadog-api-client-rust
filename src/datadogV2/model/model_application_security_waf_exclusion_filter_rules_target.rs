@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored.
+/// Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored. An item with neither `rule_id` nor `tags` returns a `400` error.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
