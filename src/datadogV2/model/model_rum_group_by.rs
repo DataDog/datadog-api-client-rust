@@ -19,6 +19,8 @@ pub struct RUMGroupBy {
     #[serde(rename = "histogram")]
     pub histogram: Option<crate::datadogV2::model::RUMGroupByHistogram>,
     /// The maximum buckets to return for this group-by.
+    /// The product of all group-by limits (the bucket count for a histogram; a `limit` of 0 or less counts as 10,000) must not exceed 10,000 by default.
+    /// With a `timeseries` compute, that product times the number of time buckets must also not exceed 400,000 by default.
     #[serde(rename = "limit")]
     pub limit: Option<i64>,
     /// The value to use for events that don't have the facet used to group by.
