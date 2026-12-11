@@ -11,16 +11,26 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityWafExclusionFilterUpdateAttributes {
+    /// Conditions on the request that must all match for the exclusion filter to apply, in addition to `path_glob` and `ip_list`.
+    #[serde(rename = "conditions")]
+    pub conditions:
+        Option<Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterCondition>>,
     /// A description for the exclusion filter.
     #[serde(rename = "description")]
     pub description: String,
     /// Indicates whether the exclusion filter is enabled.
     #[serde(rename = "enabled")]
     pub enabled: bool,
+    /// Request inputs excluded from the evaluation of the targeted WAF rules.
+    #[serde(rename = "inputs")]
+    pub inputs: Option<Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterInput>>,
     /// The client IP addresses matched by the exclusion filter (CIDR notation is supported).
     #[serde(rename = "ip_list")]
     pub ip_list: Option<Vec<String>>,
-    /// The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+    /// The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the
+    /// requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+    /// A `monitor` exclusion filter can match only on `ip_list`: it cannot have `path_glob`, `parameters`,
+    /// `rules_target`, `conditions`, or `inputs`.
     #[serde(rename = "on_match")]
     pub on_match: Option<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterOnMatch>,
     /// A list of parameters matched by the exclusion filter in the HTTP query string and HTTP request body. Nested parameters can be matched by joining fields with a dot character.
@@ -49,8 +59,10 @@ impl ApplicationSecurityWafExclusionFilterUpdateAttributes {
         enabled: bool,
     ) -> ApplicationSecurityWafExclusionFilterUpdateAttributes {
         ApplicationSecurityWafExclusionFilterUpdateAttributes {
+            conditions: None,
             description,
             enabled,
+            inputs: None,
             ip_list: None,
             on_match: None,
             parameters: None,
@@ -60,6 +72,22 @@ impl ApplicationSecurityWafExclusionFilterUpdateAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn conditions(
+        mut self,
+        value: Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterCondition>,
+    ) -> Self {
+        self.conditions = Some(value);
+        self
+    }
+
+    pub fn inputs(
+        mut self,
+        value: Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterInput>,
+    ) -> Self {
+        self.inputs = Some(value);
+        self
     }
 
     pub fn ip_list(mut self, value: Vec<String>) -> Self {
@@ -127,8 +155,14 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterUpdateAttrib
             where
                 M: MapAccess<'a>,
             {
+                let mut conditions: Option<
+                    Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterCondition>,
+                > = None;
                 let mut description: Option<String> = None;
                 let mut enabled: Option<bool> = None;
+                let mut inputs: Option<
+                    Vec<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterInput>,
+                > = None;
                 let mut ip_list: Option<Vec<String>> = None;
                 let mut on_match: Option<
                     crate::datadogV2::model::ApplicationSecurityWafExclusionFilterOnMatch,
@@ -149,12 +183,24 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterUpdateAttrib
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "conditions" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            conditions = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "description" => {
                             description =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "enabled" => {
                             enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "inputs" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            inputs = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "ip_list" => {
                             if v.is_null() {
@@ -213,8 +259,10 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterUpdateAttrib
                 let enabled = enabled.ok_or_else(|| M::Error::missing_field("enabled"))?;
 
                 let content = ApplicationSecurityWafExclusionFilterUpdateAttributes {
+                    conditions,
                     description,
                     enabled,
+                    inputs,
                     ip_list,
                     on_match,
                     parameters,

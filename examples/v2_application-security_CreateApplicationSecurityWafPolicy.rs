@@ -4,6 +4,7 @@ use datadog_api_client::datadogV2::api_application_security::ApplicationSecurity
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyCreateAttributes;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyCreateData;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyCreateRequest;
+use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyProtectionPreset;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyRuleOverride;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyScope;
 use datadog_api_client::datadogV2::model::ApplicationSecurityPolicyType;
@@ -18,7 +19,9 @@ async fn main() {
                 "Internal Network Policy".to_string(),
             )
             .is_default(false)
-            .protection_presets(vec!["attack-tools".to_string()])
+            .protection_presets(vec![
+                ApplicationSecurityPolicyProtectionPreset::ATTACK_TOOLS,
+            ])
             .rules(vec![ApplicationSecurityPolicyRuleOverride::new(
                 false,
                 true,

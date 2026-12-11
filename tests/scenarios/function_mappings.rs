@@ -68323,7 +68323,17 @@ fn test_v2_list_application_security_waf_policies(
         .v2_api_application_security
         .as_ref()
         .expect("api instance not found");
-    let response = match block_on(api.list_application_security_waf_policies_with_http_info()) {
+    let filter_env = _parameters
+        .get("filter[env]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_service = _parameters
+        .get("filter[service]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_application_security::ListApplicationSecurityWAFPoliciesOptionalParams::default();
+    params.filter_env = filter_env;
+    params.filter_service = filter_service;
+    let response = match block_on(api.list_application_security_waf_policies_with_http_info(params))
+    {
         Ok(response) => response,
         Err(error) => {
             return match error {

@@ -9,6 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum ApplicationSecurityWafCustomRuleActionAction {
     REDIRECT_REQUEST,
     BLOCK_REQUEST,
+    BLOCK_BY_AUTH,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -17,6 +18,7 @@ impl ToString for ApplicationSecurityWafCustomRuleActionAction {
         match self {
             Self::REDIRECT_REQUEST => String::from("redirect_request"),
             Self::BLOCK_REQUEST => String::from("block_request"),
+            Self::BLOCK_BY_AUTH => String::from("block_by_auth"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -43,6 +45,7 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleActionAction {
         Ok(match s.as_str() {
             "redirect_request" => Self::REDIRECT_REQUEST,
             "block_request" => Self::BLOCK_REQUEST,
+            "block_by_auth" => Self::BLOCK_BY_AUTH,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

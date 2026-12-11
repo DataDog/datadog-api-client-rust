@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Target WAF rules based either on an identifier or tags.
+/// Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -14,6 +14,9 @@ pub struct ApplicationSecurityWafExclusionFilterRulesTarget {
     /// Target a single WAF rule based on its identifier.
     #[serde(rename = "rule_id")]
     pub rule_id: Option<String>,
+    /// The name of the WAF rule targeted by `rule_id`.
+    #[serde(rename = "rule_name")]
+    pub rule_name: Option<String>,
     /// Target multiple WAF rules based on their tags.
     #[serde(rename = "tags")]
     pub tags: Option<crate::datadogV2::model::ApplicationSecurityWafExclusionFilterRulesTargetTags>,
@@ -28,6 +31,7 @@ impl ApplicationSecurityWafExclusionFilterRulesTarget {
     pub fn new() -> ApplicationSecurityWafExclusionFilterRulesTarget {
         ApplicationSecurityWafExclusionFilterRulesTarget {
             rule_id: None,
+            rule_name: None,
             tags: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -36,6 +40,11 @@ impl ApplicationSecurityWafExclusionFilterRulesTarget {
 
     pub fn rule_id(mut self, value: String) -> Self {
         self.rule_id = Some(value);
+        self
+    }
+
+    pub fn rule_name(mut self, value: String) -> Self {
+        self.rule_name = Some(value);
         self
     }
 
@@ -80,6 +89,7 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterRulesTarget 
                 M: MapAccess<'a>,
             {
                 let mut rule_id: Option<String> = None;
+                let mut rule_name: Option<String> = None;
                 let mut tags: Option<
                     crate::datadogV2::model::ApplicationSecurityWafExclusionFilterRulesTargetTags,
                 > = None;
@@ -97,6 +107,12 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterRulesTarget 
                             }
                             rule_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "rule_name" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            rule_name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "tags" => {
                             if v.is_null() {
                                 continue;
@@ -113,6 +129,7 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafExclusionFilterRulesTarget 
 
                 let content = ApplicationSecurityWafExclusionFilterRulesTarget {
                     rule_id,
+                    rule_name,
                     tags,
                     additional_properties,
                     _unparsed,
