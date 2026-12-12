@@ -112,7 +112,7 @@ impl RUMRetentionQuotasAPI {
     pub async fn delete_rum_quota_config(
         &self,
         scope_type: crate::datadogV2::model::RUMRetentionQuotaScopeType,
-        scope_id: String,
+        scope_id: uuid::Uuid,
     ) -> Result<(), datadog::Error<DeleteRUMQuotaConfigError>> {
         match self
             .delete_rum_quota_config_with_http_info(scope_type, scope_id)
@@ -127,7 +127,7 @@ impl RUMRetentionQuotasAPI {
     pub async fn delete_rum_quota_config_with_http_info(
         &self,
         scope_type: crate::datadogV2::model::RUMRetentionQuotaScopeType,
-        scope_id: String,
+        scope_id: uuid::Uuid,
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteRUMQuotaConfigError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_rum_quota_config";
@@ -138,7 +138,7 @@ impl RUMRetentionQuotasAPI {
             "{}/api/v2/rum/config/retention-quota/{scope_type}/{scope_id}",
             local_configuration.get_operation_host(local_operation_id),
             scope_type = datadog::urlencode(scope_type.to_string()),
-            scope_id = datadog::urlencode(scope_id)
+            scope_id = datadog::urlencode(scope_id.to_string())
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
@@ -206,7 +206,7 @@ impl RUMRetentionQuotasAPI {
     pub async fn get_rum_quota_config(
         &self,
         scope_type: crate::datadogV2::model::RUMRetentionQuotaScopeType,
-        scope_id: String,
+        scope_id: uuid::Uuid,
     ) -> Result<
         crate::datadogV2::model::RUMRetentionQuotaConfigResponse,
         datadog::Error<GetRUMQuotaConfigError>,
@@ -232,7 +232,7 @@ impl RUMRetentionQuotasAPI {
     pub async fn get_rum_quota_config_with_http_info(
         &self,
         scope_type: crate::datadogV2::model::RUMRetentionQuotaScopeType,
-        scope_id: String,
+        scope_id: uuid::Uuid,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RUMRetentionQuotaConfigResponse>,
         datadog::Error<GetRUMQuotaConfigError>,
@@ -246,7 +246,7 @@ impl RUMRetentionQuotasAPI {
             "{}/api/v2/rum/config/retention-quota/{scope_type}/{scope_id}",
             local_configuration.get_operation_host(local_operation_id),
             scope_type = datadog::urlencode(scope_type.to_string()),
-            scope_id = datadog::urlencode(scope_id)
+            scope_id = datadog::urlencode(scope_id.to_string())
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
@@ -322,7 +322,7 @@ impl RUMRetentionQuotasAPI {
     pub async fn upsert_rum_quota_config(
         &self,
         scope_type: crate::datadogV2::model::RUMRetentionQuotaScopeType,
-        scope_id: String,
+        scope_id: uuid::Uuid,
         body: crate::datadogV2::model::RUMRetentionQuotaConfigUpdateRequest,
     ) -> Result<
         crate::datadogV2::model::RUMRetentionQuotaConfigResponse,
@@ -350,7 +350,7 @@ impl RUMRetentionQuotasAPI {
     pub async fn upsert_rum_quota_config_with_http_info(
         &self,
         scope_type: crate::datadogV2::model::RUMRetentionQuotaScopeType,
-        scope_id: String,
+        scope_id: uuid::Uuid,
         body: crate::datadogV2::model::RUMRetentionQuotaConfigUpdateRequest,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::RUMRetentionQuotaConfigResponse>,
@@ -365,7 +365,7 @@ impl RUMRetentionQuotasAPI {
             "{}/api/v2/rum/config/retention-quota/{scope_type}/{scope_id}",
             local_configuration.get_operation_host(local_operation_id),
             scope_type = datadog::urlencode(scope_type.to_string()),
-            scope_id = datadog::urlencode(scope_id)
+            scope_id = datadog::urlencode(scope_id.to_string())
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
