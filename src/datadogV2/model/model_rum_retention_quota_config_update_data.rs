@@ -17,7 +17,7 @@ pub struct RUMRetentionQuotaConfigUpdateData {
     /// The identifier of the scope the retention quota configuration applies to.
     /// Must match `scope_id` in the path.
     #[serde(rename = "id")]
-    pub id: String,
+    pub id: uuid::Uuid,
     /// The type of the resource, always `rum_quota_config`.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::RUMRetentionQuotaConfigType,
@@ -31,7 +31,7 @@ pub struct RUMRetentionQuotaConfigUpdateData {
 impl RUMRetentionQuotaConfigUpdateData {
     pub fn new(
         attributes: crate::datadogV2::model::RUMRetentionQuotaConfigUpdateAttributes,
-        id: String,
+        id: uuid::Uuid,
         type_: crate::datadogV2::model::RUMRetentionQuotaConfigType,
     ) -> RUMRetentionQuotaConfigUpdateData {
         RUMRetentionQuotaConfigUpdateData {
@@ -72,7 +72,7 @@ impl<'de> Deserialize<'de> for RUMRetentionQuotaConfigUpdateData {
                 let mut attributes: Option<
                     crate::datadogV2::model::RUMRetentionQuotaConfigUpdateAttributes,
                 > = None;
-                let mut id: Option<String> = None;
+                let mut id: Option<uuid::Uuid> = None;
                 let mut type_: Option<crate::datadogV2::model::RUMRetentionQuotaConfigType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
