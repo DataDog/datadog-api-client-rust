@@ -11,7 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct LogsGroupBy {
-    /// The name of the facet to use (required)
+    /// The name of the facet to use (required).
+    /// Grouping by a facet with very long values, such as full log messages, can fail with
+    /// "group by key too large". Group by a shorter attribute instead.
     #[serde(rename = "facet")]
     pub facet: String,
     /// Used to perform a histogram computation (only for measure facets).
@@ -22,7 +24,10 @@ pub struct LogsGroupBy {
     /// If grouping by multiple facets, the product of limits must not exceed 10000.
     #[serde(rename = "limit")]
     pub limit: Option<i64>,
-    /// The value to use for logs that don't have the facet used to group by
+    /// The value to use for logs that don't have the facet used to group by.
+    /// Logs that lack the facet are left out of the results unless this is set.
+    /// With several group-by entries, only logs that carry every facet without a `missing` value are counted,
+    /// so a combined grouping can come back empty.
     #[serde(rename = "missing")]
     pub missing: Option<crate::datadogV2::model::LogsGroupByMissing>,
     /// A sort rule
