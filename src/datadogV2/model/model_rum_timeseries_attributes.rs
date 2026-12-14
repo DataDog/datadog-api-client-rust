@@ -17,7 +17,7 @@ pub struct RUMTimeseriesAttributes {
     /// Requested timeseries name.
     #[serde(rename = "name")]
     pub name: String,
-    /// Stored timeseries schema (`object-v2`).
+    /// Timeseries schema.
     #[serde(rename = "schema")]
     pub schema: String,
     #[serde(flatten)]
