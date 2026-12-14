@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityPolicyScope {
-    /// The environment scope for the WAF policy.
+    /// The environment scope for the WAF policy. Responses return `none` for a scope entry without an environment.
     #[serde(rename = "env")]
     pub env: String,
     /// The service scope for the WAF policy.

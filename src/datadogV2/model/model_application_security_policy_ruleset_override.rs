@@ -14,7 +14,7 @@ pub struct ApplicationSecurityPolicyRulesetOverride {
     /// When blocking is enabled, the ruleset will block the traffic it matches.
     #[serde(rename = "blocking")]
     pub blocking: bool,
-    /// When false, this ruleset will not match any traffic.
+    /// When false, this ruleset will not match any traffic. Responses always return `true`.
     #[serde(rename = "enabled")]
     pub enabled: bool,
     /// The identifier of the ruleset to override.
