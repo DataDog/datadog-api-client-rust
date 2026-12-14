@@ -14,7 +14,10 @@ async fn main() {
                 .arn_pattern(
                     "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*".to_string(),
                 )
-                .capabilities(vec!["par_enrollment".to_string()]),
+                .capabilities(vec![
+                    "par_enrollment".to_string(),
+                    "remote_config".to_string(),
+                ]),
             AWSCloudAuthIntakeMappingType::AWS_CLOUD_AUTH_INTAKE_MAPPING,
         )
         .id("c5c758c6-18c2-4484-ae3f-46b84128404a".to_string()),
