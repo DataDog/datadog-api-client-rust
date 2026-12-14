@@ -14,7 +14,6 @@ pub struct ApiInstances {
     pub v1_api_ip_ranges: Option<datadogV1::api_ip_ranges::IPRangesAPI>,
     pub v1_api_key_management: Option<datadogV1::api_key_management::KeyManagementAPI>,
     pub v1_api_service_checks: Option<datadogV1::api_service_checks::ServiceChecksAPI>,
-    pub v1_api_usage_metering: Option<datadogV1::api_usage_metering::UsageMeteringAPI>,
     pub v1_api_dashboards: Option<datadogV1::api_dashboards::DashboardsAPI>,
     pub v1_api_dashboard_lists: Option<datadogV1::api_dashboard_lists::DashboardListsAPI>,
     pub v1_api_metrics: Option<datadogV1::api_metrics::MetricsAPI>,
@@ -40,6 +39,7 @@ pub struct ApiInstances {
     pub v1_api_service_level_objective_corrections: Option<datadogV1::api_service_level_objective_corrections::ServiceLevelObjectiveCorrectionsAPI>,
     pub v1_api_synthetics: Option<datadogV1::api_synthetics::SyntheticsAPI>,
     pub v1_api_tags: Option<datadogV1::api_tags::TagsAPI>,
+    pub v1_api_usage_metering: Option<datadogV1::api_usage_metering::UsageMeteringAPI>,
     pub v1_api_users: Option<datadogV1::api_users::UsersAPI>,
     pub v1_api_authentication: Option<datadogV1::api_authentication::AuthenticationAPI>,
     pub v2_api_fleet_automation: Option<datadogV2::api_fleet_automation::FleetAutomationAPI>,
@@ -240,20 +240,6 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "ServiceChecks" => {
             world.api_instances.v1_api_service_checks = Some(
                 datadogV1::api_service_checks::ServiceChecksAPI::with_client_and_config(
-                    world.config.clone(),
-                    world.http_client.as_ref().unwrap().clone(),
-                ),
-            );
-        }
-        "UsageMetering" => {
-            world.api_instances.v1_api_usage_metering = Some(
-                datadogV1::api_usage_metering::UsageMeteringAPI::with_client_and_config(
-                    world.config.clone(),
-                    world.http_client.as_ref().unwrap().clone(),
-                ),
-            );
-            world.api_instances.v2_api_usage_metering = Some(
-                datadogV2::api_usage_metering::UsageMeteringAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -538,6 +524,20 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ));
+        }
+        "UsageMetering" => {
+            world.api_instances.v1_api_usage_metering = Some(
+                datadogV1::api_usage_metering::UsageMeteringAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
+            world.api_instances.v2_api_usage_metering = Some(
+                datadogV2::api_usage_metering::UsageMeteringAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
         }
         "Users" => {
             world.api_instances.v1_api_users =
@@ -1708,138 +1708,6 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v1.SubmitServiceCheck".into(), test_v1_submit_service_check);
-    world.function_mappings.insert(
-        "v1.GetDailyCustomReports".into(),
-        test_v1_get_daily_custom_reports,
-    );
-    world.function_mappings.insert(
-        "v1.GetSpecifiedDailyCustomReports".into(),
-        test_v1_get_specified_daily_custom_reports,
-    );
-    world.function_mappings.insert(
-        "v1.GetMonthlyCustomReports".into(),
-        test_v1_get_monthly_custom_reports,
-    );
-    world.function_mappings.insert(
-        "v1.GetSpecifiedMonthlyCustomReports".into(),
-        test_v1_get_specified_monthly_custom_reports,
-    );
-    world.function_mappings.insert(
-        "v1.GetUsageAnalyzedLogs".into(),
-        test_v1_get_usage_analyzed_logs,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetUsageAuditLogs".into(), test_v1_get_usage_audit_logs);
-    world
-        .function_mappings
-        .insert("v1.GetUsageLambda".into(), test_v1_get_usage_lambda);
-    world.function_mappings.insert(
-        "v1.GetUsageBillableSummary".into(),
-        test_v1_get_usage_billable_summary,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetUsageCIApp".into(), test_v1_get_usage_ci_app);
-    world.function_mappings.insert(
-        "v1.GetUsageCloudSecurityPostureManagement".into(),
-        test_v1_get_usage_cloud_security_posture_management,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetUsageCWS".into(), test_v1_get_usage_cws);
-    world
-        .function_mappings
-        .insert("v1.GetUsageDBM".into(), test_v1_get_usage_dbm);
-    world
-        .function_mappings
-        .insert("v1.GetUsageFargate".into(), test_v1_get_usage_fargate);
-    world
-        .function_mappings
-        .insert("v1.GetUsageHosts".into(), test_v1_get_usage_hosts);
-    world.function_mappings.insert(
-        "v1.GetHourlyUsageAttribution".into(),
-        test_v1_get_hourly_usage_attribution,
-    );
-    world.function_mappings.insert(
-        "v1.GetIncidentManagement".into(),
-        test_v1_get_incident_management,
-    );
-    world.function_mappings.insert(
-        "v1.GetUsageIndexedSpans".into(),
-        test_v1_get_usage_indexed_spans,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetIngestedSpans".into(), test_v1_get_ingested_spans);
-    world.function_mappings.insert(
-        "v1.GetUsageInternetOfThings".into(),
-        test_v1_get_usage_internet_of_things,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetUsageLogs".into(), test_v1_get_usage_logs);
-    world.function_mappings.insert(
-        "v1.GetUsageLogsByRetention".into(),
-        test_v1_get_usage_logs_by_retention,
-    );
-    world.function_mappings.insert(
-        "v1.GetUsageLogsByIndex".into(),
-        test_v1_get_usage_logs_by_index,
-    );
-    world.function_mappings.insert(
-        "v1.GetMonthlyUsageAttribution".into(),
-        test_v1_get_monthly_usage_attribution,
-    );
-    world.function_mappings.insert(
-        "v1.GetUsageNetworkFlows".into(),
-        test_v1_get_usage_network_flows,
-    );
-    world.function_mappings.insert(
-        "v1.GetUsageNetworkHosts".into(),
-        test_v1_get_usage_network_hosts,
-    );
-    world.function_mappings.insert(
-        "v1.GetUsageOnlineArchive".into(),
-        test_v1_get_usage_online_archive,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetUsageProfiling".into(), test_v1_get_usage_profiling);
-    world
-        .function_mappings
-        .insert("v1.GetUsageRumUnits".into(), test_v1_get_usage_rum_units);
-    world.function_mappings.insert(
-        "v1.GetUsageRumSessions".into(),
-        test_v1_get_usage_rum_sessions,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetUsageSDS".into(), test_v1_get_usage_sds);
-    world
-        .function_mappings
-        .insert("v1.GetUsageSNMP".into(), test_v1_get_usage_snmp);
-    world
-        .function_mappings
-        .insert("v1.GetUsageSummary".into(), test_v1_get_usage_summary);
-    world
-        .function_mappings
-        .insert("v1.GetUsageSynthetics".into(), test_v1_get_usage_synthetics);
-    world.function_mappings.insert(
-        "v1.GetUsageSyntheticsAPI".into(),
-        test_v1_get_usage_synthetics_api,
-    );
-    world.function_mappings.insert(
-        "v1.GetUsageSyntheticsBrowser".into(),
-        test_v1_get_usage_synthetics_browser,
-    );
-    world
-        .function_mappings
-        .insert("v1.GetUsageTimeseries".into(), test_v1_get_usage_timeseries);
-    world.function_mappings.insert(
-        "v1.GetUsageTopAvgMetrics".into(),
-        test_v1_get_usage_top_avg_metrics,
-    );
     world
         .function_mappings
         .insert("v1.DeleteDashboards".into(), test_v1_delete_dashboards);
@@ -2484,6 +2352,29 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v1.UpdateHostTags".into(), test_v1_update_host_tags);
+    world.function_mappings.insert(
+        "v1.GetUsageBillableSummary".into(),
+        test_v1_get_usage_billable_summary,
+    );
+    world.function_mappings.insert(
+        "v1.GetHourlyUsageAttribution".into(),
+        test_v1_get_hourly_usage_attribution,
+    );
+    world.function_mappings.insert(
+        "v1.GetUsageLogsByIndex".into(),
+        test_v1_get_usage_logs_by_index,
+    );
+    world.function_mappings.insert(
+        "v1.GetMonthlyUsageAttribution".into(),
+        test_v1_get_monthly_usage_attribution,
+    );
+    world
+        .function_mappings
+        .insert("v1.GetUsageSummary".into(), test_v1_get_usage_summary);
+    world.function_mappings.insert(
+        "v1.GetUsageTopAvgMetrics".into(),
+        test_v1_get_usage_top_avg_metrics,
+    );
     world
         .function_mappings
         .insert("v1.ListUsers".into(), test_v1_list_users);
@@ -4911,10 +4802,6 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_delete_requested_temporary_grant,
     );
     world.function_mappings.insert(
-        "v2.GetUsageApplicationSecurityMonitoring".into(),
-        test_v2_get_usage_application_security_monitoring,
-    );
-    world.function_mappings.insert(
         "v2.GetBillingDimensionMapping".into(),
         test_v2_get_billing_dimension_mapping,
     );
@@ -4933,16 +4820,8 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         .function_mappings
         .insert("v2.GetHourlyUsage".into(), test_v2_get_hourly_usage);
     world.function_mappings.insert(
-        "v2.GetUsageLambdaTracedInvocations".into(),
-        test_v2_get_usage_lambda_traced_invocations,
-    );
-    world.function_mappings.insert(
         "v2.GetUsageMonthlyResources".into(),
         test_v2_get_usage_monthly_resources,
-    );
-    world.function_mappings.insert(
-        "v2.GetUsageObservabilityPipelines".into(),
-        test_v2_get_usage_observability_pipelines,
     );
     world
         .function_mappings
@@ -10270,1261 +10149,6 @@ fn test_v1_submit_service_check(world: &mut DatadogWorld, _parameters: &HashMap<
         .expect("api instance not found");
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.submit_service_check_with_http_info(body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_daily_custom_reports(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let page_size = _parameters
-        .get("page[size]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_number = _parameters
-        .get("page[number]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let sort_dir = _parameters
-        .get("sort_dir")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let sort = _parameters
-        .get("sort")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetDailyCustomReportsOptionalParams::default();
-    params.page_size = page_size;
-    params.page_number = page_number;
-    params.sort_dir = sort_dir;
-    params.sort = sort;
-    let response = match block_on(api.get_daily_custom_reports_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_specified_daily_custom_reports(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let report_id = serde_json::from_value(_parameters.get("report_id").unwrap().clone()).unwrap();
-    let response = match block_on(api.get_specified_daily_custom_reports_with_http_info(report_id))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_monthly_custom_reports(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let page_size = _parameters
-        .get("page[size]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let page_number = _parameters
-        .get("page[number]")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let sort_dir = _parameters
-        .get("sort_dir")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let sort = _parameters
-        .get("sort")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV1::api_usage_metering::GetMonthlyCustomReportsOptionalParams::default();
-    params.page_size = page_size;
-    params.page_number = page_number;
-    params.sort_dir = sort_dir;
-    params.sort = sort;
-    let response = match block_on(api.get_monthly_custom_reports_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_specified_monthly_custom_reports(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let report_id = serde_json::from_value(_parameters.get("report_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.get_specified_monthly_custom_reports_with_http_info(report_id)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_analyzed_logs(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageAnalyzedLogsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_analyzed_logs_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_audit_logs(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageAuditLogsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_audit_logs_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_lambda(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageLambdaOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_lambda_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_billable_summary(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let month = _parameters
-        .get("month")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_connected_accounts = _parameters
-        .get("include_connected_accounts")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV1::api_usage_metering::GetUsageBillableSummaryOptionalParams::default();
-    params.month = month;
-    params.include_connected_accounts = include_connected_accounts;
-    let response = match block_on(api.get_usage_billable_summary_with_http_info(params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_ci_app(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageCIAppOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_ci_app_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_cloud_security_posture_management(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageCloudSecurityPostureManagementOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(
-        api.get_usage_cloud_security_posture_management_with_http_info(start_hr, params),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_cws(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageCWSOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_cws_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_dbm(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageDBMOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_dbm_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_fargate(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageFargateOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_fargate_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_hosts(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageHostsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_hosts_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_hourly_usage_attribution(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let usage_type =
-        serde_json::from_value(_parameters.get("usage_type").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let next_record_id = _parameters
-        .get("next_record_id")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let tag_breakdown_keys = _parameters
-        .get("tag_breakdown_keys")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_descendants = _parameters
-        .get("include_descendants")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV1::api_usage_metering::GetHourlyUsageAttributionOptionalParams::default();
-    params.end_hr = end_hr;
-    params.next_record_id = next_record_id;
-    params.tag_breakdown_keys = tag_breakdown_keys;
-    params.include_descendants = include_descendants;
-    let response = match block_on(
-        api.get_hourly_usage_attribution_with_http_info(start_hr, usage_type, params),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_incident_management(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetIncidentManagementOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_incident_management_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_indexed_spans(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageIndexedSpansOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_indexed_spans_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_ingested_spans(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetIngestedSpansOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_ingested_spans_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_internet_of_things(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV1::api_usage_metering::GetUsageInternetOfThingsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_internet_of_things_with_http_info(start_hr, params))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_logs(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageLogsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_logs_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_logs_by_retention(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV1::api_usage_metering::GetUsageLogsByRetentionOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_logs_by_retention_with_http_info(start_hr, params))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_logs_by_index(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let index_name = _parameters
-        .get("index_name")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageLogsByIndexOptionalParams::default();
-    params.end_hr = end_hr;
-    params.index_name = index_name;
-    let response = match block_on(api.get_usage_logs_by_index_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_monthly_usage_attribution(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_month =
-        serde_json::from_value(_parameters.get("start_month").unwrap().clone()).unwrap();
-    let fields = serde_json::from_value(_parameters.get("fields").unwrap().clone()).unwrap();
-    let end_month = _parameters
-        .get("end_month")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let sort_direction = _parameters
-        .get("sort_direction")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let sort_name = _parameters
-        .get("sort_name")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let tag_breakdown_keys = _parameters
-        .get("tag_breakdown_keys")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let next_record_id = _parameters
-        .get("next_record_id")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_descendants = _parameters
-        .get("include_descendants")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV1::api_usage_metering::GetMonthlyUsageAttributionOptionalParams::default();
-    params.end_month = end_month;
-    params.sort_direction = sort_direction;
-    params.sort_name = sort_name;
-    params.tag_breakdown_keys = tag_breakdown_keys;
-    params.next_record_id = next_record_id;
-    params.include_descendants = include_descendants;
-    let response = match block_on(api.get_monthly_usage_attribution_with_http_info(
-        start_month,
-        fields,
-        params,
-    )) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_network_flows(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageNetworkFlowsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_network_flows_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_network_hosts(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageNetworkHostsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_network_hosts_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_online_archive(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageOnlineArchiveOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_online_archive_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_profiling(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageProfilingOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_profiling_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_rum_units(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageRumUnitsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_rum_units_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_rum_sessions(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let type_ = _parameters
-        .get("type")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageRumSessionsOptionalParams::default();
-    params.end_hr = end_hr;
-    params.type_ = type_;
-    let response = match block_on(api.get_usage_rum_sessions_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_sds(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageSDSOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_sds_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_snmp(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageSNMPOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_snmp_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_summary(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_month =
-        serde_json::from_value(_parameters.get("start_month").unwrap().clone()).unwrap();
-    let end_month = _parameters
-        .get("end_month")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_org_details = _parameters
-        .get("include_org_details")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let include_connected_accounts = _parameters
-        .get("include_connected_accounts")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageSummaryOptionalParams::default();
-    params.end_month = end_month;
-    params.include_org_details = include_org_details;
-    params.include_connected_accounts = include_connected_accounts;
-    let response = match block_on(api.get_usage_summary_with_http_info(start_month, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_synthetics(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageSyntheticsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_synthetics_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_synthetics_api(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageSyntheticsAPIOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_synthetics_api_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_synthetics_browser(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV1::api_usage_metering::GetUsageSyntheticsBrowserOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_synthetics_browser_with_http_info(start_hr, params))
-    {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_timeseries(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageTimeseriesOptionalParams::default();
-    params.end_hr = end_hr;
-    let response = match block_on(api.get_usage_timeseries_with_http_info(start_hr, params)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v1_get_usage_top_avg_metrics(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v1_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let month = _parameters
-        .get("month")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let day = _parameters
-        .get("day")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let names = _parameters
-        .get("names")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let limit = _parameters
-        .get("limit")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let next_record_id = _parameters
-        .get("next_record_id")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params = datadogV1::api_usage_metering::GetUsageTopAvgMetricsOptionalParams::default();
-    params.month = month;
-    params.day = day;
-    params.names = names;
-    params.limit = limit;
-    params.next_record_id = next_record_id;
-    let response = match block_on(api.get_usage_top_avg_metrics_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
@@ -17089,6 +15713,274 @@ fn test_v1_update_host_tags(world: &mut DatadogWorld, _parameters: &HashMap<Stri
     let mut params = datadogV1::api_tags::UpdateHostTagsOptionalParams::default();
     params.source = source;
     let response = match block_on(api.update_host_tags_with_http_info(host_name, body, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v1_get_usage_billable_summary(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v1_api_usage_metering
+        .as_ref()
+        .expect("api instance not found");
+    let month = _parameters
+        .get("month")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_connected_accounts = _parameters
+        .get("include_connected_accounts")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV1::api_usage_metering::GetUsageBillableSummaryOptionalParams::default();
+    params.month = month;
+    params.include_connected_accounts = include_connected_accounts;
+    let response = match block_on(api.get_usage_billable_summary_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v1_get_hourly_usage_attribution(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v1_api_usage_metering
+        .as_ref()
+        .expect("api instance not found");
+    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
+    let usage_type =
+        serde_json::from_value(_parameters.get("usage_type").unwrap().clone()).unwrap();
+    let end_hr = _parameters
+        .get("end_hr")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let next_record_id = _parameters
+        .get("next_record_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let tag_breakdown_keys = _parameters
+        .get("tag_breakdown_keys")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_descendants = _parameters
+        .get("include_descendants")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV1::api_usage_metering::GetHourlyUsageAttributionOptionalParams::default();
+    params.end_hr = end_hr;
+    params.next_record_id = next_record_id;
+    params.tag_breakdown_keys = tag_breakdown_keys;
+    params.include_descendants = include_descendants;
+    let response = match block_on(
+        api.get_hourly_usage_attribution_with_http_info(start_hr, usage_type, params),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v1_get_usage_logs_by_index(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v1_api_usage_metering
+        .as_ref()
+        .expect("api instance not found");
+    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
+    let end_hr = _parameters
+        .get("end_hr")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let index_name = _parameters
+        .get("index_name")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV1::api_usage_metering::GetUsageLogsByIndexOptionalParams::default();
+    params.end_hr = end_hr;
+    params.index_name = index_name;
+    let response = match block_on(api.get_usage_logs_by_index_with_http_info(start_hr, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v1_get_monthly_usage_attribution(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v1_api_usage_metering
+        .as_ref()
+        .expect("api instance not found");
+    let start_month =
+        serde_json::from_value(_parameters.get("start_month").unwrap().clone()).unwrap();
+    let fields = serde_json::from_value(_parameters.get("fields").unwrap().clone()).unwrap();
+    let end_month = _parameters
+        .get("end_month")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort_direction = _parameters
+        .get("sort_direction")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort_name = _parameters
+        .get("sort_name")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let tag_breakdown_keys = _parameters
+        .get("tag_breakdown_keys")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let next_record_id = _parameters
+        .get("next_record_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_descendants = _parameters
+        .get("include_descendants")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV1::api_usage_metering::GetMonthlyUsageAttributionOptionalParams::default();
+    params.end_month = end_month;
+    params.sort_direction = sort_direction;
+    params.sort_name = sort_name;
+    params.tag_breakdown_keys = tag_breakdown_keys;
+    params.next_record_id = next_record_id;
+    params.include_descendants = include_descendants;
+    let response = match block_on(api.get_monthly_usage_attribution_with_http_info(
+        start_month,
+        fields,
+        params,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v1_get_usage_summary(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v1_api_usage_metering
+        .as_ref()
+        .expect("api instance not found");
+    let start_month =
+        serde_json::from_value(_parameters.get("start_month").unwrap().clone()).unwrap();
+    let end_month = _parameters
+        .get("end_month")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_org_details = _parameters
+        .get("include_org_details")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_connected_accounts = _parameters
+        .get("include_connected_accounts")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV1::api_usage_metering::GetUsageSummaryOptionalParams::default();
+    params.end_month = end_month;
+    params.include_org_details = include_org_details;
+    params.include_connected_accounts = include_connected_accounts;
+    let response = match block_on(api.get_usage_summary_with_http_info(start_month, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v1_get_usage_top_avg_metrics(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v1_api_usage_metering
+        .as_ref()
+        .expect("api instance not found");
+    let month = _parameters
+        .get("month")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let day = _parameters
+        .get("day")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let names = _parameters
+        .get("names")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let limit = _parameters
+        .get("limit")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let next_record_id = _parameters
+        .get("next_record_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV1::api_usage_metering::GetUsageTopAvgMetricsOptionalParams::default();
+    params.month = month;
+    params.day = day;
+    params.names = names;
+    params.limit = limit;
+    params.next_record_id = next_record_id;
+    let response = match block_on(api.get_usage_top_avg_metrics_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
@@ -37973,43 +36865,6 @@ fn test_v2_delete_requested_temporary_grant(
     world.response.code = response.status.as_u16();
 }
 
-fn test_v2_get_usage_application_security_monitoring(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_usage_metering::GetUsageApplicationSecurityMonitoringOptionalParams::default(
-        );
-    params.end_hr = end_hr;
-    let response = match block_on(
-        api.get_usage_application_security_monitoring_with_http_info(start_hr, params),
-    ) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
 fn test_v2_get_billing_dimension_mapping(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -38240,41 +37095,6 @@ fn test_v2_get_hourly_usage(world: &mut DatadogWorld, _parameters: &HashMap<Stri
     world.response.code = response.status.as_u16();
 }
 
-fn test_v2_get_usage_lambda_traced_invocations(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_usage_metering::GetUsageLambdaTracedInvocationsOptionalParams::default();
-    params.end_hr = end_hr;
-    let response =
-        match block_on(api.get_usage_lambda_traced_invocations_with_http_info(start_hr, params)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
 fn test_v2_get_usage_monthly_resources(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -38328,41 +37148,6 @@ fn test_v2_get_usage_monthly_resources(
             };
         }
     };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_usage_observability_pipelines(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_usage_metering
-        .as_ref()
-        .expect("api instance not found");
-    let start_hr = serde_json::from_value(_parameters.get("start_hr").unwrap().clone()).unwrap();
-    let end_hr = _parameters
-        .get("end_hr")
-        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
-    let mut params =
-        datadogV2::api_usage_metering::GetUsageObservabilityPipelinesOptionalParams::default();
-    params.end_hr = end_hr;
-    let response =
-        match block_on(api.get_usage_observability_pipelines_with_http_info(start_hr, params)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }
