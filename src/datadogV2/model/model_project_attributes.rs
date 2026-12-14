@@ -14,6 +14,9 @@ pub struct ProjectAttributes {
     /// Project columns configuration.
     #[serde(rename = "columns_config")]
     pub columns_config: Option<crate::datadogV2::model::ProjectColumnsConfig>,
+    /// The project's default work item type ID. Pass it as `type_id` when creating a work item in this project. Defaults to the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) when no custom default is set.
+    #[serde(rename = "default_work_type_id")]
+    pub default_work_type_id: Option<String>,
     /// List of enabled custom work item type IDs.
     #[serde(rename = "enabled_custom_case_types")]
     pub enabled_custom_case_types: Option<Vec<String>>,
@@ -40,6 +43,7 @@ impl ProjectAttributes {
     pub fn new() -> ProjectAttributes {
         ProjectAttributes {
             columns_config: None,
+            default_work_type_id: None,
             enabled_custom_case_types: None,
             key: None,
             name: None,
@@ -52,6 +56,11 @@ impl ProjectAttributes {
 
     pub fn columns_config(mut self, value: crate::datadogV2::model::ProjectColumnsConfig) -> Self {
         self.columns_config = Some(value);
+        self
+    }
+
+    pub fn default_work_type_id(mut self, value: String) -> Self {
+        self.default_work_type_id = Some(value);
         self
     }
 
@@ -114,6 +123,7 @@ impl<'de> Deserialize<'de> for ProjectAttributes {
             {
                 let mut columns_config: Option<crate::datadogV2::model::ProjectColumnsConfig> =
                     None;
+                let mut default_work_type_id: Option<String> = None;
                 let mut enabled_custom_case_types: Option<Vec<String>> = None;
                 let mut key: Option<String> = None;
                 let mut name: Option<String> = None;
@@ -132,6 +142,13 @@ impl<'de> Deserialize<'de> for ProjectAttributes {
                                 continue;
                             }
                             columns_config =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "default_work_type_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            default_work_type_id =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "enabled_custom_case_types" => {
@@ -175,6 +192,7 @@ impl<'de> Deserialize<'de> for ProjectAttributes {
 
                 let content = ProjectAttributes {
                     columns_config,
+                    default_work_type_id,
                     enabled_custom_case_types,
                     key,
                     name,
