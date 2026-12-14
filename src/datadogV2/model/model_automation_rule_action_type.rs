@@ -9,6 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum AutomationRuleActionType {
     EXECUTE_WORKFLOW,
     ASSIGN_AGENT,
+    ROUTE_TO_INTEGRATION,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -17,6 +18,7 @@ impl ToString for AutomationRuleActionType {
         match self {
             Self::EXECUTE_WORKFLOW => String::from("EXECUTE_WORKFLOW"),
             Self::ASSIGN_AGENT => String::from("ASSIGN_AGENT"),
+            Self::ROUTE_TO_INTEGRATION => String::from("ROUTE_TO_INTEGRATION"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -43,6 +45,7 @@ impl<'de> Deserialize<'de> for AutomationRuleActionType {
         Ok(match s.as_str() {
             "EXECUTE_WORKFLOW" => Self::EXECUTE_WORKFLOW,
             "ASSIGN_AGENT" => Self::ASSIGN_AGENT,
+            "ROUTE_TO_INTEGRATION" => Self::ROUTE_TO_INTEGRATION,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

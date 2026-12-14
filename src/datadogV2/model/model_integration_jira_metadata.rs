@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Metadata for connecting a Work Management project to a Jira project.
+/// Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]

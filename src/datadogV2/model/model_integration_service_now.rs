@@ -6,26 +6,34 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// ServiceNow integration settings.
+/// ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct IntegrationServiceNow {
-    /// Assignment group.
+    /// Deprecated: Assignment group. Use `template_id` and integration templates instead.
+    #[deprecated]
     #[serde(rename = "assignment_group")]
     pub assignment_group: Option<String>,
-    /// Auto-creation settings for ServiceNow incidents from work items.
+    /// Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
+    #[deprecated]
     #[serde(rename = "auto_creation")]
     pub auto_creation: Option<crate::datadogV2::model::IntegrationServiceNowAutoCreation>,
-    /// Whether ServiceNow integration is enabled.
+    /// Deprecated: Whether ServiceNow integration is enabled. Use `template_id` and integration templates instead.
+    #[deprecated]
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
-    /// ServiceNow instance name.
+    /// Deprecated: ServiceNow instance name. Use `template_id` and integration templates instead.
+    #[deprecated]
     #[serde(rename = "instance_name")]
     pub instance_name: Option<String>,
-    /// Synchronization configuration for ServiceNow integration.
+    /// Deprecated: Synchronization configuration for ServiceNow integration. Use `template_id` and integration templates instead.
+    #[deprecated]
     #[serde(rename = "sync_config")]
     pub sync_config: Option<crate::datadogV2::model::IntegrationServiceNowSyncConfig>,
+    /// Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    #[serde(rename = "template_id")]
+    pub template_id: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -35,22 +43,26 @@ pub struct IntegrationServiceNow {
 
 impl IntegrationServiceNow {
     pub fn new() -> IntegrationServiceNow {
+        #[allow(deprecated)]
         IntegrationServiceNow {
             assignment_group: None,
             auto_creation: None,
             enabled: None,
             instance_name: None,
             sync_config: None,
+            template_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
+    #[allow(deprecated)]
     pub fn assignment_group(mut self, value: String) -> Self {
         self.assignment_group = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn auto_creation(
         mut self,
         value: crate::datadogV2::model::IntegrationServiceNowAutoCreation,
@@ -59,21 +71,30 @@ impl IntegrationServiceNow {
         self
     }
 
+    #[allow(deprecated)]
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn instance_name(mut self, value: String) -> Self {
         self.instance_name = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn sync_config(
         mut self,
         value: crate::datadogV2::model::IntegrationServiceNowSyncConfig,
     ) -> Self {
         self.sync_config = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn template_id(mut self, value: String) -> Self {
+        self.template_id = Some(value);
         self
     }
 
@@ -118,6 +139,7 @@ impl<'de> Deserialize<'de> for IntegrationServiceNow {
                 let mut sync_config: Option<
                     crate::datadogV2::model::IntegrationServiceNowSyncConfig,
                 > = None;
+                let mut template_id: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -160,6 +182,13 @@ impl<'de> Deserialize<'de> for IntegrationServiceNow {
                             sync_config =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "template_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            template_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -168,12 +197,14 @@ impl<'de> Deserialize<'de> for IntegrationServiceNow {
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = IntegrationServiceNow {
                     assignment_group,
                     auto_creation,
                     enabled,
                     instance_name,
                     sync_config,
+                    template_id,
                     additional_properties,
                     _unparsed,
                 };

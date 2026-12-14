@@ -6,23 +6,33 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Jira integration settings.
+/// Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct IntegrationJira {
-    /// Auto-creation settings for Jira issues from work items.
+    /// Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
+    #[deprecated]
     #[serde(rename = "auto_creation")]
     pub auto_creation: Option<crate::datadogV2::model::IntegrationJiraAutoCreation>,
-    /// Whether Jira integration is enabled.
+    /// Deprecated: Whether Jira integration is enabled. Use `template_id` and integration templates instead.
+    #[deprecated]
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
-    /// Metadata for connecting a Work Management project to a Jira project.
+    /// Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+    #[serde(rename = "inbound_creation")]
+    pub inbound_creation: Option<crate::datadogV2::model::IntegrationJiraInboundCreation>,
+    /// Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead.
+    #[deprecated]
     #[serde(rename = "metadata")]
     pub metadata: Option<crate::datadogV2::model::IntegrationJiraMetadata>,
-    /// Synchronization configuration for Jira integration.
+    /// Deprecated: Synchronization configuration for Jira integration. Use `template_id` and integration templates instead.
+    #[deprecated]
     #[serde(rename = "sync")]
     pub sync: Option<crate::datadogV2::model::IntegrationJiraSync>,
+    /// Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    #[serde(rename = "template_id")]
+    pub template_id: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -32,16 +42,20 @@ pub struct IntegrationJira {
 
 impl IntegrationJira {
     pub fn new() -> IntegrationJira {
+        #[allow(deprecated)]
         IntegrationJira {
             auto_creation: None,
             enabled: None,
+            inbound_creation: None,
             metadata: None,
             sync: None,
+            template_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
+    #[allow(deprecated)]
     pub fn auto_creation(
         mut self,
         value: crate::datadogV2::model::IntegrationJiraAutoCreation,
@@ -50,18 +64,36 @@ impl IntegrationJira {
         self
     }
 
+    #[allow(deprecated)]
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
         self
     }
 
+    #[allow(deprecated)]
+    pub fn inbound_creation(
+        mut self,
+        value: crate::datadogV2::model::IntegrationJiraInboundCreation,
+    ) -> Self {
+        self.inbound_creation = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn metadata(mut self, value: crate::datadogV2::model::IntegrationJiraMetadata) -> Self {
         self.metadata = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn sync(mut self, value: crate::datadogV2::model::IntegrationJiraSync) -> Self {
         self.sync = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn template_id(mut self, value: String) -> Self {
+        self.template_id = Some(value);
         self
     }
 
@@ -101,8 +133,12 @@ impl<'de> Deserialize<'de> for IntegrationJira {
                     crate::datadogV2::model::IntegrationJiraAutoCreation,
                 > = None;
                 let mut enabled: Option<bool> = None;
+                let mut inbound_creation: Option<
+                    crate::datadogV2::model::IntegrationJiraInboundCreation,
+                > = None;
                 let mut metadata: Option<crate::datadogV2::model::IntegrationJiraMetadata> = None;
                 let mut sync: Option<crate::datadogV2::model::IntegrationJiraSync> = None;
+                let mut template_id: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -124,6 +160,13 @@ impl<'de> Deserialize<'de> for IntegrationJira {
                             }
                             enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "inbound_creation" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            inbound_creation =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "metadata" => {
                             if v.is_null() {
                                 continue;
@@ -136,6 +179,13 @@ impl<'de> Deserialize<'de> for IntegrationJira {
                             }
                             sync = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "template_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            template_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -144,11 +194,14 @@ impl<'de> Deserialize<'de> for IntegrationJira {
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = IntegrationJira {
                     auto_creation,
                     enabled,
+                    inbound_creation,
                     metadata,
                     sync,
+                    template_id,
                     additional_properties,
                     _unparsed,
                 };

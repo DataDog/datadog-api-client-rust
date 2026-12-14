@@ -13,6 +13,8 @@ pub enum AutomationRuleTriggerType {
     EVENT_CORRELATION_SIGNAL_CORRELATED,
     CASE_REVIEW_APPROVED,
     COMMENT_ADDED,
+    CASE_MOVED_TO_PROJECT,
+    CASE_UPDATED,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -27,6 +29,8 @@ impl ToString for AutomationRuleTriggerType {
             }
             Self::CASE_REVIEW_APPROVED => String::from("CASE_REVIEW_APPROVED"),
             Self::COMMENT_ADDED => String::from("COMMENT_ADDED"),
+            Self::CASE_MOVED_TO_PROJECT => String::from("CASE_MOVED_TO_PROJECT"),
+            Self::CASE_UPDATED => String::from("CASE_UPDATED"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -57,6 +61,8 @@ impl<'de> Deserialize<'de> for AutomationRuleTriggerType {
             "EVENT_CORRELATION_SIGNAL_CORRELATED" => Self::EVENT_CORRELATION_SIGNAL_CORRELATED,
             "CASE_REVIEW_APPROVED" => Self::CASE_REVIEW_APPROVED,
             "COMMENT_ADDED" => Self::COMMENT_ADDED,
+            "CASE_MOVED_TO_PROJECT" => Self::CASE_MOVED_TO_PROJECT,
+            "CASE_UPDATED" => Self::CASE_UPDATED,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

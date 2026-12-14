@@ -21,7 +21,7 @@ pub struct ProjectSettings {
     /// Incident integration settings.
     #[serde(rename = "integration_incident")]
     pub integration_incident: Option<crate::datadogV2::model::IntegrationIncident>,
-    /// Jira integration settings.
+    /// Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
     #[serde(rename = "integration_jira")]
     pub integration_jira: Option<crate::datadogV2::model::IntegrationJira>,
     /// Monitor integration settings.
@@ -30,7 +30,7 @@ pub struct ProjectSettings {
     /// On-Call integration settings.
     #[serde(rename = "integration_on_call")]
     pub integration_on_call: Option<crate::datadogV2::model::IntegrationOnCall>,
-    /// ServiceNow integration settings.
+    /// ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
     #[serde(rename = "integration_service_now")]
     pub integration_service_now: Option<crate::datadogV2::model::IntegrationServiceNow>,
     /// Project notification settings.
