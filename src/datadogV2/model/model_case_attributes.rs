@@ -18,6 +18,9 @@ pub struct CaseAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub archived_at: Option<Option<chrono::DateTime<chrono::Utc>>>,
+    /// Identifier of the agent assigned to the work item. Omitted when no agent is assigned.
+    #[serde(rename = "assigned_agent_id")]
+    pub assigned_agent_id: Option<String>,
     /// Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
     #[serde(rename = "attributes")]
     pub attributes: Option<std::collections::BTreeMap<String, Vec<String>>>,
@@ -31,6 +34,9 @@ pub struct CaseAttributes {
     /// Timestamp of when the work item was created
     #[serde(rename = "created_at")]
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
+    /// How the work item was created, for example `MANUAL` or `MCP_DATADOG`.
+    #[serde(rename = "creation_source")]
+    pub creation_source: Option<String>,
     /// Work item custom attributes
     #[serde(rename = "custom_attributes")]
     pub custom_attributes:
@@ -38,6 +44,12 @@ pub struct CaseAttributes {
     /// Description
     #[serde(rename = "description")]
     pub description: Option<String>,
+    /// Due date of the work item in `YYYY-MM-DD` format. Omitted when no due date is set.
+    #[serde(rename = "due_date")]
+    pub due_date: Option<String>,
+    /// Identifier of the incident linked to the work item. Omitted when no incident is linked.
+    #[serde(rename = "incident_id")]
+    pub incident_id: Option<String>,
     /// Insights attached to the work item.
     #[serde(rename = "insights")]
     pub insights: Option<Vec<crate::datadogV2::model::CaseInsight>>,
@@ -51,6 +63,16 @@ pub struct CaseAttributes {
     /// Key
     #[serde(rename = "key")]
     pub key: Option<String>,
+    /// Linear issue attached to work item.
+    #[serde(
+        rename = "linear_issue",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub linear_issue: Option<Option<crate::datadogV2::model::LinearIssue>>,
+    /// Merge status of the work item, for example `NOT_MERGED`.
+    #[serde(rename = "merge_status")]
+    pub merge_status: Option<String>,
     /// Timestamp of when the work item was last modified
     #[serde(
         rename = "modified_at",
@@ -61,6 +83,12 @@ pub struct CaseAttributes {
     /// Work item priority
     #[serde(rename = "priority")]
     pub priority: Option<crate::datadogV2::model::CasePriority>,
+    /// Deprecated numeric identifier of the work item, as a string.
+    #[serde(rename = "public_id")]
+    pub public_id: Option<String>,
+    /// Reason a security work item was resolved. Only returned for security work items that have a resolution reason.
+    #[serde(rename = "security_resolved_reason")]
+    pub security_resolved_reason: Option<String>,
     /// ServiceNow ticket attached to work item
     #[serde(
         rename = "service_now_ticket",
@@ -68,6 +96,13 @@ pub struct CaseAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub service_now_ticket: Option<Option<crate::datadogV2::model::ServiceNowTicket>>,
+    /// ServiceNow ticket attached to work item
+    #[serde(
+        rename = "servicenow_ticket",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub servicenow_ticket: Option<Option<crate::datadogV2::model::ServiceNowTicket>>,
     /// Deprecated way of representing the work item status, which only supports OPEN, IN_PROGRESS, and CLOSED statuses. Use `status_name` instead.
     #[deprecated]
     #[serde(rename = "status")]
@@ -100,17 +135,26 @@ impl CaseAttributes {
         #[allow(deprecated)]
         CaseAttributes {
             archived_at: None,
+            assigned_agent_id: None,
             attributes: None,
             closed_at: None,
             created_at: None,
+            creation_source: None,
             custom_attributes: None,
             description: None,
+            due_date: None,
+            incident_id: None,
             insights: None,
             jira_issue: None,
             key: None,
+            linear_issue: None,
+            merge_status: None,
             modified_at: None,
             priority: None,
+            public_id: None,
+            security_resolved_reason: None,
             service_now_ticket: None,
+            servicenow_ticket: None,
             status: None,
             status_group: None,
             status_name: None,
@@ -125,6 +169,12 @@ impl CaseAttributes {
     #[allow(deprecated)]
     pub fn archived_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
         self.archived_at = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn assigned_agent_id(mut self, value: String) -> Self {
+        self.assigned_agent_id = Some(value);
         self
     }
 
@@ -147,6 +197,12 @@ impl CaseAttributes {
     }
 
     #[allow(deprecated)]
+    pub fn creation_source(mut self, value: String) -> Self {
+        self.creation_source = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn custom_attributes(
         mut self,
         value: std::collections::BTreeMap<String, crate::datadogV2::model::CustomAttributeValue>,
@@ -158,6 +214,18 @@ impl CaseAttributes {
     #[allow(deprecated)]
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn due_date(mut self, value: String) -> Self {
+        self.due_date = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn incident_id(mut self, value: String) -> Self {
+        self.incident_id = Some(value);
         self
     }
 
@@ -180,6 +248,18 @@ impl CaseAttributes {
     }
 
     #[allow(deprecated)]
+    pub fn linear_issue(mut self, value: Option<crate::datadogV2::model::LinearIssue>) -> Self {
+        self.linear_issue = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn merge_status(mut self, value: String) -> Self {
+        self.merge_status = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn modified_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
         self.modified_at = Some(value);
         self
@@ -192,11 +272,32 @@ impl CaseAttributes {
     }
 
     #[allow(deprecated)]
+    pub fn public_id(mut self, value: String) -> Self {
+        self.public_id = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn security_resolved_reason(mut self, value: String) -> Self {
+        self.security_resolved_reason = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn service_now_ticket(
         mut self,
         value: Option<crate::datadogV2::model::ServiceNowTicket>,
     ) -> Self {
         self.service_now_ticket = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn servicenow_ticket(
+        mut self,
+        value: Option<crate::datadogV2::model::ServiceNowTicket>,
+    ) -> Self {
+        self.servicenow_ticket = Some(value);
         self
     }
 
@@ -269,9 +370,11 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                 M: MapAccess<'a>,
             {
                 let mut archived_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
+                let mut assigned_agent_id: Option<String> = None;
                 let mut attributes: Option<std::collections::BTreeMap<String, Vec<String>>> = None;
                 let mut closed_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut creation_source: Option<String> = None;
                 let mut custom_attributes: Option<
                     std::collections::BTreeMap<
                         String,
@@ -279,12 +382,21 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                     >,
                 > = None;
                 let mut description: Option<String> = None;
+                let mut due_date: Option<String> = None;
+                let mut incident_id: Option<String> = None;
                 let mut insights: Option<Vec<crate::datadogV2::model::CaseInsight>> = None;
                 let mut jira_issue: Option<Option<crate::datadogV2::model::JiraIssue>> = None;
                 let mut key: Option<String> = None;
+                let mut linear_issue: Option<Option<crate::datadogV2::model::LinearIssue>> = None;
+                let mut merge_status: Option<String> = None;
                 let mut modified_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut priority: Option<crate::datadogV2::model::CasePriority> = None;
+                let mut public_id: Option<String> = None;
+                let mut security_resolved_reason: Option<String> = None;
                 let mut service_now_ticket: Option<
+                    Option<crate::datadogV2::model::ServiceNowTicket>,
+                > = None;
+                let mut servicenow_ticket: Option<
                     Option<crate::datadogV2::model::ServiceNowTicket>,
                 > = None;
                 let mut status: Option<crate::datadogV2::model::CaseStatus> = None;
@@ -305,6 +417,13 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                             archived_at =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "assigned_agent_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            assigned_agent_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "attributes" => {
                             if v.is_null() {
                                 continue;
@@ -320,6 +439,13 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                             }
                             created_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "creation_source" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            creation_source =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "custom_attributes" => {
                             if v.is_null() {
                                 continue;
@@ -332,6 +458,19 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                                 continue;
                             }
                             description =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "due_date" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            due_date = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "incident_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            incident_id =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "insights" => {
@@ -348,6 +487,17 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                                 continue;
                             }
                             key = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "linear_issue" => {
+                            linear_issue =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "merge_status" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            merge_status =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "modified_at" => {
                             modified_at =
@@ -369,8 +519,25 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                                 }
                             }
                         }
+                        "public_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            public_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "security_resolved_reason" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            security_resolved_reason =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "service_now_ticket" => {
                             service_now_ticket =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "servicenow_ticket" => {
+                            servicenow_ticket =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "status" => {
@@ -450,17 +617,26 @@ impl<'de> Deserialize<'de> for CaseAttributes {
                 #[allow(deprecated)]
                 let content = CaseAttributes {
                     archived_at,
+                    assigned_agent_id,
                     attributes,
                     closed_at,
                     created_at,
+                    creation_source,
                     custom_attributes,
                     description,
+                    due_date,
+                    incident_id,
                     insights,
                     jira_issue,
                     key,
+                    linear_issue,
+                    merge_status,
                     modified_at,
                     priority,
+                    public_id,
+                    security_resolved_reason,
                     service_now_ticket,
+                    servicenow_ticket,
                     status,
                     status_group,
                     status_name,

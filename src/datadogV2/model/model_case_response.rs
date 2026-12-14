@@ -14,6 +14,9 @@ pub struct CaseResponse {
     /// A work item
     #[serde(rename = "data")]
     pub data: Option<crate::datadogV2::model::Case>,
+    /// Users referenced by the `assignee`, `created_by` and `modified_by` relationships of the work item, with their name, email and handle.
+    #[serde(rename = "included")]
+    pub included: Option<Vec<crate::datadogV2::model::CaseIncludedUser>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,6 +28,7 @@ impl CaseResponse {
     pub fn new() -> CaseResponse {
         CaseResponse {
             data: None,
+            included: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -32,6 +36,11 @@ impl CaseResponse {
 
     pub fn data(mut self, value: crate::datadogV2::model::Case) -> Self {
         self.data = Some(value);
+        self
+    }
+
+    pub fn included(mut self, value: Vec<crate::datadogV2::model::CaseIncludedUser>) -> Self {
+        self.included = Some(value);
         self
     }
 
@@ -68,6 +77,7 @@ impl<'de> Deserialize<'de> for CaseResponse {
                 M: MapAccess<'a>,
             {
                 let mut data: Option<crate::datadogV2::model::Case> = None;
+                let mut included: Option<Vec<crate::datadogV2::model::CaseIncludedUser>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -82,6 +92,12 @@ impl<'de> Deserialize<'de> for CaseResponse {
                             }
                             data = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "included" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            included = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -92,6 +108,7 @@ impl<'de> Deserialize<'de> for CaseResponse {
 
                 let content = CaseResponse {
                     data,
+                    included,
                     additional_properties,
                     _unparsed,
                 };
