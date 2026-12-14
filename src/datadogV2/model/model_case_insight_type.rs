@@ -24,6 +24,10 @@ pub enum CaseInsightType {
     SCM_URL,
     PROFILING_DOWNSIZING_EXPERIMENT,
     EXTERNAL_URL,
+    GOVERNANCE,
+    DD_DEFAULT,
+    REMEDIATION_GROUP,
+    RUM_RECOMMENDATION,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -49,6 +53,10 @@ impl ToString for CaseInsightType {
                 String::from("PROFILING_DOWNSIZING_EXPERIMENT")
             }
             Self::EXTERNAL_URL => String::from("EXTERNAL_URL"),
+            Self::GOVERNANCE => String::from("GOVERNANCE"),
+            Self::DD_DEFAULT => String::from("DD_DEFAULT"),
+            Self::REMEDIATION_GROUP => String::from("REMEDIATION_GROUP"),
+            Self::RUM_RECOMMENDATION => String::from("RUM_RECOMMENDATION"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -90,6 +98,10 @@ impl<'de> Deserialize<'de> for CaseInsightType {
             "SCM_URL" => Self::SCM_URL,
             "PROFILING_DOWNSIZING_EXPERIMENT" => Self::PROFILING_DOWNSIZING_EXPERIMENT,
             "EXTERNAL_URL" => Self::EXTERNAL_URL,
+            "GOVERNANCE" => Self::GOVERNANCE,
+            "DD_DEFAULT" => Self::DD_DEFAULT,
+            "REMEDIATION_GROUP" => Self::REMEDIATION_GROUP,
+            "RUM_RECOMMENDATION" => Self::RUM_RECOMMENDATION,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

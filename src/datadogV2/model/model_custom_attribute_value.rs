@@ -14,7 +14,7 @@ pub struct CustomAttributeValue {
     /// If true, value must be an array
     #[serde(rename = "is_multi")]
     pub is_multi: bool,
-    /// The data type of the custom attribute, which determines the allowed values and UI input control.
+    /// The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::CustomAttributeType,
     /// The value of a custom attribute. The accepted format depends on the attribute's type and whether it accepts multiple values.

@@ -7154,7 +7154,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Update work item attributes
+    /// Replace the attributes of a work item. Keys that are not in the request are removed. To change one key, get the current `attributes` with the "Get the details of a work item" endpoint and send the full map.
     pub async fn update_attributes(
         &self,
         case_id: String,
@@ -7174,7 +7174,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Update work item attributes
+    /// Replace the attributes of a work item. Keys that are not in the request are removed. To change one key, get the current `attributes` with the "Get the details of a work item" endpoint and send the full map.
     pub async fn update_attributes_with_http_info(
         &self,
         case_id: String,
@@ -7774,7 +7774,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Update work item description
+    /// Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint.
     pub async fn update_case_description(
         &self,
         case_id: String,
@@ -7798,7 +7798,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Update work item description
+    /// Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint.
     pub async fn update_case_description_with_http_info(
         &self,
         case_id: String,

@@ -20,7 +20,7 @@ pub struct CustomAttributeConfigUpdateAttributes {
     /// An external field identifier to auto-populate this attribute from (used for integrations with external systems).
     #[serde(rename = "map_from")]
     pub map_from: Option<String>,
-    /// The data type of the custom attribute, which determines the allowed values and UI input control.
+    /// The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
     #[serde(rename = "type")]
     pub type_: Option<crate::datadogV2::model::CustomAttributeType>,
     /// Type-specific configuration for the custom attribute. For SELECT-type attributes, this contains the list of allowed options.
