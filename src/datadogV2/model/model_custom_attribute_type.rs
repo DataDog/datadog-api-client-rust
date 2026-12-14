@@ -11,6 +11,7 @@ pub enum CustomAttributeType {
     TEXT,
     NUMBER,
     SELECT,
+    USER,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -21,6 +22,7 @@ impl ToString for CustomAttributeType {
             Self::TEXT => String::from("TEXT"),
             Self::NUMBER => String::from("NUMBER"),
             Self::SELECT => String::from("SELECT"),
+            Self::USER => String::from("USER"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -49,6 +51,7 @@ impl<'de> Deserialize<'de> for CustomAttributeType {
             "TEXT" => Self::TEXT,
             "NUMBER" => Self::NUMBER,
             "SELECT" => Self::SELECT,
+            "USER" => Self::USER,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
