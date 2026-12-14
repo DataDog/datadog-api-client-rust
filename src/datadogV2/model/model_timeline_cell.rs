@@ -14,7 +14,7 @@ pub struct TimelineCell {
     /// The author of the timeline cell. Currently only user authors are supported.
     #[serde(rename = "author")]
     pub author: Option<crate::datadogV2::model::TimelineCellAuthor>,
-    /// The content payload of a timeline cell, varying by cell type.
+    /// The content payload of a timeline cell, varying by cell type. Cell types without a typed payload do not match any of these schemas, so strictly typed clients receive their `cell_content` unparsed.
     #[serde(rename = "cell_content")]
     pub cell_content: Option<crate::datadogV2::model::TimelineCellContent>,
     /// Timestamp of when the cell was created
@@ -26,7 +26,7 @@ pub struct TimelineCell {
     /// Timestamp of when the cell was last modified
     #[serde(rename = "modified_at")]
     pub modified_at: Option<chrono::DateTime<chrono::Utc>>,
-    /// The type of content in the timeline cell. Currently only `COMMENT` is supported in this endpoint.
+    /// The type of the timeline event. `COMMENT` cells carry a comment message, `CASE_CREATED` the work item's initial fields, `CASE_LIFECYCLE` a status change, `ATTRIBUTE_UPDATE` and `CUSTOM_ATTRIBUTE_UPDATED` a field change. The other types have no typed content, so strictly typed clients receive their `cell_content` unparsed.
     #[serde(rename = "type")]
     pub type_: Option<crate::datadogV2::model::TimelineCellType>,
     #[serde(flatten)]
