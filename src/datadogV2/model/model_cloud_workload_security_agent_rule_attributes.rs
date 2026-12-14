@@ -24,9 +24,6 @@ pub struct CloudWorkloadSecurityAgentRuleAttributes {
     /// The version constraint of the Datadog Agent the rule applies to
     #[serde(rename = "agent_version")]
     pub agent_version: Option<String>,
-    /// The blocking policies that the rule belongs to
-    #[serde(rename = "blocking")]
-    pub blocking: Option<Vec<String>>,
     /// The category of the Agent rule
     #[serde(rename = "category")]
     pub category: Option<String>,
@@ -103,7 +100,6 @@ impl CloudWorkloadSecurityAgentRuleAttributes {
             actions: None,
             agent_constraint: None,
             agent_version: None,
-            blocking: None,
             category: None,
             creation_author_uu_id: None,
             creation_date: None,
@@ -145,11 +141,6 @@ impl CloudWorkloadSecurityAgentRuleAttributes {
 
     pub fn agent_version(mut self, value: String) -> Self {
         self.agent_version = Some(value);
-        self
-    }
-
-    pub fn blocking(mut self, value: Vec<String>) -> Self {
-        self.blocking = Some(value);
         self
     }
 
@@ -301,7 +292,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleAttributes {
                 > = None;
                 let mut agent_constraint: Option<String> = None;
                 let mut agent_version: Option<String> = None;
-                let mut blocking: Option<Vec<String>> = None;
                 let mut category: Option<String> = None;
                 let mut creation_author_uu_id: Option<String> = None;
                 let mut creation_date: Option<i64> = None;
@@ -351,12 +341,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleAttributes {
                             }
                             agent_version =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "blocking" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            blocking = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "category" => {
                             if v.is_null() {
@@ -503,7 +487,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleAttributes {
                     actions,
                     agent_constraint,
                     agent_version,
-                    blocking,
                     category,
                     creation_author_uu_id,
                     creation_date,

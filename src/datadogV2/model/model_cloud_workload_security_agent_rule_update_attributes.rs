@@ -21,9 +21,6 @@ pub struct CloudWorkloadSecurityAgentRuleUpdateAttributes {
     /// Constrain the rule to specific versions of the Datadog Agent
     #[serde(rename = "agent_version")]
     pub agent_version: Option<String>,
-    /// The blocking policies that the rule belongs to
-    #[serde(rename = "blocking")]
-    pub blocking: Option<Vec<String>>,
     /// The description of the Agent rule
     #[serde(rename = "description")]
     pub description: Option<String>,
@@ -60,7 +57,6 @@ impl CloudWorkloadSecurityAgentRuleUpdateAttributes {
         CloudWorkloadSecurityAgentRuleUpdateAttributes {
             actions: None,
             agent_version: None,
-            blocking: None,
             description: None,
             disabled: None,
             enabled: None,
@@ -84,11 +80,6 @@ impl CloudWorkloadSecurityAgentRuleUpdateAttributes {
 
     pub fn agent_version(mut self, value: String) -> Self {
         self.agent_version = Some(value);
-        self
-    }
-
-    pub fn blocking(mut self, value: Vec<String>) -> Self {
-        self.blocking = Some(value);
         self
     }
 
@@ -168,7 +159,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleUpdateAttributes {
                     Option<Vec<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleAction>>,
                 > = None;
                 let mut agent_version: Option<String> = None;
-                let mut blocking: Option<Vec<String>> = None;
                 let mut description: Option<String> = None;
                 let mut disabled: Option<Vec<String>> = None;
                 let mut enabled: Option<bool> = None;
@@ -194,12 +184,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleUpdateAttributes {
                             }
                             agent_version =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "blocking" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            blocking = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "description" => {
                             if v.is_null() {
@@ -262,7 +246,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleUpdateAttributes {
                 let content = CloudWorkloadSecurityAgentRuleUpdateAttributes {
                     actions,
                     agent_version,
-                    blocking,
                     description,
                     disabled,
                     enabled,
