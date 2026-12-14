@@ -592,6 +592,15 @@ pub enum ArchiveFeatureFlagError {
     UnknownValue(serde_json::Value),
 }
 
+/// ArchiveSavedFilterError is a struct for typed errors of method [`FeatureFlagsAPI::archive_saved_filter`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ArchiveSavedFilterError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateAllocationsForFeatureFlagInEnvironmentError is a struct for typed errors of method [`FeatureFlagsAPI::create_allocations_for_feature_flag_in_environment`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1409,6 +1418,107 @@ impl FeatureFlagsAPI {
             };
         } else {
             let local_entity: Option<ArchiveFeatureFlagError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Archives a saved filter. Archived saved filters are hidden from the default saved-filter list and cannot be newly referenced by feature flags.
+    /// Feature flags that already reference the filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+    ///
+    /// Archiving an already archived saved filter succeeds without changing its original archive timestamp.
+    /// Saved filters that are deleted or belong to another organization return a not found error.
+    /// No request body is required. A successful request returns no response body.
+    pub async fn archive_saved_filter(
+        &self,
+        saved_filter_id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<ArchiveSavedFilterError>> {
+        match self
+            .archive_saved_filter_with_http_info(saved_filter_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Archives a saved filter. Archived saved filters are hidden from the default saved-filter list and cannot be newly referenced by feature flags.
+    /// Feature flags that already reference the filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+    ///
+    /// Archiving an already archived saved filter succeeds without changing its original archive timestamp.
+    /// Saved filters that are deleted or belong to another organization return a not found error.
+    /// No request body is required. A successful request returns no response body.
+    pub async fn archive_saved_filter_with_http_info(
+        &self,
+        saved_filter_id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<ArchiveSavedFilterError>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.archive_saved_filter";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive",
+            local_configuration.get_operation_host(local_operation_id),
+            saved_filter_id = datadog::urlencode(saved_filter_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<ArchiveSavedFilterError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
