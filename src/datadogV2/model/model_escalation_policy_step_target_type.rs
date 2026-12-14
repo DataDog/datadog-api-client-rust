@@ -10,6 +10,7 @@ pub enum EscalationPolicyStepTargetType {
     USERS,
     SCHEDULES,
     TEAMS,
+    AGENT,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -19,6 +20,7 @@ impl ToString for EscalationPolicyStepTargetType {
             Self::USERS => String::from("users"),
             Self::SCHEDULES => String::from("schedules"),
             Self::TEAMS => String::from("teams"),
+            Self::AGENT => String::from("agent"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -46,6 +48,7 @@ impl<'de> Deserialize<'de> for EscalationPolicyStepTargetType {
             "users" => Self::USERS,
             "schedules" => Self::SCHEDULES,
             "teams" => Self::TEAMS,
+            "agent" => Self::AGENT,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
