@@ -1203,6 +1203,7 @@ impl Default for Configuration {
             ("v2.query_aggregated_long_tasks".to_owned(), false),
             ("v2.query_aggregated_waterfall".to_owned(), false),
             ("v2.create_scorecard_outcomes_batch".to_owned(), false),
+            ("v2.get_entity_risk_contributors".to_owned(), false),
             ("v2.get_entity_risk_score".to_owned(), false),
             ("v2.list_entity_risk_scores".to_owned(), false),
             ("v2.create_security_ia_c_custom_rule".to_owned(), false),

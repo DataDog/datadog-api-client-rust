@@ -8999,6 +8999,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_get_entity_risk_score,
     );
     world.function_mappings.insert(
+        "v2.GetEntityRiskContributors".into(),
+        test_v2_get_entity_risk_contributors,
+    );
+    world.function_mappings.insert(
         "v2.ListSecurityIaCCustomRules".into(),
         test_v2_list_security_ia_c_custom_rules,
     );
@@ -73244,6 +73248,61 @@ fn test_v2_get_entity_risk_score(world: &mut DatadogWorld, _parameters: &HashMap
             };
         }
     };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_entity_risk_contributors(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_entity_risk_scores
+        .as_ref()
+        .expect("api instance not found");
+    let entity_id = serde_json::from_value(_parameters.get("entity_id").unwrap().clone()).unwrap();
+    let limit = _parameters
+        .get("limit")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_type = _parameters
+        .get("filter[type]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_severity = _parameters
+        .get("filter[severity]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_log_source = _parameters
+        .get("filter[log_source]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_contributing_only = _parameters
+        .get("filter[contributing_only]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_entity_risk_scores::GetEntityRiskContributorsOptionalParams::default();
+    params.limit = limit;
+    params.sort = sort;
+    params.filter_type = filter_type;
+    params.filter_severity = filter_severity;
+    params.filter_log_source = filter_log_source;
+    params.filter_contributing_only = filter_contributing_only;
+    let response =
+        match block_on(api.get_entity_risk_contributors_with_http_info(entity_id, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }

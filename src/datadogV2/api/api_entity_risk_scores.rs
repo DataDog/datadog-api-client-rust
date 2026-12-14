@@ -6,6 +6,72 @@ use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 
+/// GetEntityRiskContributorsOptionalParams is a struct for passing parameters to the method [`EntityRiskScoresAPI::get_entity_risk_contributors`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetEntityRiskContributorsOptionalParams {
+    /// Maximum number of top-ranked contributors to return, capped at 50. The top contributors are selected by score, then severity, then signal count.
+    pub limit: Option<i64>,
+    /// Sort key for the returned contributors. Sorting changes only the order of the results, not which contributors are selected.
+    /// Allowed values are `score_contribution.score_impact`, `last_seen_at`, and `severity`. Add a `-` prefix to sort in descending order.
+    /// When two contributors have equal values for the sort key, they are ordered by the same ranking used to select the top contributors (score impact, then severity, then signal count); any remaining ties resolve deterministically in a stable order. Ties are not otherwise flagged in the response.
+    pub sort: Option<crate::datadogV2::model::EntityRiskContributorsSort>,
+    /// Restrict results to the given contributor types. Repeat the parameter or separate values with commas.
+    /// Allowed values are `detection_rule`, `misconfiguration`, and `identity_risk`.
+    pub filter_type: Option<Vec<crate::datadogV2::model::EntityRiskContributorType>>,
+    /// Restrict results to contributors with the given severities. Repeat the parameter or separate values with commas.
+    /// Allowed values are `critical`, `high`, `medium`, `low`, and `info`.
+    pub filter_severity:
+        Option<Vec<crate::datadogV2::model::SecurityEntityRiskScoreAttributesSeverity>>,
+    /// Restrict detection-rule contributors to those that evaluate the given log sources. Repeat the parameter or separate values with commas.
+    pub filter_log_source: Option<Vec<String>>,
+    /// Return only contributors that add points to the risk score. Defaults to `true`. Set to `false` to also include rules that add zero points, which still contribute through the `rule_diversity` modifier.
+    pub filter_contributing_only: Option<bool>,
+}
+
+impl GetEntityRiskContributorsOptionalParams {
+    /// Maximum number of top-ranked contributors to return, capped at 50. The top contributors are selected by score, then severity, then signal count.
+    pub fn limit(mut self, value: i64) -> Self {
+        self.limit = Some(value);
+        self
+    }
+    /// Sort key for the returned contributors. Sorting changes only the order of the results, not which contributors are selected.
+    /// Allowed values are `score_contribution.score_impact`, `last_seen_at`, and `severity`. Add a `-` prefix to sort in descending order.
+    /// When two contributors have equal values for the sort key, they are ordered by the same ranking used to select the top contributors (score impact, then severity, then signal count); any remaining ties resolve deterministically in a stable order. Ties are not otherwise flagged in the response.
+    pub fn sort(mut self, value: crate::datadogV2::model::EntityRiskContributorsSort) -> Self {
+        self.sort = Some(value);
+        self
+    }
+    /// Restrict results to the given contributor types. Repeat the parameter or separate values with commas.
+    /// Allowed values are `detection_rule`, `misconfiguration`, and `identity_risk`.
+    pub fn filter_type(
+        mut self,
+        value: Vec<crate::datadogV2::model::EntityRiskContributorType>,
+    ) -> Self {
+        self.filter_type = Some(value);
+        self
+    }
+    /// Restrict results to contributors with the given severities. Repeat the parameter or separate values with commas.
+    /// Allowed values are `critical`, `high`, `medium`, `low`, and `info`.
+    pub fn filter_severity(
+        mut self,
+        value: Vec<crate::datadogV2::model::SecurityEntityRiskScoreAttributesSeverity>,
+    ) -> Self {
+        self.filter_severity = Some(value);
+        self
+    }
+    /// Restrict detection-rule contributors to those that evaluate the given log sources. Repeat the parameter or separate values with commas.
+    pub fn filter_log_source(mut self, value: Vec<String>) -> Self {
+        self.filter_log_source = Some(value);
+        self
+    }
+    /// Return only contributors that add points to the risk score. Defaults to `true`. Set to `false` to also include rules that add zero points, which still contribute through the `rule_diversity` modifier.
+    pub fn filter_contributing_only(mut self, value: bool) -> Self {
+        self.filter_contributing_only = Some(value);
+        self
+    }
+}
+
 /// ListEntityRiskScoresOptionalParams is a struct for passing parameters to the method [`EntityRiskScoresAPI::list_entity_risk_scores`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -73,6 +139,14 @@ impl ListEntityRiskScoresOptionalParams {
         self.entity_type = Some(value);
         self
     }
+}
+
+/// GetEntityRiskContributorsError is a struct for typed errors of method [`EntityRiskScoresAPI::get_entity_risk_contributors`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetEntityRiskContributorsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
 }
 
 /// GetEntityRiskScoreError is a struct for typed errors of method [`EntityRiskScoresAPI::get_entity_risk_score`]
@@ -163,6 +237,167 @@ impl EntityRiskScoresAPI {
         client: reqwest_middleware::ClientWithMiddleware,
     ) -> Self {
         Self { config, client }
+    }
+
+    /// Get the contributors driving an entity's risk score over a fixed two-week window: the detection rules, misconfigurations, and identity risks behind the score, ranked across types by their score impact. The response also includes the per-type composition of the score and any entity-level score modifiers. Use this endpoint to find what drives an entity's risk score. For deeper investigation of the individual signals or findings, look up the returned `signal_ids` and finding identifiers with the Security Signals and Security Findings APIs.
+    pub async fn get_entity_risk_contributors(
+        &self,
+        entity_id: String,
+        params: GetEntityRiskContributorsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::EntityRiskContributorsResponse,
+        datadog::Error<GetEntityRiskContributorsError>,
+    > {
+        match self
+            .get_entity_risk_contributors_with_http_info(entity_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the contributors driving an entity's risk score over a fixed two-week window: the detection rules, misconfigurations, and identity risks behind the score, ranked across types by their score impact. The response also includes the per-type composition of the score and any entity-level score modifiers. Use this endpoint to find what drives an entity's risk score. For deeper investigation of the individual signals or findings, look up the returned `signal_ids` and finding identifiers with the Security Signals and Security Findings APIs.
+    pub async fn get_entity_risk_contributors_with_http_info(
+        &self,
+        entity_id: String,
+        params: GetEntityRiskContributorsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::EntityRiskContributorsResponse>,
+        datadog::Error<GetEntityRiskContributorsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_entity_risk_contributors";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_entity_risk_contributors' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let limit = params.limit;
+        let sort = params.sort;
+        let filter_type = params.filter_type;
+        let filter_severity = params.filter_severity;
+        let filter_log_source = params.filter_log_source;
+        let filter_contributing_only = params.filter_contributing_only;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security/siem/entity_risks/{entity_id}/contributors",
+            local_configuration.get_operation_host(local_operation_id),
+            entity_id = datadog::urlencode(entity_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = limit {
+            local_req_builder =
+                local_req_builder.query(&[("limit", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = sort {
+            local_req_builder =
+                local_req_builder.query(&[("sort", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = filter_type {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("filter[type]", &param.to_string())]);
+            }
+        };
+        if let Some(ref local) = filter_severity {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("filter[severity]", &param.to_string())]);
+            }
+        };
+        if let Some(ref local) = filter_log_source {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("filter[log_source]", &param.to_string())]);
+            }
+        };
+        if let Some(ref local_query_param) = filter_contributing_only {
+            local_req_builder = local_req_builder
+                .query(&[("filter[contributing_only]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::EntityRiskContributorsResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetEntityRiskContributorsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
     }
 
     /// Get the risk score for a specific entity by its ID. Returns security risk assessment including risk score, severity, detected signals, misconfigurations, and identity risks.
