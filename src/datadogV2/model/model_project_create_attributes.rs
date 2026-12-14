@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ProjectCreateAttributes {
+    /// The project's default work item type ID. Must be the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) or one of `enabled_custom_case_types`. Defaults to the Standard type ID when omitted.
+    #[serde(rename = "default_work_type_id")]
+    pub default_work_type_id: Option<String>,
     /// List of enabled custom work item type IDs.
     #[serde(rename = "enabled_custom_case_types")]
     pub enabled_custom_case_types: Option<Vec<String>>,
@@ -33,6 +36,7 @@ pub struct ProjectCreateAttributes {
 impl ProjectCreateAttributes {
     pub fn new(key: String, name: String) -> ProjectCreateAttributes {
         ProjectCreateAttributes {
+            default_work_type_id: None,
             enabled_custom_case_types: None,
             key,
             name,
@@ -40,6 +44,11 @@ impl ProjectCreateAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn default_work_type_id(mut self, value: String) -> Self {
+        self.default_work_type_id = Some(value);
+        self
     }
 
     pub fn enabled_custom_case_types(mut self, value: Vec<String>) -> Self {
@@ -78,6 +87,7 @@ impl<'de> Deserialize<'de> for ProjectCreateAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut default_work_type_id: Option<String> = None;
                 let mut enabled_custom_case_types: Option<Vec<String>> = None;
                 let mut key: Option<String> = None;
                 let mut name: Option<String> = None;
@@ -90,6 +100,13 @@ impl<'de> Deserialize<'de> for ProjectCreateAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "default_work_type_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            default_work_type_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "enabled_custom_case_types" => {
                             if v.is_null() {
                                 continue;
@@ -120,6 +137,7 @@ impl<'de> Deserialize<'de> for ProjectCreateAttributes {
                 let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
 
                 let content = ProjectCreateAttributes {
+                    default_work_type_id,
                     enabled_custom_case_types,
                     key,
                     name,

@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CaseCreateAttributes {
+    /// Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
+    #[serde(rename = "attributes")]
+    pub attributes: Option<std::collections::BTreeMap<String, Vec<String>>>,
     /// Work item custom attributes
     #[serde(rename = "custom_attributes")]
     pub custom_attributes:
@@ -30,7 +33,7 @@ pub struct CaseCreateAttributes {
     /// Title
     #[serde(rename = "title")]
     pub title: String,
-    /// Work item type UUID
+    /// Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
     #[serde(rename = "type_id")]
     pub type_id: String,
     #[serde(flatten)]
@@ -43,6 +46,7 @@ pub struct CaseCreateAttributes {
 impl CaseCreateAttributes {
     pub fn new(title: String, type_id: String) -> CaseCreateAttributes {
         CaseCreateAttributes {
+            attributes: None,
             custom_attributes: None,
             description: None,
             insights: None,
@@ -53,6 +57,11 @@ impl CaseCreateAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn attributes(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
+        self.attributes = Some(value);
+        self
     }
 
     pub fn custom_attributes(
@@ -109,6 +118,7 @@ impl<'de> Deserialize<'de> for CaseCreateAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut attributes: Option<std::collections::BTreeMap<String, Vec<String>>> = None;
                 let mut custom_attributes: Option<
                     std::collections::BTreeMap<
                         String,
@@ -129,6 +139,12 @@ impl<'de> Deserialize<'de> for CaseCreateAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "attributes" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            attributes = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "custom_attributes" => {
                             if v.is_null() {
                                 continue;
@@ -189,6 +205,7 @@ impl<'de> Deserialize<'de> for CaseCreateAttributes {
                 let type_id = type_id.ok_or_else(|| M::Error::missing_field("type_id"))?;
 
                 let content = CaseCreateAttributes {
+                    attributes,
                     custom_attributes,
                     description,
                     insights,

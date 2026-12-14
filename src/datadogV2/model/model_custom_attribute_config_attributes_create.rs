@@ -23,7 +23,7 @@ pub struct CustomAttributeConfigAttributesCreate {
     /// The programmatic key used to reference this custom attribute in search queries and API calls.
     #[serde(rename = "key")]
     pub key: String,
-    /// The data type of the custom attribute, which determines the allowed values and UI input control.
+    /// The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::CustomAttributeType,
     #[serde(flatten)]
