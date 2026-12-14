@@ -1000,6 +1000,26 @@ impl Default for Configuration {
                 false,
             ),
             (
+                "v2.create_open_ai_audit_logs_integration_account".to_owned(),
+                false,
+            ),
+            (
+                "v2.delete_open_ai_audit_logs_integration_account".to_owned(),
+                false,
+            ),
+            (
+                "v2.get_open_ai_audit_logs_integration_account".to_owned(),
+                false,
+            ),
+            (
+                "v2.list_open_ai_audit_logs_integration_accounts".to_owned(),
+                false,
+            ),
+            (
+                "v2.update_open_ai_audit_logs_integration_account".to_owned(),
+                false,
+            ),
+            (
                 "v2.create_open_ai_codex_integration_account".to_owned(),
                 false,
             ),
