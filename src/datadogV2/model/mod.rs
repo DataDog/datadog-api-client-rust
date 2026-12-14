@@ -15762,6 +15762,8 @@ pub mod model_remediation_groups_meta;
 pub use self::model_remediation_groups_meta::RemediationGroupsMeta;
 pub mod model_remediation_groups_page_meta;
 pub use self::model_remediation_groups_page_meta::RemediationGroupsPageMeta;
+pub mod model_get_remediation_group_response;
+pub use self::model_get_remediation_group_response::GetRemediationGroupResponse;
 pub mod model_asset_type;
 pub use self::model_asset_type::AssetType;
 pub mod model_sbom_component_license_type;
