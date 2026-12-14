@@ -29,6 +29,9 @@ pub struct LLMObsSpanEvaluationMetric {
     /// Version of the custom evaluator configuration that produced this result.
     #[serde(rename = "eval_version")]
     pub eval_version: Option<String>,
+    /// Whether a higher numeric score is better. Absent when the metric has no score direction.
+    #[serde(rename = "higher_is_better")]
+    pub higher_is_better: Option<bool>,
     /// Raw output from the LLM call used to determine the evaluation result.
     #[serde(rename = "llm_output")]
     pub llm_output: Option<String>,
@@ -63,6 +66,7 @@ impl LLMObsSpanEvaluationMetric {
             eval_metric_type: None,
             eval_scope: None,
             eval_version: None,
+            higher_is_better: None,
             llm_output: None,
             metadata: None,
             reasoning: None,
@@ -104,6 +108,11 @@ impl LLMObsSpanEvaluationMetric {
 
     pub fn eval_version(mut self, value: String) -> Self {
         self.eval_version = Some(value);
+        self
+    }
+
+    pub fn higher_is_better(mut self, value: bool) -> Self {
+        self.higher_is_better = Some(value);
         self
     }
 
@@ -179,6 +188,7 @@ impl<'de> Deserialize<'de> for LLMObsSpanEvaluationMetric {
                 let mut eval_metric_type: Option<String> = None;
                 let mut eval_scope: Option<String> = None;
                 let mut eval_version: Option<String> = None;
+                let mut higher_is_better: Option<bool> = None;
                 let mut llm_output: Option<String> = None;
                 let mut metadata: Option<std::collections::BTreeMap<String, serde_json::Value>> =
                     None;
@@ -232,6 +242,13 @@ impl<'de> Deserialize<'de> for LLMObsSpanEvaluationMetric {
                             eval_version =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "higher_is_better" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            higher_is_better =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "llm_output" => {
                             if v.is_null() {
                                 continue;
@@ -283,6 +300,7 @@ impl<'de> Deserialize<'de> for LLMObsSpanEvaluationMetric {
                     eval_metric_type,
                     eval_scope,
                     eval_version,
+                    higher_is_better,
                     llm_output,
                     metadata,
                     reasoning,
