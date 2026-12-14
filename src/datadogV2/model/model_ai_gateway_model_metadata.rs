@@ -53,6 +53,9 @@ pub struct AiGatewayModelMetadata {
     /// Model release date.
     #[serde(rename = "release_date")]
     pub release_date: Option<String>,
+    /// Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+    #[serde(rename = "retirement_date")]
+    pub retirement_date: Option<String>,
     /// Provenance for model metadata enrichment.
     #[serde(rename = "source")]
     pub source: crate::datadogV2::model::AiGatewayModelMetadataSource,
@@ -89,6 +92,7 @@ impl AiGatewayModelMetadata {
             reasoning: None,
             reference_pricing: None,
             release_date: None,
+            retirement_date: None,
             source,
             status,
             additional_properties: std::collections::BTreeMap::new(),
@@ -157,6 +161,11 @@ impl AiGatewayModelMetadata {
         self
     }
 
+    pub fn retirement_date(mut self, value: String) -> Self {
+        self.retirement_date = Some(value);
+        self
+    }
+
     pub fn additional_properties(
         mut self,
         value: std::collections::BTreeMap<String, serde_json::Value>,
@@ -203,6 +212,7 @@ impl<'de> Deserialize<'de> for AiGatewayModelMetadata {
                     Vec<crate::datadogV2::model::AiGatewayModelReferencePrice>,
                 > = None;
                 let mut release_date: Option<String> = None;
+                let mut retirement_date: Option<String> = None;
                 let mut source: Option<crate::datadogV2::model::AiGatewayModelMetadataSource> =
                     None;
                 let mut status: Option<crate::datadogV2::model::AiGatewayModelMetadataStatus> =
@@ -314,6 +324,13 @@ impl<'de> Deserialize<'de> for AiGatewayModelMetadata {
                             release_date =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "retirement_date" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            retirement_date =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "source" => {
                             source = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -357,6 +374,7 @@ impl<'de> Deserialize<'de> for AiGatewayModelMetadata {
                     reasoning,
                     reference_pricing,
                     release_date,
+                    retirement_date,
                     source,
                     status,
                     additional_properties,
