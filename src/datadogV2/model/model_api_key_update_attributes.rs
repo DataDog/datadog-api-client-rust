@@ -17,6 +17,9 @@ pub struct APIKeyUpdateAttributes {
     /// Name of the API key.
     #[serde(rename = "name")]
     pub name: String,
+    /// Whether the API key can enroll a Private Action Runner.
+    #[serde(rename = "private_action_runner_enroll_enabled")]
+    pub private_action_runner_enroll_enabled: Option<bool>,
     /// The APIKeyUpdateAttributes remote_config_read_enabled.
     #[serde(rename = "remote_config_read_enabled")]
     pub remote_config_read_enabled: Option<bool>,
@@ -32,6 +35,7 @@ impl APIKeyUpdateAttributes {
         APIKeyUpdateAttributes {
             category: None,
             name,
+            private_action_runner_enroll_enabled: None,
             remote_config_read_enabled: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -40,6 +44,11 @@ impl APIKeyUpdateAttributes {
 
     pub fn category(mut self, value: String) -> Self {
         self.category = Some(value);
+        self
+    }
+
+    pub fn private_action_runner_enroll_enabled(mut self, value: bool) -> Self {
+        self.private_action_runner_enroll_enabled = Some(value);
         self
     }
 
@@ -76,6 +85,7 @@ impl<'de> Deserialize<'de> for APIKeyUpdateAttributes {
             {
                 let mut category: Option<String> = None;
                 let mut name: Option<String> = None;
+                let mut private_action_runner_enroll_enabled: Option<bool> = None;
                 let mut remote_config_read_enabled: Option<bool> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -93,6 +103,13 @@ impl<'de> Deserialize<'de> for APIKeyUpdateAttributes {
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "private_action_runner_enroll_enabled" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            private_action_runner_enroll_enabled =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "remote_config_read_enabled" => {
                             if v.is_null() {
@@ -113,6 +130,7 @@ impl<'de> Deserialize<'de> for APIKeyUpdateAttributes {
                 let content = APIKeyUpdateAttributes {
                     category,
                     name,
+                    private_action_runner_enroll_enabled,
                     remote_config_read_enabled,
                     additional_properties,
                     _unparsed,
