@@ -199,7 +199,7 @@ impl APMTraceAPI {
     /// to keep rendering large traces in the UI practical.
     /// A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
     /// no trace with this ID is available, such as when the trace is outside the retention period.
-    /// This endpoint is rate limited to `60` requests per minute per organization.
+    /// This endpoint is rate limited to `200` requests per minute per organization.
     pub async fn get_pruned_trace_by_id(
         &self,
         trace_id: String,
@@ -228,7 +228,7 @@ impl APMTraceAPI {
     /// to keep rendering large traces in the UI practical.
     /// A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
     /// no trace with this ID is available, such as when the trace is outside the retention period.
-    /// This endpoint is rate limited to `60` requests per minute per organization.
+    /// This endpoint is rate limited to `200` requests per minute per organization.
     pub async fn get_pruned_trace_by_id_with_http_info(
         &self,
         trace_id: String,
@@ -370,7 +370,7 @@ impl APMTraceAPI {
     /// Traces are returned from live storage when available and fall back to longer-term storage.
     /// A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
     /// no trace with this ID is available, such as when the trace is outside the retention period.
-    /// This endpoint is rate limited to `60` requests per minute per organization.
+    /// This endpoint is rate limited to `200` requests per minute per organization.
     /// For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.
     pub async fn get_trace_by_id(
         &self,
@@ -395,7 +395,7 @@ impl APMTraceAPI {
     /// Traces are returned from live storage when available and fall back to longer-term storage.
     /// A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
     /// no trace with this ID is available, such as when the trace is outside the retention period.
-    /// This endpoint is rate limited to `60` requests per minute per organization.
+    /// This endpoint is rate limited to `200` requests per minute per organization.
     /// For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.
     pub async fn get_trace_by_id_with_http_info(
         &self,
