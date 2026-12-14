@@ -12,8 +12,12 @@ use std::fmt::{self, Formatter};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ServiceAccountAccessTokenCreateAttributes {
     /// Expiration date of the access token. Optional for service account tokens.
-    #[serde(rename = "expires_at")]
-    pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
+    #[serde(
+        rename = "expires_at",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub expires_at: Option<Option<chrono::DateTime<chrono::Utc>>>,
     /// Name of the access token.
     #[serde(rename = "name")]
     pub name: String,
@@ -38,7 +42,7 @@ impl ServiceAccountAccessTokenCreateAttributes {
         }
     }
 
-    pub fn expires_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+    pub fn expires_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
         self.expires_at = Some(value);
         self
     }
@@ -69,7 +73,7 @@ impl<'de> Deserialize<'de> for ServiceAccountAccessTokenCreateAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut expires_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut expires_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut name: Option<String> = None;
                 let mut scopes: Option<Vec<String>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -81,9 +85,6 @@ impl<'de> Deserialize<'de> for ServiceAccountAccessTokenCreateAttributes {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "expires_at" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             expires_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
