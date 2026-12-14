@@ -397,6 +397,7 @@ impl Default for Configuration {
             ("v2.get_historical_job".to_owned(), false),
             ("v2.get_indicator_of_compromise".to_owned(), false),
             ("v2.get_matching_signals".to_owned(), false),
+            ("v2.get_remediation_group".to_owned(), false),
             ("v2.get_secrets_rules".to_owned(), false),
             (
                 "v2.get_security_findings_automation_default_inbox_rule".to_owned(),

@@ -12,14 +12,14 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RemediationGroupOwners {
-    /// Owners of the group's open findings. `items` lists at most 5 owners, the owners of the most findings first,
-    /// then by name. `total` counts every distinct owner, so the list is cut when `total` is larger than the number
-    /// of items.
+    /// Owners of the group's open findings. `items` lists at most 5 owners in a search and at most 100 when you get
+    /// one group, the owners of the most findings first, then by name. `total` counts every distinct owner, so the
+    /// list is cut when `total` is larger than the number of items.
     #[serde(rename = "codeowners")]
     pub codeowners: crate::datadogV2::model::RemediationGroupOwnerList,
-    /// Owners of the group's open findings. `items` lists at most 5 owners, the owners of the most findings first,
-    /// then by name. `total` counts every distinct owner, so the list is cut when `total` is larger than the number
-    /// of items.
+    /// Owners of the group's open findings. `items` lists at most 5 owners in a search and at most 100 when you get
+    /// one group, the owners of the most findings first, then by name. `total` counts every distinct owner, so the
+    /// list is cut when `total` is larger than the number of items.
     #[serde(rename = "teams")]
     pub teams: crate::datadogV2::model::RemediationGroupOwnerList,
     #[serde(flatten)]
