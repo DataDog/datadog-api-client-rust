@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ApplicationSecurityWafCustomRuleActionParameters {
+    /// The gRPC status code to return when the WAF custom rule blocks a gRPC request. Used only with `block_request`.
+    #[serde(rename = "grpc_status_code")]
+    pub grpc_status_code: Option<i64>,
     /// The location to redirect to when the WAF custom rule triggers. Used only with `redirect_request`,
     /// where it is required. Must be a path starting with `/` or an `http` or `https` URL.
     #[serde(rename = "location")]
@@ -19,6 +22,10 @@ pub struct ApplicationSecurityWafCustomRuleActionParameters {
     /// With `redirect_request`, it must be 301, 302, 303, or 307.
     #[serde(rename = "status_code")]
     pub status_code: Option<i64>,
+    /// The type of the blocking response body. Used only with `block_request`. Tracers support `auto`,
+    /// `html`, and `json`.
+    #[serde(rename = "type")]
+    pub type_: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -29,11 +36,18 @@ pub struct ApplicationSecurityWafCustomRuleActionParameters {
 impl ApplicationSecurityWafCustomRuleActionParameters {
     pub fn new() -> ApplicationSecurityWafCustomRuleActionParameters {
         ApplicationSecurityWafCustomRuleActionParameters {
+            grpc_status_code: None,
             location: None,
             status_code: None,
+            type_: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn grpc_status_code(mut self, value: i64) -> Self {
+        self.grpc_status_code = Some(value);
+        self
     }
 
     pub fn location(mut self, value: String) -> Self {
@@ -43,6 +57,11 @@ impl ApplicationSecurityWafCustomRuleActionParameters {
 
     pub fn status_code(mut self, value: i64) -> Self {
         self.status_code = Some(value);
+        self
+    }
+
+    pub fn type_(mut self, value: String) -> Self {
+        self.type_ = Some(value);
         self
     }
 
@@ -78,8 +97,10 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleActionParameters 
             where
                 M: MapAccess<'a>,
             {
+                let mut grpc_status_code: Option<i64> = None;
                 let mut location: Option<String> = None;
                 let mut status_code: Option<i64> = None;
+                let mut type_: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -88,6 +109,13 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleActionParameters 
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "grpc_status_code" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            grpc_status_code =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "location" => {
                             if v.is_null() {
                                 continue;
@@ -101,6 +129,12 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleActionParameters 
                             status_code =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "type" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -110,8 +144,10 @@ impl<'de> Deserialize<'de> for ApplicationSecurityWafCustomRuleActionParameters 
                 }
 
                 let content = ApplicationSecurityWafCustomRuleActionParameters {
+                    grpc_status_code,
                     location,
                     status_code,
+                    type_,
                     additional_properties,
                     _unparsed,
                 };

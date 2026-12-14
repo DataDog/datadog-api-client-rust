@@ -17,7 +17,7 @@ pub struct ApplicationSecurityWafCustomRulePolicy {
     /// Indicates whether the WAF custom rule is enabled in this policy.
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
-    /// The identifier of an existing WAF policy.
+    /// The identifier of an existing WAF policy. Creating a WAF custom rule with an unknown identifier returns a `404` error. Updating an existing WAF custom rule does not check the identifier.
     #[serde(rename = "policy_id")]
     pub policy_id: String,
     #[serde(flatten)]
