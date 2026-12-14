@@ -1,3 +1,4 @@
+mod csv_export_check;
 mod scenarios;
 mod sharding;
 
@@ -144,6 +145,11 @@ lazy_static! {
 #[tokio::main]
 async fn main() {
     env_logger::init();
+    // Throwaway check, not for merging: run only the text/csv export check.
+    if env::var("DD_SKIP_CSV_EXPORT_CHECK").is_err() {
+        csv_export_check::run().await;
+        std::process::exit(0);
+    }
     let record_mode = env::var("RECORD")
         .unwrap_or("false".to_string())
         .to_lowercase();
