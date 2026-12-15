@@ -12,6 +12,7 @@ async fn main() {
     let body = AiGatewayModelGroupUpdateRequest::new(AiGatewayModelGroupUpdateData::new(
         AiGatewayModelGroupUpdateAttributes::new()
             .allow_fast_mode(true)
+            .expires_at(None)
             .max_reasoning_level(Some(AiGatewayNullableMaxReasoningLevel::HIGH))
             .model_ids(vec![101])
             .name("Coding models".to_string())

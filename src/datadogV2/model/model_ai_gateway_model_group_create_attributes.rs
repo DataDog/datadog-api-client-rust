@@ -17,6 +17,10 @@ pub struct AiGatewayModelGroupCreateAttributes {
     /// Optional initial model-group access bindings.
     #[serde(rename = "bindings")]
     pub bindings: Option<Vec<crate::datadogV2::model::AiGatewayModelGroupBinding>>,
+    /// Optional time when the model group stops granting access, for a time-limited trial. Must be in the
+    /// future. Stored in UTC at whole-second precision. Omit for a model group that never expires.
+    #[serde(rename = "expires_at")]
+    pub expires_at: Option<chrono::DateTime<chrono::Utc>>,
     /// Maximum reasoning level permitted by a model group.
     #[serde(rename = "max_reasoning_level")]
     pub max_reasoning_level: Option<crate::datadogV2::model::AiGatewayMaxReasoningLevel>,
@@ -44,6 +48,7 @@ impl AiGatewayModelGroupCreateAttributes {
         AiGatewayModelGroupCreateAttributes {
             allow_fast_mode: None,
             bindings: None,
+            expires_at: None,
             max_reasoning_level: None,
             model_ids: None,
             name,
@@ -64,6 +69,11 @@ impl AiGatewayModelGroupCreateAttributes {
         value: Vec<crate::datadogV2::model::AiGatewayModelGroupBinding>,
     ) -> Self {
         self.bindings = Some(value);
+        self
+    }
+
+    pub fn expires_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.expires_at = Some(value);
         self
     }
 
@@ -119,6 +129,7 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupCreateAttributes {
                 let mut allow_fast_mode: Option<bool> = None;
                 let mut bindings: Option<Vec<crate::datadogV2::model::AiGatewayModelGroupBinding>> =
                     None;
+                let mut expires_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut max_reasoning_level: Option<
                     crate::datadogV2::model::AiGatewayMaxReasoningLevel,
                 > = None;
@@ -146,6 +157,12 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupCreateAttributes {
                                 continue;
                             }
                             bindings = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "expires_at" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            expires_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "max_reasoning_level" => {
                             if v.is_null() {
@@ -197,6 +214,7 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupCreateAttributes {
                 let content = AiGatewayModelGroupCreateAttributes {
                     allow_fast_mode,
                     bindings,
+                    expires_at,
                     max_reasoning_level,
                     model_ids,
                     name,
