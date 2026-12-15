@@ -10,6 +10,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 pub enum APIKeyResponseIncludedItem {
     User(Box<crate::datadogV2::model::User>),
     LeakedKey(Box<crate::datadogV2::model::LeakedKey>),
+    APIKeyIncludedHost(Box<crate::datadogV2::model::APIKeyIncludedHost>),
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -30,6 +31,13 @@ impl<'de> Deserialize<'de> for APIKeyResponseIncludedItem {
         {
             if !_v._unparsed {
                 return Ok(APIKeyResponseIncludedItem::LeakedKey(_v));
+            }
+        }
+        if let Ok(_v) = serde_json::from_value::<Box<crate::datadogV2::model::APIKeyIncludedHost>>(
+            value.clone(),
+        ) {
+            if !_v._unparsed {
+                return Ok(APIKeyResponseIncludedItem::APIKeyIncludedHost(_v));
             }
         }
 
