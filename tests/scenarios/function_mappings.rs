@@ -5212,6 +5212,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v2.UpdateIssueState".into(), test_v2_update_issue_state);
+    world.function_mappings.insert(
+        "v2.AddErrorTrackingIssueTeamOwner".into(),
+        test_v2_add_error_tracking_issue_team_owner,
+    );
+    world.function_mappings.insert(
+        "v2.RemoveErrorTrackingIssueTeamOwner".into(),
+        test_v2_remove_error_tracking_issue_team_owner,
+    );
     world
         .function_mappings
         .insert("v2.GetEUDMDevices".into(), test_v2_get_eudm_devices);
@@ -40674,6 +40682,67 @@ fn test_v2_update_issue_state(world: &mut DatadogWorld, _parameters: &HashMap<St
     let issue_id = serde_json::from_value(_parameters.get("issue_id").unwrap().clone()).unwrap();
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.update_issue_state_with_http_info(issue_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_add_error_tracking_issue_team_owner(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_error_tracking
+        .as_ref()
+        .expect("api instance not found");
+    let issue_id = serde_json::from_value(_parameters.get("issue_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.add_error_tracking_issue_team_owner_with_http_info(issue_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_remove_error_tracking_issue_team_owner(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_error_tracking
+        .as_ref()
+        .expect("api instance not found");
+    let issue_id = serde_json::from_value(_parameters.get("issue_id").unwrap().clone()).unwrap();
+    let team_id = serde_json::from_value(_parameters.get("team_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.remove_error_tracking_issue_team_owner_with_http_info(issue_id, team_id),
+    ) {
         Ok(response) => response,
         Err(error) => {
             return match error {

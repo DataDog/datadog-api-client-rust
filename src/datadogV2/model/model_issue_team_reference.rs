@@ -14,6 +14,9 @@ pub struct IssueTeamReference {
     /// Team identifier.
     #[serde(rename = "id")]
     pub id: String,
+    /// Details of the team's ownership of the issue.
+    #[serde(rename = "meta")]
+    pub meta: Option<crate::datadogV2::model::IssueTeamReferenceMeta>,
     /// Type of the object.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::IssueTeamType,
@@ -28,10 +31,16 @@ impl IssueTeamReference {
     pub fn new(id: String, type_: crate::datadogV2::model::IssueTeamType) -> IssueTeamReference {
         IssueTeamReference {
             id,
+            meta: None,
             type_,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn meta(mut self, value: crate::datadogV2::model::IssueTeamReferenceMeta) -> Self {
+        self.meta = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -61,6 +70,7 @@ impl<'de> Deserialize<'de> for IssueTeamReference {
                 M: MapAccess<'a>,
             {
                 let mut id: Option<String> = None;
+                let mut meta: Option<crate::datadogV2::model::IssueTeamReferenceMeta> = None;
                 let mut type_: Option<crate::datadogV2::model::IssueTeamType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -72,6 +82,12 @@ impl<'de> Deserialize<'de> for IssueTeamReference {
                     match k.as_str() {
                         "id" => {
                             id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "meta" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            meta = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "type" => {
                             type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -98,6 +114,7 @@ impl<'de> Deserialize<'de> for IssueTeamReference {
 
                 let content = IssueTeamReference {
                     id,
+                    meta,
                     type_,
                     additional_properties,
                     _unparsed,

@@ -11,7 +11,8 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct IssueTeamOwnersRelationship {
-    /// Array of teams that are owners of the issue.
+    /// Array of teams that own the issue. The team that owns the issue's `service` is not listed; look it up in the
+    /// Software Catalog.
     #[serde(rename = "data")]
     pub data: Vec<crate::datadogV2::model::IssueTeamReference>,
     #[serde(flatten)]
