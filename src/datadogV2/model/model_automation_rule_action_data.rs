@@ -20,6 +20,12 @@ pub struct AutomationRuleActionData {
     /// The handle of the Datadog workflow to execute. Required when the action type is `EXECUTE_WORKFLOW`.
     #[serde(rename = "handle")]
     pub handle: Option<String>,
+    /// Target third-party integration type for a `ROUTE_TO_INTEGRATION` action. Derived server-side from the referenced integration template.
+    #[serde(rename = "integration_type")]
+    pub integration_type: Option<crate::datadogV2::model::AutomationRuleActionIntegrationType>,
+    /// Identifier of the integration template to route matching work items to. Required when the action type is `ROUTE_TO_INTEGRATION`.
+    #[serde(rename = "template_id")]
+    pub template_id: Option<uuid::Uuid>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -33,6 +39,8 @@ impl AutomationRuleActionData {
             agent_type: None,
             assigned_agent_id: None,
             handle: None,
+            integration_type: None,
+            template_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -50,6 +58,19 @@ impl AutomationRuleActionData {
 
     pub fn handle(mut self, value: String) -> Self {
         self.handle = Some(value);
+        self
+    }
+
+    pub fn integration_type(
+        mut self,
+        value: crate::datadogV2::model::AutomationRuleActionIntegrationType,
+    ) -> Self {
+        self.integration_type = Some(value);
+        self
+    }
+
+    pub fn template_id(mut self, value: uuid::Uuid) -> Self {
+        self.template_id = Some(value);
         self
     }
 
@@ -88,6 +109,10 @@ impl<'de> Deserialize<'de> for AutomationRuleActionData {
                 let mut agent_type: Option<String> = None;
                 let mut assigned_agent_id: Option<String> = None;
                 let mut handle: Option<String> = None;
+                let mut integration_type: Option<
+                    crate::datadogV2::model::AutomationRuleActionIntegrationType,
+                > = None;
+                let mut template_id: Option<uuid::Uuid> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -115,6 +140,28 @@ impl<'de> Deserialize<'de> for AutomationRuleActionData {
                             }
                             handle = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "integration_type" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            integration_type =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _integration_type) = integration_type {
+                                match _integration_type {
+                                    crate::datadogV2::model::AutomationRuleActionIntegrationType::UnparsedObject(_integration_type) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
+                        "template_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            template_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -127,6 +174,8 @@ impl<'de> Deserialize<'de> for AutomationRuleActionData {
                     agent_type,
                     assigned_agent_id,
                     handle,
+                    integration_type,
+                    template_id,
                     additional_properties,
                     _unparsed,
                 };

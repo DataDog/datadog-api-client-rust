@@ -11,21 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct IntegrationServiceNow {
-    /// Assignment group.
-    #[serde(rename = "assignment_group")]
-    pub assignment_group: Option<String>,
-    /// Auto-creation settings for ServiceNow incidents from work items.
-    #[serde(rename = "auto_creation")]
-    pub auto_creation: Option<crate::datadogV2::model::IntegrationServiceNowAutoCreation>,
-    /// Whether ServiceNow integration is enabled.
-    #[serde(rename = "enabled")]
-    pub enabled: Option<bool>,
-    /// ServiceNow instance name.
-    #[serde(rename = "instance_name")]
-    pub instance_name: Option<String>,
-    /// Synchronization configuration for ServiceNow integration.
-    #[serde(rename = "sync_config")]
-    pub sync_config: Option<crate::datadogV2::model::IntegrationServiceNowSyncConfig>,
+    /// Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    #[serde(rename = "template_id")]
+    pub template_id: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -36,44 +24,14 @@ pub struct IntegrationServiceNow {
 impl IntegrationServiceNow {
     pub fn new() -> IntegrationServiceNow {
         IntegrationServiceNow {
-            assignment_group: None,
-            auto_creation: None,
-            enabled: None,
-            instance_name: None,
-            sync_config: None,
+            template_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
-    pub fn assignment_group(mut self, value: String) -> Self {
-        self.assignment_group = Some(value);
-        self
-    }
-
-    pub fn auto_creation(
-        mut self,
-        value: crate::datadogV2::model::IntegrationServiceNowAutoCreation,
-    ) -> Self {
-        self.auto_creation = Some(value);
-        self
-    }
-
-    pub fn enabled(mut self, value: bool) -> Self {
-        self.enabled = Some(value);
-        self
-    }
-
-    pub fn instance_name(mut self, value: String) -> Self {
-        self.instance_name = Some(value);
-        self
-    }
-
-    pub fn sync_config(
-        mut self,
-        value: crate::datadogV2::model::IntegrationServiceNowSyncConfig,
-    ) -> Self {
-        self.sync_config = Some(value);
+    pub fn template_id(mut self, value: String) -> Self {
+        self.template_id = Some(value);
         self
     }
 
@@ -109,15 +67,7 @@ impl<'de> Deserialize<'de> for IntegrationServiceNow {
             where
                 M: MapAccess<'a>,
             {
-                let mut assignment_group: Option<String> = None;
-                let mut auto_creation: Option<
-                    crate::datadogV2::model::IntegrationServiceNowAutoCreation,
-                > = None;
-                let mut enabled: Option<bool> = None;
-                let mut instance_name: Option<String> = None;
-                let mut sync_config: Option<
-                    crate::datadogV2::model::IntegrationServiceNowSyncConfig,
-                > = None;
+                let mut template_id: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -126,38 +76,11 @@ impl<'de> Deserialize<'de> for IntegrationServiceNow {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
-                        "assignment_group" => {
+                        "template_id" => {
                             if v.is_null() {
                                 continue;
                             }
-                            assignment_group =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "auto_creation" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            auto_creation =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "enabled" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "instance_name" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            instance_name =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "sync_config" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            sync_config =
+                            template_id =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -169,11 +92,7 @@ impl<'de> Deserialize<'de> for IntegrationServiceNow {
                 }
 
                 let content = IntegrationServiceNow {
-                    assignment_group,
-                    auto_creation,
-                    enabled,
-                    instance_name,
-                    sync_config,
+                    template_id,
                     additional_properties,
                     _unparsed,
                 };

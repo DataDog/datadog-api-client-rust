@@ -6,14 +6,17 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Auto-creation settings for ServiceNow incidents from work items.
+/// Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
-pub struct IntegrationServiceNowAutoCreation {
-    /// Whether automatic ServiceNow incident creation is enabled.
+pub struct IntegrationJiraInboundCreation {
+    /// Whether inbound Jira issue creation is enabled for this project.
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
+    /// Work item type identifier assigned to work items created from Jira issues.
+    #[serde(rename = "work_type_id")]
+    pub work_type_id: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -21,10 +24,11 @@ pub struct IntegrationServiceNowAutoCreation {
     pub(crate) _unparsed: bool,
 }
 
-impl IntegrationServiceNowAutoCreation {
-    pub fn new() -> IntegrationServiceNowAutoCreation {
-        IntegrationServiceNowAutoCreation {
+impl IntegrationJiraInboundCreation {
+    pub fn new() -> IntegrationJiraInboundCreation {
+        IntegrationJiraInboundCreation {
             enabled: None,
+            work_type_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -32,6 +36,11 @@ impl IntegrationServiceNowAutoCreation {
 
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
+        self
+    }
+
+    pub fn work_type_id(mut self, value: String) -> Self {
+        self.work_type_id = Some(value);
         self
     }
 
@@ -44,20 +53,20 @@ impl IntegrationServiceNowAutoCreation {
     }
 }
 
-impl Default for IntegrationServiceNowAutoCreation {
+impl Default for IntegrationJiraInboundCreation {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl<'de> Deserialize<'de> for IntegrationServiceNowAutoCreation {
+impl<'de> Deserialize<'de> for IntegrationJiraInboundCreation {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
     {
-        struct IntegrationServiceNowAutoCreationVisitor;
-        impl<'a> Visitor<'a> for IntegrationServiceNowAutoCreationVisitor {
-            type Value = IntegrationServiceNowAutoCreation;
+        struct IntegrationJiraInboundCreationVisitor;
+        impl<'a> Visitor<'a> for IntegrationJiraInboundCreationVisitor {
+            type Value = IntegrationJiraInboundCreation;
 
             fn expecting(&self, f: &mut Formatter<'_>) -> fmt::Result {
                 f.write_str("a mapping")
@@ -68,6 +77,7 @@ impl<'de> Deserialize<'de> for IntegrationServiceNowAutoCreation {
                 M: MapAccess<'a>,
             {
                 let mut enabled: Option<bool> = None;
+                let mut work_type_id: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -82,6 +92,13 @@ impl<'de> Deserialize<'de> for IntegrationServiceNowAutoCreation {
                             }
                             enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "work_type_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            work_type_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -90,8 +107,9 @@ impl<'de> Deserialize<'de> for IntegrationServiceNowAutoCreation {
                     }
                 }
 
-                let content = IntegrationServiceNowAutoCreation {
+                let content = IntegrationJiraInboundCreation {
                     enabled,
+                    work_type_id,
                     additional_properties,
                     _unparsed,
                 };
@@ -100,6 +118,6 @@ impl<'de> Deserialize<'de> for IntegrationServiceNowAutoCreation {
             }
         }
 
-        deserializer.deserialize_any(IntegrationServiceNowAutoCreationVisitor)
+        deserializer.deserialize_any(IntegrationJiraInboundCreationVisitor)
     }
 }
