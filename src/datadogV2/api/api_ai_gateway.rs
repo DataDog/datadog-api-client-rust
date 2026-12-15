@@ -409,8 +409,8 @@ pub enum DeleteAIGatewayModelPricingByCanonicalError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteAiGatewayBudgetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -499,8 +499,8 @@ pub enum GetAIGatewayModelPricingByCanonicalError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAiGatewayBudgetError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -508,8 +508,8 @@ pub enum GetAiGatewayBudgetError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetAiGatewayBudgetCurrentPeriodError {
-    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -1103,6 +1103,11 @@ impl AIGatewayAPI {
 
     /// Create a spend budget. Scope tags may include provider, model, and custom dimensions.
     /// Reserved metadata keys are rejected.
+    /// Creation uses the existing coarse configuration-write permission.
+    /// Supply `bindings` to set initial View/Edit grants before the budget is created. The caller must retain Edit access,
+    /// and a failed initial policy write prevents creation. Invalid bindings return HTTP 400; policy-write authorization
+    /// denials return HTTP 403. Omit `bindings` or send an empty list to use unrestricted defaults.
+    /// To change sharing after creation, update the restriction policy using the returned budget UUID.
     pub async fn create_ai_gateway_budget(
         &self,
         body: crate::datadogV2::model::AiGatewayBudgetCreateRequest,
@@ -1126,6 +1131,11 @@ impl AIGatewayAPI {
 
     /// Create a spend budget. Scope tags may include provider, model, and custom dimensions.
     /// Reserved metadata keys are rejected.
+    /// Creation uses the existing coarse configuration-write permission.
+    /// Supply `bindings` to set initial View/Edit grants before the budget is created. The caller must retain Edit access,
+    /// and a failed initial policy write prevents creation. Invalid bindings return HTTP 400; policy-write authorization
+    /// denials return HTTP 403. Omit `bindings` or send an empty list to use unrestricted defaults.
+    /// To change sharing after creation, update the restriction policy using the returned budget UUID.
     pub async fn create_ai_gateway_budget_with_http_info(
         &self,
         body: crate::datadogV2::model::AiGatewayBudgetCreateRequest,
@@ -2497,6 +2507,9 @@ impl AIGatewayAPI {
     }
 
     /// Archive a spend budget by ID while retaining its accounting history.
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.
     pub async fn delete_ai_gateway_budget(
         &self,
         id: uuid::Uuid,
@@ -2508,6 +2521,9 @@ impl AIGatewayAPI {
     }
 
     /// Archive a spend budget by ID while retaining its accounting history.
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.
     pub async fn delete_ai_gateway_budget_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -3596,6 +3612,9 @@ impl AIGatewayAPI {
     }
 
     /// Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn get_ai_gateway_budget(
         &self,
         id: uuid::Uuid,
@@ -3618,6 +3637,9 @@ impl AIGatewayAPI {
     }
 
     /// Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn get_ai_gateway_budget_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -3713,6 +3735,9 @@ impl AIGatewayAPI {
     }
 
     /// Get the active accounting window, enforced capacity, and current spend.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn get_ai_gateway_budget_current_period(
         &self,
         id: uuid::Uuid,
@@ -3738,6 +3763,9 @@ impl AIGatewayAPI {
     }
 
     /// Get the active accounting window, enforced capacity, and current spend.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn get_ai_gateway_budget_current_period_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -3834,6 +3862,9 @@ impl AIGatewayAPI {
     }
 
     /// Aggregate counters for an accounting window, including total spend and the numbers of instances at or above the warning threshold and capacity. Use split_dim to aggregate only counters that match every given dimension value.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn get_ai_gateway_budget_instances_summary(
         &self,
         id: uuid::Uuid,
@@ -3860,6 +3891,9 @@ impl AIGatewayAPI {
     }
 
     /// Aggregate counters for an accounting window, including total spend and the numbers of instances at or above the warning threshold and capacity. Use split_dim to aggregate only counters that match every given dimension value.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn get_ai_gateway_budget_instances_summary_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -5178,6 +5212,9 @@ impl AIGatewayAPI {
     }
 
     /// Search the values that a template budget's split dimensions take across its instance counters in an accounting window. Each dimension returns its top values by spend, with counter counts. Use query or value to narrow results and limit to cap them. The truncated field reports whether more values matched. Each dimension's values are counted under the other dimensions' split_dim filters, so a dimension's own filter does not hide its alternatives. Legacy fixed-scope budgets return an empty list.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn list_ai_gateway_budget_instance_dimensions(
         &self,
         id: uuid::Uuid,
@@ -5204,6 +5241,9 @@ impl AIGatewayAPI {
     }
 
     /// Search the values that a template budget's split dimensions take across its instance counters in an accounting window. Each dimension returns its top values by spend, with counter counts. Use query or value to narrow results and limit to cap them. The truncated field reports whether more values matched. Each dimension's values are counted under the other dimensions' split_dim filters, so a dimension's own filter does not hide its alternatives. Legacy fixed-scope budgets return an empty list.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn list_ai_gateway_budget_instance_dimensions_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -5342,6 +5382,9 @@ impl AIGatewayAPI {
     }
 
     /// List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn list_ai_gateway_budget_instances(
         &self,
         id: uuid::Uuid,
@@ -5368,6 +5411,9 @@ impl AIGatewayAPI {
     }
 
     /// List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.
+    /// Requires parent-budget View in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404.
     pub async fn list_ai_gateway_budget_instances_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -5495,6 +5541,8 @@ impl AIGatewayAPI {
     }
 
     /// List spend budgets for the organization, including active-window spend and effective capacity.
+    /// Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.
+    /// This visible collection must not be used to reconstruct complete organization spend totals.
     pub async fn list_ai_gateway_budgets(
         &self,
     ) -> Result<
@@ -5516,6 +5564,8 @@ impl AIGatewayAPI {
     }
 
     /// List spend budgets for the organization, including active-window spend and effective capacity.
+    /// Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.
+    /// This visible collection must not be used to reconstruct complete organization spend totals.
     pub async fn list_ai_gateway_budgets_with_http_info(
         &self,
     ) -> Result<
@@ -6855,6 +6905,9 @@ impl AIGatewayAPI {
     }
 
     /// Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403.
     pub async fn override_ai_gateway_budget_instance_capacity(
         &self,
         id: uuid::Uuid,
@@ -6881,6 +6934,9 @@ impl AIGatewayAPI {
     }
 
     /// Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403.
     pub async fn override_ai_gateway_budget_instance_capacity_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -7025,6 +7081,9 @@ impl AIGatewayAPI {
     }
 
     /// Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403.
     pub async fn reset_ai_gateway_budget_instance_spend(
         &self,
         id: uuid::Uuid,
@@ -7051,6 +7110,9 @@ impl AIGatewayAPI {
     }
 
     /// Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403.
     pub async fn reset_ai_gateway_budget_instance_spend_with_http_info(
         &self,
         id: uuid::Uuid,
@@ -7564,6 +7626,10 @@ impl AIGatewayAPI {
     /// when the new scope duplicates another budget or the scope changed concurrently, including when
     /// `expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ
     /// at millisecond precision.
+    ///
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403.
     pub async fn update_ai_gateway_budget(
         &self,
         id: uuid::Uuid,
@@ -7604,6 +7670,10 @@ impl AIGatewayAPI {
     /// when the new scope duplicates another budget or the scope changed concurrently, including when
     /// `expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ
     /// at millisecond precision.
+    ///
+    /// Requires parent-budget View and Edit in addition to the existing coarse permission.
+    /// Child counters and historical windows inherit access from the immutable parent budget UUID.
+    /// Hidden and absent budgets return 404. Visible budgets without Edit return 403.
     pub async fn update_ai_gateway_budget_with_http_info(
         &self,
         id: uuid::Uuid,

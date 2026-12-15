@@ -5,6 +5,8 @@ use datadog_api_client::datadogV2::model::AiGatewayBudgetCreateAttributes;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetCreateData;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetCreateRequest;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetEnforcement;
+use datadog_api_client::datadogV2::model::AiGatewayBudgetInitialBinding;
+use datadog_api_client::datadogV2::model::AiGatewayBudgetInitialRelation;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetSelectorEntry;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetType;
 use datadog_api_client::datadogV2::model::AiGatewayBudgetWindowPolicy;
@@ -12,13 +14,18 @@ use std::collections::BTreeMap;
 
 #[tokio::main]
 async fn main() {
+    // there is a valid "current_user" in the system
     let body = AiGatewayBudgetCreateRequest::new(AiGatewayBudgetCreateData::new(
         AiGatewayBudgetCreateAttributes::new(
             100000000,
             AiGatewayBudgetEnforcement::BLOCK,
-            "Coding agents".to_string(),
+            "Example-AI-Gateway".to_string(),
             AiGatewayBudgetWindowPolicy::MONTHLY,
         )
+        .bindings(vec![AiGatewayBudgetInitialBinding::new(
+            vec!["user:string".to_string()],
+            AiGatewayBudgetInitialRelation::EDITOR,
+        )])
         .selector(Some(vec![AiGatewayBudgetSelectorEntry::new(
             "user_id".to_string(),
             true,
