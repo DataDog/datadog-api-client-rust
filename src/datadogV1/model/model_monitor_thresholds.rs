@@ -14,7 +14,7 @@ pub struct MonitorThresholds {
     /// The monitor `CRITICAL` threshold.
     #[serde(rename = "critical")]
     pub critical: Option<f64>,
-    /// Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+    /// Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
     #[serde(rename = "critical_query")]
     pub critical_query: Option<String>,
     /// The monitor `CRITICAL` recovery threshold.
@@ -24,7 +24,7 @@ pub struct MonitorThresholds {
         with = "::serde_with::rust::double_option"
     )]
     pub critical_recovery: Option<Option<f64>>,
-    /// Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+    /// Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
     #[serde(rename = "critical_recovery_query")]
     pub critical_recovery_query: Option<String>,
     /// The monitor `OK` threshold.
