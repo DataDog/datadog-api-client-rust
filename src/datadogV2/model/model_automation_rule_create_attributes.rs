@@ -17,6 +17,9 @@ pub struct AutomationRuleCreateAttributes {
     /// Name of the automation rule.
     #[serde(rename = "name")]
     pub name: String,
+    /// Optional Datadog search query that filters which work items trigger the rule.
+    #[serde(rename = "query")]
+    pub query: Option<String>,
     /// Whether the automation rule is active. Enabled rules trigger on matching work item events; disabled rules are inactive but preserve their configuration.
     #[serde(rename = "state")]
     pub state: Option<crate::datadogV2::model::CaseAutomationRuleState>,
@@ -39,11 +42,17 @@ impl AutomationRuleCreateAttributes {
         AutomationRuleCreateAttributes {
             action,
             name,
+            query: None,
             state: None,
             trigger,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn query(mut self, value: String) -> Self {
+        self.query = Some(value);
+        self
     }
 
     pub fn state(mut self, value: crate::datadogV2::model::CaseAutomationRuleState) -> Self {
@@ -79,6 +88,7 @@ impl<'de> Deserialize<'de> for AutomationRuleCreateAttributes {
             {
                 let mut action: Option<crate::datadogV2::model::AutomationRuleAction> = None;
                 let mut name: Option<String> = None;
+                let mut query: Option<String> = None;
                 let mut state: Option<crate::datadogV2::model::CaseAutomationRuleState> = None;
                 let mut trigger: Option<crate::datadogV2::model::AutomationRuleTrigger> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -94,6 +104,12 @@ impl<'de> Deserialize<'de> for AutomationRuleCreateAttributes {
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "query" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            query = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "state" => {
                             if v.is_null() {
@@ -126,6 +142,7 @@ impl<'de> Deserialize<'de> for AutomationRuleCreateAttributes {
                 let content = AutomationRuleCreateAttributes {
                     action,
                     name,
+                    query,
                     state,
                     trigger,
                     additional_properties,

@@ -11,18 +11,12 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct IntegrationJira {
-    /// Auto-creation settings for Jira issues from work items.
-    #[serde(rename = "auto_creation")]
-    pub auto_creation: Option<crate::datadogV2::model::IntegrationJiraAutoCreation>,
-    /// Whether Jira integration is enabled.
-    #[serde(rename = "enabled")]
-    pub enabled: Option<bool>,
-    /// Metadata for connecting a Work Management project to a Jira project.
-    #[serde(rename = "metadata")]
-    pub metadata: Option<crate::datadogV2::model::IntegrationJiraMetadata>,
-    /// Synchronization configuration for Jira integration.
-    #[serde(rename = "sync")]
-    pub sync: Option<crate::datadogV2::model::IntegrationJiraSync>,
+    /// Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+    #[serde(rename = "inbound_creation")]
+    pub inbound_creation: Option<crate::datadogV2::model::IntegrationJiraInboundCreation>,
+    /// Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+    #[serde(rename = "template_id")]
+    pub template_id: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -33,35 +27,23 @@ pub struct IntegrationJira {
 impl IntegrationJira {
     pub fn new() -> IntegrationJira {
         IntegrationJira {
-            auto_creation: None,
-            enabled: None,
-            metadata: None,
-            sync: None,
+            inbound_creation: None,
+            template_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
-    pub fn auto_creation(
+    pub fn inbound_creation(
         mut self,
-        value: crate::datadogV2::model::IntegrationJiraAutoCreation,
+        value: crate::datadogV2::model::IntegrationJiraInboundCreation,
     ) -> Self {
-        self.auto_creation = Some(value);
+        self.inbound_creation = Some(value);
         self
     }
 
-    pub fn enabled(mut self, value: bool) -> Self {
-        self.enabled = Some(value);
-        self
-    }
-
-    pub fn metadata(mut self, value: crate::datadogV2::model::IntegrationJiraMetadata) -> Self {
-        self.metadata = Some(value);
-        self
-    }
-
-    pub fn sync(mut self, value: crate::datadogV2::model::IntegrationJiraSync) -> Self {
-        self.sync = Some(value);
+    pub fn template_id(mut self, value: String) -> Self {
+        self.template_id = Some(value);
         self
     }
 
@@ -97,12 +79,10 @@ impl<'de> Deserialize<'de> for IntegrationJira {
             where
                 M: MapAccess<'a>,
             {
-                let mut auto_creation: Option<
-                    crate::datadogV2::model::IntegrationJiraAutoCreation,
+                let mut inbound_creation: Option<
+                    crate::datadogV2::model::IntegrationJiraInboundCreation,
                 > = None;
-                let mut enabled: Option<bool> = None;
-                let mut metadata: Option<crate::datadogV2::model::IntegrationJiraMetadata> = None;
-                let mut sync: Option<crate::datadogV2::model::IntegrationJiraSync> = None;
+                let mut template_id: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -111,30 +91,19 @@ impl<'de> Deserialize<'de> for IntegrationJira {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
-                        "auto_creation" => {
+                        "inbound_creation" => {
                             if v.is_null() {
                                 continue;
                             }
-                            auto_creation =
+                            inbound_creation =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
-                        "enabled" => {
+                        "template_id" => {
                             if v.is_null() {
                                 continue;
                             }
-                            enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "metadata" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            metadata = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "sync" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            sync = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            template_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
@@ -145,10 +114,8 @@ impl<'de> Deserialize<'de> for IntegrationJira {
                 }
 
                 let content = IntegrationJira {
-                    auto_creation,
-                    enabled,
-                    metadata,
-                    sync,
+                    inbound_creation,
+                    template_id,
                     additional_properties,
                     _unparsed,
                 };
