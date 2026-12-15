@@ -8522,6 +8522,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_create_rum_application,
     );
     world.function_mappings.insert(
+        "v2.GetRUMGeoIPProcessing".into(),
+        test_v2_get_rum_geo_ip_processing,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateRUMGeoIPProcessing".into(),
+        test_v2_update_rum_geo_ip_processing,
+    );
+    world.function_mappings.insert(
         "v2.DeleteRUMApplication".into(),
         test_v2_delete_rum_application,
     );
@@ -68506,6 +68514,63 @@ fn test_v2_create_rum_application(world: &mut DatadogWorld, _parameters: &HashMa
         .expect("api instance not found");
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.create_rum_application_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_rum_geo_ip_processing(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_rum
+        .as_ref()
+        .expect("api instance not found");
+    let app_id = serde_json::from_value(_parameters.get("app_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_rum_geo_ip_processing_with_http_info(app_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_rum_geo_ip_processing(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_rum
+        .as_ref()
+        .expect("api instance not found");
+    let app_id = serde_json::from_value(_parameters.get("app_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_rum_geo_ip_processing_with_http_info(app_id, body)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
