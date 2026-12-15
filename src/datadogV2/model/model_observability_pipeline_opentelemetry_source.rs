@@ -16,6 +16,10 @@ pub struct ObservabilityPipelineOpentelemetrySource {
     /// Environment variable name containing the gRPC server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
     #[serde(rename = "grpc_address_key")]
     pub grpc_address_key: Option<String>,
+    /// Settings for the HTTP listener of the `opentelemetry` source. Only supported in logs pipelines;
+    /// does not apply to OTLP over gRPC. Requires Observability Pipelines Worker 2.27.0 or later.
+    #[serde(rename = "http")]
+    pub http: Option<crate::datadogV2::model::ObservabilityPipelineOpentelemetrySourceHttp>,
     /// Environment variable name containing the HTTP server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
     #[serde(rename = "http_address_key")]
     pub http_address_key: Option<String>,
@@ -42,6 +46,7 @@ impl ObservabilityPipelineOpentelemetrySource {
     ) -> ObservabilityPipelineOpentelemetrySource {
         ObservabilityPipelineOpentelemetrySource {
             grpc_address_key: None,
+            http: None,
             http_address_key: None,
             id,
             tls: None,
@@ -53,6 +58,14 @@ impl ObservabilityPipelineOpentelemetrySource {
 
     pub fn grpc_address_key(mut self, value: String) -> Self {
         self.grpc_address_key = Some(value);
+        self
+    }
+
+    pub fn http(
+        mut self,
+        value: crate::datadogV2::model::ObservabilityPipelineOpentelemetrySourceHttp,
+    ) -> Self {
+        self.http = Some(value);
         self
     }
 
@@ -96,6 +109,9 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineOpentelemetrySource {
                 M: MapAccess<'a>,
             {
                 let mut grpc_address_key: Option<String> = None;
+                let mut http: Option<
+                    crate::datadogV2::model::ObservabilityPipelineOpentelemetrySourceHttp,
+                > = None;
                 let mut http_address_key: Option<String> = None;
                 let mut id: Option<String> = None;
                 let mut tls: Option<crate::datadogV2::model::ObservabilityPipelineMtlsServerTls> =
@@ -117,6 +133,12 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineOpentelemetrySource {
                             }
                             grpc_address_key =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "http" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            http = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "http_address_key" => {
                             if v.is_null() {
@@ -157,6 +179,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineOpentelemetrySource {
 
                 let content = ObservabilityPipelineOpentelemetrySource {
                     grpc_address_key,
+                    http,
                     http_address_key,
                     id,
                     tls,
