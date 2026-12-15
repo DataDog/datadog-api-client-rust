@@ -9,8 +9,7 @@ use futures_util::stream::StreamExt;
 async fn main() {
     // there is a valid "dd_team" in the system
     let dd_team_data_id = std::env::var("DD_TEAM_DATA_ID").unwrap();
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.list_team_hierarchy_members", true);
+    let configuration = datadog::Configuration::new();
     let api = TeamsAPI::with_config(configuration);
     let response = api.list_team_hierarchy_members_with_pagination(
         dd_team_data_id.clone(),
