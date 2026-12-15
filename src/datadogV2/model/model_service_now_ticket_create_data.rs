@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ServiceNowTicketCreateData {
-    /// ServiceNow ticket creation attributes
+    /// ServiceNow ticket creation attributes. Either set `template_id`, or set `instance_name`.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::ServiceNowTicketCreateAttributes,
     /// ServiceNow ticket resource type
