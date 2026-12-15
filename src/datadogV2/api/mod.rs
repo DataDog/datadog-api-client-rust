@@ -108,6 +108,7 @@ pub mod api_on_call;
 pub mod api_on_call_paging;
 pub mod api_open_ai_audit_logs_integration;
 pub mod api_open_ai_codex_integration;
+pub mod api_open_ai_usage_and_costs_integration;
 pub mod api_opsgenie_integration;
 pub mod api_orchestration;
 pub mod api_org_authorized_clients;
