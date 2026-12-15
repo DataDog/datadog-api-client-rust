@@ -11,7 +11,7 @@ async fn main() {
     // there is a valid "api_key" in the system
     let api_key_data_id = std::env::var("API_KEY_DATA_ID").unwrap();
     let body = APIKeyUpdateRequest::new(APIKeyUpdateData::new(
-        APIKeyUpdateAttributes::new("Example-Key-Management".to_string()),
+        APIKeyUpdateAttributes::new().name("Example-Key-Management".to_string()),
         api_key_data_id.clone(),
         APIKeysType::API_KEYS,
     ));

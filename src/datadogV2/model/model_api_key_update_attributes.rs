@@ -16,7 +16,7 @@ pub struct APIKeyUpdateAttributes {
     pub category: Option<String>,
     /// Name of the API key.
     #[serde(rename = "name")]
-    pub name: String,
+    pub name: Option<String>,
     /// Whether the API key can enroll a Private Action Runner.
     #[serde(rename = "private_action_runner_enroll_enabled")]
     pub private_action_runner_enroll_enabled: Option<bool>,
@@ -31,10 +31,10 @@ pub struct APIKeyUpdateAttributes {
 }
 
 impl APIKeyUpdateAttributes {
-    pub fn new(name: String) -> APIKeyUpdateAttributes {
+    pub fn new() -> APIKeyUpdateAttributes {
         APIKeyUpdateAttributes {
             category: None,
-            name,
+            name: None,
             private_action_runner_enroll_enabled: None,
             remote_config_read_enabled: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -44,6 +44,11 @@ impl APIKeyUpdateAttributes {
 
     pub fn category(mut self, value: String) -> Self {
         self.category = Some(value);
+        self
+    }
+
+    pub fn name(mut self, value: String) -> Self {
+        self.name = Some(value);
         self
     }
 
@@ -63,6 +68,12 @@ impl APIKeyUpdateAttributes {
     ) -> Self {
         self.additional_properties = value;
         self
+    }
+}
+
+impl Default for APIKeyUpdateAttributes {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -102,6 +113,9 @@ impl<'de> Deserialize<'de> for APIKeyUpdateAttributes {
                             category = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "private_action_runner_enroll_enabled" => {
@@ -125,7 +139,6 @@ impl<'de> Deserialize<'de> for APIKeyUpdateAttributes {
                         }
                     }
                 }
-                let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
 
                 let content = APIKeyUpdateAttributes {
                     category,
