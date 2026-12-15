@@ -25,6 +25,15 @@ pub struct ObservabilityPipelineHttpServerSource {
     /// The decoding format used to interpret incoming logs.
     #[serde(rename = "decoding")]
     pub decoding: crate::datadogV2::model::ObservabilityPipelineDecoding,
+    /// Exact HTTP request header names whose values are copied onto each log event, as top-level fields
+    /// named after the header. Names are matched case-insensitively. A field that already exists on the
+    /// event is kept, and a header missing from the request sets its field to `null`.
+    ///
+    /// Header values become event data: they are sent to downstream destinations and appear in Live
+    /// Capture samples. Credential headers, such as `Authorization` and the source's own token headers,
+    /// are rejected.
+    #[serde(rename = "headers")]
+    pub headers: Option<Vec<String>>,
     /// Unique ID for the HTTP server source.
     #[serde(rename = "id")]
     pub id: String,
@@ -65,6 +74,7 @@ impl ObservabilityPipelineHttpServerSource {
             auth_strategy,
             custom_key: None,
             decoding,
+            headers: None,
             id,
             password_key: None,
             tls: None,
@@ -83,6 +93,11 @@ impl ObservabilityPipelineHttpServerSource {
 
     pub fn custom_key(mut self, value: String) -> Self {
         self.custom_key = Some(value);
+        self
+    }
+
+    pub fn headers(mut self, value: Vec<String>) -> Self {
+        self.headers = Some(value);
         self
     }
 
@@ -145,6 +160,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineHttpServerSource {
                 let mut custom_key: Option<String> = None;
                 let mut decoding: Option<crate::datadogV2::model::ObservabilityPipelineDecoding> =
                     None;
+                let mut headers: Option<Vec<String>> = None;
                 let mut id: Option<String> = None;
                 let mut password_key: Option<String> = None;
                 let mut tls: Option<crate::datadogV2::model::ObservabilityPipelineMtlsServerTls> =
@@ -199,6 +215,12 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineHttpServerSource {
                                     _ => {}
                                 }
                             }
+                        }
+                        "headers" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            headers = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "id" => {
                             id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -259,6 +281,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineHttpServerSource {
                     auth_strategy,
                     custom_key,
                     decoding,
+                    headers,
                     id,
                     password_key,
                     tls,
