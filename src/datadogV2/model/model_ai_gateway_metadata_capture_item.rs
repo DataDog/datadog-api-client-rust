@@ -14,6 +14,7 @@ pub enum AiGatewayMetadataCaptureItem {
     INPUT_SIZE_BY_ROLE,
     AVAILABLE_TOOLS,
     GENERATION_SETTINGS,
+    TURN_CLASSIFICATION,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -27,6 +28,7 @@ impl ToString for AiGatewayMetadataCaptureItem {
             Self::INPUT_SIZE_BY_ROLE => String::from("input_size_by_role"),
             Self::AVAILABLE_TOOLS => String::from("available_tools"),
             Self::GENERATION_SETTINGS => String::from("generation_settings"),
+            Self::TURN_CLASSIFICATION => String::from("turn_classification"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -58,6 +60,7 @@ impl<'de> Deserialize<'de> for AiGatewayMetadataCaptureItem {
             "input_size_by_role" => Self::INPUT_SIZE_BY_ROLE,
             "available_tools" => Self::AVAILABLE_TOOLS,
             "generation_settings" => Self::GENERATION_SETTINGS,
+            "turn_classification" => Self::TURN_CLASSIFICATION,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
