@@ -10,8 +10,7 @@ async fn main() {
 
     // there is a valid "user" in the system
     let user_data_attributes_email = std::env::var("USER_DATA_ATTRIBUTES_EMAIL").unwrap();
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.list_team_hierarchy_members", true);
+    let configuration = datadog::Configuration::new();
     let api = TeamsAPI::with_config(configuration);
     let resp = api
         .list_team_hierarchy_members(
