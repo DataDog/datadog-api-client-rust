@@ -23382,7 +23382,16 @@ fn test_v2_aggregate_cases(world: &mut DatadogWorld, _parameters: &HashMap<Strin
         .as_ref()
         .expect("api instance not found");
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.aggregate_cases_with_http_info(body)) {
+    let from = _parameters
+        .get("from")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let to = _parameters
+        .get("to")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_case_management::AggregateCasesOptionalParams::default();
+    params.from = from;
+    params.to = to;
+    let response = match block_on(api.aggregate_cases_with_http_info(body, params)) {
         Ok(response) => response,
         Err(error) => {
             return match error {

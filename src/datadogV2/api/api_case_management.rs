@@ -12,6 +12,29 @@ use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
 
+/// AggregateCasesOptionalParams is a struct for passing parameters to the method [`CaseManagementAPI::aggregate_cases`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct AggregateCasesOptionalParams {
+    /// Start of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
+    pub from: Option<i64>,
+    /// End of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
+    pub to: Option<i64>,
+}
+
+impl AggregateCasesOptionalParams {
+    /// Start of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
+    pub fn from(mut self, value: i64) -> Self {
+        self.from = Some(value);
+        self
+    }
+    /// End of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
+    pub fn to(mut self, value: i64) -> Self {
+        self.to = Some(value);
+        self
+    }
+}
+
 /// CountCasesOptionalParams is a struct for passing parameters to the method [`CaseManagementAPI::count_cases`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -956,9 +979,10 @@ impl CaseManagementAPI {
     pub async fn aggregate_cases(
         &self,
         body: crate::datadogV2::model::CaseAggregateRequest,
+        params: AggregateCasesOptionalParams,
     ) -> Result<crate::datadogV2::model::CaseAggregateResponse, datadog::Error<AggregateCasesError>>
     {
-        match self.aggregate_cases_with_http_info(body).await {
+        match self.aggregate_cases_with_http_info(body, params).await {
             Ok(response_content) => {
                 if let Some(e) = response_content.entity {
                     Ok(e)
@@ -976,12 +1000,17 @@ impl CaseManagementAPI {
     pub async fn aggregate_cases_with_http_info(
         &self,
         body: crate::datadogV2::model::CaseAggregateRequest,
+        params: AggregateCasesOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::CaseAggregateResponse>,
         datadog::Error<AggregateCasesError>,
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.aggregate_cases";
+
+        // unbox and build optional parameters
+        let from = params.from;
+        let to = params.to;
 
         let local_client = &self.client;
 
@@ -991,6 +1020,14 @@ impl CaseManagementAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = from {
+            local_req_builder =
+                local_req_builder.query(&[("from", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = to {
+            local_req_builder = local_req_builder.query(&[("to", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
