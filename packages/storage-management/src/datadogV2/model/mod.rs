@@ -1,0 +1,36 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+
+pub mod model_api_error_response;
+pub use self::model_api_error_response::APIErrorResponse;
+pub mod model_jsonapi_error_response;
+pub use self::model_jsonapi_error_response::JSONAPIErrorResponse;
+pub mod model_jsonapi_error_item;
+pub use self::model_jsonapi_error_item::JSONAPIErrorItem;
+pub mod model_jsonapi_error_item_source;
+pub use self::model_jsonapi_error_item_source::JSONAPIErrorItemSource;
+pub mod model_upsert_cloud_inventory_sync_config_request;
+pub use self::model_upsert_cloud_inventory_sync_config_request::UpsertCloudInventorySyncConfigRequest;
+pub mod model_upsert_cloud_inventory_sync_config_request_data;
+pub use self::model_upsert_cloud_inventory_sync_config_request_data::UpsertCloudInventorySyncConfigRequestData;
+pub mod model_upsert_cloud_inventory_sync_config_request_attributes;
+pub use self::model_upsert_cloud_inventory_sync_config_request_attributes::UpsertCloudInventorySyncConfigRequestAttributes;
+pub mod model_cloud_inventory_sync_config_aws_request_attributes;
+pub use self::model_cloud_inventory_sync_config_aws_request_attributes::CloudInventorySyncConfigAWSRequestAttributes;
+pub mod model_cloud_inventory_sync_config_azure_request_attributes;
+pub use self::model_cloud_inventory_sync_config_azure_request_attributes::CloudInventorySyncConfigAzureRequestAttributes;
+pub mod model_cloud_inventory_sync_config_gcp_request_attributes;
+pub use self::model_cloud_inventory_sync_config_gcp_request_attributes::CloudInventorySyncConfigGCPRequestAttributes;
+pub mod model_cloud_inventory_cloud_provider_id;
+pub use self::model_cloud_inventory_cloud_provider_id::CloudInventoryCloudProviderId;
+pub mod model_cloud_inventory_cloud_provider_request_type;
+pub use self::model_cloud_inventory_cloud_provider_request_type::CloudInventoryCloudProviderRequestType;
+pub mod model_cloud_inventory_sync_config_response;
+pub use self::model_cloud_inventory_sync_config_response::CloudInventorySyncConfigResponse;
+pub mod model_cloud_inventory_sync_config_response_data;
+pub use self::model_cloud_inventory_sync_config_response_data::CloudInventorySyncConfigResponseData;
+pub mod model_cloud_inventory_sync_config_attributes;
+pub use self::model_cloud_inventory_sync_config_attributes::CloudInventorySyncConfigAttributes;
+pub mod model_cloud_inventory_sync_config_resource_type;
+pub use self::model_cloud_inventory_sync_config_resource_type::CloudInventorySyncConfigResourceType;
