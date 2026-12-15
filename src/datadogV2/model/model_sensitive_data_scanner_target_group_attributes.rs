@@ -17,9 +17,16 @@ pub struct SensitiveDataScannerTargetGroupAttributes {
     /// Whether or not the group is enabled.
     #[serde(rename = "is_enabled")]
     pub is_enabled: bool,
+    /// How the rules of the scanning group are managed. A `managed` group includes every library rule
+    /// with one of its subscribed rule labels. A `user` group only includes the rules added to it.
+    #[serde(rename = "management_mode")]
+    pub management_mode: Option<crate::datadogV2::model::SensitiveDataScannerGroupManagementMode>,
     /// Name of the group.
     #[serde(rename = "name")]
     pub name: String,
+    /// Labels of the library rules included in a managed group. Empty for a user group.
+    #[serde(rename = "subscribed_rule_labels")]
+    pub subscribed_rule_labels: Option<Vec<String>>,
     /// Targets the scanning group applies to. A scanning group has a single target for now.
     #[serde(rename = "targets")]
     pub targets: Vec<crate::datadogV2::model::SensitiveDataScannerGroupTarget>,
@@ -40,11 +47,26 @@ impl SensitiveDataScannerTargetGroupAttributes {
         SensitiveDataScannerTargetGroupAttributes {
             description,
             is_enabled,
+            management_mode: None,
             name,
+            subscribed_rule_labels: None,
             targets,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn management_mode(
+        mut self,
+        value: crate::datadogV2::model::SensitiveDataScannerGroupManagementMode,
+    ) -> Self {
+        self.management_mode = Some(value);
+        self
+    }
+
+    pub fn subscribed_rule_labels(mut self, value: Vec<String>) -> Self {
+        self.subscribed_rule_labels = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -75,7 +97,11 @@ impl<'de> Deserialize<'de> for SensitiveDataScannerTargetGroupAttributes {
             {
                 let mut description: Option<String> = None;
                 let mut is_enabled: Option<bool> = None;
+                let mut management_mode: Option<
+                    crate::datadogV2::model::SensitiveDataScannerGroupManagementMode,
+                > = None;
                 let mut name: Option<String> = None;
+                let mut subscribed_rule_labels: Option<Vec<String>> = None;
                 let mut targets: Option<
                     Vec<crate::datadogV2::model::SensitiveDataScannerGroupTarget>,
                 > = None;
@@ -94,8 +120,30 @@ impl<'de> Deserialize<'de> for SensitiveDataScannerTargetGroupAttributes {
                         "is_enabled" => {
                             is_enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "management_mode" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            management_mode =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _management_mode) = management_mode {
+                                match _management_mode {
+                                    crate::datadogV2::model::SensitiveDataScannerGroupManagementMode::UnparsedObject(_management_mode) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "subscribed_rule_labels" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            subscribed_rule_labels =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "targets" => {
                             targets = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -116,7 +164,9 @@ impl<'de> Deserialize<'de> for SensitiveDataScannerTargetGroupAttributes {
                 let content = SensitiveDataScannerTargetGroupAttributes {
                     description,
                     is_enabled,
+                    management_mode,
                     name,
+                    subscribed_rule_labels,
                     targets,
                     additional_properties,
                     _unparsed,
