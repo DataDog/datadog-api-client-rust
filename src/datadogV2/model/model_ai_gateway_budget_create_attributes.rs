@@ -11,6 +11,11 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct AiGatewayBudgetCreateAttributes {
+    /// Optional initial View/Edit grants, saved before the budget is created. A failed policy write creates
+    /// no budget. Omit or send an empty list to use default access. The caller must retain Edit access.
+    /// Each relation may appear only once.
+    #[serde(rename = "bindings")]
+    pub bindings: Option<Vec<crate::datadogV2::model::AiGatewayBudgetInitialBinding>>,
     /// Budget capacity in microcents.
     #[serde(rename = "capacity_microcents")]
     pub capacity_microcents: i64,
@@ -62,6 +67,7 @@ impl AiGatewayBudgetCreateAttributes {
         window_policy: crate::datadogV2::model::AiGatewayBudgetWindowPolicy,
     ) -> AiGatewayBudgetCreateAttributes {
         AiGatewayBudgetCreateAttributes {
+            bindings: None,
             capacity_microcents,
             enforcement,
             name,
@@ -75,6 +81,14 @@ impl AiGatewayBudgetCreateAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn bindings(
+        mut self,
+        value: Vec<crate::datadogV2::model::AiGatewayBudgetInitialBinding>,
+    ) -> Self {
+        self.bindings = Some(value);
+        self
     }
 
     pub fn selector(
@@ -136,6 +150,9 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetCreateAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut bindings: Option<
+                    Vec<crate::datadogV2::model::AiGatewayBudgetInitialBinding>,
+                > = None;
                 let mut capacity_microcents: Option<i64> = None;
                 let mut enforcement: Option<crate::datadogV2::model::AiGatewayBudgetEnforcement> =
                     None;
@@ -159,6 +176,12 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetCreateAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "bindings" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            bindings = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "capacity_microcents" => {
                             capacity_microcents =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -241,6 +264,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetCreateAttributes {
                     window_policy.ok_or_else(|| M::Error::missing_field("window_policy"))?;
 
                 let content = AiGatewayBudgetCreateAttributes {
+                    bindings,
                     capacity_microcents,
                     enforcement,
                     name,
