@@ -2,7 +2,6 @@
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV1::api_monitors::MonitorsAPI;
 use datadog_api_client::datadogV1::model::Monitor;
-use datadog_api_client::datadogV1::model::MonitorFormulaAndFunctionDataJobsMonitorOptions;
 use datadog_api_client::datadogV1::model::MonitorFormulaAndFunctionDataJobsQueryDefinition;
 use datadog_api_client::datadogV1::model::MonitorFormulaAndFunctionQueryDefinition;
 use datadog_api_client::datadogV1::model::MonitorOptions;
@@ -30,12 +29,7 @@ async fn main() {
                                         "search for databricks_job".to_string(),
                                         "run_query".to_string(),
                                         "aastra".to_string(),
-                                    )
-                                        .monitor_options(
-                                            MonitorFormulaAndFunctionDataJobsMonitorOptions
-                                            ::new().alert_on_every_failure(true),
-                                        )
-                                        .run_filter("env:prod".to_string()),
+                                    ).run_filter("env:prod".to_string()),
                                 ),
                             )
                         ],
