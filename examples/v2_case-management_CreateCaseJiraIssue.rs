@@ -10,8 +10,11 @@ use std::collections::BTreeMap;
 #[tokio::main]
 async fn main() {
     let body = JiraIssueCreateRequest::new(JiraIssueCreateData::new(
-        JiraIssueCreateAttributes::new("10001".to_string(), "1234".to_string(), "5678".to_string())
-            .fields(BTreeMap::from([])),
+        JiraIssueCreateAttributes::new()
+            .fields(BTreeMap::from([]))
+            .issue_type_id("10001".to_string())
+            .jira_account_id("1234".to_string())
+            .project_id("5678".to_string()),
         JiraIssueResourceType::ISSUES,
     ));
     let configuration = datadog::Configuration::new();

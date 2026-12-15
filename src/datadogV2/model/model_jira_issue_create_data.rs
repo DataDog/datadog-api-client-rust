@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct JiraIssueCreateData {
-    /// Jira issue creation attributes
+    /// Jira issue creation attributes. Either set `template_id`, or set `jira_account_id`, `project_id`, and `issue_type_id`.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::JiraIssueCreateAttributes,
     /// Jira issue resource type

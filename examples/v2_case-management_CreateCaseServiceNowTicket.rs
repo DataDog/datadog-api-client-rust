@@ -9,8 +9,9 @@ use datadog_api_client::datadogV2::model::ServiceNowTicketResourceType;
 #[tokio::main]
 async fn main() {
     let body = ServiceNowTicketCreateRequest::new(ServiceNowTicketCreateData::new(
-        ServiceNowTicketCreateAttributes::new("my-instance".to_string())
-            .assignment_group("IT Support".to_string()),
+        ServiceNowTicketCreateAttributes::new()
+            .assignment_group("IT Support".to_string())
+            .instance_name("my-instance".to_string()),
         ServiceNowTicketResourceType::TICKETS,
     ));
     let configuration = datadog::Configuration::new();

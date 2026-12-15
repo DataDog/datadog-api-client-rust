@@ -6,17 +6,20 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// ServiceNow ticket creation attributes
+/// ServiceNow ticket creation attributes. Either set `template_id`, or set `instance_name`.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ServiceNowTicketCreateAttributes {
-    /// ServiceNow assignment group
+    /// ServiceNow assignment group. Ignored when `template_id` is set.
     #[serde(rename = "assignment_group")]
     pub assignment_group: Option<String>,
-    /// ServiceNow instance name
+    /// ServiceNow instance name. Required unless `template_id` is set. Ignored when `template_id` is set.
     #[serde(rename = "instance_name")]
-    pub instance_name: String,
+    pub instance_name: Option<String>,
+    /// ID of the ServiceNow integration template to create the ticket from. The template supplies the instance, the assignment group, and the impact and urgency mapped from the case priority. It must be a ServiceNow template for cases, and the work item must be a case that doesn't already sync with another ticket.
+    #[serde(rename = "template_id")]
+    pub template_id: Option<uuid::Uuid>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,10 +28,11 @@ pub struct ServiceNowTicketCreateAttributes {
 }
 
 impl ServiceNowTicketCreateAttributes {
-    pub fn new(instance_name: String) -> ServiceNowTicketCreateAttributes {
+    pub fn new() -> ServiceNowTicketCreateAttributes {
         ServiceNowTicketCreateAttributes {
             assignment_group: None,
-            instance_name,
+            instance_name: None,
+            template_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -39,12 +43,28 @@ impl ServiceNowTicketCreateAttributes {
         self
     }
 
+    pub fn instance_name(mut self, value: String) -> Self {
+        self.instance_name = Some(value);
+        self
+    }
+
+    pub fn template_id(mut self, value: uuid::Uuid) -> Self {
+        self.template_id = Some(value);
+        self
+    }
+
     pub fn additional_properties(
         mut self,
         value: std::collections::BTreeMap<String, serde_json::Value>,
     ) -> Self {
         self.additional_properties = value;
         self
+    }
+}
+
+impl Default for ServiceNowTicketCreateAttributes {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -67,6 +87,7 @@ impl<'de> Deserialize<'de> for ServiceNowTicketCreateAttributes {
             {
                 let mut assignment_group: Option<String> = None;
                 let mut instance_name: Option<String> = None;
+                let mut template_id: Option<uuid::Uuid> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -83,7 +104,17 @@ impl<'de> Deserialize<'de> for ServiceNowTicketCreateAttributes {
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "instance_name" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             instance_name =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "template_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            template_id =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -93,12 +124,11 @@ impl<'de> Deserialize<'de> for ServiceNowTicketCreateAttributes {
                         }
                     }
                 }
-                let instance_name =
-                    instance_name.ok_or_else(|| M::Error::missing_field("instance_name"))?;
 
                 let content = ServiceNowTicketCreateAttributes {
                     assignment_group,
                     instance_name,
+                    template_id,
                     additional_properties,
                     _unparsed,
                 };
