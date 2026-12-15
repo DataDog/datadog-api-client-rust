@@ -111,6 +111,7 @@ pub struct ApiInstances {
     pub v2_api_entity_integration_configs: Option<datadogV2::api_entity_integration_configs::EntityIntegrationConfigsAPI>,
     pub v2_api_incidents: Option<datadogV2::api_incidents::IncidentsAPI>,
     pub v2_api_anthropic_usage_and_costs_integration: Option<datadogV2::api_anthropic_usage_and_costs_integration::AnthropicUsageAndCostsIntegrationAPI>,
+    pub v2_api_azure_open_ai_integration: Option<datadogV2::api_azure_open_ai_integration::AzureOpenAIIntegrationAPI>,
     pub v2_api_chat_gpt_enterprise_integration: Option<datadogV2::api_chat_gpt_enterprise_integration::ChatGPTEnterpriseIntegrationAPI>,
     pub v2_api_claude_compliance_integration: Option<datadogV2::api_claude_compliance_integration::ClaudeComplianceIntegrationAPI>,
     pub v2_api_core_weave_integration: Option<datadogV2::api_core_weave_integration::CoreWeaveIntegrationAPI>,
@@ -1009,6 +1010,12 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         }
         "AnthropicUsageAndCostsIntegration" => {
             world.api_instances.v2_api_anthropic_usage_and_costs_integration = Some(datadogV2::api_anthropic_usage_and_costs_integration::AnthropicUsageAndCostsIntegrationAPI::with_client_and_config(
+                world.config.clone(),
+                world.http_client.as_ref().unwrap().clone()
+            ));
+        }
+        "AzureOpenAIIntegration" => {
+            world.api_instances.v2_api_azure_open_ai_integration = Some(datadogV2::api_azure_open_ai_integration::AzureOpenAIIntegrationAPI::with_client_and_config(
                 world.config.clone(),
                 world.http_client.as_ref().unwrap().clone()
             ));
@@ -6295,6 +6302,26 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.UpdateAnthropicUsageAndCostsIntegrationAccount".into(),
         test_v2_update_anthropic_usage_and_costs_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.ListAzureOpenAIIntegrationAccounts".into(),
+        test_v2_list_azure_open_ai_integration_accounts,
+    );
+    world.function_mappings.insert(
+        "v2.CreateAzureOpenAIIntegrationAccount".into(),
+        test_v2_create_azure_open_ai_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteAzureOpenAIIntegrationAccount".into(),
+        test_v2_delete_azure_open_ai_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.GetAzureOpenAIIntegrationAccount".into(),
+        test_v2_get_azure_open_ai_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateAzureOpenAIIntegrationAccount".into(),
+        test_v2_update_azure_open_ai_integration_account,
     );
     world.function_mappings.insert(
         "v2.ListChatGPTEnterpriseIntegrationAccounts".into(),
@@ -50170,6 +50197,154 @@ fn test_v2_update_anthropic_usage_and_costs_integration_account(
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(
         api.update_anthropic_usage_and_costs_integration_account_with_http_info(account_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_azure_open_ai_integration_accounts(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_azure_open_ai_integration
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.list_azure_open_ai_integration_accounts_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_azure_open_ai_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_azure_open_ai_integration
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_azure_open_ai_integration_account_with_http_info(body))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_azure_open_ai_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_azure_open_ai_integration
+        .as_ref()
+        .expect("api instance not found");
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.delete_azure_open_ai_integration_account_with_http_info(account_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_azure_open_ai_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_azure_open_ai_integration
+        .as_ref()
+        .expect("api instance not found");
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.get_azure_open_ai_integration_account_with_http_info(account_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_azure_open_ai_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_azure_open_ai_integration
+        .as_ref()
+        .expect("api instance not found");
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_azure_open_ai_integration_account_with_http_info(account_id, body),
     ) {
         Ok(response) => response,
         Err(error) => {

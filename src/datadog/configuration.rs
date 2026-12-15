@@ -890,6 +890,23 @@ impl Default for Configuration {
                 false,
             ),
             (
+                "v2.create_azure_open_ai_integration_account".to_owned(),
+                false,
+            ),
+            (
+                "v2.delete_azure_open_ai_integration_account".to_owned(),
+                false,
+            ),
+            ("v2.get_azure_open_ai_integration_account".to_owned(), false),
+            (
+                "v2.list_azure_open_ai_integration_accounts".to_owned(),
+                false,
+            ),
+            (
+                "v2.update_azure_open_ai_integration_account".to_owned(),
+                false,
+            ),
+            (
                 "v2.create_chat_gpt_enterprise_integration_account".to_owned(),
                 false,
             ),

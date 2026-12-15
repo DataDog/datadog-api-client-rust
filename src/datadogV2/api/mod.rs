@@ -21,6 +21,7 @@ pub mod api_audit;
 pub mod api_authn_mappings;
 pub mod api_aws_integration;
 pub mod api_aws_logs_integration;
+pub mod api_azure_open_ai_integration;
 pub mod api_bits_ai;
 pub mod api_bits_security_analyst;
 pub mod api_case_management;

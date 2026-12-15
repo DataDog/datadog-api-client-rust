@@ -22,6 +22,7 @@ pub use self::api::api_audit;
 pub use self::api::api_authn_mappings;
 pub use self::api::api_aws_integration;
 pub use self::api::api_aws_logs_integration;
+pub use self::api::api_azure_open_ai_integration;
 pub use self::api::api_bits_ai;
 pub use self::api::api_bits_security_analyst;
 pub use self::api::api_case_management;
