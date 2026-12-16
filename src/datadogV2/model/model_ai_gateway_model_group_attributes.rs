@@ -17,6 +17,18 @@ pub struct AiGatewayModelGroupAttributes {
     /// Time when the resource was created.
     #[serde(rename = "created_at")]
     pub created_at: chrono::DateTime<chrono::Utc>,
+    /// Whether `expires_at` has passed. An expired model group grants no access until its expiry is moved or
+    /// removed; its members fall back to their other model groups or the default model group.
+    #[serde(rename = "expired")]
+    pub expired: Option<bool>,
+    /// Time when the model group stops granting access, for a time-limited trial. Null means the model group never
+    /// expires. Always null for the default model group.
+    #[serde(
+        rename = "expires_at",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub expires_at: Option<Option<chrono::DateTime<chrono::Utc>>>,
     /// Maximum reasoning level permitted by a model group.
     #[serialize_always]
     #[serde(rename = "max_reasoning_level")]
@@ -78,6 +90,8 @@ impl AiGatewayModelGroupAttributes {
         AiGatewayModelGroupAttributes {
             allow_fast_mode,
             created_at,
+            expired: None,
+            expires_at: None,
             max_reasoning_level,
             model_ids,
             models,
@@ -93,6 +107,16 @@ impl AiGatewayModelGroupAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn expired(mut self, value: bool) -> Self {
+        self.expired = Some(value);
+        self
+    }
+
+    pub fn expires_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.expires_at = Some(value);
+        self
     }
 
     pub fn models_restricted(mut self, value: bool) -> Self {
@@ -143,6 +167,8 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupAttributes {
             {
                 let mut allow_fast_mode: Option<bool> = None;
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut expired: Option<bool> = None;
+                let mut expires_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut max_reasoning_level: Option<
                     Option<crate::datadogV2::model::AiGatewayNullableMaxReasoningLevel>,
                 > = None;
@@ -176,6 +202,15 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupAttributes {
                         }
                         "created_at" => {
                             created_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "expired" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            expired = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "expires_at" => {
+                            expires_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "max_reasoning_level" => {
                             max_reasoning_level =
@@ -264,6 +299,8 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupAttributes {
                 let content = AiGatewayModelGroupAttributes {
                     allow_fast_mode,
                     created_at,
+                    expired,
+                    expires_at,
                     max_reasoning_level,
                     model_ids,
                     models,

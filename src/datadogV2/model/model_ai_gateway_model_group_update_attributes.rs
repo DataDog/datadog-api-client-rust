@@ -17,6 +17,15 @@ pub struct AiGatewayModelGroupUpdateAttributes {
     /// Required when updating the default model group. Must match its current revision; a stale revision returns HTTP 409. Omit for named policies.
     #[serde(rename = "expected_revision")]
     pub expected_revision: Option<i64>,
+    /// Time when the model group stops granting access. Stored in UTC at whole-second precision. Null removes the
+    /// expiry. A time in the past expires the model group immediately. Omit to leave the expiry unchanged. The
+    /// default model group cannot expire, so only null is accepted for it.
+    #[serde(
+        rename = "expires_at",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub expires_at: Option<Option<chrono::DateTime<chrono::Utc>>>,
     /// Maximum reasoning level permitted by a model group.
     #[serde(
         rename = "max_reasoning_level",
@@ -49,6 +58,7 @@ impl AiGatewayModelGroupUpdateAttributes {
         AiGatewayModelGroupUpdateAttributes {
             allow_fast_mode: None,
             expected_revision: None,
+            expires_at: None,
             max_reasoning_level: None,
             model_ids: None,
             name: None,
@@ -66,6 +76,11 @@ impl AiGatewayModelGroupUpdateAttributes {
 
     pub fn expected_revision(mut self, value: i64) -> Self {
         self.expected_revision = Some(value);
+        self
+    }
+
+    pub fn expires_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
+        self.expires_at = Some(value);
         self
     }
 
@@ -131,6 +146,7 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupUpdateAttributes {
             {
                 let mut allow_fast_mode: Option<bool> = None;
                 let mut expected_revision: Option<i64> = None;
+                let mut expires_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut max_reasoning_level: Option<
                     Option<crate::datadogV2::model::AiGatewayNullableMaxReasoningLevel>,
                 > = None;
@@ -159,6 +175,9 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupUpdateAttributes {
                             }
                             expected_revision =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "expires_at" => {
+                            expires_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "max_reasoning_level" => {
                             max_reasoning_level =
@@ -209,6 +228,7 @@ impl<'de> Deserialize<'de> for AiGatewayModelGroupUpdateAttributes {
                 let content = AiGatewayModelGroupUpdateAttributes {
                     allow_fast_mode,
                     expected_revision,
+                    expires_at,
                     max_reasoning_level,
                     model_ids,
                     name,
