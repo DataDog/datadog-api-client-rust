@@ -27,6 +27,9 @@ pub struct TeamRoutingRulesRequestRule {
     /// Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level `support_hours` field.
     #[serde(rename = "time_restriction")]
     pub time_restriction: Option<crate::datadogV2::model::TimeRestrictions>,
+    /// Transformations to apply when this routing rule matches. A rule can include up to five transformations.
+    #[serde(rename = "transformations")]
+    pub transformations: Option<Vec<crate::datadogV2::model::RoutingRuleTransformation>>,
     /// Specifies the level of urgency for a routing rule (low, high, or dynamic).
     #[serde(rename = "urgency")]
     pub urgency: Option<crate::datadogV2::model::Urgency>,
@@ -45,6 +48,7 @@ impl TeamRoutingRulesRequestRule {
             policy_id: None,
             query: None,
             time_restriction: None,
+            transformations: None,
             urgency: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -73,6 +77,14 @@ impl TeamRoutingRulesRequestRule {
 
     pub fn time_restriction(mut self, value: crate::datadogV2::model::TimeRestrictions) -> Self {
         self.time_restriction = Some(value);
+        self
+    }
+
+    pub fn transformations(
+        mut self,
+        value: Vec<crate::datadogV2::model::RoutingRuleTransformation>,
+    ) -> Self {
+        self.transformations = Some(value);
         self
     }
 
@@ -118,6 +130,9 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesRequestRule {
                 let mut policy_id: Option<String> = None;
                 let mut query: Option<String> = None;
                 let mut time_restriction: Option<crate::datadogV2::model::TimeRestrictions> = None;
+                let mut transformations: Option<
+                    Vec<crate::datadogV2::model::RoutingRuleTransformation>,
+                > = None;
                 let mut urgency: Option<crate::datadogV2::model::Urgency> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -158,6 +173,13 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesRequestRule {
                             time_restriction =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "transformations" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            transformations =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "urgency" => {
                             if v.is_null() {
                                 continue;
@@ -186,6 +208,7 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesRequestRule {
                     policy_id,
                     query,
                     time_restriction,
+                    transformations,
                     urgency,
                     additional_properties,
                     _unparsed,

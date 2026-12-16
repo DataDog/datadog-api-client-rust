@@ -6,11 +6,14 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+/// Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamRoutingRulesData {
+    /// Attributes for the team routing-rules entry-point rule.
+    #[serde(rename = "attributes")]
+    pub attributes: Option<crate::datadogV2::model::TeamRoutingRulesDataAttributes>,
     /// Specifies the unique identifier of this team routing rules record.
     #[serde(rename = "id")]
     pub id: Option<String>,
@@ -30,12 +33,21 @@ pub struct TeamRoutingRulesData {
 impl TeamRoutingRulesData {
     pub fn new(type_: crate::datadogV2::model::TeamRoutingRulesDataType) -> TeamRoutingRulesData {
         TeamRoutingRulesData {
+            attributes: None,
             id: None,
             relationships: None,
             type_,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn attributes(
+        mut self,
+        value: crate::datadogV2::model::TeamRoutingRulesDataAttributes,
+    ) -> Self {
+        self.attributes = Some(value);
+        self
     }
 
     pub fn id(mut self, value: String) -> Self {
@@ -77,6 +89,9 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesData {
             where
                 M: MapAccess<'a>,
             {
+                let mut attributes: Option<
+                    crate::datadogV2::model::TeamRoutingRulesDataAttributes,
+                > = None;
                 let mut id: Option<String> = None;
                 let mut relationships: Option<
                     crate::datadogV2::model::TeamRoutingRulesDataRelationships,
@@ -90,6 +105,12 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesData {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "attributes" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            attributes = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "id" => {
                             if v.is_null() {
                                 continue;
@@ -124,6 +145,7 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesData {
                 let type_ = type_.ok_or_else(|| M::Error::missing_field("type_"))?;
 
                 let content = TeamRoutingRulesData {
+                    attributes,
                     id,
                     relationships,
                     type_,
