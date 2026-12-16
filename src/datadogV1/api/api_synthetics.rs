@@ -1035,10 +1035,13 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Create a Synthetic browser test. Set `status` to `paused` to create the
-    /// test without enabling scheduled runs. If you omit `status`, it defaults
-    /// to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
-    /// before enabling scheduled runs.
+    /// Create a Synthetic browser test and return its configuration. Each step's
+    /// `type` determines which fields it accepts in `params`.
+    ///
+    /// Set `status` to `paused` to create the test without enabling scheduled
+    /// runs. If you omit `status`, it defaults to `live`. To verify a paused
+    /// test, pass the returned `public_id` to the Trigger Synthetic tests
+    /// endpoint before enabling scheduled runs.
     pub async fn create_synthetics_browser_test(
         &self,
         body: crate::datadogV1::model::SyntheticsBrowserTest,
@@ -1063,10 +1066,13 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Create a Synthetic browser test. Set `status` to `paused` to create the
-    /// test without enabling scheduled runs. If you omit `status`, it defaults
-    /// to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
-    /// before enabling scheduled runs.
+    /// Create a Synthetic browser test and return its configuration. Each step's
+    /// `type` determines which fields it accepts in `params`.
+    ///
+    /// Set `status` to `paused` to create the test without enabling scheduled
+    /// runs. If you omit `status`, it defaults to `live`. To verify a paused
+    /// test, pass the returned `public_id` to the Trigger Synthetic tests
+    /// endpoint before enabling scheduled runs.
     pub async fn create_synthetics_browser_test_with_http_info(
         &self,
         body: crate::datadogV1::model::SyntheticsBrowserTest,
