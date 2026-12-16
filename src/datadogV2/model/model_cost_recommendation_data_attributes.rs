@@ -77,6 +77,10 @@ pub struct CostRecommendationDataAttributes {
     /// request over several days returns one row per recommendation per generation.
     #[serde(rename = "timestamp")]
     pub timestamp: Option<chrono::DateTime<chrono::Utc>>,
+    /// The Cloud Cost Management work item tracking the recommendation. Omitted when the recommendation
+    /// has no work item. Use its `key` with the Case Management API to read or update the work item.
+    #[serde(rename = "work_item")]
+    pub work_item: Option<crate::datadogV2::model::CostRecommendationWorkItem>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -104,6 +108,7 @@ impl CostRecommendationDataAttributes {
             tag: None,
             tags: None,
             timestamp: None,
+            work_item: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -214,6 +219,12 @@ impl CostRecommendationDataAttributes {
         self
     }
 
+    #[allow(deprecated)]
+    pub fn work_item(mut self, value: crate::datadogV2::model::CostRecommendationWorkItem) -> Self {
+        self.work_item = Some(value);
+        self
+    }
+
     pub fn additional_properties(
         mut self,
         value: std::collections::BTreeMap<String, serde_json::Value>,
@@ -269,6 +280,8 @@ impl<'de> Deserialize<'de> for CostRecommendationDataAttributes {
                 let mut tag: Option<std::collections::BTreeMap<String, Vec<String>>> = None;
                 let mut tags: Option<Vec<String>> = None;
                 let mut timestamp: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut work_item: Option<crate::datadogV2::model::CostRecommendationWorkItem> =
+                    None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -381,6 +394,12 @@ impl<'de> Deserialize<'de> for CostRecommendationDataAttributes {
                             }
                             timestamp = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "work_item" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            work_item = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -407,6 +426,7 @@ impl<'de> Deserialize<'de> for CostRecommendationDataAttributes {
                     tag,
                     tags,
                     timestamp,
+                    work_item,
                     additional_properties,
                     _unparsed,
                 };
