@@ -14631,6 +14631,9 @@ impl SecurityMonitoringAPI {
     /// whether users have been collected from them. Collected users are a prerequisite for creating or enabling the
     /// AWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management
     /// accounts and any accounts that users were collected from.
+    ///
+    /// This endpoint requires the `aws_configuration_read` permission and either the `siem_entities_read` or
+    /// `siem_entities_admin` permission.
     pub async fn get_aws_identity_center_aws_accounts(
         &self,
     ) -> Result<
@@ -14658,6 +14661,9 @@ impl SecurityMonitoringAPI {
     /// whether users have been collected from them. Collected users are a prerequisite for creating or enabling the
     /// AWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management
     /// accounts and any accounts that users were collected from.
+    ///
+    /// This endpoint requires the `aws_configuration_read` permission and either the `siem_entities_read` or
+    /// `siem_entities_admin` permission.
     pub async fn get_aws_identity_center_aws_accounts_with_http_info(
         &self,
     ) -> Result<
@@ -15415,6 +15421,9 @@ impl SecurityMonitoringAPI {
 
     /// Get the Azure App Registrations discovered for the organization and whether at least one of them has
     /// resource collection enabled, which is a prerequisite for activating the Entra ID entity context sync integration.
+    ///
+    /// This endpoint requires the `azure_configuration_read` permission and either the `siem_entities_read` or
+    /// `siem_entities_admin` permission.
     pub async fn get_entra_id_azure_app_registrations(
         &self,
     ) -> Result<
@@ -15440,6 +15449,9 @@ impl SecurityMonitoringAPI {
 
     /// Get the Azure App Registrations discovered for the organization and whether at least one of them has
     /// resource collection enabled, which is a prerequisite for activating the Entra ID entity context sync integration.
+    ///
+    /// This endpoint requires the `azure_configuration_read` permission and either the `siem_entities_read` or
+    /// `siem_entities_admin` permission.
     pub async fn get_entra_id_azure_app_registrations_with_http_info(
         &self,
     ) -> Result<
