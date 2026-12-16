@@ -82,6 +82,9 @@ pub enum ObservabilityPipelineConfigDestinationItem {
     ObservabilityPipelineDatabricksZerobusDestination(
         Box<crate::datadogV2::model::ObservabilityPipelineDatabricksZerobusDestination>,
     ),
+    ObservabilityPipelineXsiamDestination(
+        Box<crate::datadogV2::model::ObservabilityPipelineXsiamDestination>,
+    ),
     ObservabilityPipelineDatadogMetricsDestination(
         Box<crate::datadogV2::model::ObservabilityPipelineDatadogMetricsDestination>,
     ),
@@ -314,6 +317,14 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineConfigDestinationItem {
         {
             if !_v._unparsed {
                 return Ok(ObservabilityPipelineConfigDestinationItem::ObservabilityPipelineDatabricksZerobusDestination(_v));
+            }
+        }
+        if let Ok(_v) = serde_json::from_value::<
+            Box<crate::datadogV2::model::ObservabilityPipelineXsiamDestination>,
+        >(value.clone())
+        {
+            if !_v._unparsed {
+                return Ok(ObservabilityPipelineConfigDestinationItem::ObservabilityPipelineXsiamDestination(_v));
             }
         }
         if let Ok(_v) = serde_json::from_value::<
