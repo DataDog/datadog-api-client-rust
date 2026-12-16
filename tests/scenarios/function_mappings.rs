@@ -5809,6 +5809,25 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         "v2.UpdateGovernanceNotificationSettings".into(),
         test_v2_update_governance_notification_settings,
     );
+    world.function_mappings.insert(
+        "v2.ListTelemetryQuotas".into(),
+        test_v2_list_telemetry_quotas,
+    );
+    world.function_mappings.insert(
+        "v2.CreateTelemetryQuota".into(),
+        test_v2_create_telemetry_quota,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteTelemetryQuota".into(),
+        test_v2_delete_telemetry_quota,
+    );
+    world
+        .function_mappings
+        .insert("v2.GetTelemetryQuota".into(), test_v2_get_telemetry_quota);
+    world.function_mappings.insert(
+        "v2.UpdateTelemetryQuota".into(),
+        test_v2_update_telemetry_quota,
+    );
     world
         .function_mappings
         .insert("v2.ListTagRules".into(), test_v2_list_tag_rules);
@@ -45969,6 +45988,131 @@ fn test_v2_update_governance_notification_settings(
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.update_governance_notification_settings_with_http_info(body))
     {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_telemetry_quotas(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_governance_console
+        .as_ref()
+        .expect("api instance not found");
+    let response = match block_on(api.list_telemetry_quotas_with_http_info()) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_telemetry_quota(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_governance_console
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_telemetry_quota_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_telemetry_quota(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_governance_console
+        .as_ref()
+        .expect("api instance not found");
+    let quota_id = serde_json::from_value(_parameters.get("quota_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_telemetry_quota_with_http_info(quota_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_telemetry_quota(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_governance_console
+        .as_ref()
+        .expect("api instance not found");
+    let quota_id = serde_json::from_value(_parameters.get("quota_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_telemetry_quota_with_http_info(quota_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_telemetry_quota(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_governance_console
+        .as_ref()
+        .expect("api instance not found");
+    let quota_id = serde_json::from_value(_parameters.get("quota_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_telemetry_quota_with_http_info(quota_id, body)) {
         Ok(response) => response,
         Err(error) => {
             return match error {

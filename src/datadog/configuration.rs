@@ -714,6 +714,8 @@ impl Default for Configuration {
             ("v2.upsert_and_publish_form_version".to_owned(), false),
             ("v2.upsert_form_version".to_owned(), false),
             ("v2.update_org_saml_configurations".to_owned(), false),
+            ("v2.create_telemetry_quota".to_owned(), false),
+            ("v2.delete_telemetry_quota".to_owned(), false),
             ("v2.get_governance_config".to_owned(), false),
             ("v2.get_governance_control".to_owned(), false),
             (
@@ -722,9 +724,11 @@ impl Default for Configuration {
             ),
             ("v2.get_governance_detection".to_owned(), false),
             ("v2.get_governance_notification_settings".to_owned(), false),
+            ("v2.get_telemetry_quota".to_owned(), false),
             ("v2.list_governance_control_detections".to_owned(), false),
             ("v2.list_governance_controls".to_owned(), false),
             ("v2.list_governance_insights".to_owned(), false),
+            ("v2.list_telemetry_quotas".to_owned(), false),
             ("v2.mitigate_governance_detections".to_owned(), false),
             ("v2.update_governance_control".to_owned(), false),
             (
@@ -736,6 +740,7 @@ impl Default for Configuration {
                 "v2.update_governance_notification_settings".to_owned(),
                 false,
             ),
+            ("v2.update_telemetry_quota".to_owned(), false),
             ("v2.create_tag_rule".to_owned(), false),
             ("v2.delete_tag_rule".to_owned(), false),
             ("v2.get_tag_rule".to_owned(), false),
