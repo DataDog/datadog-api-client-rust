@@ -705,6 +705,7 @@ pub enum EnableFeatureFlagEnvironmentError {
 #[serde(untagged)]
 pub enum ExportFeatureFlagHistoryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -749,6 +750,7 @@ pub enum GetSavedFilterError {
 #[serde(untagged)]
 pub enum ListFeatureFlagHistoryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -3139,7 +3141,9 @@ impl FeatureFlagsAPI {
     /// It accepts the same filters as the List feature flag change history endpoint, and its columns match the CSV export on the flag history page:
     /// Flag Version, Flag Name, Flag Key, Flag UUID, Action, User Name, User Email, User Type, Environment, and Timestamp.
     ///
-    /// If an export fails before the file starts, the response is a JSON:API error. Large exports stream as they are read.
+    /// If an export fails before the file starts to stream, for example because of an invalid filter, the response is a
+    /// JSON:API error. A `403` response lists its error messages as strings instead.
+    /// Large exports stream as they are read.
     /// If an export fails after streaming starts, the connection closes before the file ends, so the download fails instead of
     /// returning a file with missing rows. An export must finish within the 60-second request timeout. If an export times out,
     /// narrow the date range.
@@ -3168,7 +3172,9 @@ impl FeatureFlagsAPI {
     /// It accepts the same filters as the List feature flag change history endpoint, and its columns match the CSV export on the flag history page:
     /// Flag Version, Flag Name, Flag Key, Flag UUID, Action, User Name, User Email, User Type, Environment, and Timestamp.
     ///
-    /// If an export fails before the file starts, the response is a JSON:API error. Large exports stream as they are read.
+    /// If an export fails before the file starts to stream, for example because of an invalid filter, the response is a
+    /// JSON:API error. A `403` response lists its error messages as strings instead.
+    /// Large exports stream as they are read.
     /// If an export fails after streaming starts, the connection closes before the file ends, so the download fails instead of
     /// returning a file with missing rows. An export must finish within the 60-second request timeout. If an export times out,
     /// narrow the date range.
