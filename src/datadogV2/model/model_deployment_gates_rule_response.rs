@@ -23,6 +23,12 @@ pub struct DeploymentGatesRuleResponse {
     /// The reason for the rule result, if applicable.
     #[serde(rename = "reason")]
     pub reason: Option<String>,
+    /// The follow-up action suggested for a failed Bits Deployment Analysis rule.
+    /// Only set when a Bits Deployment Analysis rule fails, including in dry-run mode.
+    /// Recommendations from dry-run rules or gates are informational; check both
+    /// the rule-level and gate-level `dry_run` flags before acting on the action.
+    #[serde(rename = "recommendation")]
+    pub recommendation: Option<crate::datadogV2::model::DeploymentGatesRuleRecommendation>,
     /// Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
     #[serde(rename = "relevant_signals")]
     pub relevant_signals: Option<Vec<String>>,
@@ -48,6 +54,7 @@ impl DeploymentGatesRuleResponse {
             evidence: None,
             name: None,
             reason: None,
+            recommendation: None,
             relevant_signals: None,
             status: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -75,6 +82,14 @@ impl DeploymentGatesRuleResponse {
 
     pub fn reason(mut self, value: String) -> Self {
         self.reason = Some(value);
+        self
+    }
+
+    pub fn recommendation(
+        mut self,
+        value: crate::datadogV2::model::DeploymentGatesRuleRecommendation,
+    ) -> Self {
+        self.recommendation = Some(value);
         self
     }
 
@@ -129,6 +144,9 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                 > = None;
                 let mut name: Option<String> = None;
                 let mut reason: Option<String> = None;
+                let mut recommendation: Option<
+                    crate::datadogV2::model::DeploymentGatesRuleRecommendation,
+                > = None;
                 let mut relevant_signals: Option<Vec<String>> = None;
                 let mut status: Option<crate::datadogV2::model::DeploymentGatesEvaluationResultResponseAttributesGateStatus> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -162,6 +180,13 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                                 continue;
                             }
                             reason = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "recommendation" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            recommendation =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "relevant_signals" => {
                             if v.is_null() {
@@ -197,6 +222,7 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                     evidence,
                     name,
                     reason,
+                    recommendation,
                     relevant_signals,
                     status,
                     additional_properties,
