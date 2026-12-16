@@ -14,6 +14,9 @@ pub struct TeamRoutingRulesRequestDataAttributes {
     /// A list of routing rule items that define how incoming Pages should be handled.
     #[serde(rename = "rules")]
     pub rules: Option<Vec<crate::datadogV2::model::TeamRoutingRulesRequestRule>>,
+    /// Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule, which runs before the configured routing rules, and are limited to five per rule.
+    #[serde(rename = "transformations")]
+    pub transformations: Option<Vec<crate::datadogV2::model::RoutingRuleTransformation>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,6 +28,7 @@ impl TeamRoutingRulesRequestDataAttributes {
     pub fn new() -> TeamRoutingRulesRequestDataAttributes {
         TeamRoutingRulesRequestDataAttributes {
             rules: None,
+            transformations: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -35,6 +39,14 @@ impl TeamRoutingRulesRequestDataAttributes {
         value: Vec<crate::datadogV2::model::TeamRoutingRulesRequestRule>,
     ) -> Self {
         self.rules = Some(value);
+        self
+    }
+
+    pub fn transformations(
+        mut self,
+        value: Vec<crate::datadogV2::model::RoutingRuleTransformation>,
+    ) -> Self {
+        self.transformations = Some(value);
         self
     }
 
@@ -72,6 +84,9 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesRequestDataAttributes {
             {
                 let mut rules: Option<Vec<crate::datadogV2::model::TeamRoutingRulesRequestRule>> =
                     None;
+                let mut transformations: Option<
+                    Vec<crate::datadogV2::model::RoutingRuleTransformation>,
+                > = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -86,6 +101,13 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesRequestDataAttributes {
                             }
                             rules = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "transformations" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            transformations =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -96,6 +118,7 @@ impl<'de> Deserialize<'de> for TeamRoutingRulesRequestDataAttributes {
 
                 let content = TeamRoutingRulesRequestDataAttributes {
                     rules,
+                    transformations,
                     additional_properties,
                     _unparsed,
                 };

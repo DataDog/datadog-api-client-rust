@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TeamRoutingRules {
-    /// Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+    /// Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
     #[serde(rename = "data")]
     pub data: Option<crate::datadogV2::model::TeamRoutingRulesData>,
     /// Provides related routing rules or other included resources.
