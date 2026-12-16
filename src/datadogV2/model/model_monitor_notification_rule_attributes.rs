@@ -15,17 +15,23 @@ pub struct MonitorNotificationRuleAttributes {
     /// If you have any feedback, contact [Datadog support](<https://docs.datadoghq.com/help/>).
     #[serde(rename = "bundle_config")]
     pub bundle_config: Option<crate::datadogV2::model::MonitorNotificationRuleBundleConfig>,
-    /// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+    /// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamic_recipients`.
     #[serde(rename = "conditional_recipients")]
     pub conditional_recipients:
         Option<crate::datadogV2::model::MonitorNotificationRuleConditionalRecipients>,
+    /// Use dynamic recipients to route notifications to the owners of the team or service
+    /// tagged on the monitor alert, instead of a fixed list of recipients.
+    /// Cannot be used with `recipients` or `conditional_recipients`, or with an enabled `bundle_config`.
+    #[serde(rename = "dynamic_recipients")]
+    pub dynamic_recipients:
+        Option<crate::datadogV2::model::MonitorNotificationRuleDynamicRecipients>,
     /// Specifies the matching criteria for monitor notifications.
     #[serde(rename = "filter")]
     pub filter: Option<crate::datadogV2::model::MonitorNotificationRuleFilter>,
     /// The name of the monitor notification rule.
     #[serde(rename = "name")]
     pub name: String,
-    /// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
+    /// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`.
     #[serde(rename = "recipients")]
     pub recipients: Option<Vec<String>>,
     /// Additional options for the monitor notification rule.
@@ -41,6 +47,7 @@ impl MonitorNotificationRuleAttributes {
         MonitorNotificationRuleAttributes {
             bundle_config: None,
             conditional_recipients: None,
+            dynamic_recipients: None,
             filter: None,
             name,
             recipients: None,
@@ -62,6 +69,14 @@ impl MonitorNotificationRuleAttributes {
         value: crate::datadogV2::model::MonitorNotificationRuleConditionalRecipients,
     ) -> Self {
         self.conditional_recipients = Some(value);
+        self
+    }
+
+    pub fn dynamic_recipients(
+        mut self,
+        value: crate::datadogV2::model::MonitorNotificationRuleDynamicRecipients,
+    ) -> Self {
+        self.dynamic_recipients = Some(value);
         self
     }
 
@@ -107,6 +122,9 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleAttributes {
                 let mut conditional_recipients: Option<
                     crate::datadogV2::model::MonitorNotificationRuleConditionalRecipients,
                 > = None;
+                let mut dynamic_recipients: Option<
+                    crate::datadogV2::model::MonitorNotificationRuleDynamicRecipients,
+                > = None;
                 let mut filter: Option<crate::datadogV2::model::MonitorNotificationRuleFilter> =
                     None;
                 let mut name: Option<String> = None;
@@ -130,6 +148,13 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleAttributes {
                                 continue;
                             }
                             conditional_recipients =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "dynamic_recipients" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            dynamic_recipients =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "filter" => {
@@ -174,6 +199,7 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleAttributes {
                 let content = MonitorNotificationRuleAttributes {
                     bundle_config,
                     conditional_recipients,
+                    dynamic_recipients,
                     filter,
                     name,
                     recipients,
