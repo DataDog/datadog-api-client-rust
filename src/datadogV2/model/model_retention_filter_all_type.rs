@@ -10,6 +10,7 @@ pub enum RetentionFilterAllType {
     SPANS_SAMPLING_PROCESSOR,
     SPANS_ERRORS_SAMPLING_PROCESSOR,
     SPANS_APPSEC_SAMPLING_PROCESSOR,
+    SPANS_AIGUARD_SAMPLING_PROCESSOR,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -22,6 +23,9 @@ impl ToString for RetentionFilterAllType {
             }
             Self::SPANS_APPSEC_SAMPLING_PROCESSOR => {
                 String::from("spans-appsec-sampling-processor")
+            }
+            Self::SPANS_AIGUARD_SAMPLING_PROCESSOR => {
+                String::from("spans-aiguard-sampling-processor")
             }
             Self::UnparsedObject(v) => v.value.to_string(),
         }
@@ -50,6 +54,7 @@ impl<'de> Deserialize<'de> for RetentionFilterAllType {
             "spans-sampling-processor" => Self::SPANS_SAMPLING_PROCESSOR,
             "spans-errors-sampling-processor" => Self::SPANS_ERRORS_SAMPLING_PROCESSOR,
             "spans-appsec-sampling-processor" => Self::SPANS_APPSEC_SAMPLING_PROCESSOR,
+            "spans-aiguard-sampling-processor" => Self::SPANS_AIGUARD_SAMPLING_PROCESSOR,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
