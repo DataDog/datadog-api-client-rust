@@ -15,13 +15,19 @@ pub struct MonitorNotificationRuleResponseAttributes {
     /// If you have any feedback, contact [Datadog support](<https://docs.datadoghq.com/help/>).
     #[serde(rename = "bundle_config")]
     pub bundle_config: Option<crate::datadogV2::model::MonitorNotificationRuleBundleConfig>,
-    /// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+    /// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamic_recipients`.
     #[serde(rename = "conditional_recipients")]
     pub conditional_recipients:
         Option<crate::datadogV2::model::MonitorNotificationRuleConditionalRecipients>,
     /// Creation time of the monitor notification rule.
     #[serde(rename = "created")]
     pub created: Option<chrono::DateTime<chrono::Utc>>,
+    /// Use dynamic recipients to route notifications to the owners of the team or service
+    /// tagged on the monitor alert, instead of a fixed list of recipients.
+    /// Cannot be used with `recipients` or `conditional_recipients`, or with an enabled `bundle_config`.
+    #[serde(rename = "dynamic_recipients")]
+    pub dynamic_recipients:
+        Option<crate::datadogV2::model::MonitorNotificationRuleDynamicRecipients>,
     /// Specifies the matching criteria for monitor notifications.
     #[serde(rename = "filter")]
     pub filter: Option<crate::datadogV2::model::MonitorNotificationRuleFilter>,
@@ -31,7 +37,7 @@ pub struct MonitorNotificationRuleResponseAttributes {
     /// The name of the monitor notification rule.
     #[serde(rename = "name")]
     pub name: Option<String>,
-    /// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
+    /// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`.
     #[serde(rename = "recipients")]
     pub recipients: Option<Vec<String>>,
     /// Additional options for the monitor notification rule.
@@ -50,6 +56,7 @@ impl MonitorNotificationRuleResponseAttributes {
             bundle_config: None,
             conditional_recipients: None,
             created: None,
+            dynamic_recipients: None,
             filter: None,
             modified: None,
             name: None,
@@ -78,6 +85,14 @@ impl MonitorNotificationRuleResponseAttributes {
 
     pub fn created(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.created = Some(value);
+        self
+    }
+
+    pub fn dynamic_recipients(
+        mut self,
+        value: crate::datadogV2::model::MonitorNotificationRuleDynamicRecipients,
+    ) -> Self {
+        self.dynamic_recipients = Some(value);
         self
     }
 
@@ -148,6 +163,9 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleResponseAttributes {
                     crate::datadogV2::model::MonitorNotificationRuleConditionalRecipients,
                 > = None;
                 let mut created: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut dynamic_recipients: Option<
+                    crate::datadogV2::model::MonitorNotificationRuleDynamicRecipients,
+                > = None;
                 let mut filter: Option<crate::datadogV2::model::MonitorNotificationRuleFilter> =
                     None;
                 let mut modified: Option<chrono::DateTime<chrono::Utc>> = None;
@@ -183,6 +201,13 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleResponseAttributes {
                                 continue;
                             }
                             created = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "dynamic_recipients" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            dynamic_recipients =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "filter" => {
                             if v.is_null() {
@@ -235,6 +260,7 @@ impl<'de> Deserialize<'de> for MonitorNotificationRuleResponseAttributes {
                     bundle_config,
                     conditional_recipients,
                     created,
+                    dynamic_recipients,
                     filter,
                     modified,
                     name,
