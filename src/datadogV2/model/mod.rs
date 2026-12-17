@@ -3454,8 +3454,6 @@ pub mod model_cost_recommendation_extra_field;
 pub use self::model_cost_recommendation_extra_field::CostRecommendationExtraField;
 pub mod model_cost_recommendation_data_attributes_potential_daily_savings;
 pub use self::model_cost_recommendation_data_attributes_potential_daily_savings::CostRecommendationDataAttributesPotentialDailySavings;
-pub mod model_cost_recommendation_work_item;
-pub use self::model_cost_recommendation_work_item::CostRecommendationWorkItem;
 pub mod model_cost_recommendation_data_type;
 pub use self::model_cost_recommendation_data_type::CostRecommendationDataType;
 pub mod model_recommendations_page_meta;
