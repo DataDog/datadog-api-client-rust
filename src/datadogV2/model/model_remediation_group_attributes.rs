@@ -6,8 +6,9 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Attributes of a remediation group. Each group includes one remediation kind object, `package_update` or
-/// `image_update`, depending on its grouping definition.
+/// Attributes of a remediation group. Each group includes one remediation details object, which describes the
+/// change to make: `package_update` for library vulnerabilities, or `image_update` for host and container
+/// vulnerabilities.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -18,19 +19,21 @@ pub struct RemediationGroupAttributes {
     /// The group's findings details.
     #[serde(rename = "findings")]
     pub findings: crate::datadogV2::model::RemediationGroupFindings,
-    /// Grouping definition that formed the group: `sca.package_update` or `cloudvm.image_update`.
+    /// Identifier of the type of group: `sca.package_update` for library vulnerabilities, or
+    /// `cloudvm.image_update` for host and container vulnerabilities. The group's remediation
+    /// details object, `package_update` or `image_update`, describes the change to make.
     #[serde(rename = "grouping_definition_id")]
     pub grouping_definition_id: String,
-    /// A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
-    /// (`cloudvm.image_update`). The group gathers the open vulnerabilities of running production images that have
-    /// a fix available, and groups them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
+    /// A container image, base image, or package to upgrade, for a group of host and container vulnerabilities. The
+    /// group gathers the open vulnerabilities of running production images that have a fix available, and groups
+    /// them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
     #[serde(rename = "image_update")]
     pub image_update: Option<crate::datadogV2::model::RemediationGroupImageUpdate>,
     /// Who should fix the group: the code owners of the group's findings, from their `@git.codeowners` attribute,
     /// and their Datadog teams, from their `team` tag. A group with no owners has empty `items` and a `total` of 0.
     #[serde(rename = "owners")]
     pub owners: crate::datadogV2::model::RemediationGroupOwners,
-    /// A package to update in a repository, for a group of library vulnerabilities (`sca.package_update`). The group
+    /// A package to update in a repository, for a group of library vulnerabilities. The group
     /// gathers the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
     /// `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
     #[serde(rename = "package_update")]
