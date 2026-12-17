@@ -20,12 +20,12 @@ pub struct ObservabilityPipelineSplunkTcpSource {
     /// The unique identifier for this component. Used in other parts of the pipeline to reference this component (for example, as the `input` to downstream components).
     #[serde(rename = "id")]
     pub id: String,
-    /// Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely.
+    /// Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely. With `tls.client_identity` set, it defaults to 300 seconds instead and must be between 30 and 86400 seconds.
     #[serde(rename = "max_connection_duration_secs")]
     pub max_connection_duration_secs: Option<i64>,
-    /// Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+    /// Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
     #[serde(rename = "tls")]
-    pub tls: Option<crate::datadogV2::model::ObservabilityPipelineMtlsServerTls>,
+    pub tls: Option<crate::datadogV2::model::ObservabilityPipelineMtlsServerTlsWithClientIdentity>,
     /// The source type. Always `splunk_tcp`.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::ObservabilityPipelineSplunkTcpSourceType,
@@ -64,7 +64,7 @@ impl ObservabilityPipelineSplunkTcpSource {
 
     pub fn tls(
         mut self,
-        value: crate::datadogV2::model::ObservabilityPipelineMtlsServerTls,
+        value: crate::datadogV2::model::ObservabilityPipelineMtlsServerTlsWithClientIdentity,
     ) -> Self {
         self.tls = Some(value);
         self
@@ -99,8 +99,9 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineSplunkTcpSource {
                 let mut address_key: Option<String> = None;
                 let mut id: Option<String> = None;
                 let mut max_connection_duration_secs: Option<i64> = None;
-                let mut tls: Option<crate::datadogV2::model::ObservabilityPipelineMtlsServerTls> =
-                    None;
+                let mut tls: Option<
+                    crate::datadogV2::model::ObservabilityPipelineMtlsServerTlsWithClientIdentity,
+                > = None;
                 let mut type_: Option<
                     crate::datadogV2::model::ObservabilityPipelineSplunkTcpSourceType,
                 > = None;
