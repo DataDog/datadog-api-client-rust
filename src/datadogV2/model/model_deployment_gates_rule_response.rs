@@ -32,6 +32,10 @@ pub struct DeploymentGatesRuleResponse {
     /// Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
     #[serde(rename = "relevant_signals")]
     pub relevant_signals: Option<Vec<String>>,
+    /// The causes of a failed Bits Deployment Analysis rule, as attributed by the evaluation.
+    /// Only set when a Bits Deployment Analysis rule fails and names at least one cause.
+    #[serde(rename = "root_cause")]
+    pub root_cause: Option<Vec<crate::datadogV2::model::DeploymentGatesRuleRootCause>>,
     /// The recorded result of a gate or rule evaluation.
     /// - `in_progress`: The evaluation is still running.
     /// - `pass`: All rules passed successfully.
@@ -56,6 +60,7 @@ impl DeploymentGatesRuleResponse {
             reason: None,
             recommendation: None,
             relevant_signals: None,
+            root_cause: None,
             status: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -95,6 +100,14 @@ impl DeploymentGatesRuleResponse {
 
     pub fn relevant_signals(mut self, value: Vec<String>) -> Self {
         self.relevant_signals = Some(value);
+        self
+    }
+
+    pub fn root_cause(
+        mut self,
+        value: Vec<crate::datadogV2::model::DeploymentGatesRuleRootCause>,
+    ) -> Self {
+        self.root_cause = Some(value);
         self
     }
 
@@ -148,6 +161,9 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                     crate::datadogV2::model::DeploymentGatesRuleRecommendation,
                 > = None;
                 let mut relevant_signals: Option<Vec<String>> = None;
+                let mut root_cause: Option<
+                    Vec<crate::datadogV2::model::DeploymentGatesRuleRootCause>,
+                > = None;
                 let mut status: Option<crate::datadogV2::model::DeploymentGatesEvaluationResultResponseAttributesGateStatus> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -195,6 +211,12 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                             relevant_signals =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "root_cause" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            root_cause = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "status" => {
                             if v.is_null() {
                                 continue;
@@ -224,6 +246,7 @@ impl<'de> Deserialize<'de> for DeploymentGatesRuleResponse {
                     reason,
                     recommendation,
                     relevant_signals,
+                    root_cause,
                     status,
                     additional_properties,
                     _unparsed,
