@@ -30,6 +30,9 @@ pub struct AiGatewayBudgetAttributes {
     #[serialize_always]
     #[serde(rename = "monitor_id")]
     pub monitor_id: Option<i64>,
+    /// Tags added to the budget's Datadog monitor. Empty when there are none.
+    #[serde(rename = "monitor_tags")]
+    pub monitor_tags: Option<Vec<String>>,
     /// Human-readable resource name.
     #[serde(rename = "name")]
     pub name: String,
@@ -105,6 +108,7 @@ impl AiGatewayBudgetAttributes {
             enabled,
             enforcement,
             monitor_id,
+            monitor_tags: None,
             name,
             scope_restricted,
             scope_updated_at: None,
@@ -119,6 +123,11 @@ impl AiGatewayBudgetAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn monitor_tags(mut self, value: Vec<String>) -> Self {
+        self.monitor_tags = Some(value);
+        self
     }
 
     pub fn scope_updated_at(mut self, value: Option<chrono::DateTime<chrono::Utc>>) -> Self {
@@ -185,6 +194,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetAttributes {
                 let mut enforcement: Option<crate::datadogV2::model::AiGatewayBudgetEnforcement> =
                     None;
                 let mut monitor_id: Option<Option<i64>> = None;
+                let mut monitor_tags: Option<Vec<String>> = None;
                 let mut name: Option<String> = None;
                 let mut scope_restricted: Option<bool> = None;
                 let mut scope_updated_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
@@ -237,6 +247,13 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetAttributes {
                         }
                         "monitor_id" => {
                             monitor_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "monitor_tags" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_tags =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -333,6 +350,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetAttributes {
                     enabled,
                     enforcement,
                     monitor_id,
+                    monitor_tags,
                     name,
                     scope_restricted,
                     scope_updated_at,

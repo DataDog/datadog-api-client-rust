@@ -47,6 +47,9 @@ pub struct AiGatewayRateLimitAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub monitor_id: Option<Option<i64>>,
+    /// Tags added to the rate limit's Datadog monitor. Empty when there are none.
+    #[serde(rename = "monitor_tags")]
+    pub monitor_tags: Option<Vec<String>>,
     /// Rate limit name.
     #[serde(rename = "name")]
     pub name: String,
@@ -137,6 +140,7 @@ impl AiGatewayRateLimitAttributes {
             is_template,
             mode,
             monitor_id: None,
+            monitor_tags: None,
             name,
             output_tokens_per_minute: None,
             requests_per_minute: None,
@@ -167,6 +171,11 @@ impl AiGatewayRateLimitAttributes {
 
     pub fn monitor_id(mut self, value: Option<i64>) -> Self {
         self.monitor_id = Some(value);
+        self
+    }
+
+    pub fn monitor_tags(mut self, value: Vec<String>) -> Self {
+        self.monitor_tags = Some(value);
         self
     }
 
@@ -240,6 +249,7 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
                 let mut is_template: Option<bool> = None;
                 let mut mode: Option<crate::datadogV2::model::AiGatewayRateLimitMode> = None;
                 let mut monitor_id: Option<Option<i64>> = None;
+                let mut monitor_tags: Option<Vec<String>> = None;
                 let mut name: Option<String> = None;
                 let mut output_tokens_per_minute: Option<Option<i64>> = None;
                 let mut requests_per_minute: Option<Option<i64>> = None;
@@ -299,6 +309,13 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
                         }
                         "monitor_id" => {
                             monitor_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "monitor_tags" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_tags =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -379,6 +396,7 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
                     is_template,
                     mode,
                     monitor_id,
+                    monitor_tags,
                     name,
                     output_tokens_per_minute,
                     requests_per_minute,
