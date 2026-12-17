@@ -107,7 +107,7 @@ impl IPAllowlistAPI {
         Self { config, client }
     }
 
-    /// Returns the IP allowlist and its enabled or disabled state.
+    /// Returns the IP allowlist and its current enabled or disabled state.
     pub async fn get_ip_allowlist(
         &self,
     ) -> Result<crate::datadogV2::model::IPAllowlistResponse, datadog::Error<GetIPAllowlistError>>
@@ -126,7 +126,7 @@ impl IPAllowlistAPI {
         }
     }
 
-    /// Returns the IP allowlist and its enabled or disabled state.
+    /// Returns the IP allowlist and its current enabled or disabled state.
     pub async fn get_ip_allowlist_with_http_info(
         &self,
     ) -> Result<
