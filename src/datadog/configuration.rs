@@ -260,6 +260,12 @@ impl Default for Configuration {
             ("v2.update_ai_gateway_rate_limit".to_owned(), false),
             ("v2.update_ai_gateway_routing_rule".to_owned(), false),
             ("v2.upsert_ai_gateway_policy".to_owned(), false),
+            ("v2.create_cloud_integration_account".to_owned(), false),
+            ("v2.delete_cloud_integration_account".to_owned(), false),
+            ("v2.get_cloud_integration_account".to_owned(), false),
+            ("v2.get_cloud_integration_account_schema".to_owned(), false),
+            ("v2.list_cloud_integration_accounts".to_owned(), false),
+            ("v2.update_cloud_integration_account".to_owned(), false),
             ("v2.activate_content_pack".to_owned(), false),
             ("v2.activate_integration".to_owned(), false),
             (

@@ -71,6 +71,7 @@ pub struct ApiInstances {
     pub v2_api_test_optimization: Option<datadogV2::api_test_optimization::TestOptimizationAPI>,
     pub v2_api_ci_visibility_tests: Option<datadogV2::api_ci_visibility_tests::CIVisibilityTestsAPI>,
     pub v2_api_ci_visibility_logs: Option<datadogV2::api_ci_visibility_logs::CIVisibilityLogsAPI>,
+    pub v2_api_cloud_integrations: Option<datadogV2::api_cloud_integrations::CloudIntegrationsAPI>,
     pub v2_api_security_monitoring: Option<datadogV2::api_security_monitoring::SecurityMonitoringAPI>,
     pub v2_api_storage_management: Option<datadogV2::api_storage_management::StorageManagementAPI>,
     pub v2_api_code_coverage: Option<datadogV2::api_code_coverage::CodeCoverageAPI>,
@@ -762,6 +763,14 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "CIVisibilityLogs" => {
             world.api_instances.v2_api_ci_visibility_logs = Some(
                 datadogV2::api_ci_visibility_logs::CIVisibilityLogsAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
+        }
+        "CloudIntegrations" => {
+            world.api_instances.v2_api_cloud_integrations = Some(
+                datadogV2::api_cloud_integrations::CloudIntegrationsAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -3660,6 +3669,30 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v2.SubmitCILog".into(), test_v2_submit_ci_log);
+    world.function_mappings.insert(
+        "v2.ListCloudIntegrationAccounts".into(),
+        test_v2_list_cloud_integration_accounts,
+    );
+    world.function_mappings.insert(
+        "v2.CreateCloudIntegrationAccount".into(),
+        test_v2_create_cloud_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteCloudIntegrationAccount".into(),
+        test_v2_delete_cloud_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.GetCloudIntegrationAccount".into(),
+        test_v2_get_cloud_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateCloudIntegrationAccount".into(),
+        test_v2_update_cloud_integration_account,
+    );
+    world.function_mappings.insert(
+        "v2.GetCloudIntegrationAccountSchema".into(),
+        test_v2_get_cloud_integration_account_schema,
+    );
     world.function_mappings.insert(
         "v2.CreateCustomFramework".into(),
         test_v2_create_custom_framework,
@@ -27002,6 +27035,197 @@ fn test_v2_submit_ci_log(world: &mut DatadogWorld, _parameters: &HashMap<String,
             };
         }
     };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_cloud_integration_accounts(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_cloud_integrations
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let response = match block_on(api.list_cloud_integration_accounts_with_http_info(integration)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_cloud_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_cloud_integrations
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.create_cloud_integration_account_with_http_info(integration, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_cloud_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_cloud_integrations
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.delete_cloud_integration_account_with_http_info(integration, account_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_cloud_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_cloud_integrations
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.get_cloud_integration_account_with_http_info(integration, account_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_cloud_integration_account(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_cloud_integrations
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let account_id =
+        serde_json::from_value(_parameters.get("account_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_cloud_integration_account_with_http_info(
+        integration,
+        account_id,
+        body,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_cloud_integration_account_schema(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_cloud_integrations
+        .as_ref()
+        .expect("api instance not found");
+    let integration =
+        serde_json::from_value(_parameters.get("integration").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.get_cloud_integration_account_schema_with_http_info(integration)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }
