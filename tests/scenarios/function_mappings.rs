@@ -5926,6 +5926,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_create_gpu_benchmark_run,
     );
     world.function_mappings.insert(
+        "v2.ImportGPUBenchmarkRun".into(),
+        test_v2_import_gpu_benchmark_run,
+    );
+    world.function_mappings.insert(
         "v2.ListGPUBenchmarkSweeps".into(),
         test_v2_list_gpu_benchmark_sweeps,
     );
@@ -47026,6 +47030,46 @@ fn test_v2_create_gpu_benchmark_run(
     let mut params = datadogV2::api_gpu_benchmarks::CreateGPUBenchmarkRunOptionalParams::default();
     params.idempotency_key = idempotency_key;
     let response = match block_on(api.create_gpu_benchmark_run_with_http_info(benchmark_id, params))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_import_gpu_benchmark_run(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_gpu_benchmarks
+        .as_ref()
+        .expect("api instance not found");
+    let benchmark_id =
+        serde_json::from_value(_parameters.get("benchmark_id").unwrap().clone()).unwrap();
+    let file = _parameters.get("file").and_then(|param| {
+        std::fs::read(format!(
+            "tests/scenarios/features/v{}/{}",
+            world.api_version,
+            param.as_str().unwrap()
+        ))
+        .ok()
+    });
+    let mut params = datadogV2::api_gpu_benchmarks::ImportGPUBenchmarkRunOptionalParams::default();
+    params.file = file;
+    let response = match block_on(api.import_gpu_benchmark_run_with_http_info(benchmark_id, params))
     {
         Ok(response) => response,
         Err(error) => {
