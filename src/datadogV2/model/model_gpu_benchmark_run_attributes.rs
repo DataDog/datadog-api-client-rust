@@ -52,6 +52,9 @@ pub struct GpuBenchmarkRunAttributes {
     /// declared GPUs as a whole, and `{}` clears them.
     #[serde(rename = "gpu")]
     pub gpu: Option<crate::datadogV2::model::GpuBenchmarkGpu>,
+    /// When an imported run was imported. Its `created_at` and `finished_at` are when it ran.
+    #[serde(rename = "imported_at")]
+    pub imported_at: Option<chrono::DateTime<chrono::Utc>>,
     /// Where runs execute. Part of the run definition.
     #[serde(rename = "location")]
     pub location: crate::datadogV2::model::GpuBenchmarkLocation,
@@ -61,6 +64,9 @@ pub struct GpuBenchmarkRunAttributes {
     /// Why the run failed, was invalid or timed out.
     #[serde(rename = "reason")]
     pub reason: Option<String>,
+    /// Who ran the run: `datadog` from Datadog's infrastructure, `cluster` in your cluster through its Private Action Runner, or `imported`: run by you and imported from its AIPerf summary.
+    #[serde(rename = "source")]
+    pub source: Option<crate::datadogV2::model::GpuBenchmarkRunSource>,
     /// Status of a run. `queued`, `applying`, `running` and `collecting` are in progress; `completed`, `cancelled`, `failed`, `invalid` and `timeout` are final.
     #[serde(rename = "status")]
     pub status: crate::datadogV2::model::GpuBenchmarkRunStatus,
@@ -124,9 +130,11 @@ impl GpuBenchmarkRunAttributes {
             endpoint,
             finished_at: None,
             gpu: None,
+            imported_at: None,
             location,
             max_duration_seconds,
             reason: None,
+            source: None,
             status,
             summary: None,
             sweep_id: None,
@@ -173,8 +181,18 @@ impl GpuBenchmarkRunAttributes {
         self
     }
 
+    pub fn imported_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.imported_at = Some(value);
+        self
+    }
+
     pub fn reason(mut self, value: String) -> Self {
         self.reason = Some(value);
+        self
+    }
+
+    pub fn source(mut self, value: crate::datadogV2::model::GpuBenchmarkRunSource) -> Self {
+        self.source = Some(value);
         self
     }
 
@@ -242,9 +260,11 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunAttributes {
                 let mut endpoint: Option<crate::datadogV2::model::GpuBenchmarkEndpoint> = None;
                 let mut finished_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut gpu: Option<crate::datadogV2::model::GpuBenchmarkGpu> = None;
+                let mut imported_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut location: Option<crate::datadogV2::model::GpuBenchmarkLocation> = None;
                 let mut max_duration_seconds: Option<i64> = None;
                 let mut reason: Option<String> = None;
+                let mut source: Option<crate::datadogV2::model::GpuBenchmarkRunSource> = None;
                 let mut status: Option<crate::datadogV2::model::GpuBenchmarkRunStatus> = None;
                 let mut summary: Option<crate::datadogV2::model::GpuBenchmarkRunSummary> = None;
                 let mut sweep_id: Option<uuid::Uuid> = None;
@@ -317,6 +337,13 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunAttributes {
                             }
                             gpu = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "imported_at" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            imported_at =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "location" => {
                             location = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -329,6 +356,20 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunAttributes {
                                 continue;
                             }
                             reason = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "source" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            source = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _source) = source {
+                                match _source {
+                                    crate::datadogV2::model::GpuBenchmarkRunSource::UnparsedObject(_source) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
                         }
                         "status" => {
                             status = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -410,9 +451,11 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunAttributes {
                     endpoint,
                     finished_at,
                     gpu,
+                    imported_at,
                     location,
                     max_duration_seconds,
                     reason,
+                    source,
                     status,
                     summary,
                     sweep_id,

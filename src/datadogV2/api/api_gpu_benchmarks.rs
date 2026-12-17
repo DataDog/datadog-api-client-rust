@@ -75,6 +75,22 @@ impl CreateGPUBenchmarkSweepOptionalParams {
     }
 }
 
+/// ImportGPUBenchmarkRunOptionalParams is a struct for passing parameters to the method [`GPUBenchmarksAPI::import_gpu_benchmark_run`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ImportGPUBenchmarkRunOptionalParams {
+    /// The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
+    pub file: Option<Vec<u8>>,
+}
+
+impl ImportGPUBenchmarkRunOptionalParams {
+    /// The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
+    pub fn file(mut self, value: Vec<u8>) -> Self {
+        self.file = Some(value);
+        self
+    }
+}
+
 /// ListGPUBenchmarkDatasetsOptionalParams is a struct for passing parameters to the method [`GPUBenchmarksAPI::list_gpu_benchmark_datasets`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -366,6 +382,15 @@ pub enum GetGPUBenchmarkRunError {
 pub enum GetGPUBenchmarkSweepError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ImportGPUBenchmarkRunError is a struct for typed errors of method [`GPUBenchmarksAPI::import_gpu_benchmark_run`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ImportGPUBenchmarkRunError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -2653,6 +2678,180 @@ impl GPUBenchmarksAPI {
             };
         } else {
             let local_entity: Option<GetGPUBenchmarkSweepError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later.
+    /// Send its summary file, `profile_export_aiperf.json`, as the multipart field `file`. It can be
+    /// at most 16 MiB. The run is recorded as `completed` on the benchmark's current definition, with
+    /// `source` set to `imported`. Its `created_at` and `finished_at` are the file's `start_time` and
+    /// `end_time`. Imported runs have the summary's numbers only: no metrics during the run, request
+    /// distributions or captured deployment configuration. When the run settings match, comparing an
+    /// imported run with a run that was not imported reports `source_changed`, because they were
+    /// measured from different networks.
+    ///
+    /// The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
+    /// request, or ends in the future. An organization can import the same file only once: importing it
+    /// again returns 409.
+    pub async fn import_gpu_benchmark_run(
+        &self,
+        benchmark_id: uuid::Uuid,
+        params: ImportGPUBenchmarkRunOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::GpuBenchmarkRunResponse,
+        datadog::Error<ImportGPUBenchmarkRunError>,
+    > {
+        match self
+            .import_gpu_benchmark_run_with_http_info(benchmark_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later.
+    /// Send its summary file, `profile_export_aiperf.json`, as the multipart field `file`. It can be
+    /// at most 16 MiB. The run is recorded as `completed` on the benchmark's current definition, with
+    /// `source` set to `imported`. Its `created_at` and `finished_at` are the file's `start_time` and
+    /// `end_time`. Imported runs have the summary's numbers only: no metrics during the run, request
+    /// distributions or captured deployment configuration. When the run settings match, comparing an
+    /// imported run with a run that was not imported reports `source_changed`, because they were
+    /// measured from different networks.
+    ///
+    /// The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
+    /// request, or ends in the future. An organization can import the same file only once: importing it
+    /// again returns 409.
+    pub async fn import_gpu_benchmark_run_with_http_info(
+        &self,
+        benchmark_id: uuid::Uuid,
+        params: ImportGPUBenchmarkRunOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::GpuBenchmarkRunResponse>,
+        datadog::Error<ImportGPUBenchmarkRunError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.import_gpu_benchmark_run";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.import_gpu_benchmark_run' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let file = params.file;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/gpu/benchmarks/{benchmark_id}/runs/import",
+            local_configuration.get_operation_host(local_operation_id),
+            benchmark_id = datadog::urlencode(benchmark_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            "Content-Type",
+            HeaderValue::from_static("multipart/form-data"),
+        );
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build form parameters
+        if let Some(file) = file {
+            let mut local_form = form_data_builder::FormData::new(Vec::new());
+            let cursor = std::io::Cursor::new(file);
+            if let Err(e) = local_form.write_file(
+                "file",
+                cursor,
+                Some("file".as_ref()),
+                "application/octet-stream",
+            ) {
+                return Err(crate::datadog::Error::Io(e));
+            };
+            headers.insert(
+                "Content-Type",
+                local_form.content_type_header().parse().unwrap(),
+            );
+            let form_result = local_form.finish();
+            match form_result {
+                Ok(form) => local_req_builder = local_req_builder.body(form),
+                Err(e) => return Err(crate::datadog::Error::Io(e)),
+            };
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::GpuBenchmarkRunResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ImportGPUBenchmarkRunError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,

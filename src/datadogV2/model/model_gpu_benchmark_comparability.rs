@@ -9,6 +9,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum GpuBenchmarkComparability {
     COMPARABLE,
     SETTINGS_CHANGED,
+    SOURCE_CHANGED,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -17,6 +18,7 @@ impl ToString for GpuBenchmarkComparability {
         match self {
             Self::COMPARABLE => String::from("comparable"),
             Self::SETTINGS_CHANGED => String::from("settings_changed"),
+            Self::SOURCE_CHANGED => String::from("source_changed"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -43,6 +45,7 @@ impl<'de> Deserialize<'de> for GpuBenchmarkComparability {
         Ok(match s.as_str() {
             "comparable" => Self::COMPARABLE,
             "settings_changed" => Self::SETTINGS_CHANGED,
+            "source_changed" => Self::SOURCE_CHANGED,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

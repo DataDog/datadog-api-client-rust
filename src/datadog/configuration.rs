@@ -766,6 +766,7 @@ impl Default for Configuration {
             ("v2.get_gpu_benchmark_dataset".to_owned(), false),
             ("v2.get_gpu_benchmark_run".to_owned(), false),
             ("v2.get_gpu_benchmark_sweep".to_owned(), false),
+            ("v2.import_gpu_benchmark_run".to_owned(), false),
             ("v2.list_gpu_benchmark_datasets".to_owned(), false),
             ("v2.list_gpu_benchmark_runs".to_owned(), false),
             ("v2.list_gpu_benchmarks".to_owned(), false),
