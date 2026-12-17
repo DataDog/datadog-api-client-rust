@@ -91,6 +91,8 @@ pub struct ListCaseTimelineOptionalParams {
     pub page_number: Option<i64>,
     /// If `true`, returns timeline cells in chronological order (oldest first). Defaults to `false` (newest first).
     pub sort_ascending: Option<bool>,
+    /// UUID of a root timeline cell to list active direct replies for. When omitted, only root timeline cells are returned.
+    pub parent_cell_id: Option<String>,
 }
 
 impl ListCaseTimelineOptionalParams {
@@ -107,6 +109,11 @@ impl ListCaseTimelineOptionalParams {
     /// If `true`, returns timeline cells in chronological order (oldest first). Defaults to `false` (newest first).
     pub fn sort_ascending(mut self, value: bool) -> Self {
         self.sort_ascending = Some(value);
+        self
+    }
+    /// UUID of a root timeline cell to list active direct replies for. When omitted, only root timeline cells are returned.
+    pub fn parent_cell_id(mut self, value: String) -> Self {
+        self.parent_cell_id = Some(value);
         self
     }
 }
@@ -1580,7 +1587,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Add a comment to a work item.
+    /// Add a comment to a work item. To reply to a thread, set `parent_cell_id`. You can also mention users with `mentioned_users_uuids`, link attachments already uploaded to the work item with `attachment_ids`, and store client metadata with `action_metadata`.
     pub async fn comment_case(
         &self,
         case_id: String,
@@ -1600,7 +1607,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Add a comment to a work item.
+    /// Add a comment to a work item. To reply to a thread, set `parent_cell_id`. You can also mention users with `mentioned_users_uuids`, link attachments already uploaded to the work item with `attachment_ids`, and store client metadata with `action_metadata`.
     pub async fn comment_case_with_http_info(
         &self,
         case_id: String,
@@ -5585,7 +5592,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination and sort order.
+    /// Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with `parent_cell_id`.
     pub async fn list_case_timeline(
         &self,
         case_id: String,
@@ -5609,7 +5616,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination and sort order.
+    /// Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with `parent_cell_id`.
     pub async fn list_case_timeline_with_http_info(
         &self,
         case_id: String,
@@ -5625,6 +5632,7 @@ impl CaseManagementAPI {
         let page_size = params.page_size;
         let page_number = params.page_number;
         let sort_ascending = params.sort_ascending;
+        let parent_cell_id = params.parent_cell_id;
 
         let local_client = &self.client;
 
@@ -5647,6 +5655,10 @@ impl CaseManagementAPI {
         if let Some(ref local_query_param) = sort_ascending {
             local_req_builder =
                 local_req_builder.query(&[("sort[ascending]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = parent_cell_id {
+            local_req_builder =
+                local_req_builder.query(&[("parent_cell_id", &local_query_param.to_string())]);
         };
 
         // build headers
@@ -7508,7 +7520,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Updates the text content of an existing comment on a work item timeline. The comment is identified by its cell ID.
+    /// Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set `attachment_ids`. The comment is identified by its cell ID.
     pub async fn update_case_comment(
         &self,
         case_id: String,
@@ -7524,7 +7536,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Updates the text content of an existing comment on a work item timeline. The comment is identified by its cell ID.
+    /// Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set `attachment_ids`. The comment is identified by its cell ID.
     pub async fn update_case_comment_with_http_info(
         &self,
         case_id: String,

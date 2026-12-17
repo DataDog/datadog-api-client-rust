@@ -25173,10 +25173,14 @@ fn test_v2_list_case_timeline(world: &mut DatadogWorld, _parameters: &HashMap<St
     let sort_ascending = _parameters
         .get("sort[ascending]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let parent_cell_id = _parameters
+        .get("parent_cell_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_case_management::ListCaseTimelineOptionalParams::default();
     params.page_size = page_size;
     params.page_number = page_number;
     params.sort_ascending = sort_ascending;
+    params.parent_cell_id = parent_cell_id;
     let response = match block_on(api.list_case_timeline_with_http_info(case_id, params)) {
         Ok(response) => response,
         Err(error) => {

@@ -9,7 +9,8 @@ use datadog_api_client::datadogV2::model::CaseUpdateCommentRequest;
 #[tokio::main]
 async fn main() {
     let body = CaseUpdateCommentRequest::new(CaseUpdateComment::new(
-        CaseUpdateCommentAttributes::new("Updated comment text".to_string()),
+        CaseUpdateCommentAttributes::new("Updated comment text".to_string())
+            .attachment_ids(vec!["aeadc05e-98a8-11ec-ac2c-da7ad0900002".to_string()]),
         CaseResourceType::CASE,
     ));
     let configuration = datadog::Configuration::new();

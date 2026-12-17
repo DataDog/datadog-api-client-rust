@@ -2156,6 +2156,8 @@ pub mod model_timeline_cell_author;
 pub use self::model_timeline_cell_author::TimelineCellAuthor;
 pub mod model_timeline_cell_content_comment;
 pub use self::model_timeline_cell_content_comment::TimelineCellContentComment;
+pub mod model_timeline_cell_content_comment_attachment;
+pub use self::model_timeline_cell_content_comment_attachment::TimelineCellContentCommentAttachment;
 pub mod model_timeline_cell_content_case_created;
 pub use self::model_timeline_cell_content_case_created::TimelineCellContentCaseCreated;
 pub mod model_timeline_cell_content_lifecycle;
