@@ -1204,6 +1204,7 @@ impl Default for Configuration {
             ("v2.star_model_lab_project".to_owned(), false),
             ("v2.unpin_model_lab_run".to_owned(), false),
             ("v2.unstar_model_lab_project".to_owned(), false),
+            ("v2.update_model_lab_run".to_owned(), false),
             ("v2.create_monitor_user_template".to_owned(), false),
             ("v2.delete_monitor_user_template".to_owned(), false),
             ("v2.get_monitor_user_template".to_owned(), false),
