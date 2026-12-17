@@ -11,12 +11,13 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RemediationGroupData {
-    /// Attributes of a remediation group. Each group includes one remediation kind object, `package_update` or
-    /// `image_update`, depending on its grouping definition.
+    /// Attributes of a remediation group. Each group includes one remediation details object, which describes the
+    /// change to make: `package_update` for library vulnerabilities, or `image_update` for host and container
+    /// vulnerabilities.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::RemediationGroupAttributes,
-    /// Remediation key of the group: the grouping definition ID, a colon, and the group's dimensions
-    /// encoded in base64url. It identifies the group across searches.
+    /// Unique identifier of the group, which stays the same across searches. The get remediation group
+    /// endpoint takes it as `remediation_group_id`. Treat it as an opaque string.
     #[serde(rename = "id")]
     pub id: String,
     /// Relationships of a remediation group.

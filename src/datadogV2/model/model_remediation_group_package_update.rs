@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// A package to update in a repository, for a group of library vulnerabilities (`sca.package_update`). The group
+/// A package to update in a repository, for a group of library vulnerabilities. The group
 /// gathers the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
 /// `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
 #[non_exhaustive]
