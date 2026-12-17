@@ -11,13 +11,18 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SecurityMonitoringSignalListRequestFilter {
-    /// The minimum timestamp for requested security signals.
+    /// The minimum timestamp for requested security signals, as an ISO 8601 timestamp.
+    /// Over raw HTTP, a Unix timestamp in milliseconds or a relative time such as `now-1h`
+    /// is also accepted. Defaults to 15 minutes ago.
     #[serde(rename = "from")]
     pub from: Option<chrono::DateTime<chrono::Utc>>,
-    /// Search query for listing security signals.
+    /// Search query for listing security signals, in the Signals Explorer search syntax.
+    /// For example, `status:high @workflow.triage.state:open`, or `ai_guard_rule:true` for
+    /// signals from AI Guard detection rules. Defaults to `*`.
     #[serde(rename = "query")]
     pub query: Option<String>,
-    /// The maximum timestamp for requested security signals.
+    /// The maximum timestamp for requested security signals, in the same format as
+    /// `from`. Defaults to the current time.
     #[serde(rename = "to")]
     pub to: Option<chrono::DateTime<chrono::Utc>>,
     #[serde(flatten)]
