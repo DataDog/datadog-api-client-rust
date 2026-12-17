@@ -11,7 +11,10 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CaseUpdateCommentAttributes {
-    /// The updated comment message.
+    /// UUIDs of attachments to link to the comment. The attachments must already be uploaded to the work item. Attachments already linked to the comment are preserved.
+    #[serde(rename = "attachment_ids")]
+    pub attachment_ids: Option<Vec<String>>,
+    /// The updated comment message. Supports Markdown formatting. The maximum length is 20,000 characters.
     #[serde(rename = "comment")]
     pub comment: String,
     #[serde(flatten)]
@@ -24,10 +27,16 @@ pub struct CaseUpdateCommentAttributes {
 impl CaseUpdateCommentAttributes {
     pub fn new(comment: String) -> CaseUpdateCommentAttributes {
         CaseUpdateCommentAttributes {
+            attachment_ids: None,
             comment,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn attachment_ids(mut self, value: Vec<String>) -> Self {
+        self.attachment_ids = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -56,6 +65,7 @@ impl<'de> Deserialize<'de> for CaseUpdateCommentAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut attachment_ids: Option<Vec<String>> = None;
                 let mut comment: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -65,6 +75,13 @@ impl<'de> Deserialize<'de> for CaseUpdateCommentAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "attachment_ids" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            attachment_ids =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "comment" => {
                             comment = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -78,6 +95,7 @@ impl<'de> Deserialize<'de> for CaseUpdateCommentAttributes {
                 let comment = comment.ok_or_else(|| M::Error::missing_field("comment"))?;
 
                 let content = CaseUpdateCommentAttributes {
+                    attachment_ids,
                     comment,
                     additional_properties,
                     _unparsed,

@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TimelineCellContentComment {
+    /// Attachments linked to the comment.
+    #[serde(rename = "attachments")]
+    pub attachments: Option<Vec<crate::datadogV2::model::TimelineCellContentCommentAttachment>>,
     /// The text content of the comment. Supports Markdown formatting.
     #[serde(rename = "message")]
     pub message: String,
@@ -24,10 +27,19 @@ pub struct TimelineCellContentComment {
 impl TimelineCellContentComment {
     pub fn new(message: String) -> TimelineCellContentComment {
         TimelineCellContentComment {
+            attachments: None,
             message,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn attachments(
+        mut self,
+        value: Vec<crate::datadogV2::model::TimelineCellContentCommentAttachment>,
+    ) -> Self {
+        self.attachments = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -56,6 +68,9 @@ impl<'de> Deserialize<'de> for TimelineCellContentComment {
             where
                 M: MapAccess<'a>,
             {
+                let mut attachments: Option<
+                    Vec<crate::datadogV2::model::TimelineCellContentCommentAttachment>,
+                > = None;
                 let mut message: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -65,6 +80,13 @@ impl<'de> Deserialize<'de> for TimelineCellContentComment {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "attachments" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            attachments =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "message" => {
                             message = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -78,6 +100,7 @@ impl<'de> Deserialize<'de> for TimelineCellContentComment {
                 let message = message.ok_or_else(|| M::Error::missing_field("message"))?;
 
                 let content = TimelineCellContentComment {
+                    attachments,
                     message,
                     additional_properties,
                     _unparsed,
