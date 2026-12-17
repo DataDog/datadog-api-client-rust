@@ -59,6 +59,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-target-v2-${{ steps.rust.outputs.version }}-test-
             ${{ runner.os }}-cargo-target-v2-${{ steps.rust.outputs.version }}-
+      - name: Test agent identification
+        run: cargo test --test agent_user_agent
       - name: Compile test binary
         id: compile
         run: |
