@@ -45,8 +45,10 @@ pub struct ListWorkflowsOptionalParams {
     pub page: Option<i64>,
     /// The sort order for the returned workflows. Provide a comma-separated list of fields, each optionally prefixed with `-` for descending order. Supported fields are `name`, `createdAt`, `updatedAt`, `creatorName`, `ownerName`, and `lastExecutedAt`.
     pub sort: Option<String>,
-    /// A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter.
+    /// A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter. To filter by owner, status, or other fields, or to combine conditions, use `filter[search]` instead.
     pub filter_query: Option<String>,
+    /// A search expression used to filter the returned workflows, using the same syntax as the Workflow Automation search bar. A term without a field, such as `deploy`, matches the workflow name, creator, owner, or handle (same as `text:deploy`). To filter on a field, name it, for example `owner:jane@example.com`, `name:deploy*`, `status:published`, `trigger:monitor`, `tag:env:prod`, `team:infra`, or `createdAt:>2025-01-01`. Adjacent terms are combined with `AND`. Combine terms with `AND`, `OR`, `NOT` (or `-`), and parentheses. `*` and `?` wildcards are supported for text fields. Supported fields are `id`, `name`, `text`, `owner`, `trigger`, `status`, `handle`, `createdAt`, `updatedAt`, `lastExecutedAt`, `hasDraft`, `tag`, `team`, and `service`. Unlike the other filters, workflows of every status are returned unless the expression filters on `status`. Cannot be combined with `filter[query]`, `filter[triggerIds]`, or `filter[includeUnpublished]`. An invalid expression returns a 400 error.
+    pub filter_search: Option<String>,
     /// Filters the returned workflows by one or more trigger types, such as `monitor`, `schedule`, or `githubWebhook`. To specify the multiple types, repeat this parameter.
     pub filter_trigger_ids: Option<Vec<String>>,
     /// Whether to include unpublished workflows in the response.
@@ -71,9 +73,14 @@ impl ListWorkflowsOptionalParams {
         self.sort = Some(value);
         self
     }
-    /// A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter.
+    /// A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter. To filter by owner, status, or other fields, or to combine conditions, use `filter[search]` instead.
     pub fn filter_query(mut self, value: String) -> Self {
         self.filter_query = Some(value);
+        self
+    }
+    /// A search expression used to filter the returned workflows, using the same syntax as the Workflow Automation search bar. A term without a field, such as `deploy`, matches the workflow name, creator, owner, or handle (same as `text:deploy`). To filter on a field, name it, for example `owner:jane@example.com`, `name:deploy*`, `status:published`, `trigger:monitor`, `tag:env:prod`, `team:infra`, or `createdAt:>2025-01-01`. Adjacent terms are combined with `AND`. Combine terms with `AND`, `OR`, `NOT` (or `-`), and parentheses. `*` and `?` wildcards are supported for text fields. Supported fields are `id`, `name`, `text`, `owner`, `trigger`, `status`, `handle`, `createdAt`, `updatedAt`, `lastExecutedAt`, `hasDraft`, `tag`, `team`, and `service`. Unlike the other filters, workflows of every status are returned unless the expression filters on `status`. Cannot be combined with `filter[query]`, `filter[triggerIds]`, or `filter[includeUnpublished]`. An invalid expression returns a 400 error.
+    pub fn filter_search(mut self, value: String) -> Self {
+        self.filter_search = Some(value);
         self
     }
     /// Filters the returned workflows by one or more trigger types, such as `monitor`, `schedule`, or `githubWebhook`. To specify the multiple types, repeat this parameter.
@@ -1181,6 +1188,7 @@ impl WorkflowAutomationAPI {
         let page = params.page;
         let sort = params.sort;
         let filter_query = params.filter_query;
+        let filter_search = params.filter_search;
         let filter_trigger_ids = params.filter_trigger_ids;
         let filter_include_unpublished = params.filter_include_unpublished;
         let filter_include_specs = params.filter_include_specs;
@@ -1209,6 +1217,10 @@ impl WorkflowAutomationAPI {
         if let Some(ref local_query_param) = filter_query {
             local_req_builder =
                 local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_search {
+            local_req_builder =
+                local_req_builder.query(&[("filter[search]", &local_query_param.to_string())]);
         };
         if let Some(ref local) = filter_trigger_ids {
             for param in local {

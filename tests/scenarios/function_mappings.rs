@@ -82472,6 +82472,9 @@ fn test_v2_list_workflows(world: &mut DatadogWorld, _parameters: &HashMap<String
     let filter_query = _parameters
         .get("filter[query]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_search = _parameters
+        .get("filter[search]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_trigger_ids = _parameters
         .get("filter[triggerIds]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -82486,6 +82489,7 @@ fn test_v2_list_workflows(world: &mut DatadogWorld, _parameters: &HashMap<String
     params.page = page;
     params.sort = sort;
     params.filter_query = filter_query;
+    params.filter_search = filter_search;
     params.filter_trigger_ids = filter_trigger_ids;
     params.filter_include_unpublished = filter_include_unpublished;
     params.filter_include_specs = filter_include_specs;
@@ -82527,6 +82531,9 @@ fn test_v2_list_workflows_with_pagination(
     let filter_query = _parameters
         .get("filter[query]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_search = _parameters
+        .get("filter[search]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_trigger_ids = _parameters
         .get("filter[triggerIds]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -82541,6 +82548,7 @@ fn test_v2_list_workflows_with_pagination(
     params.page = page;
     params.sort = sort;
     params.filter_query = filter_query;
+    params.filter_search = filter_search;
     params.filter_trigger_ids = filter_trigger_ids;
     params.filter_include_unpublished = filter_include_unpublished;
     params.filter_include_specs = filter_include_specs;
