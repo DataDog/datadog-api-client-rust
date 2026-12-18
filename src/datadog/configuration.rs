@@ -1549,60 +1549,13 @@ impl Default for Configuration {
 
 pub(crate) const MANAGED_BY_HEADER_NAME: &str = "X-Datadog-Managed-By";
 
-fn agent_user_agent_comment() -> String {
-    let rules: &[(&str, &[&str], &[&str])] = &[
-        ("claude-code", &["CLAUDECODE", "CLAUDE_CODE"], &[]),
-        ("cursor", &["CURSOR_AGENT"], &["CURSOR_TRACE_ID"]),
-        (
-            "codex",
-            &["CODEX", "OPENAI_CODEX"],
-            &[
-                "CODEX_SESSION_ID",
-                "CODEX_THREAD_ID",
-                "CODEX_VERSION",
-                "CODEX_SANDBOX",
-                "CODEX_CI",
-            ],
-        ),
-        ("opencode", &["OPENCODE"], &[]),
-        ("aider", &["AIDER"], &[]),
-        ("cline", &["CLINE"], &[]),
-        ("windsurf", &["WINDSURF_AGENT"], &[]),
-        (
-            "github-copilot",
-            &["GITHUB_COPILOT", "COPILOT_CLI"],
-            &["COPILOT_AGENT_SESSION_ID"],
-        ),
-        ("amazon-q", &["AMAZON_Q", "AWS_Q_DEVELOPER"], &[]),
-        ("gemini-code", &["GEMINI_CODE_ASSIST"], &[]),
-        ("gemini-cli", &["GEMINI_CLI"], &[]),
-        ("sourcegraph-cody", &["SRC_CODY"], &[]),
-        ("pi-dev", &["PI_CODING_AGENT"], &[]),
-        ("devin", &[], &["DEVIN_SESSION_ID"]),
-        ("hermes", &["HERMES_AGENT"], &[]),
-        ("generic-agent", &["AGENT"], &[]),
-    ];
-    for (name, truthy, present) in rules {
-        if truthy.iter().any(|key| {
-            env::var(key).is_ok_and(|value| value == "1" || value.eq_ignore_ascii_case("true"))
-        }) || present
-            .iter()
-            .any(|key| env::var(key).is_ok_and(|value| !value.is_empty()))
-        {
-            return format!("; ai-agent {name}");
-        }
-    }
-    String::new()
-}
-
 lazy_static! {
     pub static ref DEFAULT_USER_AGENT: String = format!(
-        "datadog-api-client-rust/{} (rust {}; os {}; arch {}{})",
+        "datadog-api-client-rust/{} (rust {}; os {}; arch {})",
         option_env!("CARGO_PKG_VERSION").unwrap_or("?"),
         option_env!("DD_RUSTC_VERSION").unwrap_or("?"),
         env::consts::OS,
         env::consts::ARCH,
-        agent_user_agent_comment(),
     );
     static ref SERVERS: Vec<ServerConfiguration> = {
         vec![
