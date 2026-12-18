@@ -128,6 +128,18 @@ impl ListActiveMetricConfigurationsOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct ListTagConfigurationsOptionalParams {
+    /// Only return metrics whose name matches this value.
+    /// A value without `*` matches metric names that contain it, ignoring case (for example, `http.request`
+    /// matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it.
+    /// `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
+    /// `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that
+    /// start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for
+    /// example, `http.request*`): it matches names that start with that text and is case-sensitive.
+    /// Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns
+    /// `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces
+    /// are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
+    /// longest metric name); a longer value returns `400 Bad Request`.
+    pub filter_metrics_id: Option<String>,
     /// Only return custom metrics that have been configured (`true`) or not configured (`false`) with Metrics Without Limits.
     pub filter_configured: Option<bool>,
     /// Only return metrics that are eligible (`true`) or ineligible (`false`) for configuration with Metrics Without Limits.
@@ -149,18 +161,6 @@ pub struct ListTagConfigurationsOptionalParams {
     pub filter_tags: Option<String>,
     /// Only return metrics that are used in at least one dashboard, monitor, notebook, or SLO.
     pub filter_related_assets: Option<bool>,
-    /// Only return metrics whose name matches this value.
-    /// A value without `*` matches metric names that contain it, ignoring case (for example, `http.request`
-    /// matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it.
-    /// `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
-    /// `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that
-    /// start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for
-    /// example, `http.request*`): it matches names that start with that text and is case-sensitive.
-    /// Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns
-    /// `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces
-    /// are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
-    /// longest metric name); a longer value returns `400 Bad Request`.
-    pub filter_metrics_id: Option<String>,
     /// Only return metrics that have historical metrics ingestion enabled (`true`) or not enabled (`false`).
     pub filter_historical_metrics: Option<bool>,
     /// Include related resources in the response. Set to `metric_volumes` to include indexed and ingested volume counts for each metric.
@@ -182,6 +182,21 @@ pub struct ListTagConfigurationsOptionalParams {
 }
 
 impl ListTagConfigurationsOptionalParams {
+    /// Only return metrics whose name matches this value.
+    /// A value without `*` matches metric names that contain it, ignoring case (for example, `http.request`
+    /// matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it.
+    /// `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
+    /// `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that
+    /// start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for
+    /// example, `http.request*`): it matches names that start with that text and is case-sensitive.
+    /// Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns
+    /// `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces
+    /// are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
+    /// longest metric name); a longer value returns `400 Bad Request`.
+    pub fn filter_metrics_id(mut self, value: String) -> Self {
+        self.filter_metrics_id = Some(value);
+        self
+    }
     /// Only return custom metrics that have been configured (`true`) or not configured (`false`) with Metrics Without Limits.
     pub fn filter_configured(mut self, value: bool) -> Self {
         self.filter_configured = Some(value);
@@ -230,21 +245,6 @@ impl ListTagConfigurationsOptionalParams {
     /// Only return metrics that are used in at least one dashboard, monitor, notebook, or SLO.
     pub fn filter_related_assets(mut self, value: bool) -> Self {
         self.filter_related_assets = Some(value);
-        self
-    }
-    /// Only return metrics whose name matches this value.
-    /// A value without `*` matches metric names that contain it, ignoring case (for example, `http.request`
-    /// matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it.
-    /// `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
-    /// `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that
-    /// start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for
-    /// example, `http.request*`): it matches names that start with that text and is case-sensitive.
-    /// Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns
-    /// `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces
-    /// are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
-    /// longest metric name); a longer value returns `400 Bad Request`.
-    pub fn filter_metrics_id(mut self, value: String) -> Self {
-        self.filter_metrics_id = Some(value);
         self
     }
     /// Only return metrics that have historical metrics ingestion enabled (`true`) or not enabled (`false`).
@@ -4285,6 +4285,7 @@ impl MetricsAPI {
         let local_operation_id = "v2.list_tag_configurations";
 
         // unbox and build optional parameters
+        let filter_metrics_id = params.filter_metrics_id;
         let filter_configured = params.filter_configured;
         let filter_is_configurable = params.filter_is_configurable;
         let filter_tags_configured = params.filter_tags_configured;
@@ -4294,7 +4295,6 @@ impl MetricsAPI {
         let filter_queried_window_seconds = params.filter_queried_window_seconds;
         let filter_tags = params.filter_tags;
         let filter_related_assets = params.filter_related_assets;
-        let filter_metrics_id = params.filter_metrics_id;
         let filter_historical_metrics = params.filter_historical_metrics;
         let include = params.include;
         let sort = params.sort;
@@ -4311,6 +4311,10 @@ impl MetricsAPI {
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
+        if let Some(ref local_query_param) = filter_metrics_id {
+            local_req_builder =
+                local_req_builder.query(&[("filter[metrics.id]", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_configured {
             local_req_builder =
                 local_req_builder.query(&[("filter[configured]", &local_query_param.to_string())]);
@@ -4350,10 +4354,6 @@ impl MetricsAPI {
         if let Some(ref local_query_param) = filter_related_assets {
             local_req_builder = local_req_builder
                 .query(&[("filter[related_assets]", &local_query_param.to_string())]);
-        };
-        if let Some(ref local_query_param) = filter_metrics_id {
-            local_req_builder =
-                local_req_builder.query(&[("filter[metrics.id]", &local_query_param.to_string())]);
         };
         if let Some(ref local_query_param) = filter_historical_metrics {
             local_req_builder = local_req_builder
