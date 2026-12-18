@@ -11,15 +11,6 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RecommendationsFilterRequestDataAttributes {
-    /// Additional fields to return from the recommendation event's custom attributes, selected
-    /// by dotted paths such as `tags.env` or wildcard patterns such as `*target*`.
-    /// Arrays are traversed without indexes. Matched objects and arrays are returned whole.
-    /// A maximum of 256 selectors can be requested. Selectors that match nothing return no field.
-    /// Deprecated: use `projection`, which keeps the structure of the selected fields.
-    /// A request can't have both `extra_fields` and `projection`.
-    #[deprecated]
-    #[serde(rename = "extra_fields")]
-    pub extra_fields: Option<Vec<String>>,
     /// Filter expression applied to the recommendations. When supplied, this attribute overrides
     /// `data.id`, including when empty. When omitted, `data.id` is used. If the resulting filter
     /// is empty, it defaults to `*`. Scope, view, and pagination still apply.
@@ -44,8 +35,7 @@ pub struct RecommendationsFilterRequestDataAttributes {
     /// A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`.
     /// Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the
     /// selected fields in each element, and a path that ends on an object returns the whole object.
-    /// The other attributes are still returned. A maximum of 256 paths can be requested. A request
-    /// can't have both `projection` and `extra_fields`.
+    /// The other attributes are still returned. A maximum of 256 paths can be requested.
     ///
     /// The default paths `@code_location.file_path`, `@actions.recommender.id`,
     /// `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status`
@@ -82,9 +72,7 @@ pub struct RecommendationsFilterRequestDataAttributes {
 
 impl RecommendationsFilterRequestDataAttributes {
     pub fn new() -> RecommendationsFilterRequestDataAttributes {
-        #[allow(deprecated)]
         RecommendationsFilterRequestDataAttributes {
-            extra_fields: None,
             filter: None,
             from: None,
             projection: None,
@@ -97,31 +85,21 @@ impl RecommendationsFilterRequestDataAttributes {
         }
     }
 
-    #[allow(deprecated)]
-    pub fn extra_fields(mut self, value: Vec<String>) -> Self {
-        self.extra_fields = Some(value);
-        self
-    }
-
-    #[allow(deprecated)]
     pub fn filter(mut self, value: String) -> Self {
         self.filter = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn from(mut self, value: String) -> Self {
         self.from = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn projection(mut self, value: Vec<String>) -> Self {
         self.projection = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn scope(
         mut self,
         value: crate::datadogV2::model::RecommendationsFilterRequestScope,
@@ -130,7 +108,6 @@ impl RecommendationsFilterRequestDataAttributes {
         self
     }
 
-    #[allow(deprecated)]
     pub fn sort(
         mut self,
         value: Vec<crate::datadogV2::model::RecommendationsFilterRequestSortItems>,
@@ -139,13 +116,11 @@ impl RecommendationsFilterRequestDataAttributes {
         self
     }
 
-    #[allow(deprecated)]
     pub fn to(mut self, value: String) -> Self {
         self.to = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn view(mut self, value: String) -> Self {
         self.view = Some(value);
         self
@@ -183,7 +158,6 @@ impl<'de> Deserialize<'de> for RecommendationsFilterRequestDataAttributes {
             where
                 M: MapAccess<'a>,
             {
-                let mut extra_fields: Option<Vec<String>> = None;
                 let mut filter: Option<String> = None;
                 let mut from: Option<String> = None;
                 let mut projection: Option<Vec<String>> = None;
@@ -202,13 +176,6 @@ impl<'de> Deserialize<'de> for RecommendationsFilterRequestDataAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
-                        "extra_fields" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            extra_fields =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
                         "filter" => {
                             if v.is_null() {
                                 continue;
@@ -267,9 +234,7 @@ impl<'de> Deserialize<'de> for RecommendationsFilterRequestDataAttributes {
                     }
                 }
 
-                #[allow(deprecated)]
                 let content = RecommendationsFilterRequestDataAttributes {
-                    extra_fields,
                     filter,
                     from,
                     projection,
