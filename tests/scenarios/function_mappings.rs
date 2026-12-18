@@ -48027,8 +48027,12 @@ fn test_v2_import_gpu_benchmark_run(
         ))
         .ok()
     });
+    let utc_offset = _parameters
+        .get("utc_offset")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_gpu_benchmarks::ImportGPUBenchmarkRunOptionalParams::default();
     params.file = file;
+    params.utc_offset = utc_offset;
     let response = match block_on(api.import_gpu_benchmark_run_with_http_info(benchmark_id, params))
     {
         Ok(response) => response,
