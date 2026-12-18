@@ -12,8 +12,12 @@ use std::fmt::{self, Formatter};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct APIKeyRelationships {
     /// Relationship to user.
-    #[serde(rename = "created_by")]
-    pub created_by: Option<crate::datadogV2::model::RelationshipToUser>,
+    #[serde(
+        rename = "created_by",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub created_by: Option<Option<crate::datadogV2::model::NullableRelationshipToUser>>,
     /// Relationship to user.
     #[serde(
         rename = "modified_by",
@@ -38,7 +42,10 @@ impl APIKeyRelationships {
         }
     }
 
-    pub fn created_by(mut self, value: crate::datadogV2::model::RelationshipToUser) -> Self {
+    pub fn created_by(
+        mut self,
+        value: Option<crate::datadogV2::model::NullableRelationshipToUser>,
+    ) -> Self {
         self.created_by = Some(value);
         self
     }
@@ -83,7 +90,9 @@ impl<'de> Deserialize<'de> for APIKeyRelationships {
             where
                 M: MapAccess<'a>,
             {
-                let mut created_by: Option<crate::datadogV2::model::RelationshipToUser> = None;
+                let mut created_by: Option<
+                    Option<crate::datadogV2::model::NullableRelationshipToUser>,
+                > = None;
                 let mut modified_by: Option<
                     Option<crate::datadogV2::model::NullableRelationshipToUser>,
                 > = None;
@@ -96,9 +105,6 @@ impl<'de> Deserialize<'de> for APIKeyRelationships {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "created_by" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             created_by = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "modified_by" => {
