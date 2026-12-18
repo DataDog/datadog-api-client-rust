@@ -107,6 +107,22 @@ impl GetExposureSQLModelOptionalParams {
     }
 }
 
+/// GetHoldoutOptionalParams is a struct for passing parameters to the method [`ExperimentsAPI::get_holdout`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetHoldoutOptionalParams {
+    /// Include writable configuration. Requires view access to the primary analysis and its configured metrics.
+    pub include: Option<crate::datadogV2::model::ExperimentsHoldoutInclude>,
+}
+
+impl GetHoldoutOptionalParams {
+    /// Include writable configuration. Requires view access to the primary analysis and its configured metrics.
+    pub fn include(mut self, value: crate::datadogV2::model::ExperimentsHoldoutInclude) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
 /// GetMetricOptionalParams is a struct for passing parameters to the method [`ExperimentsAPI::get_metric`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -486,6 +502,107 @@ impl ListExposureSQLModelsOptionalParams {
     }
 }
 
+/// ListHoldoutExperimentsOptionalParams is a struct for passing parameters to the method [`ExperimentsAPI::list_holdout_experiments`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListHoldoutExperimentsOptionalParams {
+    /// Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+    pub page_offset: Option<i64>,
+    /// Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50.
+    pub page_limit: Option<i64>,
+}
+
+impl ListHoldoutExperimentsOptionalParams {
+    /// Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+    pub fn page_offset(mut self, value: i64) -> Self {
+        self.page_offset = Some(value);
+        self
+    }
+    /// Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50.
+    pub fn page_limit(mut self, value: i64) -> Self {
+        self.page_limit = Some(value);
+        self
+    }
+}
+
+/// ListHoldoutsOptionalParams is a struct for passing parameters to the method [`ExperimentsAPI::list_holdouts`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListHoldoutsOptionalParams {
+    /// Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+    pub page_offset: Option<i64>,
+    /// Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50. The response includes `meta.page` (with `total`) and pagination links.
+    pub page_limit: Option<i64>,
+    /// Match a substring of the holdout name, ignoring case.
+    pub search: Option<String>,
+    /// Filter by holdout lifecycle status. Repeat this parameter to match any supplied status.
+    pub status: Option<Vec<crate::datadogV2::model::ExperimentsHoldoutFilterStatus>>,
+    /// Filter by whether Datadog serves the holdout through its feature flags (`true` for Datadog-served holdouts, `false` for holdouts served by your own flagging system).
+    pub uses_datadog_feature_flags: Option<bool>,
+    /// Filter managed holdouts by coverage type (`GLOBAL` or `SELECTIVE`). Repeat this parameter to match any supplied type.
+    pub type_: Option<Vec<crate::datadogV2::model::ExperimentsHoldoutFilterType>>,
+    /// Filter by subject type UUID. Repeat this parameter to match any supplied subject type.
+    pub subject_type_id: Option<Vec<uuid::Uuid>>,
+    /// Return holdouts eligible for this experiment UUID. Requires view access to the experiment.
+    pub eligible_for_experiment_id: Option<uuid::Uuid>,
+    /// Sort by one of `name`, `state`, `subject_type`, `timeframe`, `type`, or `traffic_allocation`. Prefix the field with `-` for descending order.
+    pub sort: Option<String>,
+}
+
+impl ListHoldoutsOptionalParams {
+    /// Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+    pub fn page_offset(mut self, value: i64) -> Self {
+        self.page_offset = Some(value);
+        self
+    }
+    /// Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50. The response includes `meta.page` (with `total`) and pagination links.
+    pub fn page_limit(mut self, value: i64) -> Self {
+        self.page_limit = Some(value);
+        self
+    }
+    /// Match a substring of the holdout name, ignoring case.
+    pub fn search(mut self, value: String) -> Self {
+        self.search = Some(value);
+        self
+    }
+    /// Filter by holdout lifecycle status. Repeat this parameter to match any supplied status.
+    pub fn status(
+        mut self,
+        value: Vec<crate::datadogV2::model::ExperimentsHoldoutFilterStatus>,
+    ) -> Self {
+        self.status = Some(value);
+        self
+    }
+    /// Filter by whether Datadog serves the holdout through its feature flags (`true` for Datadog-served holdouts, `false` for holdouts served by your own flagging system).
+    pub fn uses_datadog_feature_flags(mut self, value: bool) -> Self {
+        self.uses_datadog_feature_flags = Some(value);
+        self
+    }
+    /// Filter managed holdouts by coverage type (`GLOBAL` or `SELECTIVE`). Repeat this parameter to match any supplied type.
+    pub fn type_(
+        mut self,
+        value: Vec<crate::datadogV2::model::ExperimentsHoldoutFilterType>,
+    ) -> Self {
+        self.type_ = Some(value);
+        self
+    }
+    /// Filter by subject type UUID. Repeat this parameter to match any supplied subject type.
+    pub fn subject_type_id(mut self, value: Vec<uuid::Uuid>) -> Self {
+        self.subject_type_id = Some(value);
+        self
+    }
+    /// Return holdouts eligible for this experiment UUID. Requires view access to the experiment.
+    pub fn eligible_for_experiment_id(mut self, value: uuid::Uuid) -> Self {
+        self.eligible_for_experiment_id = Some(value);
+        self
+    }
+    /// Sort by one of `name`, `state`, `subject_type`, `timeframe`, `type`, or `traffic_allocation`. Prefix the field with `-` for descending order.
+    pub fn sort(mut self, value: String) -> Self {
+        self.sort = Some(value);
+        self
+    }
+}
+
 /// ListMetricCollectionsOptionalParams is a struct for passing parameters to the method [`ExperimentsAPI::list_metric_collections`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -717,6 +834,22 @@ impl RefreshExperimentResultsForOrgOptionalParams {
     }
 }
 
+/// RefreshHoldoutResultsOptionalParams is a struct for passing parameters to the method [`ExperimentsAPI::refresh_holdout_results`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct RefreshHoldoutResultsOptionalParams {
+    /// Set to `true` to request a full rebuild. Otherwise request an incremental refresh.
+    pub full_refresh: Option<bool>,
+}
+
+impl RefreshHoldoutResultsOptionalParams {
+    /// Set to `true` to request a full rebuild. Otherwise request an incremental refresh.
+    pub fn full_refresh(mut self, value: bool) -> Self {
+        self.full_refresh = Some(value);
+        self
+    }
+}
+
 /// ReplaceExperimentProtocolOptionalParams is a struct for passing parameters to the method [`ExperimentsAPI::replace_experiment_protocol`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -784,10 +917,26 @@ pub enum ArchiveExposureSQLModelError {
     UnknownValue(serde_json::Value),
 }
 
+/// AttachExperimentHoldoutError is a struct for typed errors of method [`ExperimentsAPI::attach_experiment_holdout`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AttachExperimentHoldoutError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CancelExperimentError is a struct for typed errors of method [`ExperimentsAPI::cancel_experiment`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CancelExperimentError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// CancelHoldoutRunError is a struct for typed errors of method [`ExperimentsAPI::cancel_holdout_run`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CancelHoldoutRunError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -844,6 +993,14 @@ pub enum CreateExperimentProtocolError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateExposureSQLModelError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// CreateHoldoutError is a struct for typed errors of method [`ExperimentsAPI::create_holdout`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateHoldoutError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -912,6 +1069,14 @@ pub enum DeleteExperimentProtocolError {
     UnknownValue(serde_json::Value),
 }
 
+/// DeleteHoldoutError is a struct for typed errors of method [`ExperimentsAPI::delete_holdout`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteHoldoutError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// DeleteMetricError is a struct for typed errors of method [`ExperimentsAPI::delete_metric`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -932,6 +1097,14 @@ pub enum DeleteMetricCollectionError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteSubjectTypeError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DetachExperimentHoldoutError is a struct for typed errors of method [`ExperimentsAPI::detach_experiment_holdout`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DetachExperimentHoldoutError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -1012,6 +1185,30 @@ pub enum GetExperimentTrafficSummaryError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetExposureSQLModelError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetHoldoutError is a struct for typed errors of method [`ExperimentsAPI::get_holdout`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetHoldoutError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetHoldoutAnalysisPlanError is a struct for typed errors of method [`ExperimentsAPI::get_holdout_analysis_plan`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetHoldoutAnalysisPlanError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetHoldoutResultsError is a struct for typed errors of method [`ExperimentsAPI::get_holdout_results`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetHoldoutResultsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -1100,6 +1297,22 @@ pub enum ListExperimentsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListExposureSQLModelsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListHoldoutExperimentsError is a struct for typed errors of method [`ExperimentsAPI::list_holdout_experiments`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListHoldoutExperimentsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListHoldoutsError is a struct for typed errors of method [`ExperimentsAPI::list_holdouts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListHoldoutsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -1208,6 +1421,14 @@ pub enum RefreshExperimentResultsForOrgError {
     UnknownValue(serde_json::Value),
 }
 
+/// RefreshHoldoutResultsError is a struct for typed errors of method [`ExperimentsAPI::refresh_holdout_results`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RefreshHoldoutResultsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ReplaceExperimentProtocolError is a struct for typed errors of method [`ExperimentsAPI::replace_experiment_protocol`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1272,6 +1493,14 @@ pub enum UpdateExperimentAnalysisPlanAttributesError {
     UnknownValue(serde_json::Value),
 }
 
+/// UpdateExperimentHoldoutOrderError is a struct for typed errors of method [`ExperimentsAPI::update_experiment_holdout_order`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateExperimentHoldoutOrderError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// UpdateExperimentMetricGroupError is a struct for typed errors of method [`ExperimentsAPI::update_experiment_metric_group`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1284,6 +1513,22 @@ pub enum UpdateExperimentMetricGroupError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateExposureSQLModelError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateHoldoutError is a struct for typed errors of method [`ExperimentsAPI::update_holdout`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateHoldoutError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateHoldoutAnalysisPlanError is a struct for typed errors of method [`ExperimentsAPI::update_holdout_analysis_plan`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateHoldoutAnalysisPlanError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -1599,6 +1844,146 @@ impl ExperimentsAPI {
         }
     }
 
+    /// Attach the eligible holdout identified by `data.id` to the experiment. Global coverage is computed, not explicitly attached.
+    pub async fn attach_experiment_holdout(
+        &self,
+        experiment_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsAttachExperimentHoldoutV2Request,
+    ) -> Result<(), datadog::Error<AttachExperimentHoldoutError>> {
+        match self
+            .attach_experiment_holdout_with_http_info(experiment_id, body)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Attach the eligible holdout identified by `data.id` to the experiment. Global coverage is computed, not explicitly attached.
+    pub async fn attach_experiment_holdout_with_http_info(
+        &self,
+        experiment_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsAttachExperimentHoldoutV2Request,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<AttachExperimentHoldoutError>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.attach_experiment_holdout";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/{experiment_id}/holdouts",
+            local_configuration.get_operation_host(local_operation_id),
+            experiment_id = datadog::urlencode(experiment_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<AttachExperimentHoldoutError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Cancel an experiment, ending it without a winning variant. The experiment moves to CANCELLED status, the
     /// supplied reason is recorded in its conclusion as the decision reason, and the experiment is unlinked from the
     /// feature flag allocations that exposed it, which stops its exposure. An experiment that has already completed
@@ -1741,6 +2126,94 @@ impl ExperimentsAPI {
             })
         } else {
             let local_entity: Option<CancelExperimentError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Cancel the latest analysis run for the holdout's current phase without changing traffic or membership. A temporary pipeline outage returns `503`. Read the current state before retrying: a later request can target a different run.
+    pub async fn cancel_holdout_run(
+        &self,
+        holdout_id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<CancelHoldoutRunError>> {
+        match self.cancel_holdout_run_with_http_info(holdout_id).await {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Cancel the latest analysis run for the holdout's current phase without changing traffic or membership. A temporary pipeline outage returns `503`. Read the current state before retrying: a later request can target a different run.
+    pub async fn cancel_holdout_run_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<CancelHoldoutRunError>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.cancel_holdout_run";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}/runs/cancel",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<CancelHoldoutRunError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -2802,6 +3275,189 @@ impl ExperimentsAPI {
         }
     }
 
+    /// Create a holdout. `uses_datadog_feature_flags` defaults to `true`: Datadog serves the holdout through a
+    /// Datadog feature flag. Supply `holdout_type` (`GLOBAL` or `SELECTIVE`). The inclusion window cannot start in
+    /// the past. Set `uses_datadog_feature_flags` to `false` when your flagging system serves traffic and Datadog
+    /// only analyzes the exposures. Omit `holdout_type`; supply `key`, `exposure_sql_model_id`, and
+    /// `status_quo_weight` (greater than 0 and less than 1). An external holdout can describe a historical window.
+    /// Warehouse-backed analysis requires external analysis to be enabled for the organization.
+    ///
+    /// Supply `name`, `subject_type_id`, `traffic_allocation`, `experiment_inclusion_start`,
+    /// `experiment_inclusion_end`, `analysis_start`, and `analysis_end`. Inclusion must end at or before analysis
+    /// starts. Each window must have a positive duration. Use `covered_experiment_ids` to seed selective or
+    /// external holdouts. Global coverage is computed.
+    ///
+    /// Use `decision_metrics` entries with `metric_id` and `is_primary`; exactly one metric must be primary.
+    /// `split_by_properties` entries use `column_name`, optional `name`, and `column_type` when the column is unknown.
+    /// Omit split properties or supply an empty list for warehouse-backed holdouts.
+    /// Optional `analysis_plan` accepts the settings of the holdout analysis-plan resource. Creation is not idempotent.
+    pub async fn create_holdout(
+        &self,
+        body: crate::datadogV2::model::ExperimentsCreateHoldoutV2Request,
+    ) -> Result<crate::datadogV2::model::ExperimentsHoldoutV2DTO, datadog::Error<CreateHoldoutError>>
+    {
+        match self.create_holdout_with_http_info(body).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a holdout. `uses_datadog_feature_flags` defaults to `true`: Datadog serves the holdout through a
+    /// Datadog feature flag. Supply `holdout_type` (`GLOBAL` or `SELECTIVE`). The inclusion window cannot start in
+    /// the past. Set `uses_datadog_feature_flags` to `false` when your flagging system serves traffic and Datadog
+    /// only analyzes the exposures. Omit `holdout_type`; supply `key`, `exposure_sql_model_id`, and
+    /// `status_quo_weight` (greater than 0 and less than 1). An external holdout can describe a historical window.
+    /// Warehouse-backed analysis requires external analysis to be enabled for the organization.
+    ///
+    /// Supply `name`, `subject_type_id`, `traffic_allocation`, `experiment_inclusion_start`,
+    /// `experiment_inclusion_end`, `analysis_start`, and `analysis_end`. Inclusion must end at or before analysis
+    /// starts. Each window must have a positive duration. Use `covered_experiment_ids` to seed selective or
+    /// external holdouts. Global coverage is computed.
+    ///
+    /// Use `decision_metrics` entries with `metric_id` and `is_primary`; exactly one metric must be primary.
+    /// `split_by_properties` entries use `column_name`, optional `name`, and `column_type` when the column is unknown.
+    /// Omit split properties or supply an empty list for warehouse-backed holdouts.
+    /// Optional `analysis_plan` accepts the settings of the holdout analysis-plan resource. Creation is not idempotent.
+    pub async fn create_holdout_with_http_info(
+        &self,
+        body: crate::datadogV2::model::ExperimentsCreateHoldoutV2Request,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsHoldoutV2DTO>,
+        datadog::Error<CreateHoldoutError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_holdout";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ExperimentsHoldoutV2DTO>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateHoldoutError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Create a metric. The metric's type is derived from the aggregation shape: a numerator alone is SIMPLE, a numerator with a denominator is RATIO, and a percentile aggregation is PERCENTILE. Warehouse aggregations reference measures by UUID. Property filters use property_id or measure_id UUIDs returned by the same metric SQL model; every reference must belong to the aggregation's data source. The is_certified attribute is rejected. Certification cannot be changed through this endpoint.
     pub async fn create_metric(
         &self,
@@ -3798,6 +4454,94 @@ impl ExperimentsAPI {
         }
     }
 
+    /// Delete the holdout and its analysis experiments, not the experiments it covered. Traffic and approval guards still apply.
+    pub async fn delete_holdout(
+        &self,
+        holdout_id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<DeleteHoldoutError>> {
+        match self.delete_holdout_with_http_info(holdout_id).await {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete the holdout and its analysis experiments, not the experiments it covered. Traffic and approval guards still apply.
+    pub async fn delete_holdout_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteHoldoutError>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_holdout";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteHoldoutError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Delete a metric. Certified metrics are read-only through this endpoint. The record is soft-deleted and stops appearing in reads. A metric still referenced by an experiment cannot be deleted; detach it from those experiments first.
     pub async fn delete_metric(
         &self,
@@ -4057,6 +4801,100 @@ impl ExperimentsAPI {
             })
         } else {
             let local_entity: Option<DeleteSubjectTypeError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Remove the named membership, including a draft global opt-out. Does not delete the holdout.
+    pub async fn detach_experiment_holdout(
+        &self,
+        experiment_id: uuid::Uuid,
+        holdout_id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<DetachExperimentHoldoutError>> {
+        match self
+            .detach_experiment_holdout_with_http_info(experiment_id, holdout_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Remove the named membership, including a draft global opt-out. Does not delete the holdout.
+    pub async fn detach_experiment_holdout_with_http_info(
+        &self,
+        experiment_id: uuid::Uuid,
+        holdout_id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DetachExperimentHoldoutError>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.detach_experiment_holdout";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/{experiment_id}/holdouts/{holdout_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            experiment_id = datadog::urlencode(experiment_id.to_string()),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DetachExperimentHoldoutError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -5243,6 +6081,366 @@ impl ExperimentsAPI {
             };
         } else {
             let local_entity: Option<GetExposureSQLModelError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Read the holdout identity, whether Datadog feature flags serve it, coverage type, current state, and inclusion
+    /// and analysis windows.
+    /// To read or change analysis settings and results, use the holdout analysis plan and phase results endpoints.
+    /// With `include=configuration`, send `data.attributes.configuration` unchanged as PATCH `data.attributes`.
+    /// It contains `decision_metrics` (omitted when none exist), `additional_metric_groups`, and `split_by_properties`.
+    /// It does not contain the analysis plan. For an external holdout only, the include also returns the create-only
+    /// `data.attributes.status_quo_weight` outside `configuration`. Without the include, both attributes are omitted.
+    pub async fn get_holdout(
+        &self,
+        holdout_id: uuid::Uuid,
+        params: GetHoldoutOptionalParams,
+    ) -> Result<crate::datadogV2::model::ExperimentsHoldoutV2DTO, datadog::Error<GetHoldoutError>>
+    {
+        match self.get_holdout_with_http_info(holdout_id, params).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Read the holdout identity, whether Datadog feature flags serve it, coverage type, current state, and inclusion
+    /// and analysis windows.
+    /// To read or change analysis settings and results, use the holdout analysis plan and phase results endpoints.
+    /// With `include=configuration`, send `data.attributes.configuration` unchanged as PATCH `data.attributes`.
+    /// It contains `decision_metrics` (omitted when none exist), `additional_metric_groups`, and `split_by_properties`.
+    /// It does not contain the analysis plan. For an external holdout only, the include also returns the create-only
+    /// `data.attributes.status_quo_weight` outside `configuration`. Without the include, both attributes are omitted.
+    pub async fn get_holdout_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+        params: GetHoldoutOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsHoldoutV2DTO>,
+        datadog::Error<GetHoldoutError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_holdout";
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ExperimentsHoldoutV2DTO>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetHoldoutError> = serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Read effective analysis settings, including inherited defaults, from the primary phase. The `analysis-plans` resource ID is the holdout ID. Send its attributes to PATCH on this route, not to the holdout record. Writing inherited values back makes them explicit.
+    pub async fn get_holdout_analysis_plan(
+        &self,
+        holdout_id: uuid::Uuid,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2Response,
+        datadog::Error<GetHoldoutAnalysisPlanError>,
+    > {
+        match self
+            .get_holdout_analysis_plan_with_http_info(holdout_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Read effective analysis settings, including inherited defaults, from the primary phase. The `analysis-plans` resource ID is the holdout ID. Send its attributes to PATCH on this route, not to the holdout record. Writing inherited values back makes them explicit.
+    pub async fn get_holdout_analysis_plan_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2Response>,
+        datadog::Error<GetHoldoutAnalysisPlanError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_holdout_analysis_plan";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}/analysis-plan",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2Response,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetHoldoutAnalysisPlanError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Return per-variant results from the latest successful run for the requested holdout phase, not necessarily the current phase. The metric result and freshness formats match experiments. Backing experiment IDs are omitted. The caller must be able to read the holdout, the selected phase, and the metrics in the results.
+    pub async fn get_holdout_results(
+        &self,
+        holdout_id: uuid::Uuid,
+        phase: crate::datadogV2::model::ExperimentsHoldoutResultsPhase,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsHoldoutVariantResultsV2DTOArray,
+        datadog::Error<GetHoldoutResultsError>,
+    > {
+        match self
+            .get_holdout_results_with_http_info(holdout_id, phase)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Return per-variant results from the latest successful run for the requested holdout phase, not necessarily the current phase. The metric result and freshness formats match experiments. Backing experiment IDs are omitted. The caller must be able to read the holdout, the selected phase, and the metrics in the results.
+    pub async fn get_holdout_results_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+        phase: crate::datadogV2::model::ExperimentsHoldoutResultsPhase,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::ExperimentsHoldoutVariantResultsV2DTOArray,
+        >,
+        datadog::Error<GetHoldoutResultsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_holdout_results";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}/results",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("phase", &phase.to_string())]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ExperimentsHoldoutVariantResultsV2DTOArray,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetHoldoutResultsError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -6731,6 +7929,293 @@ impl ExperimentsAPI {
         } else {
             let local_entity: Option<ListExposureSQLModelsError> =
                 serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the IDs and names of visible covered experiments, without metric results. Access checks apply before pagination and totals. A known archived holdout or one with no visible coverage returns an empty page.
+    pub async fn list_holdout_experiments(
+        &self,
+        holdout_id: uuid::Uuid,
+        params: ListHoldoutExperimentsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsCoveredExperimentV2DTOArray,
+        datadog::Error<ListHoldoutExperimentsError>,
+    > {
+        match self
+            .list_holdout_experiments_with_http_info(holdout_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the IDs and names of visible covered experiments, without metric results. Access checks apply before pagination and totals. A known archived holdout or one with no visible coverage returns an empty page.
+    pub async fn list_holdout_experiments_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+        params: ListHoldoutExperimentsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsCoveredExperimentV2DTOArray>,
+        datadog::Error<ListHoldoutExperimentsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_holdout_experiments";
+
+        // unbox and build optional parameters
+        let page_offset = params.page_offset;
+        let page_limit = params.page_limit;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}/experiments",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_offset {
+            local_req_builder =
+                local_req_builder.query(&[("page[offset]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_limit {
+            local_req_builder =
+                local_req_builder.query(&[("page[limit]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ExperimentsCoveredExperimentV2DTOArray,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListHoldoutExperimentsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List non-archived holdouts that the caller can view. Access checks apply before pagination, so `meta.page.total` counts only visible matches. Pass filters as top-level query parameters, not as `filter[...]` parameters. Repeat a multi-value filter to match any of its values.
+    pub async fn list_holdouts(
+        &self,
+        params: ListHoldoutsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsHoldoutV2DTOArray,
+        datadog::Error<ListHoldoutsError>,
+    > {
+        match self.list_holdouts_with_http_info(params).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List non-archived holdouts that the caller can view. Access checks apply before pagination, so `meta.page.total` counts only visible matches. Pass filters as top-level query parameters, not as `filter[...]` parameters. Repeat a multi-value filter to match any of its values.
+    pub async fn list_holdouts_with_http_info(
+        &self,
+        params: ListHoldoutsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsHoldoutV2DTOArray>,
+        datadog::Error<ListHoldoutsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_holdouts";
+
+        // unbox and build optional parameters
+        let page_offset = params.page_offset;
+        let page_limit = params.page_limit;
+        let search = params.search;
+        let status = params.status;
+        let uses_datadog_feature_flags = params.uses_datadog_feature_flags;
+        let type_ = params.type_;
+        let subject_type_id = params.subject_type_id;
+        let eligible_for_experiment_id = params.eligible_for_experiment_id;
+        let sort = params.sort;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_offset {
+            local_req_builder =
+                local_req_builder.query(&[("page[offset]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_limit {
+            local_req_builder =
+                local_req_builder.query(&[("page[limit]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = search {
+            local_req_builder =
+                local_req_builder.query(&[("search", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = status {
+            for param in local {
+                local_req_builder = local_req_builder.query(&[("status", &param.to_string())]);
+            }
+        };
+        if let Some(ref local_query_param) = uses_datadog_feature_flags {
+            local_req_builder = local_req_builder
+                .query(&[("uses_datadog_feature_flags", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = type_ {
+            for param in local {
+                local_req_builder = local_req_builder.query(&[("type", &param.to_string())]);
+            }
+        };
+        if let Some(ref local) = subject_type_id {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("subject_type_id", &param.to_string())]);
+            }
+        };
+        if let Some(ref local_query_param) = eligible_for_experiment_id {
+            local_req_builder = local_req_builder
+                .query(&[("eligible_for_experiment_id", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = sort {
+            local_req_builder =
+                local_req_builder.query(&[("sort", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ExperimentsHoldoutV2DTOArray>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListHoldoutsError> = serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
                 content: local_content,
@@ -8628,6 +10113,129 @@ impl ExperimentsAPI {
         }
     }
 
+    /// Queue an analysis run for the holdout's current phase. Requires holdout edit access. Acceptance (`202`) does not mean results are ready. A duplicate run or state conflict returns `409`. The organization concurrency limit returns `429`. A temporary pipeline outage or workflow timeout returns `503`. An unexpected failure returns `500`.
+    pub async fn refresh_holdout_results(
+        &self,
+        holdout_id: uuid::Uuid,
+        params: RefreshHoldoutResultsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsHoldoutResultsRefreshV2DTO,
+        datadog::Error<RefreshHoldoutResultsError>,
+    > {
+        match self
+            .refresh_holdout_results_with_http_info(holdout_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Queue an analysis run for the holdout's current phase. Requires holdout edit access. Acceptance (`202`) does not mean results are ready. A duplicate run or state conflict returns `409`. The organization concurrency limit returns `429`. A temporary pipeline outage or workflow timeout returns `503`. An unexpected failure returns `500`.
+    pub async fn refresh_holdout_results_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+        params: RefreshHoldoutResultsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsHoldoutResultsRefreshV2DTO>,
+        datadog::Error<RefreshHoldoutResultsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.refresh_holdout_results";
+
+        // unbox and build optional parameters
+        let full_refresh = params.full_refresh;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}/results/refresh",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = full_refresh {
+            local_req_builder =
+                local_req_builder.query(&[("full_refresh", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ExperimentsHoldoutResultsRefreshV2DTO,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<RefreshHoldoutResultsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Replace the template of a published protocol. Draft and archived protocols return 409. Send subject_type_id, all four required boolean settings, and metric_groups. Omitted optional template fields are cleared. Omitted enforcement keeps the existing locks.
     ///
     /// Use primary_metric_id to select the primary metric. Use default_duration_days to set target_duration_days on experiments created from the protocol. The nested metric is_primary and analysis_plan.target_duration_days fields are rejected. An unchanged GET response can be sent as the request body. Response-only fields are ignored.
@@ -9630,6 +11238,168 @@ impl ExperimentsAPI {
         }
     }
 
+    /// Set the holdout evaluation order on a draft experiment. Supply every active managed selective holdout once in `data.attributes.holdout_ids` on an `experiment-holdout-orders` resource without attaching or detaching holdouts. The caller needs view and edit access to the experiment and edit access to the affected holdouts. Returns visible memberships in their actual evaluation positions without renumbering after filtering.
+    pub async fn update_experiment_holdout_order(
+        &self,
+        experiment_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsUpdateExperimentHoldoutOrderV2Request,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsExperimentHoldoutV2DTOArray,
+        datadog::Error<UpdateExperimentHoldoutOrderError>,
+    > {
+        match self
+            .update_experiment_holdout_order_with_http_info(experiment_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Set the holdout evaluation order on a draft experiment. Supply every active managed selective holdout once in `data.attributes.holdout_ids` on an `experiment-holdout-orders` resource without attaching or detaching holdouts. The caller needs view and edit access to the experiment and edit access to the affected holdouts. Returns visible memberships in their actual evaluation positions without renumbering after filtering.
+    pub async fn update_experiment_holdout_order_with_http_info(
+        &self,
+        experiment_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsUpdateExperimentHoldoutOrderV2Request,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsExperimentHoldoutV2DTOArray>,
+        datadog::Error<UpdateExperimentHoldoutOrderError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_experiment_holdout_order";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/{experiment_id}/holdouts",
+            local_configuration.get_operation_host(local_operation_id),
+            experiment_id = datadog::urlencode(experiment_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ExperimentsExperimentHoldoutV2DTOArray,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateExperimentHoldoutOrderError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Update a non-decision metric group. Omitted attributes are unchanged; a supplied metrics array is the complete ordered replacement. Decision groups remain managed through the experiment resource. This operation does not synchronously recompute results.
     pub async fn update_experiment_metric_group(
         &self,
@@ -9962,6 +11732,369 @@ impl ExperimentsAPI {
             };
         } else {
             let local_entity: Option<UpdateExposureSQLModelError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Change `name`, `decision_metrics`, `additional_metric_groups`, or `split_by_properties` atomically.
+    /// Omitted values do not change. A supplied list replaces its contents. Metrics and split properties use the
+    /// same entries as create. `data.id` must match `holdout_id`. Use the analysis-plan resource
+    /// to change statistical settings.
+    ///
+    /// A successful `200` includes `meta.needs_pipeline_refresh`. If true, POST to `meta.refresh_endpoint`
+    /// after the edits. PATCH does not start a run. A name-only change neither requests a run nor clears a refresh
+    /// needed by an earlier edit. A server error can mean the change was saved. Use GET before you retry the write.
+    pub async fn update_holdout(
+        &self,
+        holdout_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsUpdateHoldoutV2Request,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsHoldoutV2MutationResponse,
+        datadog::Error<UpdateHoldoutError>,
+    > {
+        match self.update_holdout_with_http_info(holdout_id, body).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Change `name`, `decision_metrics`, `additional_metric_groups`, or `split_by_properties` atomically.
+    /// Omitted values do not change. A supplied list replaces its contents. Metrics and split properties use the
+    /// same entries as create. `data.id` must match `holdout_id`. Use the analysis-plan resource
+    /// to change statistical settings.
+    ///
+    /// A successful `200` includes `meta.needs_pipeline_refresh`. If true, POST to `meta.refresh_endpoint`
+    /// after the edits. PATCH does not start a run. A name-only change neither requests a run nor clears a refresh
+    /// needed by an earlier edit. A server error can mean the change was saved. Use GET before you retry the write.
+    pub async fn update_holdout_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsUpdateHoldoutV2Request,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ExperimentsHoldoutV2MutationResponse>,
+        datadog::Error<UpdateHoldoutError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_holdout";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ExperimentsHoldoutV2MutationResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateHoldoutError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update both phases in one transaction. Send at least one setting as `data.attributes` of an `analysis-plans`
+    /// resource. Omitted settings do not change. The same settings are accepted in `analysis_plan` on holdout creation:
+    ///
+    /// - `confidence_interval_method`: `Sequential`, `FixedSample`, `Bayesian`, or `SequentialFixedHybrid`.
+    /// - `confidence_level`: greater than 0.5 and less than 1.
+    /// - `is_cuped_enabled` and `is_multiple_testing_correction_enabled`: set to `true` or `false`.
+    /// - `preferential_bonferroni_primary_metric_weight`: greater than 0 and less than 1.
+    /// - `bayesian_prior`: an object with positive `standard_deviation`. Omit `degrees_of_freedom` or set it to null
+    ///   for a normal prior; supply a value from 3 through 50 for a Student's t prior.
+    ///
+    /// Neither `futility_config` nor `count_distinct_strategy` is exposed by the holdout plan.
+    /// On `200`, `meta.needs_pipeline_refresh` indicates whether this edit needs a pipeline run.
+    /// If true, POST to `meta.refresh_endpoint` after the edits. The operation does not start the run.
+    /// A server error can mean the change was saved. Use GET before you retry the write.
+    pub async fn update_holdout_analysis_plan(
+        &self,
+        holdout_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2Request,
+    ) -> Result<
+        crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2MutationResponse,
+        datadog::Error<UpdateHoldoutAnalysisPlanError>,
+    > {
+        match self
+            .update_holdout_analysis_plan_with_http_info(holdout_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update both phases in one transaction. Send at least one setting as `data.attributes` of an `analysis-plans`
+    /// resource. Omitted settings do not change. The same settings are accepted in `analysis_plan` on holdout creation:
+    ///
+    /// - `confidence_interval_method`: `Sequential`, `FixedSample`, `Bayesian`, or `SequentialFixedHybrid`.
+    /// - `confidence_level`: greater than 0.5 and less than 1.
+    /// - `is_cuped_enabled` and `is_multiple_testing_correction_enabled`: set to `true` or `false`.
+    /// - `preferential_bonferroni_primary_metric_weight`: greater than 0 and less than 1.
+    /// - `bayesian_prior`: an object with positive `standard_deviation`. Omit `degrees_of_freedom` or set it to null
+    ///   for a normal prior; supply a value from 3 through 50 for a Student's t prior.
+    ///
+    /// Neither `futility_config` nor `count_distinct_strategy` is exposed by the holdout plan.
+    /// On `200`, `meta.needs_pipeline_refresh` indicates whether this edit needs a pipeline run.
+    /// If true, POST to `meta.refresh_endpoint` after the edits. The operation does not start the run.
+    /// A server error can mean the change was saved. Use GET before you retry the write.
+    pub async fn update_holdout_analysis_plan_with_http_info(
+        &self,
+        holdout_id: uuid::Uuid,
+        body: crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2Request,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2MutationResponse,
+        >,
+        datadog::Error<UpdateHoldoutAnalysisPlanError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_holdout_analysis_plan";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/experiments/holdouts/{holdout_id}/analysis-plan",
+            local_configuration.get_operation_host(local_operation_id),
+            holdout_id = datadog::urlencode(holdout_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ExperimentsHoldoutAnalysisPlanV2MutationResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateHoldoutAnalysisPlanError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
