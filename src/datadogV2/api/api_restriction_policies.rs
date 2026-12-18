@@ -374,6 +374,7 @@ impl RestrictionPoliciesAPI {
     /// - Status Pages: `status-page`
     /// - Feature Flags: `feature-flag`
     /// - Feature Flag Environments: `feature-flag-environment`
+    /// - Fleet Automation Scopes: `fleet-scope`
     /// - Network Path Configs: `network-path-config`
     ///
     /// AI Gateway provider policies control configuration and inherited model/catalog/pricing visibility. Route policies control route configuration and identifying nested references.
@@ -421,6 +422,7 @@ impl RestrictionPoliciesAPI {
     /// Status Pages                | `viewer`, `responder`, `manager`
     /// Feature Flags               | `viewer`, `contributor`, `editor`
     /// Feature Flag Environments   | `viewer`, `contributor`, `editor`
+    /// Fleet Automation Scopes     | `viewer`, `editor`
     /// Network Path Configs        | `viewer`, `editor`
     pub async fn update_restriction_policy(
         &self,
@@ -484,6 +486,7 @@ impl RestrictionPoliciesAPI {
     /// - Status Pages: `status-page`
     /// - Feature Flags: `feature-flag`
     /// - Feature Flag Environments: `feature-flag-environment`
+    /// - Fleet Automation Scopes: `fleet-scope`
     /// - Network Path Configs: `network-path-config`
     ///
     /// AI Gateway provider policies control configuration and inherited model/catalog/pricing visibility. Route policies control route configuration and identifying nested references.
@@ -531,6 +534,7 @@ impl RestrictionPoliciesAPI {
     /// Status Pages                | `viewer`, `responder`, `manager`
     /// Feature Flags               | `viewer`, `contributor`, `editor`
     /// Feature Flag Environments   | `viewer`, `contributor`, `editor`
+    /// Fleet Automation Scopes     | `viewer`, `editor`
     /// Network Path Configs        | `viewer`, `editor`
     pub async fn update_restriction_policy_with_http_info(
         &self,

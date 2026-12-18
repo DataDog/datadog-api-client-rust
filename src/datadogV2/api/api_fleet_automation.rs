@@ -27,6 +27,29 @@ impl GetFleetAgentDetailV2OptionalParams {
     }
 }
 
+/// ListFleetAccessScopesV2OptionalParams is a struct for passing parameters to the method [`FleetAutomationAPI::list_fleet_access_scopes_v2`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListFleetAccessScopesV2OptionalParams {
+    /// Page index, starting at 0.
+    pub page_number: Option<i64>,
+    /// Number of access scopes per page.
+    pub page_size: Option<i64>,
+}
+
+impl ListFleetAccessScopesV2OptionalParams {
+    /// Page index, starting at 0.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// Number of access scopes per page.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
 /// ListFleetAgentTracersOptionalParams is a struct for passing parameters to the method [`FleetAutomationAPI::list_fleet_agent_tracers`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -224,6 +247,15 @@ pub enum CancelFleetDeploymentV2Error {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateFleetAccessScopeV2Error is a struct for typed errors of method [`FleetAutomationAPI::create_fleet_access_scope_v2`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateFleetAccessScopeV2Error {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateFleetConfigPolicyV2Error is a struct for typed errors of method [`FleetAutomationAPI::create_fleet_config_policy_v2`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -260,6 +292,15 @@ pub enum CreateFleetScheduleError {
     UnknownValue(serde_json::Value),
 }
 
+/// DeleteFleetAccessScopeV2Error is a struct for typed errors of method [`FleetAutomationAPI::delete_fleet_access_scope_v2`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteFleetAccessScopeV2Error {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// DeleteFleetConfigPolicyV2Error is a struct for typed errors of method [`FleetAutomationAPI::delete_fleet_config_policy_v2`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -273,6 +314,15 @@ pub enum DeleteFleetConfigPolicyV2Error {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteFleetScheduleError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetFleetAccessScopeV2Error is a struct for typed errors of method [`FleetAutomationAPI::get_fleet_access_scope_v2`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetFleetAccessScopeV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -309,6 +359,15 @@ pub enum GetFleetDeploymentV2Error {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetFleetScheduleV2Error {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListFleetAccessScopesV2Error is a struct for typed errors of method [`FleetAutomationAPI::list_fleet_access_scopes_v2`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListFleetAccessScopesV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -381,6 +440,15 @@ pub enum ListFleetTracersError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum TriggerFleetScheduleError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateFleetAccessScopeV2Error is a struct for typed errors of method [`FleetAutomationAPI::update_fleet_access_scope_v2`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateFleetAccessScopeV2Error {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -609,6 +677,183 @@ impl FleetAutomationAPI {
             };
         } else {
             let local_entity: Option<CancelFleetDeploymentV2Error> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Create an access scope from a fleet query and the deployment types it governs.
+    /// At least one of `features.upgrade` or `features.configure` must be `true`. An empty
+    /// `query` matches every Agent. The server generates the scope ID.
+    ///
+    /// This endpoint does not give anyone access to the scope. To grant access to users,
+    /// roles, or teams, use
+    /// [Update a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy>)
+    /// on `fleet-scope:<id>`.
+    pub async fn create_fleet_access_scope_v2(
+        &self,
+        body: crate::datadogV2::model::FleetAccessScopeCreateRequest,
+    ) -> Result<
+        crate::datadogV2::model::FleetAccessScopeResponse,
+        datadog::Error<CreateFleetAccessScopeV2Error>,
+    > {
+        match self.create_fleet_access_scope_v2_with_http_info(body).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create an access scope from a fleet query and the deployment types it governs.
+    /// At least one of `features.upgrade` or `features.configure` must be `true`. An empty
+    /// `query` matches every Agent. The server generates the scope ID.
+    ///
+    /// This endpoint does not give anyone access to the scope. To grant access to users,
+    /// roles, or teams, use
+    /// [Update a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy>)
+    /// on `fleet-scope:<id>`.
+    pub async fn create_fleet_access_scope_v2_with_http_info(
+        &self,
+        body: crate::datadogV2::model::FleetAccessScopeCreateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::FleetAccessScopeResponse>,
+        datadog::Error<CreateFleetAccessScopeV2Error>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_fleet_access_scope_v2";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_fleet_access_scope_v2' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/fleet/access_scopes",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::FleetAccessScopeResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateFleetAccessScopeV2Error> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -1345,6 +1590,104 @@ impl FleetAutomationAPI {
         }
     }
 
+    /// Delete an access scope. Its restriction policy on `fleet-scope:<id>`, which defines who
+    /// has access to the scope, is deleted as well.
+    pub async fn delete_fleet_access_scope_v2(
+        &self,
+        id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<DeleteFleetAccessScopeV2Error>> {
+        match self.delete_fleet_access_scope_v2_with_http_info(id).await {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete an access scope. Its restriction policy on `fleet-scope:<id>`, which defines who
+    /// has access to the scope, is deleted as well.
+    pub async fn delete_fleet_access_scope_v2_with_http_info(
+        &self,
+        id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteFleetAccessScopeV2Error>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_fleet_access_scope_v2";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_fleet_access_scope_v2' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/fleet/access_scopes/{id}",
+            local_configuration.get_operation_host(local_operation_id),
+            id = datadog::urlencode(id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteFleetAccessScopeV2Error> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Delete a configuration policy in the authenticated organization. Historical deployment
     /// records and immutable secret snapshots are retained. Deleting a missing policy or one in
     /// another organization returns `404`.
@@ -1547,6 +1890,129 @@ impl FleetAutomationAPI {
             })
         } else {
             let local_entity: Option<DeleteFleetScheduleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Retrieve an access scope by its ID. The users, roles, and teams that have access to it
+    /// are defined in its restriction policy. See
+    /// [Get a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy>)
+    /// with `fleet-scope:<id>`.
+    pub async fn get_fleet_access_scope_v2(
+        &self,
+        id: uuid::Uuid,
+    ) -> Result<
+        crate::datadogV2::model::FleetAccessScopeResponse,
+        datadog::Error<GetFleetAccessScopeV2Error>,
+    > {
+        match self.get_fleet_access_scope_v2_with_http_info(id).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Retrieve an access scope by its ID. The users, roles, and teams that have access to it
+    /// are defined in its restriction policy. See
+    /// [Get a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy>)
+    /// with `fleet-scope:<id>`.
+    pub async fn get_fleet_access_scope_v2_with_http_info(
+        &self,
+        id: uuid::Uuid,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::FleetAccessScopeResponse>,
+        datadog::Error<GetFleetAccessScopeV2Error>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_fleet_access_scope_v2";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_fleet_access_scope_v2' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/fleet/access_scopes/{id}",
+            local_configuration.get_operation_host(local_operation_id),
+            id = datadog::urlencode(id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::FleetAccessScopeResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetFleetAccessScopeV2Error> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -2023,6 +2489,154 @@ impl FleetAutomationAPI {
             };
         } else {
             let local_entity: Option<GetFleetScheduleV2Error> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Retrieve the access scopes of your organization. An access scope defines a group of
+    /// Agents and collectors, matched by a fleet query, and the deployment types (upgrades,
+    /// configurations) it governs.
+    ///
+    /// This API only defines the scope. The users, roles, and teams that have access to a scope
+    /// are defined in its restriction policy, on the resource `fleet-scope:<id>`. See
+    /// [Get a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy>).
+    ///
+    /// Use `page_number` and `page_size` to paginate.
+    pub async fn list_fleet_access_scopes_v2(
+        &self,
+        params: ListFleetAccessScopesV2OptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::FleetAccessScopesResponse,
+        datadog::Error<ListFleetAccessScopesV2Error>,
+    > {
+        match self
+            .list_fleet_access_scopes_v2_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Retrieve the access scopes of your organization. An access scope defines a group of
+    /// Agents and collectors, matched by a fleet query, and the deployment types (upgrades,
+    /// configurations) it governs.
+    ///
+    /// This API only defines the scope. The users, roles, and teams that have access to a scope
+    /// are defined in its restriction policy, on the resource `fleet-scope:<id>`. See
+    /// [Get a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy>).
+    ///
+    /// Use `page_number` and `page_size` to paginate.
+    pub async fn list_fleet_access_scopes_v2_with_http_info(
+        &self,
+        params: ListFleetAccessScopesV2OptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::FleetAccessScopesResponse>,
+        datadog::Error<ListFleetAccessScopesV2Error>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_fleet_access_scopes_v2";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_fleet_access_scopes_v2' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/fleet/access_scopes",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page_number", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page_size", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::FleetAccessScopesResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListFleetAccessScopesV2Error> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -3102,6 +3716,187 @@ impl FleetAutomationAPI {
             };
         } else {
             let local_entity: Option<TriggerFleetScheduleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Partially update an access scope. Only the attributes you send change, including each
+    /// boolean in `features`. The rest keep their current value. If you include `data.id`, it
+    /// must match the ID in the path. The scope must keep at least one feature enabled.
+    ///
+    /// To change which users, roles, or teams have access to the scope, use
+    /// [Update a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy>)
+    /// on `fleet-scope:<id>`.
+    pub async fn update_fleet_access_scope_v2(
+        &self,
+        id: uuid::Uuid,
+        body: crate::datadogV2::model::FleetAccessScopeUpdateRequest,
+    ) -> Result<
+        crate::datadogV2::model::FleetAccessScopeResponse,
+        datadog::Error<UpdateFleetAccessScopeV2Error>,
+    > {
+        match self
+            .update_fleet_access_scope_v2_with_http_info(id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Partially update an access scope. Only the attributes you send change, including each
+    /// boolean in `features`. The rest keep their current value. If you include `data.id`, it
+    /// must match the ID in the path. The scope must keep at least one feature enabled.
+    ///
+    /// To change which users, roles, or teams have access to the scope, use
+    /// [Update a restriction policy](<https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy>)
+    /// on `fleet-scope:<id>`.
+    pub async fn update_fleet_access_scope_v2_with_http_info(
+        &self,
+        id: uuid::Uuid,
+        body: crate::datadogV2::model::FleetAccessScopeUpdateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::FleetAccessScopeResponse>,
+        datadog::Error<UpdateFleetAccessScopeV2Error>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_fleet_access_scope_v2";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_fleet_access_scope_v2' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/fleet/access_scopes/{id}",
+            local_configuration.get_operation_host(local_operation_id),
+            id = datadog::urlencode(id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::FleetAccessScopeResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateFleetAccessScopeV2Error> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
