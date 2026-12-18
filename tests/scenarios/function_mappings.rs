@@ -49810,8 +49810,12 @@ fn test_v2_get_incident(world: &mut DatadogWorld, _parameters: &HashMap<String, 
     let include = _parameters
         .get("include")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_follow_up_mode = _parameters
+        .get("include_follow_up_mode")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_incidents::GetIncidentOptionalParams::default();
     params.include = include;
+    params.include_follow_up_mode = include_follow_up_mode;
     let response = match block_on(api.get_incident_with_http_info(incident_id, params)) {
         Ok(response) => response,
         Err(error) => {
@@ -50552,20 +50556,26 @@ fn test_v2_create_incident_todo(world: &mut DatadogWorld, _parameters: &HashMap<
     let incident_id =
         serde_json::from_value(_parameters.get("incident_id").unwrap().clone()).unwrap();
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
-    let response = match block_on(api.create_incident_todo_with_http_info(incident_id, body)) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
+    let expected_follow_up_mode = _parameters
+        .get("expected_follow_up_mode")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_incidents::CreateIncidentTodoOptionalParams::default();
+    params.expected_follow_up_mode = expected_follow_up_mode;
+    let response =
+        match block_on(api.create_incident_todo_with_http_info(incident_id, body, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
                     }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }
@@ -50634,8 +50644,22 @@ fn test_v2_update_incident_todo(world: &mut DatadogWorld, _parameters: &HashMap<
         serde_json::from_value(_parameters.get("incident_id").unwrap().clone()).unwrap();
     let todo_id = serde_json::from_value(_parameters.get("todo_id").unwrap().clone()).unwrap();
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let expected_follow_up_mode = _parameters
+        .get("expected_follow_up_mode")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let update_fields = _parameters
+        .get("update_fields")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let preserve_completion_time = _parameters
+        .get("preserve_completion_time")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_incidents::UpdateIncidentTodoOptionalParams::default();
+    params.expected_follow_up_mode = expected_follow_up_mode;
+    params.update_fields = update_fields;
+    params.preserve_completion_time = preserve_completion_time;
     let response =
-        match block_on(api.update_incident_todo_with_http_info(incident_id, todo_id, body)) {
+        match block_on(api.update_incident_todo_with_http_info(incident_id, todo_id, body, params))
+        {
             Ok(response) => response,
             Err(error) => {
                 return match error {

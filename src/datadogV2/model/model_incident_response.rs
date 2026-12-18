@@ -17,6 +17,9 @@ pub struct IncidentResponse {
     /// Included related resources that the user requested.
     #[serde(rename = "included")]
     pub included: Option<Vec<crate::datadogV2::model::IncidentResponseIncludedItem>>,
+    /// Follow-up routing information for the incident's organization.
+    #[serde(rename = "meta")]
+    pub meta: Option<crate::datadogV2::model::IncidentFollowUpModeMeta>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -29,6 +32,7 @@ impl IncidentResponse {
         IncidentResponse {
             data,
             included: None,
+            meta: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -39,6 +43,11 @@ impl IncidentResponse {
         value: Vec<crate::datadogV2::model::IncidentResponseIncludedItem>,
     ) -> Self {
         self.included = Some(value);
+        self
+    }
+
+    pub fn meta(mut self, value: crate::datadogV2::model::IncidentFollowUpModeMeta) -> Self {
+        self.meta = Some(value);
         self
     }
 
@@ -72,6 +81,7 @@ impl<'de> Deserialize<'de> for IncidentResponse {
                 let mut included: Option<
                     Vec<crate::datadogV2::model::IncidentResponseIncludedItem>,
                 > = None;
+                let mut meta: Option<crate::datadogV2::model::IncidentFollowUpModeMeta> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -89,6 +99,12 @@ impl<'de> Deserialize<'de> for IncidentResponse {
                             }
                             included = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "meta" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            meta = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -101,6 +117,7 @@ impl<'de> Deserialize<'de> for IncidentResponse {
                 let content = IncidentResponse {
                     data,
                     included,
+                    meta,
                     additional_properties,
                     _unparsed,
                 };
