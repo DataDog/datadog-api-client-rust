@@ -33,11 +33,6 @@ pub struct CostRecommendationDataAttributes {
     /// attribute. Sort by `@effort_ordinal` to order by effort.
     #[serde(rename = "effort")]
     pub effort: Option<String>,
-    /// Selected recommendation fields. Omitted when no requested fields match.
-    /// Deprecated: use `projection` and the `custom` attribute instead.
-    #[deprecated]
-    #[serde(rename = "extra_fields")]
-    pub extra_fields: Option<Vec<crate::datadogV2::model::CostRecommendationExtraField>>,
     /// Estimated daily savings if the recommendation is applied, the same amount as the
     /// `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
     /// amount. For the amount in the currency of the cloud bill, add
@@ -89,14 +84,12 @@ pub struct CostRecommendationDataAttributes {
 
 impl CostRecommendationDataAttributes {
     pub fn new() -> CostRecommendationDataAttributes {
-        #[allow(deprecated)]
         CostRecommendationDataAttributes {
             cloud_provider: None,
             custom: None,
             daily_cost: None,
             dd_resource_key: None,
             effort: None,
-            extra_fields: None,
             potential_daily_savings: None,
             recommendation_type: None,
             recommender_id: None,
@@ -112,19 +105,16 @@ impl CostRecommendationDataAttributes {
         }
     }
 
-    #[allow(deprecated)]
     pub fn cloud_provider(mut self, value: String) -> Self {
         self.cloud_provider = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn custom(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
         self.custom = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn daily_cost(
         mut self,
         value: crate::datadogV2::model::CostRecommendationDataAttributesDailyCost,
@@ -133,28 +123,16 @@ impl CostRecommendationDataAttributes {
         self
     }
 
-    #[allow(deprecated)]
     pub fn dd_resource_key(mut self, value: String) -> Self {
         self.dd_resource_key = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn effort(mut self, value: String) -> Self {
         self.effort = Some(value);
         self
     }
 
-    #[allow(deprecated)]
-    pub fn extra_fields(
-        mut self,
-        value: Vec<crate::datadogV2::model::CostRecommendationExtraField>,
-    ) -> Self {
-        self.extra_fields = Some(value);
-        self
-    }
-
-    #[allow(deprecated)]
     pub fn potential_daily_savings(
         mut self,
         value: crate::datadogV2::model::CostRecommendationDataAttributesPotentialDailySavings,
@@ -163,55 +141,46 @@ impl CostRecommendationDataAttributes {
         self
     }
 
-    #[allow(deprecated)]
     pub fn recommendation_type(mut self, value: String) -> Self {
         self.recommendation_type = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn recommender_id(mut self, value: String) -> Self {
         self.recommender_id = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn resource_id(mut self, value: String) -> Self {
         self.resource_id = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn resource_type(mut self, value: String) -> Self {
         self.resource_type = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn risk(mut self, value: String) -> Self {
         self.risk = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn status(mut self, value: String) -> Self {
         self.status = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn tag(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
         self.tag = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn tags(mut self, value: Vec<String>) -> Self {
         self.tags = Some(value);
         self
     }
 
-    #[allow(deprecated)]
     pub fn timestamp(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.timestamp = Some(value);
         self
@@ -257,9 +226,6 @@ impl<'de> Deserialize<'de> for CostRecommendationDataAttributes {
                 > = None;
                 let mut dd_resource_key: Option<String> = None;
                 let mut effort: Option<String> = None;
-                let mut extra_fields: Option<
-                    Vec<crate::datadogV2::model::CostRecommendationExtraField>,
-                > = None;
                 let mut potential_daily_savings: Option<
                     crate::datadogV2::model::CostRecommendationDataAttributesPotentialDailySavings,
                 > = None;
@@ -311,13 +277,6 @@ impl<'de> Deserialize<'de> for CostRecommendationDataAttributes {
                                 continue;
                             }
                             effort = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "extra_fields" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            extra_fields =
-                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "potential_daily_savings" => {
                             if v.is_null() {
@@ -392,14 +351,12 @@ impl<'de> Deserialize<'de> for CostRecommendationDataAttributes {
                     }
                 }
 
-                #[allow(deprecated)]
                 let content = CostRecommendationDataAttributes {
                     cloud_provider,
                     custom,
                     daily_cost,
                     dd_resource_key,
                     effort,
-                    extra_fields,
                     potential_daily_savings,
                     recommendation_type,
                     recommender_id,
