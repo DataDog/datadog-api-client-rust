@@ -5435,6 +5435,43 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         "v2.UnarchiveExposureSQLModel".into(),
         test_v2_unarchive_exposure_sql_model,
     );
+    world
+        .function_mappings
+        .insert("v2.ListHoldouts".into(), test_v2_list_holdouts);
+    world
+        .function_mappings
+        .insert("v2.CreateHoldout".into(), test_v2_create_holdout);
+    world
+        .function_mappings
+        .insert("v2.DeleteHoldout".into(), test_v2_delete_holdout);
+    world
+        .function_mappings
+        .insert("v2.GetHoldout".into(), test_v2_get_holdout);
+    world
+        .function_mappings
+        .insert("v2.UpdateHoldout".into(), test_v2_update_holdout);
+    world.function_mappings.insert(
+        "v2.GetHoldoutAnalysisPlan".into(),
+        test_v2_get_holdout_analysis_plan,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateHoldoutAnalysisPlan".into(),
+        test_v2_update_holdout_analysis_plan,
+    );
+    world.function_mappings.insert(
+        "v2.ListHoldoutExperiments".into(),
+        test_v2_list_holdout_experiments,
+    );
+    world
+        .function_mappings
+        .insert("v2.GetHoldoutResults".into(), test_v2_get_holdout_results);
+    world.function_mappings.insert(
+        "v2.RefreshHoldoutResults".into(),
+        test_v2_refresh_holdout_results,
+    );
+    world
+        .function_mappings
+        .insert("v2.CancelHoldoutRun".into(), test_v2_cancel_holdout_run);
     world.function_mappings.insert(
         "v2.ListMetricCollections".into(),
         test_v2_list_metric_collections,
@@ -5570,6 +5607,18 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.ListExperimentHoldouts".into(),
         test_v2_list_experiment_holdouts,
+    );
+    world.function_mappings.insert(
+        "v2.AttachExperimentHoldout".into(),
+        test_v2_attach_experiment_holdout,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateExperimentHoldoutOrder".into(),
+        test_v2_update_experiment_holdout_order,
+    );
+    world.function_mappings.insert(
+        "v2.DetachExperimentHoldout".into(),
+        test_v2_detach_experiment_holdout,
     );
     world.function_mappings.insert(
         "v2.ListExperimentMetricGroups".into(),
@@ -42758,6 +42807,358 @@ fn test_v2_unarchive_exposure_sql_model(
     world.response.code = response.status.as_u16();
 }
 
+fn test_v2_list_holdouts(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let page_offset = _parameters
+        .get("page[offset]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let search = _parameters
+        .get("search")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let status = _parameters
+        .get("status")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let uses_datadog_feature_flags = _parameters
+        .get("uses_datadog_feature_flags")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let type_ = _parameters
+        .get("type")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let subject_type_id = _parameters
+        .get("subject_type_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let eligible_for_experiment_id = _parameters
+        .get("eligible_for_experiment_id")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_experiments::ListHoldoutsOptionalParams::default();
+    params.page_offset = page_offset;
+    params.page_limit = page_limit;
+    params.search = search;
+    params.status = status;
+    params.uses_datadog_feature_flags = uses_datadog_feature_flags;
+    params.type_ = type_;
+    params.subject_type_id = subject_type_id;
+    params.eligible_for_experiment_id = eligible_for_experiment_id;
+    params.sort = sort;
+    let response = match block_on(api.list_holdouts_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_holdout(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_holdout_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_holdout(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_holdout_with_http_info(holdout_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_holdout(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let include = _parameters
+        .get("include")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_experiments::GetHoldoutOptionalParams::default();
+    params.include = include;
+    let response = match block_on(api.get_holdout_with_http_info(holdout_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_holdout(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_holdout_with_http_info(holdout_id, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_holdout_analysis_plan(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_holdout_analysis_plan_with_http_info(holdout_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_holdout_analysis_plan(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_holdout_analysis_plan_with_http_info(holdout_id, body))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_holdout_experiments(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let page_offset = _parameters
+        .get("page[offset]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_limit = _parameters
+        .get("page[limit]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_experiments::ListHoldoutExperimentsOptionalParams::default();
+    params.page_offset = page_offset;
+    params.page_limit = page_limit;
+    let response = match block_on(api.list_holdout_experiments_with_http_info(holdout_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_holdout_results(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let phase = serde_json::from_value(_parameters.get("phase").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_holdout_results_with_http_info(holdout_id, phase)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_refresh_holdout_results(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let full_refresh = _parameters
+        .get("full_refresh")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_experiments::RefreshHoldoutResultsOptionalParams::default();
+    params.full_refresh = full_refresh;
+    let response = match block_on(api.refresh_holdout_results_with_http_info(holdout_id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_cancel_holdout_run(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.cancel_holdout_run_with_http_info(holdout_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_list_metric_collections(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
     let api = world
         .api_instances
@@ -43934,6 +44335,100 @@ fn test_v2_list_experiment_holdouts(
             };
         }
     };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_attach_experiment_holdout(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.attach_experiment_holdout_with_http_info(experiment_id, body))
+    {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_experiment_holdout_order(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.update_experiment_holdout_order_with_http_info(experiment_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_detach_experiment_holdout(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_experiments
+        .as_ref()
+        .expect("api instance not found");
+    let experiment_id =
+        serde_json::from_value(_parameters.get("experiment_id").unwrap().clone()).unwrap();
+    let holdout_id =
+        serde_json::from_value(_parameters.get("holdout_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.detach_experiment_holdout_with_http_info(experiment_id, holdout_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }

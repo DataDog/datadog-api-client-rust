@@ -30,7 +30,8 @@ pub struct ExperimentsExperimentHoldoutV2DTODataAttributes {
     /// Key of the holdout.
     #[serde(rename = "key")]
     pub key: Option<String>,
-    /// Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
+    /// Deprecated: use `uses_datadog_feature_flags` instead. Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
+    #[deprecated]
     #[serde(rename = "kind")]
     pub kind: Option<crate::datadogV2::model::ExperimentsExperimentHoldoutV2DTODataAttributesKind>,
     /// Display name of the holdout.
@@ -43,6 +44,9 @@ pub struct ExperimentsExperimentHoldoutV2DTODataAttributes {
     /// Share of subjects the holdout holds back, from 0 to 1.
     #[serde(rename = "traffic_allocation")]
     pub traffic_allocation: Option<f64>,
+    /// Whether Datadog serves this holdout through its feature flags. When false, your flagging system serves the holdout and Datadog analyzes its exposures.
+    #[serde(rename = "uses_datadog_feature_flags")]
+    pub uses_datadog_feature_flags: Option<bool>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -52,6 +56,7 @@ pub struct ExperimentsExperimentHoldoutV2DTODataAttributes {
 
 impl ExperimentsExperimentHoldoutV2DTODataAttributes {
     pub fn new() -> ExperimentsExperimentHoldoutV2DTODataAttributes {
+        #[allow(deprecated)]
         ExperimentsExperimentHoldoutV2DTODataAttributes {
             evaluation_order: None,
             holdout_type: None,
@@ -60,16 +65,19 @@ impl ExperimentsExperimentHoldoutV2DTODataAttributes {
             name: None,
             state: None,
             traffic_allocation: None,
+            uses_datadog_feature_flags: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
+    #[allow(deprecated)]
     pub fn evaluation_order(mut self, value: Option<i64>) -> Self {
         self.evaluation_order = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn holdout_type(
         mut self,
         value: Option<
@@ -80,11 +88,13 @@ impl ExperimentsExperimentHoldoutV2DTODataAttributes {
         self
     }
 
+    #[allow(deprecated)]
     pub fn key(mut self, value: String) -> Self {
         self.key = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn kind(
         mut self,
         value: crate::datadogV2::model::ExperimentsExperimentHoldoutV2DTODataAttributesKind,
@@ -93,11 +103,13 @@ impl ExperimentsExperimentHoldoutV2DTODataAttributes {
         self
     }
 
+    #[allow(deprecated)]
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn state(
         mut self,
         value: crate::datadogV2::model::ExperimentsExperimentHoldoutV2DTODataAttributesState,
@@ -106,8 +118,15 @@ impl ExperimentsExperimentHoldoutV2DTODataAttributes {
         self
     }
 
+    #[allow(deprecated)]
     pub fn traffic_allocation(mut self, value: f64) -> Self {
         self.traffic_allocation = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn uses_datadog_feature_flags(mut self, value: bool) -> Self {
+        self.uses_datadog_feature_flags = Some(value);
         self
     }
 
@@ -154,6 +173,7 @@ impl<'de> Deserialize<'de> for ExperimentsExperimentHoldoutV2DTODataAttributes {
                     crate::datadogV2::model::ExperimentsExperimentHoldoutV2DTODataAttributesState,
                 > = None;
                 let mut traffic_allocation: Option<f64> = None;
+                let mut uses_datadog_feature_flags: Option<bool> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -225,6 +245,13 @@ impl<'de> Deserialize<'de> for ExperimentsExperimentHoldoutV2DTODataAttributes {
                             traffic_allocation =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "uses_datadog_feature_flags" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            uses_datadog_feature_flags =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -233,6 +260,7 @@ impl<'de> Deserialize<'de> for ExperimentsExperimentHoldoutV2DTODataAttributes {
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = ExperimentsExperimentHoldoutV2DTODataAttributes {
                     evaluation_order,
                     holdout_type,
@@ -241,6 +269,7 @@ impl<'de> Deserialize<'de> for ExperimentsExperimentHoldoutV2DTODataAttributes {
                     name,
                     state,
                     traffic_allocation,
+                    uses_datadog_feature_flags,
                     additional_properties,
                     _unparsed,
                 };
