@@ -10,13 +10,10 @@ use datadog_api_client::datadogV2::model::RUMRetentionQuotaMode;
 use datadog_api_client::datadogV2::model::RUMRetentionQuotaReachedAction;
 use datadog_api_client::datadogV2::model::RUMRetentionQuotaScopeType;
 use datadog_api_client::datadogV2::model::RUMRetentionQuotaWindowType;
+use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
-    // there is a valid "rum_application" in the system
-    let rum_application_data_id =
-        uuid::Uuid::parse_str(&std::env::var("RUM_APPLICATION_DATA_ID").unwrap())
-            .expect("Invalid UUID");
     let body = RUMRetentionQuotaConfigUpdateRequest::new(RUMRetentionQuotaConfigUpdateData::new(
         RUMRetentionQuotaConfigUpdateAttributes::new(RUMRetentionQuotaMode::CUSTOM).custom(
             RUMRetentionQuotaCustomConfig::new(
@@ -27,7 +24,7 @@ async fn main() {
                 RUMRetentionQuotaWindowType::DAILY,
             ),
         ),
-        rum_application_data_id.clone(),
+        Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
         RUMRetentionQuotaConfigType::RUM_QUOTA_CONFIG,
     ));
     let configuration = datadog::Configuration::new();
@@ -35,7 +32,7 @@ async fn main() {
     let resp = api
         .upsert_rum_quota_config(
             RUMRetentionQuotaScopeType::APPLICATION,
-            rum_application_data_id.clone(),
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
             body,
         )
         .await;

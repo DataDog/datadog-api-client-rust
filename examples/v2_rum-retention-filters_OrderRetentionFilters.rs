@@ -8,17 +8,19 @@ use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
+    // there is a valid "rum_retention_filter" in the system
+    let rum_retention_filter_data_id = std::env::var("RUM_RETENTION_FILTER_DATA_ID").unwrap();
     let body = RUMRetentionFiltersOrderRequest::new().data(vec![
         RUMRetentionFiltersOrderData::new(
-            "325631eb-94c9-49c0-93f9-ab7e4fd24529".to_string(),
+            "default_sessions".to_string(),
             RUMRetentionFilterType::RETENTION_FILTERS,
         ),
         RUMRetentionFiltersOrderData::new(
-            "42d89430-5b80-426e-a44b-ba3b417ece25".to_string(),
+            rum_retention_filter_data_id.clone(),
             RUMRetentionFilterType::RETENTION_FILTERS,
         ),
         RUMRetentionFiltersOrderData::new(
-            "bff0bc34-99e9-4c16-adce-f47e71948c23".to_string(),
+            "default_errors".to_string(),
             RUMRetentionFilterType::RETENTION_FILTERS,
         ),
     ]);
@@ -26,7 +28,7 @@ async fn main() {
     let api = RUMRetentionFiltersAPI::with_config(configuration);
     let resp = api
         .order_retention_filters(
-            Uuid::parse_str("1d4b9c34-7ac4-423a-91cf-9902d926e9b3").expect("invalid UUID"),
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
             body,
         )
         .await;

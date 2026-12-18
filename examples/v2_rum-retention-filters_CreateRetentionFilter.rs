@@ -24,7 +24,7 @@ async fn main() {
     let api = RUMRetentionFiltersAPI::with_config(configuration);
     let resp = api
         .create_retention_filter(
-            Uuid::parse_str("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690").expect("invalid UUID"),
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
             body,
         )
         .await;

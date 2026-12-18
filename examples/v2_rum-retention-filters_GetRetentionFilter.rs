@@ -5,12 +5,14 @@ use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
+    // there is a valid "rum_retention_filter" in the system
+    let rum_retention_filter_data_id = std::env::var("RUM_RETENTION_FILTER_DATA_ID").unwrap();
     let configuration = datadog::Configuration::new();
     let api = RUMRetentionFiltersAPI::with_config(configuration);
     let resp = api
         .get_retention_filter(
-            Uuid::parse_str("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690").expect("invalid UUID"),
-            "4b95d361-f65d-4515-9824-c9aaeba5ac2a".to_string(),
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
+            rum_retention_filter_data_id.clone(),
         )
         .await;
     if let Ok(value) = resp {
