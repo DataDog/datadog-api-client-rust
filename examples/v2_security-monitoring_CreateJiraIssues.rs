@@ -22,32 +22,40 @@ async fn main() {
                     .description("A description".to_string())
                     .title("A title".to_string()),
             )
-            .relationships(CreateJiraIssueRequestDataRelationships::new(
-                Findings::new().data(vec![FindingData::new(
-                    "eWswLWJsdC1hZm5-aS0wMjRlYTgwMzVkZTU1MGIwYQ==".to_string(),
-                    FindingDataType::FINDINGS,
-                )]),
-                CaseManagementProject::new(CaseManagementProjectData::new(
-                    "959a6f71-bac8-4027-b1d3-2264f569296f".to_string(),
-                    CaseManagementProjectDataType::PROJECTS,
+            .relationships(
+                CreateJiraIssueRequestDataRelationships::new(Findings::new().data(vec![
+                    FindingData::new(
+                        "eWswLWJsdC1hZm5-aS0wMjRlYTgwMzVkZTU1MGIwYQ==".to_string(),
+                        FindingDataType::FINDINGS,
+                    ),
+                ]))
+                .project(CaseManagementProject::new(
+                    CaseManagementProjectData::new(
+                        "959a6f71-bac8-4027-b1d3-2264f569296f".to_string(),
+                        CaseManagementProjectDataType::PROJECTS,
+                    ),
                 )),
-            )),
+            ),
         CreateJiraIssueRequestData::new(JiraIssuesDataType::JIRA_ISSUES)
             .attributes(
                 CreateJiraIssueRequestDataAttributes::new()
                     .description("A description".to_string())
                     .title("A title".to_string()),
             )
-            .relationships(CreateJiraIssueRequestDataRelationships::new(
-                Findings::new().data(vec![FindingData::new(
-                    "a3ZoLXNjbS14eXV-aS0wNWY5MGYwMGE4NDg2ODdlOA==".to_string(),
-                    FindingDataType::FINDINGS,
-                )]),
-                CaseManagementProject::new(CaseManagementProjectData::new(
-                    "959a6f71-bac8-4027-b1d3-2264f569296f".to_string(),
-                    CaseManagementProjectDataType::PROJECTS,
+            .relationships(
+                CreateJiraIssueRequestDataRelationships::new(Findings::new().data(vec![
+                    FindingData::new(
+                        "a3ZoLXNjbS14eXV-aS0wNWY5MGYwMGE4NDg2ODdlOA==".to_string(),
+                        FindingDataType::FINDINGS,
+                    ),
+                ]))
+                .project(CaseManagementProject::new(
+                    CaseManagementProjectData::new(
+                        "959a6f71-bac8-4027-b1d3-2264f569296f".to_string(),
+                        CaseManagementProjectDataType::PROJECTS,
+                    ),
                 )),
-            )),
+            ),
     ]);
     let configuration = datadog::Configuration::new();
     let api = SecurityMonitoringAPI::with_config(configuration);
