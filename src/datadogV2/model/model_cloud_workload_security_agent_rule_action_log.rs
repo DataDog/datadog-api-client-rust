@@ -7,6 +7,8 @@ use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
 /// The log action applied when the rule is triggered.
+/// It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+/// `network_filter`.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]

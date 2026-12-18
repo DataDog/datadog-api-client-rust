@@ -69918,8 +69918,12 @@ fn test_v2_list_csm_threats_agent_rules(
     let policy_id = _parameters
         .get("policy_id")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let query = _parameters
+        .get("query")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_csm_threats::ListCSMThreatsAgentRulesOptionalParams::default();
     params.policy_id = policy_id;
+    params.query = query;
     let response = match block_on(api.list_csm_threats_agent_rules_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
@@ -70084,7 +70088,13 @@ fn test_v2_list_csm_threats_agent_policies(
         .v2_api_csm_threats
         .as_ref()
         .expect("api instance not found");
-    let response = match block_on(api.list_csm_threats_agent_policies_with_http_info()) {
+    let query = _parameters
+        .get("query")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_csm_threats::ListCSMThreatsAgentPoliciesOptionalParams::default();
+    params.query = query;
+    let response = match block_on(api.list_csm_threats_agent_policies_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
@@ -70139,7 +70149,12 @@ fn test_v2_download_csm_threats_policy(
         .v2_api_csm_threats
         .as_ref()
         .expect("api instance not found");
-    let response = match block_on(api.download_csm_threats_policy_with_http_info()) {
+    let policy_ids = _parameters
+        .get("policy_ids")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_csm_threats::DownloadCSMThreatsPolicyOptionalParams::default();
+    params.policy_ids = policy_ids;
+    let response = match block_on(api.download_csm_threats_policy_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
             return match error {
