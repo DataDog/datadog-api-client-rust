@@ -98,6 +98,7 @@ pub use self::api::api_logs_custom_destinations;
 pub use self::api::api_logs_metrics;
 pub use self::api::api_logs_restriction_queries;
 pub use self::api::api_metrics;
+pub use self::api::api_metrics_filtering;
 pub use self::api::api_microsoft_teams_integration;
 pub use self::api::api_model_lab_api;
 pub use self::api::api_monitors;
