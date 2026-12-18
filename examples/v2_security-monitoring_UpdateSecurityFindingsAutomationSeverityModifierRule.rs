@@ -36,11 +36,7 @@ async fn main() {
         valid_severity_modifier_rule_data_id.clone(),
         SeverityModifierRuleType::SEVERITY_MODIFIER_RULES,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled(
-        "v2.update_security_findings_automation_severity_modifier_rule",
-        true,
-    );
+    let configuration = datadog::Configuration::new();
     let api = SecurityMonitoringAPI::with_config(configuration);
     let resp = api
         .update_security_findings_automation_severity_modifier_rule(
