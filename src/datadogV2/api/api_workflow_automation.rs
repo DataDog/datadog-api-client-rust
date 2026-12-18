@@ -520,6 +520,8 @@ impl WorkflowAutomationAPI {
     }
 
     /// Execute the given workflow. This API requires a [registered application key](<https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>). Alternatively, you can configure these permissions [in the UI](<https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>).
+    ///
+    /// The request body must be a JSON object. If the body includes a `meta.payload` object, Datadog maps its fields to the workflow's input parameters. Datadog does not map other fields, but the workflow can access the raw request body as a string through `Source.api.requestBody`. Requests with a body that is not valid JSON are rejected with a `400` error. For examples, see [Pass data in the API request body](<https://docs.datadoghq.com/actions/workflows/trigger/#pass-data-in-the-api-request-body>).
     pub async fn create_workflow_instance(
         &self,
         workflow_id: String,
@@ -546,6 +548,8 @@ impl WorkflowAutomationAPI {
     }
 
     /// Execute the given workflow. This API requires a [registered application key](<https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>). Alternatively, you can configure these permissions [in the UI](<https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>).
+    ///
+    /// The request body must be a JSON object. If the body includes a `meta.payload` object, Datadog maps its fields to the workflow's input parameters. Datadog does not map other fields, but the workflow can access the raw request body as a string through `Source.api.requestBody`. Requests with a body that is not valid JSON are rejected with a `400` error. For examples, see [Pass data in the API request body](<https://docs.datadoghq.com/actions/workflows/trigger/#pass-data-in-the-api-request-body>).
     pub async fn create_workflow_instance_with_http_info(
         &self,
         workflow_id: String,
