@@ -8686,14 +8686,6 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         "v2.SearchCSMThreatsAgentEventsWithPagination".into(),
         test_v2_search_csm_threats_agent_events_with_pagination,
     );
-    world.function_mappings.insert(
-        "v2.ListCloudWorkloadSecurityAgentRules".into(),
-        test_v2_list_cloud_workload_security_agent_rules,
-    );
-    world.function_mappings.insert(
-        "v2.GetCloudWorkloadSecurityAgentRule".into(),
-        test_v2_get_cloud_workload_security_agent_rule,
-    );
     world
         .function_mappings
         .insert("v2.GetRUMSdkConfig".into(), test_v2_get_rum_sdk_config);
@@ -69817,63 +69809,6 @@ fn test_v2_search_csm_threats_agent_events_with_pagination(
     });
     world.response.object = serde_json::to_value(result).unwrap();
     world.response.code = 200;
-}
-
-fn test_v2_list_cloud_workload_security_agent_rules(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_csm_threats
-        .as_ref()
-        .expect("api instance not found");
-    let response = match block_on(api.list_cloud_workload_security_agent_rules_with_http_info()) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
-fn test_v2_get_cloud_workload_security_agent_rule(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_csm_threats
-        .as_ref()
-        .expect("api instance not found");
-    let agent_rule_id =
-        serde_json::from_value(_parameters.get("agent_rule_id").unwrap().clone()).unwrap();
-    let response =
-        match block_on(api.get_cloud_workload_security_agent_rule_with_http_info(agent_rule_id)) {
-            Ok(response) => response,
-            Err(error) => {
-                return match error {
-                    Error::ResponseError(e) => {
-                        world.response.code = e.status.as_u16();
-                        if let Some(entity) = e.entity {
-                            world.response.object = serde_json::to_value(entity).unwrap();
-                        }
-                    }
-                    _ => panic!("error parsing response: {error}"),
-                };
-            }
-        };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
 }
 
 fn test_v2_get_rum_sdk_config(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
