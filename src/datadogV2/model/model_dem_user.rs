@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct DemUser {
+    /// The UUID of the user.
+    #[serde(rename = "UUID")]
+    pub uuid: String,
     /// The email address of the user.
     #[serde(rename = "email")]
     pub email: String,
@@ -20,9 +23,6 @@ pub struct DemUser {
     /// The display name of the user.
     #[serde(rename = "name")]
     pub name: String,
-    /// The UUID of the user.
-    #[serde(rename = "uuid")]
-    pub uuid: String,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -31,12 +31,12 @@ pub struct DemUser {
 }
 
 impl DemUser {
-    pub fn new(email: String, handle: String, name: String, uuid: String) -> DemUser {
+    pub fn new(uuid: String, email: String, handle: String, name: String) -> DemUser {
         DemUser {
+            uuid,
             email,
             handle,
             name,
-            uuid,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -68,10 +68,10 @@ impl<'de> Deserialize<'de> for DemUser {
             where
                 M: MapAccess<'a>,
             {
+                let mut uuid: Option<String> = None;
                 let mut email: Option<String> = None;
                 let mut handle: Option<String> = None;
                 let mut name: Option<String> = None;
-                let mut uuid: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -80,6 +80,9 @@ impl<'de> Deserialize<'de> for DemUser {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "UUID" => {
+                            uuid = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "email" => {
                             email = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -89,9 +92,6 @@ impl<'de> Deserialize<'de> for DemUser {
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
-                        "uuid" => {
-                            uuid = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -99,16 +99,16 @@ impl<'de> Deserialize<'de> for DemUser {
                         }
                     }
                 }
+                let uuid = uuid.ok_or_else(|| M::Error::missing_field("uuid"))?;
                 let email = email.ok_or_else(|| M::Error::missing_field("email"))?;
                 let handle = handle.ok_or_else(|| M::Error::missing_field("handle"))?;
                 let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
-                let uuid = uuid.ok_or_else(|| M::Error::missing_field("uuid"))?;
 
                 let content = DemUser {
+                    uuid,
                     email,
                     handle,
                     name,
-                    uuid,
                     additional_properties,
                     _unparsed,
                 };
