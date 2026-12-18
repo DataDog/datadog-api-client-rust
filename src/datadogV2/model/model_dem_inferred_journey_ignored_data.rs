@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct DemInferredJourneyIgnoredData {
-    /// Attributes of an ignored inferred journey.
+    /// Attributes of an inferred journey that the current user dismissed. A dismissal applies only to the current user, not to the whole team.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::DemInferredJourneyIgnoredAttributes,
     /// The unique identifier of the ignored inferred journey.

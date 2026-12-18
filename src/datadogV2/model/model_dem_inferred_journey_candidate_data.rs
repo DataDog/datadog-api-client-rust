@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct DemInferredJourneyCandidateData {
-    /// Attributes of an inferred journey candidate.
+    /// Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::DemInferredJourneyCandidateAttributes,
     /// The unique identifier of the inferred journey.

@@ -14,7 +14,7 @@ use std::io::Write;
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct SearchInferredJourneysOptionalParams {
-    /// Filter by inferred journey status. Use `candidate` (default) to retrieve journeys suggested for promotion, or `ignored` to retrieve journeys that have been dismissed.
+    /// Filter by inferred journey status. Use `candidate` (default) to retrieve proposed journeys, or `ignored` to retrieve suggestions dismissed by the current user.
     pub status: Option<crate::datadogV2::model::DemInferredJourneyStatus>,
     /// Fuzzy search query to filter inferred journeys by name.
     pub q: Option<String>,
@@ -23,7 +23,7 @@ pub struct SearchInferredJourneysOptionalParams {
 }
 
 impl SearchInferredJourneysOptionalParams {
-    /// Filter by inferred journey status. Use `candidate` (default) to retrieve journeys suggested for promotion, or `ignored` to retrieve journeys that have been dismissed.
+    /// Filter by inferred journey status. Use `candidate` (default) to retrieve proposed journeys, or `ignored` to retrieve suggestions dismissed by the current user.
     pub fn status(mut self, value: crate::datadogV2::model::DemInferredJourneyStatus) -> Self {
         self.status = Some(value);
         self
@@ -48,7 +48,7 @@ pub struct SearchJourneysOptionalParams {
     pub query: Option<String>,
     /// The offset for pagination.
     pub page_offset: Option<i64>,
-    /// The maximum number of results to return.
+    /// The maximum number of results to return, from 1 to 100. Defaults to 50. Values outside this range use the default.
     pub page_limit: Option<i64>,
     /// Filter journeys by creator handle.
     pub creator: Option<String>,
@@ -69,7 +69,7 @@ impl SearchJourneysOptionalParams {
         self.page_offset = Some(value);
         self
     }
-    /// The maximum number of results to return.
+    /// The maximum number of results to return, from 1 to 100. Defaults to 50. Values outside this range use the default.
     pub fn page_limit(mut self, value: i64) -> Self {
         self.page_limit = Some(value);
         self
@@ -277,7 +277,7 @@ impl DEMAPI {
         Self { config, client }
     }
 
-    /// Return DEM journeys associated with multiple given test suite IDs.
+    /// Get the saved DEM journeys associated with the specified Synthetic test suite IDs. To find the journeys associated with a test, pass the IDs of the test suites that contain it. An association doesn't indicate exclusive coverage, a failed test run, or real user impact.
     pub async fn batch_get_journeys_by_test_suite_i_ds(
         &self,
         body: crate::datadogV2::model::DemBatchGetJourneysRequest,
@@ -302,7 +302,7 @@ impl DEMAPI {
         }
     }
 
-    /// Return DEM journeys associated with multiple given test suite IDs.
+    /// Get the saved DEM journeys associated with the specified Synthetic test suite IDs. To find the journeys associated with a test, pass the IDs of the test suites that contain it. An association doesn't indicate exclusive coverage, a failed test run, or real user impact.
     pub async fn batch_get_journeys_by_test_suite_i_ds_with_http_info(
         &self,
         body: crate::datadogV2::model::DemBatchGetJourneysRequest,
@@ -1178,7 +1178,7 @@ impl DEMAPI {
         }
     }
 
-    /// Retrieve a single DEM journey by its ID.
+    /// Get a saved DEM journey and its technical health, evaluated from composite SLOs. The response includes `journey_rum`, which contains the global filter, the ordered start and stop boundaries, and the saved variants. Each variant adds intermediate steps between the boundaries. The response also includes `test_suite`, if available. `state.signals` lists the contributing SLOs. For each signal, `signal_ref` is the SLO ID and `signal_type` is either `test_suite_slo` or `operation_slo`. An unhealthy operation SLO indicates a problem relative to that operation's configured objective. To investigate, review the SLO definition and its telemetry. Technical health doesn't measure journey conversion or observed user impact. A `No Data` status doesn't indicate a specific cause, missing RUM or test data, or zero users.
     pub async fn get_journey(
         &self,
         journey_id: String,
@@ -1197,7 +1197,7 @@ impl DEMAPI {
         }
     }
 
-    /// Retrieve a single DEM journey by its ID.
+    /// Get a saved DEM journey and its technical health, evaluated from composite SLOs. The response includes `journey_rum`, which contains the global filter, the ordered start and stop boundaries, and the saved variants. Each variant adds intermediate steps between the boundaries. The response also includes `test_suite`, if available. `state.signals` lists the contributing SLOs. For each signal, `signal_ref` is the SLO ID and `signal_type` is either `test_suite_slo` or `operation_slo`. An unhealthy operation SLO indicates a problem relative to that operation's configured objective. To investigate, review the SLO definition and its telemetry. Technical health doesn't measure journey conversion or observed user impact. A `No Data` status doesn't indicate a specific cause, missing RUM or test data, or zero users.
     pub async fn get_journey_with_http_info(
         &self,
         journey_id: String,
@@ -1283,7 +1283,7 @@ impl DEMAPI {
         }
     }
 
-    /// Retrieve AI-recommended synthetic tests for a DEM journey. Returns an empty list when no recommendation is available.
+    /// This endpoint is deprecated and doesn't return new test recommendations. To find the tests configured for a journey, read the journey's `test_suite` and its members. To find coverage by existing tests, use the Synthetics coverage API.
     pub async fn get_journey_recommended_tests(
         &self,
         journey_id: String,
@@ -1308,7 +1308,7 @@ impl DEMAPI {
         }
     }
 
-    /// Retrieve AI-recommended synthetic tests for a DEM journey. Returns an empty list when no recommendation is available.
+    /// This endpoint is deprecated and doesn't return new test recommendations. To find the tests configured for a journey, read the journey's `test_suite` and its members. To find coverage by existing tests, use the Synthetics coverage API.
     pub async fn get_journey_recommended_tests_with_http_info(
         &self,
         journey_id: String,
@@ -1486,7 +1486,7 @@ impl DEMAPI {
         }
     }
 
-    /// Search for inferred DEM journeys by status. Returns candidates (status=candidate, the default) or ignored journeys (status=ignored). Supports optional fuzzy name filtering and app ID filtering.
+    /// Search inferred DEM journeys by status, with optional fuzzy name and application filtering. `status=candidate` (default) returns proposed journeys, and `status=ignored` returns suggestions that the current user dismissed. Candidates can include RUM predicates and variants, but they aren't saved journeys. A dismissal applies only to the current user, not to the whole team. The rank of a result doesn't reflect business impact or a display threshold.
     pub async fn search_inferred_journeys(
         &self,
         params: SearchInferredJourneysOptionalParams,
@@ -1508,7 +1508,7 @@ impl DEMAPI {
         }
     }
 
-    /// Search for inferred DEM journeys by status. Returns candidates (status=candidate, the default) or ignored journeys (status=ignored). Supports optional fuzzy name filtering and app ID filtering.
+    /// Search inferred DEM journeys by status, with optional fuzzy name and application filtering. `status=candidate` (default) returns proposed journeys, and `status=ignored` returns suggestions that the current user dismissed. Candidates can include RUM predicates and variants, but they aren't saved journeys. A dismissal applies only to the current user, not to the whole team. The rank of a result doesn't reflect business impact or a display threshold.
     pub async fn search_inferred_journeys_with_http_info(
         &self,
         params: SearchInferredJourneysOptionalParams,
@@ -1611,7 +1611,7 @@ impl DEMAPI {
         }
     }
 
-    /// Search for DEM journeys with optional filtering by query, creator, team, and app.
+    /// Search saved DEM journeys with optional filtering by query, creator, team, and application. Results are paginated, so retrieve all pages to get the complete list. Each journey includes its saved RUM boundaries, global filter, and nested variants in `journey_rum`. The returned `state` and `signals` summarize technical health based on Synthetic test suite SLOs and RUM operation SLOs. Technical health is separate from journey conversion and user counts. A `No Data` status doesn't mean there are zero users or that RUM or test data is missing. To get detailed signal information, use the get journey endpoint.
     pub async fn search_journeys(
         &self,
         params: SearchJourneysOptionalParams,
@@ -1631,7 +1631,7 @@ impl DEMAPI {
         }
     }
 
-    /// Search for DEM journeys with optional filtering by query, creator, team, and app.
+    /// Search saved DEM journeys with optional filtering by query, creator, team, and application. Results are paginated, so retrieve all pages to get the complete list. Each journey includes its saved RUM boundaries, global filter, and nested variants in `journey_rum`. The returned `state` and `signals` summarize technical health based on Synthetic test suite SLOs and RUM operation SLOs. Technical health is separate from journey conversion and user counts. A `No Data` status doesn't mean there are zero users or that RUM or test data is missing. To get detailed signal information, use the get journey endpoint.
     pub async fn search_journeys_with_http_info(
         &self,
         params: SearchJourneysOptionalParams,

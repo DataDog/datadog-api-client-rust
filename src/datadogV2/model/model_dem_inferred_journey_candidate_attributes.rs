@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Attributes of an inferred journey candidate.
+/// Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -21,7 +21,7 @@ pub struct DemInferredJourneyCandidateAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub description: Option<Option<String>>,
-    /// The RUM definition for a DEM journey.
+    /// The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
     #[serde(rename = "journey_rum")]
     pub journey_rum: crate::datadogV2::model::DemJourneyRum,
     /// The name of the inferred journey.
@@ -33,6 +33,9 @@ pub struct DemInferredJourneyCandidateAttributes {
     /// Ranking score of the inferred journey candidate.
     #[serde(rename = "rank", default, with = "::serde_with::rust::double_option")]
     pub rank: Option<Option<i64>>,
+    /// The current technical health of the journey, evaluated from its contributing signals. Technical health is separate from journey conversion and observed user outcomes. An unknown or no-data state doesn't indicate a specific cause.
+    #[serde(rename = "state")]
+    pub state: Option<crate::datadogV2::model::DemJourneyState>,
     /// List of tags associated with a DEM resource.
     #[serde(rename = "tags")]
     pub tags: Vec<String>,
@@ -41,7 +44,7 @@ pub struct DemInferredJourneyCandidateAttributes {
     pub test_suite: Option<crate::datadogV2::model::DemTestSuiteNested>,
     /// List of variants associated with a DEM journey.
     #[serde(rename = "variants")]
-    pub variants: Vec<crate::datadogV2::model::DemVariant>,
+    pub variants: Option<Vec<crate::datadogV2::model::DemVariant>>,
     #[serde(skip)]
     #[serde(default)]
     pub(crate) _unparsed: bool,
@@ -54,7 +57,6 @@ impl DemInferredJourneyCandidateAttributes {
         name: String,
         org_id: i64,
         tags: Vec<String>,
-        variants: Vec<crate::datadogV2::model::DemVariant>,
     ) -> DemInferredJourneyCandidateAttributes {
         DemInferredJourneyCandidateAttributes {
             created_at,
@@ -63,9 +65,10 @@ impl DemInferredJourneyCandidateAttributes {
             name,
             org_id,
             rank: None,
+            state: None,
             tags,
             test_suite: None,
-            variants,
+            variants: None,
             _unparsed: false,
         }
     }
@@ -80,8 +83,18 @@ impl DemInferredJourneyCandidateAttributes {
         self
     }
 
+    pub fn state(mut self, value: crate::datadogV2::model::DemJourneyState) -> Self {
+        self.state = Some(value);
+        self
+    }
+
     pub fn test_suite(mut self, value: crate::datadogV2::model::DemTestSuiteNested) -> Self {
         self.test_suite = Some(value);
+        self
+    }
+
+    pub fn variants(mut self, value: Vec<crate::datadogV2::model::DemVariant>) -> Self {
+        self.variants = Some(value);
         self
     }
 }
@@ -109,6 +122,7 @@ impl<'de> Deserialize<'de> for DemInferredJourneyCandidateAttributes {
                 let mut name: Option<String> = None;
                 let mut org_id: Option<i64> = None;
                 let mut rank: Option<Option<i64>> = None;
+                let mut state: Option<crate::datadogV2::model::DemJourneyState> = None;
                 let mut tags: Option<Vec<String>> = None;
                 let mut test_suite: Option<crate::datadogV2::model::DemTestSuiteNested> = None;
                 let mut variants: Option<Vec<crate::datadogV2::model::DemVariant>> = None;
@@ -136,6 +150,12 @@ impl<'de> Deserialize<'de> for DemInferredJourneyCandidateAttributes {
                         "rank" => {
                             rank = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "state" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            state = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "tags" => {
                             tags = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -146,6 +166,9 @@ impl<'de> Deserialize<'de> for DemInferredJourneyCandidateAttributes {
                             test_suite = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "variants" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             variants = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -161,7 +184,6 @@ impl<'de> Deserialize<'de> for DemInferredJourneyCandidateAttributes {
                 let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
                 let org_id = org_id.ok_or_else(|| M::Error::missing_field("org_id"))?;
                 let tags = tags.ok_or_else(|| M::Error::missing_field("tags"))?;
-                let variants = variants.ok_or_else(|| M::Error::missing_field("variants"))?;
 
                 let content = DemInferredJourneyCandidateAttributes {
                     created_at,
@@ -170,6 +192,7 @@ impl<'de> Deserialize<'de> for DemInferredJourneyCandidateAttributes {
                     name,
                     org_id,
                     rank,
+                    state,
                     tags,
                     test_suite,
                     variants,

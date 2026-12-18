@@ -6,12 +6,12 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// The RUM definition for a DEM journey.
+/// The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct DemJourneyRum {
-    /// An optional RUM query filter applied to the entire journey.
+    /// An optional RUM query filter applied to the parent journey and all of its variants.
     #[serde(rename = "filter")]
     pub filter: Option<String>,
     /// List of RUM journey steps.
