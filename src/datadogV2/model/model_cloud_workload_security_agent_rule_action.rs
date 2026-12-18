@@ -6,7 +6,9 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// The action the rule can perform if triggered
+/// The action the rule can perform if triggered. Each action must set one of `kill`, `set`, `hash`, `coredump`, or
+/// `network_filter`:
+/// an action with only `log`, `metadata`, or `filter` returns a `400` error.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -27,9 +29,13 @@ pub struct CloudWorkloadSecurityAgentRuleAction {
     #[serde(rename = "kill")]
     pub kill: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleKill>,
     /// The log action applied when the rule is triggered.
+    /// It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+    /// `network_filter`.
     #[serde(rename = "log")]
     pub log: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleActionLog>,
-    /// The metadata action applied on the scope matching the rule
+    /// The metadata action applied on the scope matching the rule.
+    /// It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+    /// `network_filter`.
     #[serde(rename = "metadata")]
     pub metadata: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleActionMetadata>,
     /// The network filter action applied on the network traffic matching the rule.
