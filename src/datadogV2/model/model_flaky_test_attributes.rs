@@ -56,6 +56,10 @@ pub struct FlakyTestAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub impact_score: Option<Option<f64>>,
+    /// Whether the test is suspected flaky: it has flaked, but its flakiness has not been confirmed yet.
+    /// Only returned for organizations with suspected flaky detection enabled.
+    #[serde(rename = "is_suspected_flaky")]
+    pub is_suspected_flaky: Option<bool>,
     /// The branch name where the test exhibited flakiness for the last time.
     #[serde(rename = "last_flaked_branch")]
     pub last_flaked_branch: Option<String>,
@@ -115,6 +119,7 @@ impl FlakyTestAttributes {
             history: None,
             impact_level: None,
             impact_score: None,
+            is_suspected_flaky: None,
             last_flaked_branch: None,
             last_flaked_sha: None,
             last_flaked_ts: None,
@@ -185,6 +190,11 @@ impl FlakyTestAttributes {
 
     pub fn impact_score(mut self, value: Option<f64>) -> Self {
         self.impact_score = Some(value);
+        self
+    }
+
+    pub fn is_suspected_flaky(mut self, value: bool) -> Self {
+        self.is_suspected_flaky = Some(value);
         self
     }
 
@@ -289,6 +299,7 @@ impl<'de> Deserialize<'de> for FlakyTestAttributes {
                 let mut history: Option<Vec<crate::datadogV2::model::FlakyTestHistory>> = None;
                 let mut impact_level: Option<crate::datadogV2::model::FlakyTestImpactLevel> = None;
                 let mut impact_score: Option<Option<f64>> = None;
+                let mut is_suspected_flaky: Option<bool> = None;
                 let mut last_flaked_branch: Option<String> = None;
                 let mut last_flaked_sha: Option<String> = None;
                 let mut last_flaked_ts: Option<i64> = None;
@@ -396,6 +407,13 @@ impl<'de> Deserialize<'de> for FlakyTestAttributes {
                             impact_score =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "is_suspected_flaky" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            is_suspected_flaky =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "last_flaked_branch" => {
                             if v.is_null() {
                                 continue;
@@ -478,6 +496,7 @@ impl<'de> Deserialize<'de> for FlakyTestAttributes {
                     history,
                     impact_level,
                     impact_score,
+                    is_suspected_flaky,
                     last_flaked_branch,
                     last_flaked_sha,
                     last_flaked_ts,
