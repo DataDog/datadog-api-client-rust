@@ -31,8 +31,8 @@ pub struct PartialAPIKeyAttributes {
     #[serde(rename = "modified_at")]
     pub modified_at: Option<String>,
     /// Name of the API key.
-    #[serde(rename = "name")]
-    pub name: Option<String>,
+    #[serde(rename = "name", default, with = "::serde_with::rust::double_option")]
+    pub name: Option<Option<String>>,
     /// Whether the API key can enroll a Private Action Runner.
     #[serde(rename = "private_action_runner_enroll_enabled")]
     pub private_action_runner_enroll_enabled: Option<bool>,
@@ -87,7 +87,7 @@ impl PartialAPIKeyAttributes {
         self
     }
 
-    pub fn name(mut self, value: String) -> Self {
+    pub fn name(mut self, value: Option<String>) -> Self {
         self.name = Some(value);
         self
     }
@@ -139,7 +139,7 @@ impl<'de> Deserialize<'de> for PartialAPIKeyAttributes {
                 let mut date_last_used: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut last4: Option<String> = None;
                 let mut modified_at: Option<String> = None;
-                let mut name: Option<String> = None;
+                let mut name: Option<Option<String>> = None;
                 let mut private_action_runner_enroll_enabled: Option<bool> = None;
                 let mut remote_config_read_enabled: Option<bool> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -180,9 +180,6 @@ impl<'de> Deserialize<'de> for PartialAPIKeyAttributes {
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "private_action_runner_enroll_enabled" => {
