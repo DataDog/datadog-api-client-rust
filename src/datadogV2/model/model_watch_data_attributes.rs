@@ -14,7 +14,7 @@ pub struct WatchDataAttributes {
     /// RUM application ID.
     #[serde(rename = "application_id")]
     pub application_id: uuid::Uuid,
-    /// Data source type indicating the origin of the session data (e.g., rum or product_analytics).
+    /// Data source type indicating the origin of the session data. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`.
     #[serde(rename = "data_source")]
     pub data_source: Option<String>,
     /// Unique identifier of the RUM event that was watched.
