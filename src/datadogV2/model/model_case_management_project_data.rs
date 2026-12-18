@@ -6,12 +6,12 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Data object representing a case management project.
+/// Data object representing a Work Management project.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CaseManagementProjectData {
-    /// Unique identifier of the case management project.
+    /// Unique identifier of the Work Management project.
     #[serde(rename = "id")]
     pub id: String,
     /// Projects resource type.

@@ -17,6 +17,9 @@ pub struct CreateLinearIssueRequestDataAttributes {
     /// Description of the Linear issue. If not provided, the description will be automatically generated.
     #[serde(rename = "description")]
     pub description: Option<String>,
+    /// Due date of the case backing the Linear issue, in `YYYY-MM-DD` format. If not provided, the earliest due date of the findings is used, and the case has no due date when none of the findings has one.
+    #[serde(rename = "due_date")]
+    pub due_date: Option<String>,
     /// Linear label IDs to set on the created issue.
     #[serde(rename = "label_ids")]
     pub label_ids: Option<Vec<String>>,
@@ -29,6 +32,9 @@ pub struct CreateLinearIssueRequestDataAttributes {
     /// Title of the Linear issue. If not provided, the title will be automatically generated.
     #[serde(rename = "title")]
     pub title: Option<String>,
+    /// Unique identifier of the Work Management work item type of the case backing the Linear issue. If not provided, the work item type is Security case type (`00000000-0000-0000-0000-000000000003`).
+    #[serde(rename = "type_id")]
+    pub type_id: Option<uuid::Uuid>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -41,10 +47,12 @@ impl CreateLinearIssueRequestDataAttributes {
         CreateLinearIssueRequestDataAttributes {
             assignee_id: None,
             description: None,
+            due_date: None,
             label_ids: None,
             linear_project_id: None,
             priority: None,
             title: None,
+            type_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -57,6 +65,11 @@ impl CreateLinearIssueRequestDataAttributes {
 
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
+        self
+    }
+
+    pub fn due_date(mut self, value: String) -> Self {
+        self.due_date = Some(value);
         self
     }
 
@@ -77,6 +90,11 @@ impl CreateLinearIssueRequestDataAttributes {
 
     pub fn title(mut self, value: String) -> Self {
         self.title = Some(value);
+        self
+    }
+
+    pub fn type_id(mut self, value: uuid::Uuid) -> Self {
+        self.type_id = Some(value);
         self
     }
 
@@ -114,10 +132,12 @@ impl<'de> Deserialize<'de> for CreateLinearIssueRequestDataAttributes {
             {
                 let mut assignee_id: Option<String> = None;
                 let mut description: Option<String> = None;
+                let mut due_date: Option<String> = None;
                 let mut label_ids: Option<Vec<String>> = None;
                 let mut linear_project_id: Option<String> = None;
                 let mut priority: Option<crate::datadogV2::model::CasePriority> = None;
                 let mut title: Option<String> = None;
+                let mut type_id: Option<uuid::Uuid> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -139,6 +159,12 @@ impl<'de> Deserialize<'de> for CreateLinearIssueRequestDataAttributes {
                             }
                             description =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "due_date" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            due_date = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "label_ids" => {
                             if v.is_null() {
@@ -175,6 +201,12 @@ impl<'de> Deserialize<'de> for CreateLinearIssueRequestDataAttributes {
                             }
                             title = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "type_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            type_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -186,10 +218,12 @@ impl<'de> Deserialize<'de> for CreateLinearIssueRequestDataAttributes {
                 let content = CreateLinearIssueRequestDataAttributes {
                     assignee_id,
                     description,
+                    due_date,
                     label_ids,
                     linear_project_id,
                     priority,
                     title,
+                    type_id,
                     additional_properties,
                     _unparsed,
                 };

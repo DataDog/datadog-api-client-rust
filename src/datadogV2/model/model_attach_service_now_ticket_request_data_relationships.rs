@@ -14,9 +14,12 @@ pub struct AttachServiceNowTicketRequestDataRelationships {
     /// A list of security findings.
     #[serde(rename = "findings")]
     pub findings: crate::datadogV2::model::Findings,
-    /// Case management project.
+    /// Work Management integration template.
+    #[serde(rename = "integration_template")]
+    pub integration_template: Option<crate::datadogV2::model::CaseManagementIntegrationTemplate>,
+    /// Work Management project.
     #[serde(rename = "project")]
-    pub project: crate::datadogV2::model::CaseManagementProject,
+    pub project: Option<crate::datadogV2::model::CaseManagementProject>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -27,14 +30,27 @@ pub struct AttachServiceNowTicketRequestDataRelationships {
 impl AttachServiceNowTicketRequestDataRelationships {
     pub fn new(
         findings: crate::datadogV2::model::Findings,
-        project: crate::datadogV2::model::CaseManagementProject,
     ) -> AttachServiceNowTicketRequestDataRelationships {
         AttachServiceNowTicketRequestDataRelationships {
             findings,
-            project,
+            integration_template: None,
+            project: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn integration_template(
+        mut self,
+        value: crate::datadogV2::model::CaseManagementIntegrationTemplate,
+    ) -> Self {
+        self.integration_template = Some(value);
+        self
+    }
+
+    pub fn project(mut self, value: crate::datadogV2::model::CaseManagementProject) -> Self {
+        self.project = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -64,6 +80,9 @@ impl<'de> Deserialize<'de> for AttachServiceNowTicketRequestDataRelationships {
                 M: MapAccess<'a>,
             {
                 let mut findings: Option<crate::datadogV2::model::Findings> = None;
+                let mut integration_template: Option<
+                    crate::datadogV2::model::CaseManagementIntegrationTemplate,
+                > = None;
                 let mut project: Option<crate::datadogV2::model::CaseManagementProject> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -76,7 +95,17 @@ impl<'de> Deserialize<'de> for AttachServiceNowTicketRequestDataRelationships {
                         "findings" => {
                             findings = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "integration_template" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            integration_template =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "project" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             project = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -87,10 +116,10 @@ impl<'de> Deserialize<'de> for AttachServiceNowTicketRequestDataRelationships {
                     }
                 }
                 let findings = findings.ok_or_else(|| M::Error::missing_field("findings"))?;
-                let project = project.ok_or_else(|| M::Error::missing_field("project"))?;
 
                 let content = AttachServiceNowTicketRequestDataRelationships {
                     findings,
+                    integration_template,
                     project,
                     additional_properties,
                     _unparsed,
