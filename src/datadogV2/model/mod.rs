@@ -19114,6 +19114,8 @@ pub mod model_create_maintenance_request_data_relationships_template;
 pub use self::model_create_maintenance_request_data_relationships_template::CreateMaintenanceRequestDataRelationshipsTemplate;
 pub mod model_create_maintenance_request_data_relationships_template_data;
 pub use self::model_create_maintenance_request_data_relationships_template_data::CreateMaintenanceRequestDataRelationshipsTemplateData;
+pub mod model_maintenance_request_meta;
+pub use self::model_maintenance_request_meta::MaintenanceRequestMeta;
 pub mod model_maintenance;
 pub use self::model_maintenance::Maintenance;
 pub mod model_create_backfilled_maintenance_request;
