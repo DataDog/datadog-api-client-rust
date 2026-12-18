@@ -14,6 +14,10 @@ pub struct GpuBenchmarkRunImportRequest {
     /// The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
     #[serde(rename = "file")]
     pub file: Option<Vec<u8>>,
+    /// The UTC offset of the file's `start_time` and `end_time` when they have none, from `-12:00` to
+    /// `+14:00`. Times with an offset keep it. Defaults to UTC.
+    #[serde(rename = "utc_offset")]
+    pub utc_offset: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,6 +29,7 @@ impl GpuBenchmarkRunImportRequest {
     pub fn new() -> GpuBenchmarkRunImportRequest {
         GpuBenchmarkRunImportRequest {
             file: None,
+            utc_offset: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -32,6 +37,11 @@ impl GpuBenchmarkRunImportRequest {
 
     pub fn file(mut self, value: Vec<u8>) -> Self {
         self.file = Some(value);
+        self
+    }
+
+    pub fn utc_offset(mut self, value: String) -> Self {
+        self.utc_offset = Some(value);
         self
     }
 
@@ -68,6 +78,7 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunImportRequest {
                 M: MapAccess<'a>,
             {
                 let mut file: Option<Vec<u8>> = None;
+                let mut utc_offset: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -82,6 +93,12 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunImportRequest {
                             }
                             file = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "utc_offset" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            utc_offset = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -92,6 +109,7 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunImportRequest {
 
                 let content = GpuBenchmarkRunImportRequest {
                     file,
+                    utc_offset,
                     additional_properties,
                     _unparsed,
                 };
