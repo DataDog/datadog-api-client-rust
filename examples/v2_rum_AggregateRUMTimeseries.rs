@@ -11,8 +11,8 @@ async fn main() {
     let api = RUMAPI::with_config(configuration);
     let resp = api
         .aggregate_rum_timeseries(
-            Uuid::parse_str("2e3e5d49-2833-4fdf-944d-dc73cd6676c8").expect("invalid UUID"),
-            Uuid::parse_str("134f6c05-7da5-42bf-93d6-5f8f17166b21").expect("invalid UUID"),
+            Uuid::parse_str("00000000-0000-0000-0000-000000000000").expect("invalid UUID"),
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
             RUMTimeseriesName::CPU,
             1785924000000,
             1785924001000,

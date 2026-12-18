@@ -2,19 +2,16 @@
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_rum_retention_quotas::RUMRetentionQuotasAPI;
 use datadog_api_client::datadogV2::model::RUMRetentionQuotaScopeType;
+use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
-    // there is a valid "rum_application" in the system
-    let rum_application_data_id =
-        uuid::Uuid::parse_str(&std::env::var("RUM_APPLICATION_DATA_ID").unwrap())
-            .expect("Invalid UUID");
     let configuration = datadog::Configuration::new();
     let api = RUMRetentionQuotasAPI::with_config(configuration);
     let resp = api
         .get_rum_quota_config(
             RUMRetentionQuotaScopeType::APPLICATION,
-            rum_application_data_id.clone(),
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
         )
         .await;
     if let Ok(value) = resp {

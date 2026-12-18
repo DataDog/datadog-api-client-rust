@@ -5,22 +5,22 @@ use datadog_api_client::datadogV2::model::RUMArchiveConfigType;
 use datadog_api_client::datadogV2::model::RUMArchiveConfigUpsertAttributes;
 use datadog_api_client::datadogV2::model::RUMArchiveConfigUpsertData;
 use datadog_api_client::datadogV2::model::RUMArchiveConfigUpsertRequest;
+use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
-    // there is a valid "rum_application" in the system
-    let rum_application_data_id =
-        uuid::Uuid::parse_str(&std::env::var("RUM_APPLICATION_DATA_ID").unwrap())
-            .expect("Invalid UUID");
     let body = RUMArchiveConfigUpsertRequest::new(RUMArchiveConfigUpsertData::new(
         RUMArchiveConfigUpsertAttributes::new(true).retention_days(90),
-        rum_application_data_id.clone(),
+        Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
         RUMArchiveConfigType::RUM_ARCHIVE_CONFIG,
     ));
     let configuration = datadog::Configuration::new();
     let api = RUMManagedArchivesAPI::with_config(configuration);
     let resp = api
-        .update_rum_archive_config(rum_application_data_id.clone(), body)
+        .update_rum_archive_config(
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
+            body,
+        )
         .await;
     if let Ok(value) = resp {
         println!("{:#?}", value);

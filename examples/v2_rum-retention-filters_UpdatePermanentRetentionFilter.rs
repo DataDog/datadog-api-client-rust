@@ -7,13 +7,10 @@ use datadog_api_client::datadogV2::model::RUMPermanentRetentionFilterType;
 use datadog_api_client::datadogV2::model::RUMPermanentRetentionFilterUpdateAttributes;
 use datadog_api_client::datadogV2::model::RUMPermanentRetentionFilterUpdateData;
 use datadog_api_client::datadogV2::model::RUMPermanentRetentionFilterUpdateRequest;
+use uuid::Uuid;
 
 #[tokio::main]
 async fn main() {
-    // there is a valid "rum_application" in the system
-    let rum_application_data_id =
-        uuid::Uuid::parse_str(&std::env::var("RUM_APPLICATION_DATA_ID").unwrap())
-            .expect("Invalid UUID");
     let body =
         RUMPermanentRetentionFilterUpdateRequest::new(RUMPermanentRetentionFilterUpdateData::new(
             RUMPermanentRetentionFilterUpdateAttributes::new().cross_product_sampling(
@@ -28,7 +25,7 @@ async fn main() {
     let api = RUMRetentionFiltersAPI::with_config(configuration);
     let resp = api
         .update_permanent_retention_filter(
-            rum_application_data_id.clone(),
+            Uuid::parse_str("15941ba1-e256-4701-9443-96c824b13e88").expect("invalid UUID"),
             RUMPermanentRetentionFilterID::SYNTHETICS_SESSIONS,
             body,
         )
