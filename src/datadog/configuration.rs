@@ -451,6 +451,10 @@ impl Default for Configuration {
                 false,
             ),
             ("v2.get_security_monitoring_rule_proposal".to_owned(), false),
+            (
+                "v2.get_security_monitoring_scheduled_rule_executions".to_owned(),
+                false,
+            ),
             ("v2.get_signal_entities".to_owned(), false),
             ("v2.get_single_entity_context".to_owned(), false),
             ("v2.get_static_analysis_default_rulesets".to_owned(), false),
@@ -504,6 +508,10 @@ impl Default for Configuration {
                 false,
             ),
             ("v2.list_security_monitoring_datasets".to_owned(), false),
+            (
+                "v2.list_security_monitoring_failed_scheduled_rules".to_owned(),
+                false,
+            ),
             ("v2.list_security_monitoring_histsignals".to_owned(), false),
             (
                 "v2.list_security_monitoring_integration_configs".to_owned(),
