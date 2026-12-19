@@ -23,6 +23,9 @@ pub enum ObservabilityPipelineConfigSourceItem {
     ObservabilityPipelineCrowdStrikeFdrSource(
         Box<crate::datadogV2::model::ObservabilityPipelineCrowdStrikeFdrSource>,
     ),
+    ObservabilityPipelineDatabaseSource(
+        Box<crate::datadogV2::model::ObservabilityPipelineDatabaseSource>,
+    ),
     ObservabilityPipelineFluentBitSource(
         Box<crate::datadogV2::model::ObservabilityPipelineFluentBitSource>,
     ),
@@ -125,6 +128,16 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineConfigSourceItem {
         {
             if !_v._unparsed {
                 return Ok(ObservabilityPipelineConfigSourceItem::ObservabilityPipelineCrowdStrikeFdrSource(_v));
+            }
+        }
+        if let Ok(_v) = serde_json::from_value::<
+            Box<crate::datadogV2::model::ObservabilityPipelineDatabaseSource>,
+        >(value.clone())
+        {
+            if !_v._unparsed {
+                return Ok(
+                    ObservabilityPipelineConfigSourceItem::ObservabilityPipelineDatabaseSource(_v),
+                );
             }
         }
         if let Ok(_v) = serde_json::from_value::<
