@@ -548,6 +548,15 @@ pub enum DeleteHistoricalMetricsConfigurationError {
     UnknownValue(serde_json::Value),
 }
 
+/// DeleteMetricPercentileAggregationsError is a struct for typed errors of method [`MetricsAPI::delete_metric_percentile_aggregations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteMetricPercentileAggregationsError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// DeleteTagAggregationRuleError is a struct for typed errors of method [`MetricsAPI::delete_tag_aggregation_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -604,6 +613,15 @@ pub enum GetDerivedMetricError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetHistoricalMetricsConfigurationError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetMetricPercentileAggregationsError is a struct for typed errors of method [`MetricsAPI::get_metric_percentile_aggregations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetMetricPercentileAggregationsError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -784,6 +802,15 @@ pub enum SubmitMetricsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateDerivedMetricError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateMetricPercentileAggregationsError is a struct for typed errors of method [`MetricsAPI::update_metric_percentile_aggregations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMetricPercentileAggregationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -2114,6 +2141,128 @@ impl MetricsAPI {
         }
     }
 
+    /// Disable percentile aggregations for one metric without deleting the metric or its tag
+    /// configuration. Existing tag keys, allow-list or deny-list mode, and tag indexing rule
+    /// ownership are preserved. A tag configuration is not required or created.
+    ///
+    /// Returns `204 No Content` with an empty response body when disabling succeeds, when
+    /// percentiles are already disabled, when the metric or its distribution aggregation
+    /// configuration is missing or deleted, or when the metric is no longer a distribution metric.
+    /// Unlike PUT with `enabled: false`, DELETE treats a non-distribution metric as a successful
+    /// no-op. Derived and other ineligible distribution metrics are still rejected with `400 Bad Request`;
+    /// other failures are not treated as successful cleanup.
+    ///
+    /// Subsequent GET requests are eventually consistent and can temporarily contain the previous setting.
+    /// Errors use an `errors` array of strings.
+    /// Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+    /// Grant `metric_percentiles_write` alone for least-privilege percentile management
+    /// without metric tag write access.
+    pub async fn delete_metric_percentile_aggregations(
+        &self,
+        metric_name: String,
+    ) -> Result<(), datadog::Error<DeleteMetricPercentileAggregationsError>> {
+        match self
+            .delete_metric_percentile_aggregations_with_http_info(metric_name)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Disable percentile aggregations for one metric without deleting the metric or its tag
+    /// configuration. Existing tag keys, allow-list or deny-list mode, and tag indexing rule
+    /// ownership are preserved. A tag configuration is not required or created.
+    ///
+    /// Returns `204 No Content` with an empty response body when disabling succeeds, when
+    /// percentiles are already disabled, when the metric or its distribution aggregation
+    /// configuration is missing or deleted, or when the metric is no longer a distribution metric.
+    /// Unlike PUT with `enabled: false`, DELETE treats a non-distribution metric as a successful
+    /// no-op. Derived and other ineligible distribution metrics are still rejected with `400 Bad Request`;
+    /// other failures are not treated as successful cleanup.
+    ///
+    /// Subsequent GET requests are eventually consistent and can temporarily contain the previous setting.
+    /// Errors use an `errors` array of strings.
+    /// Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+    /// Grant `metric_percentiles_write` alone for least-privilege percentile management
+    /// without metric tag write access.
+    pub async fn delete_metric_percentile_aggregations_with_http_info(
+        &self,
+        metric_name: String,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteMetricPercentileAggregationsError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_metric_percentile_aggregations";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/metrics/{metric_name}/percentile-aggregations",
+            local_configuration.get_operation_host(local_operation_id),
+            metric_name = datadog::urlencode(metric_name)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteMetricPercentileAggregationsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Delete one tag aggregation rule.
     pub async fn delete_tag_aggregation_rule(
         &self,
@@ -2880,6 +3029,138 @@ impl MetricsAPI {
             };
         } else {
             let local_entity: Option<GetHistoricalMetricsConfigurationError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the percentile aggregation setting for one distribution metric.
+    /// A tag configuration is not required. A distribution metric with disabled percentile
+    /// aggregations returns `200 OK` with `enabled: false`, not `404 Not Found`.
+    ///
+    /// Returns `404 Not Found` if the metric or its distribution aggregation configuration is
+    /// missing or deleted, or if the metric is no longer a distribution metric.
+    /// Reads are eventually consistent: after a PUT or DELETE, this response can temporarily
+    /// contain the previous setting.
+    ///
+    /// Errors use an `errors` array of strings.
+    /// Requires the `metrics_read` permission.
+    pub async fn get_metric_percentile_aggregations(
+        &self,
+        metric_name: String,
+    ) -> Result<
+        crate::datadogV2::model::MetricPercentileAggregationResponse,
+        datadog::Error<GetMetricPercentileAggregationsError>,
+    > {
+        match self
+            .get_metric_percentile_aggregations_with_http_info(metric_name)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the percentile aggregation setting for one distribution metric.
+    /// A tag configuration is not required. A distribution metric with disabled percentile
+    /// aggregations returns `200 OK` with `enabled: false`, not `404 Not Found`.
+    ///
+    /// Returns `404 Not Found` if the metric or its distribution aggregation configuration is
+    /// missing or deleted, or if the metric is no longer a distribution metric.
+    /// Reads are eventually consistent: after a PUT or DELETE, this response can temporarily
+    /// contain the previous setting.
+    ///
+    /// Errors use an `errors` array of strings.
+    /// Requires the `metrics_read` permission.
+    pub async fn get_metric_percentile_aggregations_with_http_info(
+        &self,
+        metric_name: String,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::MetricPercentileAggregationResponse>,
+        datadog::Error<GetMetricPercentileAggregationsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_metric_percentile_aggregations";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/metrics/{metric_name}/percentile-aggregations",
+            local_configuration.get_operation_host(local_operation_id),
+            metric_name = datadog::urlencode(metric_name)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::MetricPercentileAggregationResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetMetricPercentileAggregationsError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -5979,6 +6260,199 @@ impl MetricsAPI {
             };
         } else {
             let local_entity: Option<UpdateDerivedMetricError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Enable or disable percentile aggregations for one existing distribution metric.
+    /// Set the required `enabled` attribute to `true` to enable them or `false` to disable them.
+    /// A tag configuration is not required or created. Existing tag keys, allow-list or deny-list
+    /// mode, and tag indexing rule ownership are preserved.
+    ///
+    /// Standard and integration distribution metrics are supported. Non-distribution metrics,
+    /// derived metrics, and other metrics ineligible for percentile configuration are rejected
+    /// with `400 Bad Request`.
+    /// A missing metric or distribution aggregation configuration returns `404 Not Found`.
+    /// These checks also apply when `enabled` is `false`; use DELETE for idempotent cleanup.
+    ///
+    /// A successful response contains the committed setting. Subsequent GET requests are
+    /// eventually consistent and can temporarily contain the previous setting.
+    /// Errors use an `errors` array of strings.
+    /// Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+    /// Grant `metric_percentiles_write` alone for least-privilege percentile management
+    /// without metric tag write access.
+    pub async fn update_metric_percentile_aggregations(
+        &self,
+        metric_name: String,
+        body: crate::datadogV2::model::MetricPercentileAggregationRequest,
+    ) -> Result<
+        crate::datadogV2::model::MetricPercentileAggregationResponse,
+        datadog::Error<UpdateMetricPercentileAggregationsError>,
+    > {
+        match self
+            .update_metric_percentile_aggregations_with_http_info(metric_name, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Enable or disable percentile aggregations for one existing distribution metric.
+    /// Set the required `enabled` attribute to `true` to enable them or `false` to disable them.
+    /// A tag configuration is not required or created. Existing tag keys, allow-list or deny-list
+    /// mode, and tag indexing rule ownership are preserved.
+    ///
+    /// Standard and integration distribution metrics are supported. Non-distribution metrics,
+    /// derived metrics, and other metrics ineligible for percentile configuration are rejected
+    /// with `400 Bad Request`.
+    /// A missing metric or distribution aggregation configuration returns `404 Not Found`.
+    /// These checks also apply when `enabled` is `false`; use DELETE for idempotent cleanup.
+    ///
+    /// A successful response contains the committed setting. Subsequent GET requests are
+    /// eventually consistent and can temporarily contain the previous setting.
+    /// Errors use an `errors` array of strings.
+    /// Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+    /// Grant `metric_percentiles_write` alone for least-privilege percentile management
+    /// without metric tag write access.
+    pub async fn update_metric_percentile_aggregations_with_http_info(
+        &self,
+        metric_name: String,
+        body: crate::datadogV2::model::MetricPercentileAggregationRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::MetricPercentileAggregationResponse>,
+        datadog::Error<UpdateMetricPercentileAggregationsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_metric_percentile_aggregations";
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/metrics/{metric_name}/percentile-aggregations",
+            local_configuration.get_operation_host(local_operation_id),
+            metric_name = datadog::urlencode(metric_name)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::MetricPercentileAggregationResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateMetricPercentileAggregationsError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
