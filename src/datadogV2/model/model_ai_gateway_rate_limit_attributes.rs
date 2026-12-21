@@ -11,6 +11,12 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct AiGatewayRateLimitAttributes {
+    /// Whether the caller can explore matching traffic without exposing protected provider or model references.
+    #[serde(rename = "can_query_matching_traffic")]
+    pub can_query_matching_traffic: Option<bool>,
+    /// Whether the caller can query usage time series for this rate limit's rolling window, including values split by dimension.
+    #[serde(rename = "can_query_window_usage")]
+    pub can_query_window_usage: Option<bool>,
     /// Maximum priced spend per rolling minute, in microcents of 1e-8 USD each, shared by all matching traffic, or per counter for a template rate limit. Null when this rule does not limit cost.
     #[serde(
         rename = "cost_microcents_per_minute",
@@ -129,6 +135,8 @@ impl AiGatewayRateLimitAttributes {
         updated_by: String,
     ) -> AiGatewayRateLimitAttributes {
         AiGatewayRateLimitAttributes {
+            can_query_matching_traffic: None,
+            can_query_window_usage: None,
             cost_microcents_per_minute: None,
             created_at,
             created_by,
@@ -153,6 +161,16 @@ impl AiGatewayRateLimitAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn can_query_matching_traffic(mut self, value: bool) -> Self {
+        self.can_query_matching_traffic = Some(value);
+        self
+    }
+
+    pub fn can_query_window_usage(mut self, value: bool) -> Self {
+        self.can_query_window_usage = Some(value);
+        self
     }
 
     pub fn cost_microcents_per_minute(mut self, value: Option<i64>) -> Self {
@@ -232,6 +250,8 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut can_query_matching_traffic: Option<bool> = None;
+                let mut can_query_window_usage: Option<bool> = None;
                 let mut cost_microcents_per_minute: Option<Option<i64>> = None;
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut created_by: Option<String> = None;
@@ -265,6 +285,20 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "can_query_matching_traffic" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            can_query_matching_traffic =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "can_query_window_usage" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            can_query_window_usage =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "cost_microcents_per_minute" => {
                             cost_microcents_per_minute =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -371,6 +405,8 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
                 let updated_by = updated_by.ok_or_else(|| M::Error::missing_field("updated_by"))?;
 
                 let content = AiGatewayRateLimitAttributes {
+                    can_query_matching_traffic,
+                    can_query_window_usage,
                     cost_microcents_per_minute,
                     created_at,
                     created_by,
