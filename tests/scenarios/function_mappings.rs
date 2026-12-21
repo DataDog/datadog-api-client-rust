@@ -6098,10 +6098,6 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         .function_mappings
         .insert("v2.CreateIncident".into(), test_v2_create_incident);
     world.function_mappings.insert(
-        "v2.DeleteGlobalIncidentHandle".into(),
-        test_v2_delete_global_incident_handle,
-    );
-    world.function_mappings.insert(
         "v2.ListGlobalIncidentHandles".into(),
         test_v2_list_global_incident_handles,
     );
@@ -6112,6 +6108,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.UpdateGlobalIncidentHandle".into(),
         test_v2_update_global_incident_handle,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteGlobalIncidentHandle".into(),
+        test_v2_delete_global_incident_handle,
     );
     world.function_mappings.insert(
         "v2.GetGlobalIncidentSettings".into(),
@@ -48667,33 +48667,6 @@ fn test_v2_create_incident(world: &mut DatadogWorld, _parameters: &HashMap<Strin
     world.response.code = response.status.as_u16();
 }
 
-fn test_v2_delete_global_incident_handle(
-    world: &mut DatadogWorld,
-    _parameters: &HashMap<String, Value>,
-) {
-    let api = world
-        .api_instances
-        .v2_api_incidents
-        .as_ref()
-        .expect("api instance not found");
-    let response = match block_on(api.delete_global_incident_handle_with_http_info()) {
-        Ok(response) => response,
-        Err(error) => {
-            return match error {
-                Error::ResponseError(e) => {
-                    world.response.code = e.status.as_u16();
-                    if let Some(entity) = e.entity {
-                        world.response.object = serde_json::to_value(entity).unwrap();
-                    }
-                }
-                _ => panic!("error parsing response: {error}"),
-            };
-        }
-    };
-    world.response.object = serde_json::to_value(response.entity).unwrap();
-    world.response.code = response.status.as_u16();
-}
-
 fn test_v2_list_global_incident_handles(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -48788,6 +48761,36 @@ fn test_v2_update_global_incident_handle(
             };
         }
     };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_global_incident_handle(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_incidents
+        .as_ref()
+        .expect("api instance not found");
+    let incident_handle_id =
+        serde_json::from_value(_parameters.get("incident_handle_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.delete_global_incident_handle_with_http_info(incident_handle_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }

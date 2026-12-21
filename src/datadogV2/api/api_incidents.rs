@@ -5534,8 +5534,12 @@ impl IncidentsAPI {
     /// Delete a global incident handle.
     pub async fn delete_global_incident_handle(
         &self,
+        incident_handle_id: uuid::Uuid,
     ) -> Result<(), datadog::Error<DeleteGlobalIncidentHandleError>> {
-        match self.delete_global_incident_handle_with_http_info().await {
+        match self
+            .delete_global_incident_handle_with_http_info(incident_handle_id)
+            .await
+        {
             Ok(_) => Ok(()),
             Err(err) => Err(err),
         }
@@ -5544,6 +5548,7 @@ impl IncidentsAPI {
     /// Delete a global incident handle.
     pub async fn delete_global_incident_handle_with_http_info(
         &self,
+        incident_handle_id: uuid::Uuid,
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteGlobalIncidentHandleError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_global_incident_handle";
@@ -5559,8 +5564,9 @@ impl IncidentsAPI {
         let local_client = &self.client;
 
         let local_uri_str = format!(
-            "{}/api/v2/incidents/config/global/incident-handles",
-            local_configuration.get_operation_host(local_operation_id)
+            "{}/api/v2/incidents/config/global/incident-handles/{incident_handle_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            incident_handle_id = datadog::urlencode(incident_handle_id.to_string())
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
