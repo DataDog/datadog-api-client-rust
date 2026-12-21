@@ -5299,6 +5299,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world
         .function_mappings
         .insert("v2.GetIssueImpact".into(), test_v2_get_issue_impact);
+    world.function_mappings.insert(
+        "v2.GetErrorTrackingIssueImpactedAccounts".into(),
+        test_v2_get_error_tracking_issue_impacted_accounts,
+    );
+    world.function_mappings.insert(
+        "v2.GetErrorTrackingIssueImpactedUsers".into(),
+        test_v2_get_error_tracking_issue_impacted_users,
+    );
     world
         .function_mappings
         .insert("v2.SnoozeIssue".into(), test_v2_snooze_issue);
@@ -41510,6 +41518,125 @@ fn test_v2_get_issue_impact(world: &mut DatadogWorld, _parameters: &HashMap<Stri
                 };
             }
         };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_error_tracking_issue_impacted_accounts(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_error_tracking
+        .as_ref()
+        .expect("api instance not found");
+    let issue_id = serde_json::from_value(_parameters.get("issue_id").unwrap().clone()).unwrap();
+    let filter_from =
+        serde_json::from_value(_parameters.get("filter[from]").unwrap().clone()).unwrap();
+    let filter_to = serde_json::from_value(_parameters.get("filter[to]").unwrap().clone()).unwrap();
+    let filter_query = _parameters
+        .get("filter[query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_segment_ids = _parameters
+        .get("filter[segment_ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_segment_names = _parameters
+        .get("filter[segment_names]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_segment_only = _parameters
+        .get("filter[segment_only]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_error_tracking::GetErrorTrackingIssueImpactedAccountsOptionalParams::default(
+        );
+    params.filter_query = filter_query;
+    params.filter_segment_ids = filter_segment_ids;
+    params.filter_segment_names = filter_segment_names;
+    params.filter_segment_only = filter_segment_only;
+    params.page_size = page_size;
+    let response = match block_on(
+        api.get_error_tracking_issue_impacted_accounts_with_http_info(
+            issue_id,
+            filter_from,
+            filter_to,
+            params,
+        ),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_error_tracking_issue_impacted_users(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_error_tracking
+        .as_ref()
+        .expect("api instance not found");
+    let issue_id = serde_json::from_value(_parameters.get("issue_id").unwrap().clone()).unwrap();
+    let filter_from =
+        serde_json::from_value(_parameters.get("filter[from]").unwrap().clone()).unwrap();
+    let filter_to = serde_json::from_value(_parameters.get("filter[to]").unwrap().clone()).unwrap();
+    let filter_query = _parameters
+        .get("filter[query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_segment_ids = _parameters
+        .get("filter[segment_ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_segment_names = _parameters
+        .get("filter[segment_names]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_segment_only = _parameters
+        .get("filter[segment_only]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_error_tracking::GetErrorTrackingIssueImpactedUsersOptionalParams::default();
+    params.filter_query = filter_query;
+    params.filter_segment_ids = filter_segment_ids;
+    params.filter_segment_names = filter_segment_names;
+    params.filter_segment_only = filter_segment_only;
+    params.page_size = page_size;
+    let response = match block_on(api.get_error_tracking_issue_impacted_users_with_http_info(
+        issue_id,
+        filter_from,
+        filter_to,
+        params,
+    )) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }
