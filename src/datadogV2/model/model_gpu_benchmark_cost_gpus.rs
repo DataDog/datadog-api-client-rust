@@ -14,9 +14,15 @@ pub struct GpuBenchmarkCostGpus {
     /// Number of GPUs.
     #[serde(rename = "count")]
     pub count: i64,
+    /// Cloud instance type that Cloud Cost Management's catalog priced. Unset for other prices.
+    #[serde(rename = "instance_type")]
+    pub instance_type: Option<String>,
     /// GPU model. Unset when nothing names it.
     #[serde(rename = "model")]
     pub model: Option<String>,
+    /// Cloud region that Cloud Cost Management's catalog priced the instance in. Unset for other prices.
+    #[serde(rename = "region")]
+    pub region: Option<String>,
     /// Role of the workers. Unset for the GPUs the benchmark declares.
     #[serde(rename = "role")]
     pub role: Option<String>,
@@ -34,7 +40,9 @@ impl GpuBenchmarkCostGpus {
     pub fn new(count: i64, usd_per_gpu_hour: f64) -> GpuBenchmarkCostGpus {
         GpuBenchmarkCostGpus {
             count,
+            instance_type: None,
             model: None,
+            region: None,
             role: None,
             usd_per_gpu_hour,
             additional_properties: std::collections::BTreeMap::new(),
@@ -42,8 +50,18 @@ impl GpuBenchmarkCostGpus {
         }
     }
 
+    pub fn instance_type(mut self, value: String) -> Self {
+        self.instance_type = Some(value);
+        self
+    }
+
     pub fn model(mut self, value: String) -> Self {
         self.model = Some(value);
+        self
+    }
+
+    pub fn region(mut self, value: String) -> Self {
+        self.region = Some(value);
         self
     }
 
@@ -79,7 +97,9 @@ impl<'de> Deserialize<'de> for GpuBenchmarkCostGpus {
                 M: MapAccess<'a>,
             {
                 let mut count: Option<i64> = None;
+                let mut instance_type: Option<String> = None;
                 let mut model: Option<String> = None;
+                let mut region: Option<String> = None;
                 let mut role: Option<String> = None;
                 let mut usd_per_gpu_hour: Option<f64> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -93,11 +113,24 @@ impl<'de> Deserialize<'de> for GpuBenchmarkCostGpus {
                         "count" => {
                             count = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "instance_type" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            instance_type =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "model" => {
                             if v.is_null() {
                                 continue;
                             }
                             model = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "region" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            region = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "role" => {
                             if v.is_null() {
@@ -122,7 +155,9 @@ impl<'de> Deserialize<'de> for GpuBenchmarkCostGpus {
 
                 let content = GpuBenchmarkCostGpus {
                     count,
+                    instance_type,
                     model,
+                    region,
                     role,
                     usd_per_gpu_hour,
                     additional_properties,
