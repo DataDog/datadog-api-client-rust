@@ -66,6 +66,9 @@ pub struct SecurityEntityRiskScoreAttributes {
     /// Human-readable name of the resolved identity, when the row represents a group of entities collapsed under a single identity.
     #[serde(rename = "resolvedEntityName")]
     pub resolved_entity_name: Option<String>,
+    /// Identifiers of the cloud resources tied to the entity, collected from its security signals and from its misconfiguration and identity-risk findings. Omitted when the entity has no linked resources.
+    #[serde(rename = "resourceIDs")]
+    pub resource_i_ds: Option<Vec<String>>,
     /// Current risk score for the entity.
     #[serde(rename = "riskScore")]
     pub risk_score: f64,
@@ -124,6 +127,7 @@ impl SecurityEntityRiskScoreAttributes {
             last_detected,
             resolved_entity_id: None,
             resolved_entity_name: None,
+            resource_i_ds: None,
             risk_score,
             risk_score_evolution,
             severity,
@@ -180,6 +184,11 @@ impl SecurityEntityRiskScoreAttributes {
 
     pub fn resolved_entity_name(mut self, value: String) -> Self {
         self.resolved_entity_name = Some(value);
+        self
+    }
+
+    pub fn resource_i_ds(mut self, value: Vec<String>) -> Self {
+        self.resource_i_ds = Some(value);
         self
     }
 
@@ -240,6 +249,7 @@ impl<'de> Deserialize<'de> for SecurityEntityRiskScoreAttributes {
                 let mut last_detected: Option<i64> = None;
                 let mut resolved_entity_id: Option<String> = None;
                 let mut resolved_entity_name: Option<String> = None;
+                let mut resource_i_ds: Option<Vec<String>> = None;
                 let mut risk_score: Option<f64> = None;
                 let mut risk_score_evolution: Option<f64> = None;
                 let mut severity: Option<
@@ -351,6 +361,13 @@ impl<'de> Deserialize<'de> for SecurityEntityRiskScoreAttributes {
                             resolved_entity_name =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "resourceIDs" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            resource_i_ds =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "riskScore" => {
                             risk_score = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -435,6 +452,7 @@ impl<'de> Deserialize<'de> for SecurityEntityRiskScoreAttributes {
                     last_detected,
                     resolved_entity_id,
                     resolved_entity_name,
+                    resource_i_ds,
                     risk_score,
                     risk_score_evolution,
                     severity,
