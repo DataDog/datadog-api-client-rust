@@ -13,6 +13,18 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ObservabilityPipelineAmazonS3Destination {
+    /// Archive Search settings for this Amazon S3 destination.
+    /// The object and its fields are optional and accept null.
+    /// The API matches field names case-insensitively and can return the names as submitted.
+    /// Use the documented spelling with generated clients.
+    #[serde(
+        rename = "archive_search",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub archive_search: Option<
+        Option<crate::datadogV2::model::ObservabilityPipelineAmazonS3DestinationArchiveSearch>,
+    >,
     /// AWS authentication credentials used for accessing AWS services such as S3.
     /// If omitted, the system’s default credentials are used (for example, the IAM role and environment variables).
     #[serde(rename = "auth")]
@@ -76,6 +88,7 @@ impl ObservabilityPipelineAmazonS3Destination {
         type_: crate::datadogV2::model::ObservabilityPipelineAmazonS3DestinationType,
     ) -> ObservabilityPipelineAmazonS3Destination {
         ObservabilityPipelineAmazonS3Destination {
+            archive_search: None,
             auth: None,
             bucket,
             buffer: None,
@@ -92,6 +105,16 @@ impl ObservabilityPipelineAmazonS3Destination {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn archive_search(
+        mut self,
+        value: Option<
+            crate::datadogV2::model::ObservabilityPipelineAmazonS3DestinationArchiveSearch,
+        >,
+    ) -> Self {
+        self.archive_search = Some(value);
+        self
     }
 
     pub fn auth(mut self, value: crate::datadogV2::model::ObservabilityPipelineAwsAuth) -> Self {
@@ -164,6 +187,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineAmazonS3Destination {
             where
                 M: MapAccess<'a>,
             {
+                let mut archive_search: Option<Option<crate::datadogV2::model::ObservabilityPipelineAmazonS3DestinationArchiveSearch>> = None;
                 let mut auth: Option<crate::datadogV2::model::ObservabilityPipelineAwsAuth> = None;
                 let mut bucket: Option<String> = None;
                 let mut buffer: Option<
@@ -193,6 +217,10 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineAmazonS3Destination {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "archive_search" => {
+                            archive_search =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "auth" => {
                             if v.is_null() {
                                 continue;
@@ -313,6 +341,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineAmazonS3Destination {
                 let type_ = type_.ok_or_else(|| M::Error::missing_field("type_"))?;
 
                 let content = ObservabilityPipelineAmazonS3Destination {
+                    archive_search,
                     auth,
                     bucket,
                     buffer,

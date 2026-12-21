@@ -13,6 +13,17 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct AzureStorageDestination {
+    /// Archive Search settings for this Azure Blob Storage destination.
+    /// The object and its fields are optional and accept null.
+    /// The API matches field names case-insensitively and can return the names as submitted.
+    /// Use the documented spelling with generated clients.
+    #[serde(
+        rename = "archive_search",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub archive_search:
+        Option<Option<crate::datadogV2::model::AzureStorageDestinationArchiveSearch>>,
     /// Optional prefix for blobs written to the container.
     #[serde(rename = "blob_prefix")]
     pub blob_prefix: Option<String>,
@@ -54,6 +65,7 @@ impl AzureStorageDestination {
         type_: crate::datadogV2::model::AzureStorageDestinationType,
     ) -> AzureStorageDestination {
         AzureStorageDestination {
+            archive_search: None,
             blob_prefix: None,
             buffer: None,
             compression: None,
@@ -65,6 +77,14 @@ impl AzureStorageDestination {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn archive_search(
+        mut self,
+        value: Option<crate::datadogV2::model::AzureStorageDestinationArchiveSearch>,
+    ) -> Self {
+        self.archive_search = Some(value);
+        self
     }
 
     pub fn blob_prefix(mut self, value: String) -> Self {
@@ -119,6 +139,9 @@ impl<'de> Deserialize<'de> for AzureStorageDestination {
             where
                 M: MapAccess<'a>,
             {
+                let mut archive_search: Option<
+                    Option<crate::datadogV2::model::AzureStorageDestinationArchiveSearch>,
+                > = None;
                 let mut blob_prefix: Option<String> = None;
                 let mut buffer: Option<
                     crate::datadogV2::model::ObservabilityPipelineBufferOptions,
@@ -137,6 +160,10 @@ impl<'de> Deserialize<'de> for AzureStorageDestination {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "archive_search" => {
+                            archive_search =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "blob_prefix" => {
                             if v.is_null() {
                                 continue;
@@ -215,6 +242,7 @@ impl<'de> Deserialize<'de> for AzureStorageDestination {
                 let type_ = type_.ok_or_else(|| M::Error::missing_field("type_"))?;
 
                 let content = AzureStorageDestination {
+                    archive_search,
                     blob_prefix,
                     buffer,
                     compression,

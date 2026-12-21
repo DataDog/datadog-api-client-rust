@@ -17,6 +17,12 @@ pub struct ObservabilityPipelineGoogleCloudStorageDestination {
     /// Access control list setting for objects written to the bucket.
     #[serde(rename = "acl")]
     pub acl: Option<crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationAcl>,
+    /// Archive Search settings for this Google Cloud Storage destination.
+/// The object and its fields are optional and accept null.
+/// The API matches field names case-insensitively and can return the names as submitted.
+/// Use the documented spelling with generated clients.
+    #[serde(rename = "archive_search", default, with = "::serde_with::rust::double_option")]
+    pub archive_search: Option<Option<crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>>,
     /// Google Cloud credentials used to authenticate with Google Cloud Storage.
     #[serde(rename = "auth")]
     pub auth: Option<crate::datadogV2::model::ObservabilityPipelineGcpAuth>,
@@ -27,11 +33,9 @@ pub struct ObservabilityPipelineGoogleCloudStorageDestination {
     #[serde(rename = "buffer")]
     pub buffer: Option<crate::datadogV2::model::ObservabilityPipelineBufferOptions>,
     /// Compression configuration for archived logs. When omitted, logs are compressed with gzip
-    /// for backward compatibility.
+/// for backward compatibility.
     #[serde(rename = "compression")]
-    pub compression: Option<
-        crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationCompression,
-    >,
+    pub compression: Option<crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationCompression>,
     /// Unique identifier for the destination component.
     #[serde(rename = "id")]
     pub id: String,
@@ -46,8 +50,7 @@ pub struct ObservabilityPipelineGoogleCloudStorageDestination {
     pub metadata: Option<Vec<crate::datadogV2::model::ObservabilityPipelineMetadataEntry>>,
     /// Storage class used for objects stored in GCS.
     #[serde(rename = "storage_class")]
-    pub storage_class:
-        crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationStorageClass,
+    pub storage_class: crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationStorageClass,
     /// The destination type. Always `google_cloud_storage`.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationType,
@@ -55,7 +58,7 @@ pub struct ObservabilityPipelineGoogleCloudStorageDestination {
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
     #[serde(default)]
-    pub(crate) _unparsed: bool,
+    pub(crate) _unparsed: bool
 }
 
 impl ObservabilityPipelineGoogleCloudStorageDestination {
@@ -68,6 +71,7 @@ impl ObservabilityPipelineGoogleCloudStorageDestination {
     ) -> ObservabilityPipelineGoogleCloudStorageDestination {
         ObservabilityPipelineGoogleCloudStorageDestination {
             acl: None,
+            archive_search: None,
             auth: None,
             bucket,
             buffer: None,
@@ -88,6 +92,14 @@ impl ObservabilityPipelineGoogleCloudStorageDestination {
         value: crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationAcl,
     ) -> Self {
         self.acl = Some(value);
+        self
+    }
+
+    pub fn archive_search(
+        mut self,
+        value: Option<crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>,
+    ) -> Self {
+        self.archive_search = Some(value);
         self
     }
 
@@ -154,6 +166,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineGoogleCloudStorageDestinatio
                 let mut acl: Option<
                     crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationAcl,
                 > = None;
+                let mut archive_search: Option<Option<crate::datadogV2::model::ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch>> = None;
                 let mut auth: Option<crate::datadogV2::model::ObservabilityPipelineGcpAuth> = None;
                 let mut bucket: Option<String> = None;
                 let mut buffer: Option<
@@ -191,6 +204,10 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineGoogleCloudStorageDestinatio
                                     _ => {}
                                 }
                             }
+                        }
+                        "archive_search" => {
+                            archive_search =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "auth" => {
                             if v.is_null() {
@@ -287,6 +304,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineGoogleCloudStorageDestinatio
 
                 let content = ObservabilityPipelineGoogleCloudStorageDestination {
                     acl,
+                    archive_search,
                     auth,
                     bucket,
                     buffer,
