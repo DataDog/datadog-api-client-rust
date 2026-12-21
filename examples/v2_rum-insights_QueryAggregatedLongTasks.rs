@@ -29,8 +29,7 @@ async fn main() {
         .filter("@session.type:user".to_string()),
         AggregatedLongTasksRequestType::AGGREGATED_LONG_TASKS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.query_aggregated_long_tasks", true);
+    let configuration = datadog::Configuration::new();
     let api = RUMInsightsAPI::with_config(configuration);
     let resp = api.query_aggregated_long_tasks(body).await;
     if let Ok(value) = resp {

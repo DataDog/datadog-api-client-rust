@@ -30,8 +30,7 @@ async fn main() {
         .include_global_appearance(false),
         AggregatedWaterfallRequestType::AGGREGATED_WATERFALL,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.query_aggregated_waterfall", true);
+    let configuration = datadog::Configuration::new();
     let api = RUMInsightsAPI::with_config(configuration);
     let resp = api.query_aggregated_waterfall(body).await;
     if let Ok(value) = resp {
