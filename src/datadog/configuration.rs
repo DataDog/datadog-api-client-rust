@@ -1352,8 +1352,6 @@ impl Default for Configuration {
                 "v2.add_security_agent_outreach_policy_domain".to_owned(),
                 false,
             ),
-            ("v2.count_security_agent_investigations".to_owned(), false),
-            ("v2.create_security_agent_investigation".to_owned(), false),
             (
                 "v2.create_security_agent_situational_knowledge".to_owned(),
                 false,
@@ -1365,14 +1363,12 @@ impl Default for Configuration {
             ),
             ("v2.delete_security_agent_skill".to_owned(), false),
             ("v2.get_security_agent_global_knowledge".to_owned(), false),
-            ("v2.get_security_agent_investigation".to_owned(), false),
             ("v2.get_security_agent_outreach_policy".to_owned(), false),
             (
                 "v2.get_security_agent_situational_knowledge".to_owned(),
                 false,
             ),
             ("v2.get_security_agent_skill".to_owned(), false),
-            ("v2.list_security_agent_investigations".to_owned(), false),
             (
                 "v2.list_security_agent_situational_knowledge".to_owned(),
                 false,

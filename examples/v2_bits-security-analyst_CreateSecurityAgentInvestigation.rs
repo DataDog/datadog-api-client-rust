@@ -16,8 +16,7 @@ async fn main() {
             .rerun(false),
             SecurityAgentInvestigationType::INVESTIGATIONS,
         ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.create_security_agent_investigation", true);
+    let configuration = datadog::Configuration::new();
     let api = BitsSecurityAnalystAPI::with_config(configuration);
     let resp = api.create_security_agent_investigation(body).await;
     if let Ok(value) = resp {
