@@ -47,6 +47,18 @@ pub struct AiGatewayRateLimitAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub monitor_id: Option<Option<i64>>,
+    /// Result of the last attempt to sync the Datadog monitor with this rule. `rejected` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+    #[serde(rename = "monitor_status")]
+    pub monitor_status: Option<crate::datadogV2::model::AiGatewayMonitorStatus>,
+    /// When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+    #[serde(rename = "monitor_status_checked_at")]
+    pub monitor_status_checked_at: Option<chrono::DateTime<chrono::Utc>>,
+    /// Why Datadog rejected the monitor change. Set only when `monitor_status` is `rejected`.
+    #[serde(rename = "monitor_status_reason")]
+    pub monitor_status_reason: Option<String>,
+    /// Tags added to the rate limit's Datadog monitor. Empty when there are none.
+    #[serde(rename = "monitor_tags")]
+    pub monitor_tags: Option<Vec<String>>,
     /// Rate limit name.
     #[serde(rename = "name")]
     pub name: String,
@@ -137,6 +149,10 @@ impl AiGatewayRateLimitAttributes {
             is_template,
             mode,
             monitor_id: None,
+            monitor_status: None,
+            monitor_status_checked_at: None,
+            monitor_status_reason: None,
+            monitor_tags: None,
             name,
             output_tokens_per_minute: None,
             requests_per_minute: None,
@@ -167,6 +183,29 @@ impl AiGatewayRateLimitAttributes {
 
     pub fn monitor_id(mut self, value: Option<i64>) -> Self {
         self.monitor_id = Some(value);
+        self
+    }
+
+    pub fn monitor_status(
+        mut self,
+        value: crate::datadogV2::model::AiGatewayMonitorStatus,
+    ) -> Self {
+        self.monitor_status = Some(value);
+        self
+    }
+
+    pub fn monitor_status_checked_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.monitor_status_checked_at = Some(value);
+        self
+    }
+
+    pub fn monitor_status_reason(mut self, value: String) -> Self {
+        self.monitor_status_reason = Some(value);
+        self
+    }
+
+    pub fn monitor_tags(mut self, value: Vec<String>) -> Self {
+        self.monitor_tags = Some(value);
         self
     }
 
@@ -240,6 +279,11 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
                 let mut is_template: Option<bool> = None;
                 let mut mode: Option<crate::datadogV2::model::AiGatewayRateLimitMode> = None;
                 let mut monitor_id: Option<Option<i64>> = None;
+                let mut monitor_status: Option<crate::datadogV2::model::AiGatewayMonitorStatus> =
+                    None;
+                let mut monitor_status_checked_at: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut monitor_status_reason: Option<String> = None;
+                let mut monitor_tags: Option<Vec<String>> = None;
                 let mut name: Option<String> = None;
                 let mut output_tokens_per_minute: Option<Option<i64>> = None;
                 let mut requests_per_minute: Option<Option<i64>> = None;
@@ -299,6 +343,42 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
                         }
                         "monitor_id" => {
                             monitor_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "monitor_status" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_status =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _monitor_status) = monitor_status {
+                                match _monitor_status {
+                                    crate::datadogV2::model::AiGatewayMonitorStatus::UnparsedObject(_monitor_status) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
+                        "monitor_status_checked_at" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_status_checked_at =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "monitor_status_reason" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_status_reason =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "monitor_tags" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_tags =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -379,6 +459,10 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitAttributes {
                     is_template,
                     mode,
                     monitor_id,
+                    monitor_status,
+                    monitor_status_checked_at,
+                    monitor_status_reason,
+                    monitor_tags,
                     name,
                     output_tokens_per_minute,
                     requests_per_minute,
