@@ -17,6 +17,9 @@ pub struct CreateJiraIssueRequestDataAttributes {
     /// Description of the Jira issue. If not provided, the description will be automatically generated.
     #[serde(rename = "description")]
     pub description: Option<String>,
+    /// Due date of the case backing the Jira issue, in `YYYY-MM-DD` format. If not provided, the earliest due date of the findings is used, and the case has no due date when none of the findings has one. If the Jira integration syncs due dates, the due date is also set on the Jira issue.
+    #[serde(rename = "due_date")]
+    pub due_date: Option<String>,
     /// Custom fields of the Jira issue to create. For the list of available fields, see [Jira documentation](<https://developer.atlassian.com/cloud/jira/platform/rest/v2/api-group-issues/#api-rest-api-2-issue-createmeta-projectidorkey-issuetypes-issuetypeid-get>).
     #[serde(rename = "fields")]
     pub fields: Option<std::collections::BTreeMap<String, serde_json::Value>>,
@@ -26,6 +29,9 @@ pub struct CreateJiraIssueRequestDataAttributes {
     /// Title of the Jira issue. If not provided, the title will be automatically generated.
     #[serde(rename = "title")]
     pub title: Option<String>,
+    /// Unique identifier of the Work Management work item type of the case backing the Jira issue. If not provided, the work item type is Security case type (`00000000-0000-0000-0000-000000000003`).
+    #[serde(rename = "type_id")]
+    pub type_id: Option<uuid::Uuid>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -38,9 +44,11 @@ impl CreateJiraIssueRequestDataAttributes {
         CreateJiraIssueRequestDataAttributes {
             assignee_id: None,
             description: None,
+            due_date: None,
             fields: None,
             priority: None,
             title: None,
+            type_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -56,6 +64,11 @@ impl CreateJiraIssueRequestDataAttributes {
         self
     }
 
+    pub fn due_date(mut self, value: String) -> Self {
+        self.due_date = Some(value);
+        self
+    }
+
     pub fn fields(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
         self.fields = Some(value);
         self
@@ -68,6 +81,11 @@ impl CreateJiraIssueRequestDataAttributes {
 
     pub fn title(mut self, value: String) -> Self {
         self.title = Some(value);
+        self
+    }
+
+    pub fn type_id(mut self, value: uuid::Uuid) -> Self {
+        self.type_id = Some(value);
         self
     }
 
@@ -105,10 +123,12 @@ impl<'de> Deserialize<'de> for CreateJiraIssueRequestDataAttributes {
             {
                 let mut assignee_id: Option<String> = None;
                 let mut description: Option<String> = None;
+                let mut due_date: Option<String> = None;
                 let mut fields: Option<std::collections::BTreeMap<String, serde_json::Value>> =
                     None;
                 let mut priority: Option<crate::datadogV2::model::CasePriority> = None;
                 let mut title: Option<String> = None;
+                let mut type_id: Option<uuid::Uuid> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -130,6 +150,12 @@ impl<'de> Deserialize<'de> for CreateJiraIssueRequestDataAttributes {
                             }
                             description =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "due_date" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            due_date = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "fields" => {
                             if v.is_null() {
@@ -159,6 +185,12 @@ impl<'de> Deserialize<'de> for CreateJiraIssueRequestDataAttributes {
                             }
                             title = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "type_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            type_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -170,9 +202,11 @@ impl<'de> Deserialize<'de> for CreateJiraIssueRequestDataAttributes {
                 let content = CreateJiraIssueRequestDataAttributes {
                     assignee_id,
                     description,
+                    due_date,
                     fields,
                     priority,
                     title,
+                    type_id,
                     additional_properties,
                     _unparsed,
                 };

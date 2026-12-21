@@ -39,6 +39,7 @@ async fn main() {
                                 )
                             ],
                         ),
+                    ).project(
                         CaseManagementProject::new(
                             CaseManagementProjectData::new(
                                 "959a6f71-bac8-4027-b1d3-2264f569296f".to_string(),

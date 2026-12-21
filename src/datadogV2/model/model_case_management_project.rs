@@ -6,12 +6,12 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Case management project.
+/// Work Management project.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CaseManagementProject {
-    /// Data object representing a case management project.
+    /// Data object representing a Work Management project.
     #[serde(rename = "data")]
     pub data: crate::datadogV2::model::CaseManagementProjectData,
     #[serde(flatten)]

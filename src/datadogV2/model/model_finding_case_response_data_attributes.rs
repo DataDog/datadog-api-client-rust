@@ -71,6 +71,9 @@ pub struct FindingCaseResponseDataAttributes {
     /// Type of the case. For security cases, this is always "SECURITY".
     #[serde(rename = "type")]
     pub type_: Option<String>,
+    /// Unique identifier of the Work Management work item type.
+    #[serde(rename = "type_id")]
+    pub type_id: Option<uuid::Uuid>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -101,6 +104,7 @@ impl FindingCaseResponseDataAttributes {
             status_name: None,
             title: None,
             type_: None,
+            type_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -209,6 +213,11 @@ impl FindingCaseResponseDataAttributes {
         self
     }
 
+    pub fn type_id(mut self, value: uuid::Uuid) -> Self {
+        self.type_id = Some(value);
+        self
+    }
+
     pub fn additional_properties(
         mut self,
         value: std::collections::BTreeMap<String, serde_json::Value>,
@@ -263,6 +272,7 @@ impl<'de> Deserialize<'de> for FindingCaseResponseDataAttributes {
                 let mut status_name: Option<String> = None;
                 let mut title: Option<String> = None;
                 let mut type_: Option<String> = None;
+                let mut type_id: Option<uuid::Uuid> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -400,6 +410,12 @@ impl<'de> Deserialize<'de> for FindingCaseResponseDataAttributes {
                             }
                             type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "type_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            type_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -429,6 +445,7 @@ impl<'de> Deserialize<'de> for FindingCaseResponseDataAttributes {
                     status_name,
                     title,
                     type_,
+                    type_id,
                     additional_properties,
                     _unparsed,
                 };
