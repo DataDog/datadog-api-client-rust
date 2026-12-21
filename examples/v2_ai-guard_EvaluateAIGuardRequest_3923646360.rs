@@ -25,8 +25,7 @@ async fn main() {
         )),
         AIGuardEvaluationType::EVALUATIONS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.evaluate_ai_guard_request", true);
+    let configuration = datadog::Configuration::new();
     let api = AIGuardAPI::with_config(configuration);
     let resp = api.evaluate_ai_guard_request(body).await;
     if let Ok(value) = resp {
