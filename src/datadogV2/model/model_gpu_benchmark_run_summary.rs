@@ -14,7 +14,7 @@ pub struct GpuBenchmarkRunSummary {
     /// Share of requests within the targets, from 0 to 1. Only set when the run has targets.
     #[serde(rename = "good_request_fraction")]
     pub good_request_fraction: Option<f64>,
-    /// Percentiles of a latency, in milliseconds.
+    /// Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
     #[serde(rename = "itl_ms")]
     pub itl_ms: crate::datadogV2::model::GpuBenchmarkLatencyStats,
     /// Output tokens per second, across all requests.
@@ -30,10 +30,13 @@ pub struct GpuBenchmarkRunSummary {
     /// rate.
     #[serde(rename = "sessions")]
     pub sessions: Option<crate::datadogV2::model::GpuBenchmarkSessionSummary>,
+    /// Number of requests that succeeded, the samples behind the latency means and standard deviations.
+    #[serde(rename = "successful_request_count")]
+    pub successful_request_count: Option<i64>,
     /// Input and output tokens per second, across all requests.
     #[serde(rename = "total_token_throughput")]
     pub total_token_throughput: f64,
-    /// Percentiles of a latency, in milliseconds.
+    /// Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
     #[serde(rename = "ttft_ms")]
     pub ttft_ms: crate::datadogV2::model::GpuBenchmarkLatencyStats,
     #[serde(flatten)]
@@ -57,6 +60,7 @@ impl GpuBenchmarkRunSummary {
             output_token_throughput,
             request_throughput,
             sessions: None,
+            successful_request_count: None,
             total_token_throughput,
             ttft_ms,
             additional_properties: std::collections::BTreeMap::new(),
@@ -71,6 +75,11 @@ impl GpuBenchmarkRunSummary {
 
     pub fn sessions(mut self, value: crate::datadogV2::model::GpuBenchmarkSessionSummary) -> Self {
         self.sessions = Some(value);
+        self
+    }
+
+    pub fn successful_request_count(mut self, value: i64) -> Self {
+        self.successful_request_count = Some(value);
         self
     }
 
@@ -106,6 +115,7 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunSummary {
                 let mut request_throughput: Option<f64> = None;
                 let mut sessions: Option<crate::datadogV2::model::GpuBenchmarkSessionSummary> =
                     None;
+                let mut successful_request_count: Option<i64> = None;
                 let mut total_token_throughput: Option<f64> = None;
                 let mut ttft_ms: Option<crate::datadogV2::model::GpuBenchmarkLatencyStats> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -140,6 +150,13 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunSummary {
                             }
                             sessions = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "successful_request_count" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            successful_request_count =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "total_token_throughput" => {
                             total_token_throughput =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -169,6 +186,7 @@ impl<'de> Deserialize<'de> for GpuBenchmarkRunSummary {
                     output_token_throughput,
                     request_throughput,
                     sessions,
+                    successful_request_count,
                     total_token_throughput,
                     ttft_ms,
                     additional_properties,

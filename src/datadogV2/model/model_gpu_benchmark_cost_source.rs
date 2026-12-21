@@ -8,6 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum GpuBenchmarkCostSource {
     BENCHMARK,
+    CLOUD_COST_MANAGEMENT,
     LIST_PRICE,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
@@ -16,6 +17,7 @@ impl ToString for GpuBenchmarkCostSource {
     fn to_string(&self) -> String {
         match self {
             Self::BENCHMARK => String::from("benchmark"),
+            Self::CLOUD_COST_MANAGEMENT => String::from("cloud_cost_management"),
             Self::LIST_PRICE => String::from("list_price"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
@@ -42,6 +44,7 @@ impl<'de> Deserialize<'de> for GpuBenchmarkCostSource {
         let s: String = String::deserialize(deserializer)?;
         Ok(match s.as_str() {
             "benchmark" => Self::BENCHMARK,
+            "cloud_cost_management" => Self::CLOUD_COST_MANAGEMENT,
             "list_price" => Self::LIST_PRICE,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),

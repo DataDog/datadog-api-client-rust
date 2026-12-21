@@ -6,11 +6,14 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Percentiles of a latency, in milliseconds.
+/// Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct GpuBenchmarkLatencyStats {
+    /// Mean.
+    #[serde(rename = "mean")]
+    pub mean: Option<f64>,
     /// Median.
     #[serde(rename = "p50")]
     pub p50: Option<f64>,
@@ -20,6 +23,9 @@ pub struct GpuBenchmarkLatencyStats {
     /// 99th percentile.
     #[serde(rename = "p99")]
     pub p99: Option<f64>,
+    /// Standard deviation.
+    #[serde(rename = "std")]
+    pub std: Option<f64>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -30,12 +36,19 @@ pub struct GpuBenchmarkLatencyStats {
 impl GpuBenchmarkLatencyStats {
     pub fn new() -> GpuBenchmarkLatencyStats {
         GpuBenchmarkLatencyStats {
+            mean: None,
             p50: None,
             p90: None,
             p99: None,
+            std: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn mean(mut self, value: f64) -> Self {
+        self.mean = Some(value);
+        self
     }
 
     pub fn p50(mut self, value: f64) -> Self {
@@ -50,6 +63,11 @@ impl GpuBenchmarkLatencyStats {
 
     pub fn p99(mut self, value: f64) -> Self {
         self.p99 = Some(value);
+        self
+    }
+
+    pub fn std(mut self, value: f64) -> Self {
+        self.std = Some(value);
         self
     }
 
@@ -85,9 +103,11 @@ impl<'de> Deserialize<'de> for GpuBenchmarkLatencyStats {
             where
                 M: MapAccess<'a>,
             {
+                let mut mean: Option<f64> = None;
                 let mut p50: Option<f64> = None;
                 let mut p90: Option<f64> = None;
                 let mut p99: Option<f64> = None;
+                let mut std: Option<f64> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -96,6 +116,12 @@ impl<'de> Deserialize<'de> for GpuBenchmarkLatencyStats {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "mean" => {
+                            if v.is_null() || v.as_str() == Some("") {
+                                continue;
+                            }
+                            mean = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "p50" => {
                             if v.is_null() || v.as_str() == Some("") {
                                 continue;
@@ -114,6 +140,12 @@ impl<'de> Deserialize<'de> for GpuBenchmarkLatencyStats {
                             }
                             p99 = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "std" => {
+                            if v.is_null() || v.as_str() == Some("") {
+                                continue;
+                            }
+                            std = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -123,9 +155,11 @@ impl<'de> Deserialize<'de> for GpuBenchmarkLatencyStats {
                 }
 
                 let content = GpuBenchmarkLatencyStats {
+                    mean,
                     p50,
                     p90,
                     p99,
+                    std,
                     additional_properties,
                     _unparsed,
                 };
