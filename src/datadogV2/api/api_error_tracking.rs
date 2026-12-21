@@ -37,6 +37,118 @@ impl GetErrorTrackingIngestionSummaryOptionalParams {
     }
 }
 
+/// GetErrorTrackingIssueImpactedAccountsOptionalParams is a struct for passing parameters to the method [`ErrorTrackingAPI::get_error_tracking_issue_impacted_accounts`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetErrorTrackingIssueImpactedAccountsOptionalParams {
+    /// Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+    /// balanced.
+    pub filter_query: Option<String>,
+    /// Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+    /// `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are
+    /// ignored.
+    pub filter_segment_ids: Option<Vec<String>>,
+    /// Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+    /// segments in total with `filter[segment_ids]`.
+    pub filter_segment_names: Option<Vec<String>>,
+    /// Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+    /// no entries are listed.
+    pub filter_segment_only: Option<bool>,
+    /// Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+    /// see `accounts` and `users` in the response.
+    pub page_size: Option<i64>,
+}
+
+impl GetErrorTrackingIssueImpactedAccountsOptionalParams {
+    /// Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+    /// balanced.
+    pub fn filter_query(mut self, value: String) -> Self {
+        self.filter_query = Some(value);
+        self
+    }
+    /// Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+    /// `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are
+    /// ignored.
+    pub fn filter_segment_ids(mut self, value: Vec<String>) -> Self {
+        self.filter_segment_ids = Some(value);
+        self
+    }
+    /// Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+    /// segments in total with `filter[segment_ids]`.
+    pub fn filter_segment_names(mut self, value: Vec<String>) -> Self {
+        self.filter_segment_names = Some(value);
+        self
+    }
+    /// Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+    /// no entries are listed.
+    pub fn filter_segment_only(mut self, value: bool) -> Self {
+        self.filter_segment_only = Some(value);
+        self
+    }
+    /// Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+    /// see `accounts` and `users` in the response.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
+/// GetErrorTrackingIssueImpactedUsersOptionalParams is a struct for passing parameters to the method [`ErrorTrackingAPI::get_error_tracking_issue_impacted_users`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetErrorTrackingIssueImpactedUsersOptionalParams {
+    /// Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+    /// balanced.
+    pub filter_query: Option<String>,
+    /// Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+    /// `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are
+    /// ignored.
+    pub filter_segment_ids: Option<Vec<String>>,
+    /// Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+    /// segments in total with `filter[segment_ids]`.
+    pub filter_segment_names: Option<Vec<String>>,
+    /// Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+    /// no entries are listed.
+    pub filter_segment_only: Option<bool>,
+    /// Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+    /// see `accounts` and `users` in the response.
+    pub page_size: Option<i64>,
+}
+
+impl GetErrorTrackingIssueImpactedUsersOptionalParams {
+    /// Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+    /// balanced.
+    pub fn filter_query(mut self, value: String) -> Self {
+        self.filter_query = Some(value);
+        self
+    }
+    /// Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+    /// `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are
+    /// ignored.
+    pub fn filter_segment_ids(mut self, value: Vec<String>) -> Self {
+        self.filter_segment_ids = Some(value);
+        self
+    }
+    /// Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+    /// segments in total with `filter[segment_ids]`.
+    pub fn filter_segment_names(mut self, value: Vec<String>) -> Self {
+        self.filter_segment_names = Some(value);
+        self
+    }
+    /// Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+    /// no entries are listed.
+    pub fn filter_segment_only(mut self, value: bool) -> Self {
+        self.filter_segment_only = Some(value);
+        self
+    }
+    /// Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+    /// see `accounts` and `users` in the response.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+}
+
 /// GetIssueOptionalParams is a struct for passing parameters to the method [`ErrorTrackingAPI::get_issue`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -151,6 +263,24 @@ pub enum DeleteIssueAssigneeError {
 pub enum GetErrorTrackingIngestionSummaryError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetErrorTrackingIssueImpactedAccountsError is a struct for typed errors of method [`ErrorTrackingAPI::get_error_tracking_issue_impacted_accounts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetErrorTrackingIssueImpactedAccountsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetErrorTrackingIssueImpactedUsersError is a struct for typed errors of method [`ErrorTrackingAPI::get_error_tracking_issue_impacted_users`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetErrorTrackingIssueImpactedUsersError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -699,6 +829,374 @@ impl ErrorTrackingAPI {
             };
         } else {
             let local_entity: Option<GetErrorTrackingIngestionSummaryError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the accounts affected by an issue over a time window, most errors first, and the impact on the requested
+    /// Product Analytics account segments.
+    /// Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+    /// caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+    /// data. Returns 404 if the issue doesn't exist.
+    pub async fn get_error_tracking_issue_impacted_accounts(
+        &self,
+        issue_id: String,
+        filter_from: i64,
+        filter_to: i64,
+        params: GetErrorTrackingIssueImpactedAccountsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::IssueImpactedAccountsResponse,
+        datadog::Error<GetErrorTrackingIssueImpactedAccountsError>,
+    > {
+        match self
+            .get_error_tracking_issue_impacted_accounts_with_http_info(
+                issue_id,
+                filter_from,
+                filter_to,
+                params,
+            )
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the accounts affected by an issue over a time window, most errors first, and the impact on the requested
+    /// Product Analytics account segments.
+    /// Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+    /// caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+    /// data. Returns 404 if the issue doesn't exist.
+    pub async fn get_error_tracking_issue_impacted_accounts_with_http_info(
+        &self,
+        issue_id: String,
+        filter_from: i64,
+        filter_to: i64,
+        params: GetErrorTrackingIssueImpactedAccountsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::IssueImpactedAccountsResponse>,
+        datadog::Error<GetErrorTrackingIssueImpactedAccountsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_error_tracking_issue_impacted_accounts";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_error_tracking_issue_impacted_accounts' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_query = params.filter_query;
+        let filter_segment_ids = params.filter_segment_ids;
+        let filter_segment_names = params.filter_segment_names;
+        let filter_segment_only = params.filter_segment_only;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/error-tracking/issues/{issue_id}/impact/accounts",
+            local_configuration.get_operation_host(local_operation_id),
+            issue_id = datadog::urlencode(issue_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("filter[from]", &filter_from.to_string())]);
+        local_req_builder = local_req_builder.query(&[("filter[to]", &filter_to.to_string())]);
+        if let Some(ref local_query_param) = filter_query {
+            local_req_builder =
+                local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = filter_segment_ids {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[segment_ids]",
+                &local
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]);
+        };
+        if let Some(ref local) = filter_segment_names {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[segment_names]",
+                &local
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]);
+        };
+        if let Some(ref local_query_param) = filter_segment_only {
+            local_req_builder = local_req_builder
+                .query(&[("filter[segment_only]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::IssueImpactedAccountsResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetErrorTrackingIssueImpactedAccountsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the users affected by an issue over a time window, most errors first, and the impact on the requested
+    /// Product Analytics user segments.
+    /// Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+    /// caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+    /// data. Returns 404 if the issue doesn't exist.
+    pub async fn get_error_tracking_issue_impacted_users(
+        &self,
+        issue_id: String,
+        filter_from: i64,
+        filter_to: i64,
+        params: GetErrorTrackingIssueImpactedUsersOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::IssueImpactedUsersResponse,
+        datadog::Error<GetErrorTrackingIssueImpactedUsersError>,
+    > {
+        match self
+            .get_error_tracking_issue_impacted_users_with_http_info(
+                issue_id,
+                filter_from,
+                filter_to,
+                params,
+            )
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the users affected by an issue over a time window, most errors first, and the impact on the requested
+    /// Product Analytics user segments.
+    /// Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+    /// caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+    /// data. Returns 404 if the issue doesn't exist.
+    pub async fn get_error_tracking_issue_impacted_users_with_http_info(
+        &self,
+        issue_id: String,
+        filter_from: i64,
+        filter_to: i64,
+        params: GetErrorTrackingIssueImpactedUsersOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::IssueImpactedUsersResponse>,
+        datadog::Error<GetErrorTrackingIssueImpactedUsersError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_error_tracking_issue_impacted_users";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_error_tracking_issue_impacted_users' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_query = params.filter_query;
+        let filter_segment_ids = params.filter_segment_ids;
+        let filter_segment_names = params.filter_segment_names;
+        let filter_segment_only = params.filter_segment_only;
+        let page_size = params.page_size;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/error-tracking/issues/{issue_id}/impact/users",
+            local_configuration.get_operation_host(local_operation_id),
+            issue_id = datadog::urlencode(issue_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("filter[from]", &filter_from.to_string())]);
+        local_req_builder = local_req_builder.query(&[("filter[to]", &filter_to.to_string())]);
+        if let Some(ref local_query_param) = filter_query {
+            local_req_builder =
+                local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = filter_segment_ids {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[segment_ids]",
+                &local
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]);
+        };
+        if let Some(ref local) = filter_segment_names {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[segment_names]",
+                &local
+                    .iter()
+                    .map(|p| p.to_string())
+                    .collect::<Vec<String>>()
+                    .join(",")
+                    .to_string(),
+            )]);
+        };
+        if let Some(ref local_query_param) = filter_segment_only {
+            local_req_builder = local_req_builder
+                .query(&[("filter[segment_only]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::IssueImpactedUsersResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetErrorTrackingIssueImpactedUsersError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
