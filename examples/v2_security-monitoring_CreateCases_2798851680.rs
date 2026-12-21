@@ -21,8 +21,8 @@ async fn main() {
                 .description("A description".to_string())
                 .title("A title".to_string()),
         )
-        .relationships(CreateCaseRequestDataRelationships::new(
-            Findings::new().data(vec![
+        .relationships(
+            CreateCaseRequestDataRelationships::new(Findings::new().data(vec![
                 FindingData::new(
                     "ZTd5LWNuYi1seWV-aS0wMjI2NGZjZjRmZWQ5ODMyMg==".to_string(),
                     FindingDataType::FINDINGS,
@@ -31,12 +31,12 @@ async fn main() {
                     "c2FuLXhyaS1kZnN-aS0wODM3MjVhMTM2MDExNzNkOQ==".to_string(),
                     FindingDataType::FINDINGS,
                 ),
-            ]),
-            CaseManagementProject::new(CaseManagementProjectData::new(
+            ]))
+            .project(CaseManagementProject::new(CaseManagementProjectData::new(
                 "959a6f71-bac8-4027-b1d3-2264f569296f".to_string(),
                 CaseManagementProjectDataType::PROJECTS,
-            )),
-        ))]);
+            ))),
+        )]);
     let configuration = datadog::Configuration::new();
     let api = SecurityMonitoringAPI::with_config(configuration);
     let resp = api.create_cases(body).await;

@@ -17,12 +17,18 @@ pub struct CreateServiceNowTicketRequestDataAttributes {
     /// Description of the ServiceNow ticket. If not provided, the description will be automatically generated.
     #[serde(rename = "description")]
     pub description: Option<String>,
+    /// Due date of the case backing the ServiceNow ticket, in `YYYY-MM-DD` format. If not provided, the earliest due date of the findings is used, and the case has no due date when none of the findings has one.
+    #[serde(rename = "due_date")]
+    pub due_date: Option<String>,
     /// Work item priority
     #[serde(rename = "priority")]
     pub priority: Option<crate::datadogV2::model::CasePriority>,
     /// Title of the ServiceNow ticket. If not provided, the title will be automatically generated.
     #[serde(rename = "title")]
     pub title: Option<String>,
+    /// Unique identifier of the Work Management work item type of the case backing the ServiceNow ticket. If not provided, the work item type is Security case type (`00000000-0000-0000-0000-000000000003`).
+    #[serde(rename = "type_id")]
+    pub type_id: Option<uuid::Uuid>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -35,8 +41,10 @@ impl CreateServiceNowTicketRequestDataAttributes {
         CreateServiceNowTicketRequestDataAttributes {
             assignee_id: None,
             description: None,
+            due_date: None,
             priority: None,
             title: None,
+            type_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -52,6 +60,11 @@ impl CreateServiceNowTicketRequestDataAttributes {
         self
     }
 
+    pub fn due_date(mut self, value: String) -> Self {
+        self.due_date = Some(value);
+        self
+    }
+
     pub fn priority(mut self, value: crate::datadogV2::model::CasePriority) -> Self {
         self.priority = Some(value);
         self
@@ -59,6 +72,11 @@ impl CreateServiceNowTicketRequestDataAttributes {
 
     pub fn title(mut self, value: String) -> Self {
         self.title = Some(value);
+        self
+    }
+
+    pub fn type_id(mut self, value: uuid::Uuid) -> Self {
+        self.type_id = Some(value);
         self
     }
 
@@ -96,8 +114,10 @@ impl<'de> Deserialize<'de> for CreateServiceNowTicketRequestDataAttributes {
             {
                 let mut assignee_id: Option<String> = None;
                 let mut description: Option<String> = None;
+                let mut due_date: Option<String> = None;
                 let mut priority: Option<crate::datadogV2::model::CasePriority> = None;
                 let mut title: Option<String> = None;
+                let mut type_id: Option<uuid::Uuid> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -119,6 +139,12 @@ impl<'de> Deserialize<'de> for CreateServiceNowTicketRequestDataAttributes {
                             }
                             description =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "due_date" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            due_date = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "priority" => {
                             if v.is_null() {
@@ -142,6 +168,12 @@ impl<'de> Deserialize<'de> for CreateServiceNowTicketRequestDataAttributes {
                             }
                             title = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "type_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            type_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -153,8 +185,10 @@ impl<'de> Deserialize<'de> for CreateServiceNowTicketRequestDataAttributes {
                 let content = CreateServiceNowTicketRequestDataAttributes {
                     assignee_id,
                     description,
+                    due_date,
                     priority,
                     title,
+                    type_id,
                     additional_properties,
                     _unparsed,
                 };

@@ -5,6 +5,9 @@ use datadog_api_client::datadogV2::model::AttachServiceNowTicketRequest;
 use datadog_api_client::datadogV2::model::AttachServiceNowTicketRequestData;
 use datadog_api_client::datadogV2::model::AttachServiceNowTicketRequestDataAttributes;
 use datadog_api_client::datadogV2::model::AttachServiceNowTicketRequestDataRelationships;
+use datadog_api_client::datadogV2::model::CaseManagementIntegrationTemplate;
+use datadog_api_client::datadogV2::model::CaseManagementIntegrationTemplateData;
+use datadog_api_client::datadogV2::model::CaseManagementIntegrationTemplateDataType;
 use datadog_api_client::datadogV2::model::CaseManagementProject;
 use datadog_api_client::datadogV2::model::CaseManagementProjectData;
 use datadog_api_client::datadogV2::model::CaseManagementProjectDataType;
@@ -31,13 +34,23 @@ async fn main() {
                             )
                         ],
                     ),
-                    CaseManagementProject::new(
-                        CaseManagementProjectData::new(
-                            "aeadc05e-98a8-11ec-ac2c-da7ad0900001".to_string(),
-                            CaseManagementProjectDataType::PROJECTS,
+                )
+                    .integration_template(
+                        CaseManagementIntegrationTemplate::new(
+                            CaseManagementIntegrationTemplateData::new(
+                                "3f2a1b0c-8d7e-4f6a-9b5c-2d1e0f9a8b7c".to_string(),
+                                CaseManagementIntegrationTemplateDataType::INTEGRATION_TEMPLATES,
+                            ),
+                        ),
+                    )
+                    .project(
+                        CaseManagementProject::new(
+                            CaseManagementProjectData::new(
+                                "aeadc05e-98a8-11ec-ac2c-da7ad0900001".to_string(),
+                                CaseManagementProjectDataType::PROJECTS,
+                            ),
                         ),
                     ),
-                ),
                 ServiceNowTicketsDataType::SERVICENOW_TICKETS,
             ),
         );

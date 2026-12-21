@@ -14,9 +14,9 @@ pub struct CreateCaseRequestDataRelationships {
     /// A list of security findings.
     #[serde(rename = "findings")]
     pub findings: crate::datadogV2::model::Findings,
-    /// Case management project.
+    /// Work Management project.
     #[serde(rename = "project")]
-    pub project: crate::datadogV2::model::CaseManagementProject,
+    pub project: Option<crate::datadogV2::model::CaseManagementProject>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,16 +25,18 @@ pub struct CreateCaseRequestDataRelationships {
 }
 
 impl CreateCaseRequestDataRelationships {
-    pub fn new(
-        findings: crate::datadogV2::model::Findings,
-        project: crate::datadogV2::model::CaseManagementProject,
-    ) -> CreateCaseRequestDataRelationships {
+    pub fn new(findings: crate::datadogV2::model::Findings) -> CreateCaseRequestDataRelationships {
         CreateCaseRequestDataRelationships {
             findings,
-            project,
+            project: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn project(mut self, value: crate::datadogV2::model::CaseManagementProject) -> Self {
+        self.project = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -77,6 +79,9 @@ impl<'de> Deserialize<'de> for CreateCaseRequestDataRelationships {
                             findings = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "project" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             project = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -87,7 +92,6 @@ impl<'de> Deserialize<'de> for CreateCaseRequestDataRelationships {
                     }
                 }
                 let findings = findings.ok_or_else(|| M::Error::missing_field("findings"))?;
-                let project = project.ok_or_else(|| M::Error::missing_field("project"))?;
 
                 let content = CreateCaseRequestDataRelationships {
                     findings,

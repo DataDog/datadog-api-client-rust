@@ -17,7 +17,7 @@ pub struct FindingCaseResponseDataRelationships {
     /// Relationship to user.
     #[serde(rename = "modified_by")]
     pub modified_by: Option<crate::datadogV2::model::RelationshipToUser>,
-    /// Case management project.
+    /// Work Management project.
     #[serde(rename = "project")]
     pub project: Option<crate::datadogV2::model::CaseManagementProject>,
     #[serde(flatten)]
