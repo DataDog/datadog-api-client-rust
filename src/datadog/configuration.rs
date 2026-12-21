@@ -267,7 +267,6 @@ impl Default for Configuration {
             ("v2.list_cloud_integration_accounts".to_owned(), false),
             ("v2.update_cloud_integration_account".to_owned(), false),
             ("v2.activate_content_pack".to_owned(), false),
-            ("v2.activate_integration".to_owned(), false),
             (
                 "v2.batch_get_security_monitoring_dataset_dependencies".to_owned(),
                 false,
@@ -338,7 +337,6 @@ impl Default for Configuration {
                 false,
             ),
             ("v2.deactivate_content_pack".to_owned(), false),
-            ("v2.deactivate_integration".to_owned(), false),
             ("v2.delete_historical_job".to_owned(), false),
             (
                 "v2.delete_sample_log_generation_subscription".to_owned(),
