@@ -40,6 +40,10 @@ pub struct RUMOperationRequestAttributes {
     /// The unique name of the RUM operation. Must not contain spaces.
     #[serde(rename = "name")]
     pub name: String,
+    /// When true, the operation's configuration is kept but no operation steps are produced.
+    /// On update, omitting this field keeps the current value.
+    #[serde(rename = "paused")]
+    pub paused: Option<bool>,
     /// A list of tags associated with the RUM operation.
     #[serde(rename = "tags")]
     pub tags: Vec<String>,
@@ -64,6 +68,7 @@ impl RUMOperationRequestAttributes {
             feature_ids: None,
             journey_rum,
             name,
+            paused: None,
             tags,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -92,6 +97,11 @@ impl RUMOperationRequestAttributes {
 
     pub fn feature_ids(mut self, value: Vec<String>) -> Self {
         self.feature_ids = Some(value);
+        self
+    }
+
+    pub fn paused(mut self, value: bool) -> Self {
+        self.paused = Some(value);
         self
     }
 
@@ -128,6 +138,7 @@ impl<'de> Deserialize<'de> for RUMOperationRequestAttributes {
                 let mut feature_ids: Option<Vec<String>> = None;
                 let mut journey_rum: Option<crate::datadogV2::model::RUMOperationJourneyRUM> = None;
                 let mut name: Option<String> = None;
+                let mut paused: Option<bool> = None;
                 let mut tags: Option<Vec<String>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -172,6 +183,12 @@ impl<'de> Deserialize<'de> for RUMOperationRequestAttributes {
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "paused" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            paused = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "tags" => {
                             tags = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -195,6 +212,7 @@ impl<'de> Deserialize<'de> for RUMOperationRequestAttributes {
                     feature_ids,
                     journey_rum,
                     name,
+                    paused,
                     tags,
                     additional_properties,
                     _unparsed,

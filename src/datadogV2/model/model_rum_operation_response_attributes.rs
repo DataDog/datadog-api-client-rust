@@ -61,6 +61,9 @@ pub struct RUMOperationResponseAttributes {
     /// The ID of the organization the RUM operation belongs to.
     #[serde(rename = "org_id")]
     pub org_id: Option<i64>,
+    /// When true, the operation's configuration is kept but no operation steps are produced.
+    #[serde(rename = "paused")]
+    pub paused: Option<bool>,
     /// A list of tags associated with the RUM operation.
     #[serialize_always]
     #[serde(rename = "tags")]
@@ -103,6 +106,7 @@ impl RUMOperationResponseAttributes {
             journey_rum,
             name,
             org_id: None,
+            paused: None,
             tags,
             updated_at: None,
             updated_by: None,
@@ -148,6 +152,11 @@ impl RUMOperationResponseAttributes {
 
     pub fn org_id(mut self, value: i64) -> Self {
         self.org_id = Some(value);
+        self
+    }
+
+    pub fn paused(mut self, value: bool) -> Self {
+        self.paused = Some(value);
         self
     }
 
@@ -198,6 +207,7 @@ impl<'de> Deserialize<'de> for RUMOperationResponseAttributes {
                 let mut journey_rum: Option<crate::datadogV2::model::RUMOperationJourneyRUM> = None;
                 let mut name: Option<String> = None;
                 let mut org_id: Option<i64> = None;
+                let mut paused: Option<bool> = None;
                 let mut tags: Option<Option<Vec<String>>> = None;
                 let mut updated_at: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
                 let mut updated_by: Option<Option<crate::datadogV2::model::RUMOperationUser>> =
@@ -254,6 +264,12 @@ impl<'de> Deserialize<'de> for RUMOperationResponseAttributes {
                             }
                             org_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "paused" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            paused = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "tags" => {
                             tags = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -286,6 +302,7 @@ impl<'de> Deserialize<'de> for RUMOperationResponseAttributes {
                     journey_rum,
                     name,
                     org_id,
+                    paused,
                     tags,
                     updated_at,
                     updated_by,
