@@ -1,4 +1,4 @@
-// Get a presigned URL for downloading a test file returns "OK" response
+// Get a download URL for an uploaded file returns "OK" response
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_synthetics::SyntheticsAPI;
 use datadog_api_client::datadogV2::model::SyntheticsTestFileDownloadRequest;
