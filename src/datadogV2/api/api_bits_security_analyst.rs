@@ -839,15 +839,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.count_security_agent_investigations";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.count_security_agent_investigations' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_title = params.filter_title;
@@ -1042,15 +1033,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_agent_investigation";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_agent_investigation' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1875,14 +1857,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_agent_investigation";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_agent_investigation' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let fields_investigations = params.fields_investigations;
@@ -2383,14 +2357,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_agent_investigations";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_agent_investigations' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_signal_id = params.filter_signal_id;
