@@ -11,6 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct AiGatewayRateLimitUsageAttributes {
+    /// Whether the caller can preview matching traffic for a new rate limit. Present only on the `total` entry when the caller has this access.
+    #[serde(rename = "can_preview_matching_traffic")]
+    pub can_preview_matching_traffic: Option<bool>,
     /// Priced spend, in microcents, counted in the rolling one-minute window. Only rules with a cost limit count spend, so the value is 0 for other rules and for the untracked and total entries.
     #[serde(rename = "cost_microcents")]
     pub cost_microcents: Option<i64>,
@@ -45,6 +48,7 @@ impl AiGatewayRateLimitUsageAttributes {
         would_limit_requests: i64,
     ) -> AiGatewayRateLimitUsageAttributes {
         AiGatewayRateLimitUsageAttributes {
+            can_preview_matching_traffic: None,
             cost_microcents: None,
             input_tokens,
             limited_requests,
@@ -54,6 +58,11 @@ impl AiGatewayRateLimitUsageAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn can_preview_matching_traffic(mut self, value: bool) -> Self {
+        self.can_preview_matching_traffic = Some(value);
+        self
     }
 
     pub fn cost_microcents(mut self, value: i64) -> Self {
@@ -87,6 +96,7 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitUsageAttributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut can_preview_matching_traffic: Option<bool> = None;
                 let mut cost_microcents: Option<i64> = None;
                 let mut input_tokens: Option<i64> = None;
                 let mut limited_requests: Option<i64> = None;
@@ -101,6 +111,13 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitUsageAttributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "can_preview_matching_traffic" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            can_preview_matching_traffic =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "cost_microcents" => {
                             if v.is_null() {
                                 continue;
@@ -145,6 +162,7 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitUsageAttributes {
                     .ok_or_else(|| M::Error::missing_field("would_limit_requests"))?;
 
                 let content = AiGatewayRateLimitUsageAttributes {
+                    can_preview_matching_traffic,
                     cost_microcents,
                     input_tokens,
                     limited_requests,
