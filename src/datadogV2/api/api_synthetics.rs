@@ -3139,6 +3139,15 @@ impl SyntheticsAPI {
     }
 
     /// Get a specific version of a Synthetic test by its version number.
+    ///
+    /// To compare saved configurations, fetch each version you want to compare.
+    /// Use the version recorded on the run or the `version_number` returned by
+    /// **Get version history of a test** (`ListSyntheticsTestVersions`) for the same `public_id`.
+    /// If history does not identify the version you need, stop rather than guessing.
+    /// If a known version returns `404`, its configuration may no longer be available.
+    /// Do not retry the same lookup or substitute another version.
+    ///
+    /// If you only need current settings, use **Get a test configuration** (`GetTest`) instead.
     pub async fn get_synthetics_test_version(
         &self,
         public_id: String,
@@ -3166,6 +3175,15 @@ impl SyntheticsAPI {
     }
 
     /// Get a specific version of a Synthetic test by its version number.
+    ///
+    /// To compare saved configurations, fetch each version you want to compare.
+    /// Use the version recorded on the run or the `version_number` returned by
+    /// **Get version history of a test** (`ListSyntheticsTestVersions`) for the same `public_id`.
+    /// If history does not identify the version you need, stop rather than guessing.
+    /// If a known version returns `404`, its configuration may no longer be available.
+    /// Do not retry the same lookup or substitute another version.
+    ///
+    /// If you only need current settings, use **Get a test configuration** (`GetTest`) instead.
     pub async fn get_synthetics_test_version_with_http_info(
         &self,
         public_id: String,
@@ -4181,7 +4199,14 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get the paginated version history for a Synthetic test.
+    /// List retained configuration versions for a Synthetic test, newest first.
+    /// Each item's `attributes` contains `version_number` and `version_payload_created_at`.
+    /// To fetch a listed configuration, pass its `version_number` to
+    /// **Get a specific version of a test** (`GetSyntheticsTestVersion`) for the same test.
+    ///
+    /// For older entries, pass `meta.next_last_version_number` as `last_version_number`.
+    /// Stop paging when the response contains no entries or the cursor is absent or `null`.
+    /// For the current configuration, use **Get a test configuration** (`GetTest`).
     pub async fn list_synthetics_test_versions(
         &self,
         public_id: String,
@@ -4207,7 +4232,14 @@ impl SyntheticsAPI {
         }
     }
 
-    /// Get the paginated version history for a Synthetic test.
+    /// List retained configuration versions for a Synthetic test, newest first.
+    /// Each item's `attributes` contains `version_number` and `version_payload_created_at`.
+    /// To fetch a listed configuration, pass its `version_number` to
+    /// **Get a specific version of a test** (`GetSyntheticsTestVersion`) for the same test.
+    ///
+    /// For older entries, pass `meta.next_last_version_number` as `last_version_number`.
+    /// Stop paging when the response contains no entries or the cursor is absent or `null`.
+    /// For the current configuration, use **Get a test configuration** (`GetTest`).
     pub async fn list_synthetics_test_versions_with_http_info(
         &self,
         public_id: String,
