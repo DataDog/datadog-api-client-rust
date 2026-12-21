@@ -12,14 +12,14 @@ use std::fmt::{self, Formatter};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct HostMetrics {
     /// The percent of CPU used (everything but idle).
-    #[serde(rename = "cpu")]
-    pub cpu: Option<f64>,
+    #[serde(rename = "cpu", default, with = "::serde_with::rust::double_option")]
+    pub cpu: Option<Option<f64>>,
     /// The percent of CPU spent waiting on the IO (not reported for all platforms).
-    #[serde(rename = "iowait")]
-    pub iowait: Option<f64>,
+    #[serde(rename = "iowait", default, with = "::serde_with::rust::double_option")]
+    pub iowait: Option<Option<f64>>,
     /// The system load over the last 15 minutes.
-    #[serde(rename = "load")]
-    pub load: Option<f64>,
+    #[serde(rename = "load", default, with = "::serde_with::rust::double_option")]
+    pub load: Option<Option<f64>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -38,17 +38,17 @@ impl HostMetrics {
         }
     }
 
-    pub fn cpu(mut self, value: f64) -> Self {
+    pub fn cpu(mut self, value: Option<f64>) -> Self {
         self.cpu = Some(value);
         self
     }
 
-    pub fn iowait(mut self, value: f64) -> Self {
+    pub fn iowait(mut self, value: Option<f64>) -> Self {
         self.iowait = Some(value);
         self
     }
 
-    pub fn load(mut self, value: f64) -> Self {
+    pub fn load(mut self, value: Option<f64>) -> Self {
         self.load = Some(value);
         self
     }
@@ -85,9 +85,9 @@ impl<'de> Deserialize<'de> for HostMetrics {
             where
                 M: MapAccess<'a>,
             {
-                let mut cpu: Option<f64> = None;
-                let mut iowait: Option<f64> = None;
-                let mut load: Option<f64> = None;
+                let mut cpu: Option<Option<f64>> = None;
+                let mut iowait: Option<Option<f64>> = None;
+                let mut load: Option<Option<f64>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -97,19 +97,19 @@ impl<'de> Deserialize<'de> for HostMetrics {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "cpu" => {
-                            if v.is_null() || v.as_str() == Some("") {
+                            if v.as_str() == Some("") {
                                 continue;
                             }
                             cpu = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "iowait" => {
-                            if v.is_null() || v.as_str() == Some("") {
+                            if v.as_str() == Some("") {
                                 continue;
                             }
                             iowait = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "load" => {
-                            if v.is_null() || v.as_str() == Some("") {
+                            if v.as_str() == Some("") {
                                 continue;
                             }
                             load = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
