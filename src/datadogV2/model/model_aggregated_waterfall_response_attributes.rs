@@ -31,7 +31,7 @@ pub struct AggregatedWaterfallResponseAttributes {
     /// End of the analyzed time range as a Unix timestamp in seconds.
     #[serde(rename = "to")]
     pub to: i64,
-    /// Overall cache hit rate across all sampled views, as a ratio between 0 and 1.
+    /// Overall cache hit rate percentage (0 to 100) across all sampled views. Returns 0 when no request reported cache status.
     #[serde(rename = "total_cache_hit_rate_pct")]
     pub total_cache_hit_rate_pct: f64,
     /// Number of view instances included in the analysis.
