@@ -14,9 +14,9 @@ pub struct SingleAggregatedDnsResponseDataAttributesGroupByItems {
     /// The group by key.
     #[serde(rename = "key")]
     pub key: Option<String>,
-    /// The group by value.
+    /// The values for the group by key.
     #[serde(rename = "value")]
-    pub value: Option<String>,
+    pub value: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -39,7 +39,7 @@ impl SingleAggregatedDnsResponseDataAttributesGroupByItems {
         self
     }
 
-    pub fn value(mut self, value: String) -> Self {
+    pub fn value(mut self, value: Vec<String>) -> Self {
         self.value = Some(value);
         self
     }
@@ -77,7 +77,7 @@ impl<'de> Deserialize<'de> for SingleAggregatedDnsResponseDataAttributesGroupByI
                 M: MapAccess<'a>,
             {
                 let mut key: Option<String> = None;
-                let mut value: Option<String> = None;
+                let mut value: Option<Vec<String>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
