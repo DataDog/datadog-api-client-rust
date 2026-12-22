@@ -18,13 +18,24 @@ async fn main() {
     let body = ScalarFormulaQueryRequest::new(ScalarFormulaRequest::new(
         ScalarFormulaRequestAttributes::new(
             1568899800000,
-            vec![ScalarQuery::MetricsScalarQuery(Box::new(
-                MetricsScalarQuery::new(
-                    MetricsAggregator::AVG,
-                    MetricsDataSource::METRICS,
-                    "avg:system.cpu.user{*} by {env}".to_string(),
-                ),
-            ))],
+            vec![
+                ScalarQuery::MetricsScalarQuery(Box::new(
+                    MetricsScalarQuery::new(
+                        MetricsAggregator::AVG,
+                        MetricsDataSource::METRICS,
+                        "avg:system.cpu.user{*} by {env}".to_string(),
+                    )
+                    .name("a".to_string()),
+                )),
+                ScalarQuery::MetricsScalarQuery(Box::new(
+                    MetricsScalarQuery::new(
+                        MetricsAggregator::AVG,
+                        MetricsDataSource::METRICS,
+                        "avg:system.cpu.system{*} by {env}".to_string(),
+                    )
+                    .name("b".to_string()),
+                )),
+            ],
             1568923200000,
         )
         .formulas(vec![QueryFormula::new("a+b".to_string())
