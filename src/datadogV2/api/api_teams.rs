@@ -226,6 +226,46 @@ impl ListTeamHierarchyMembersOptionalParams {
     }
 }
 
+/// ListTeamRemappingsOptionalParams is a struct for passing parameters to the method [`TeamsAPI::list_team_remappings`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListTeamRemappingsOptionalParams {
+    /// Filter remappings by destination team UUID (`dest_team_id`). Must be a canonical 36-character UUID and specified at most once.
+    pub filter_team_id: Option<uuid::Uuid>,
+    /// Filter remappings by status (`active`, `ended`, or `all`). Defaults to `active`. Must be specified at most once.
+    pub filter_status: Option<crate::datadogV2::model::TeamRemappingStatusFilter>,
+    /// Maximum number of team remappings to return per page. Defaults to 100 and maxes out at 100; values less than 1 or greater than 100 fall back to the default of 100.
+    pub page_limit: Option<i64>,
+    /// Zero-based offset of the first team remapping to return. Negative values become 0. Defaults to 0.
+    pub page_offset: Option<i64>,
+}
+
+impl ListTeamRemappingsOptionalParams {
+    /// Filter remappings by destination team UUID (`dest_team_id`). Must be a canonical 36-character UUID and specified at most once.
+    pub fn filter_team_id(mut self, value: uuid::Uuid) -> Self {
+        self.filter_team_id = Some(value);
+        self
+    }
+    /// Filter remappings by status (`active`, `ended`, or `all`). Defaults to `active`. Must be specified at most once.
+    pub fn filter_status(
+        mut self,
+        value: crate::datadogV2::model::TeamRemappingStatusFilter,
+    ) -> Self {
+        self.filter_status = Some(value);
+        self
+    }
+    /// Maximum number of team remappings to return per page. Defaults to 100 and maxes out at 100; values less than 1 or greater than 100 fall back to the default of 100.
+    pub fn page_limit(mut self, value: i64) -> Self {
+        self.page_limit = Some(value);
+        self
+    }
+    /// Zero-based offset of the first team remapping to return. Negative values become 0. Defaults to 0.
+    pub fn page_offset(mut self, value: i64) -> Self {
+        self.page_offset = Some(value);
+        self
+    }
+}
+
 /// ListTeamsOptionalParams is a struct for passing parameters to the method [`TeamsAPI::list_teams`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -392,6 +432,15 @@ pub enum DeleteTeamNotificationRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// EndTeamRemappingError is a struct for typed errors of method [`TeamsAPI::end_team_remapping`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum EndTeamRemappingError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// GetTeamError is a struct for typed errors of method [`TeamsAPI::get_team`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -464,6 +513,15 @@ pub enum GetTeamPermissionSettingsError {
     UnknownValue(serde_json::Value),
 }
 
+/// GetTeamRemappingError is a struct for typed errors of method [`TeamsAPI::get_team_remapping`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetTeamRemappingError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// GetTeamSyncError is a struct for typed errors of method [`TeamsAPI::get_team_sync`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -513,6 +571,15 @@ pub enum ListTeamHierarchyLinksError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListTeamHierarchyMembersError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListTeamRemappingsError is a struct for typed errors of method [`TeamsAPI::list_team_remappings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListTeamRemappingsError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -2266,6 +2333,147 @@ impl TeamsAPI {
         }
     }
 
+    /// End an active team handle remapping early, transitioning its status to `ended` with
+    /// `ended_via` set to `manual`.
+    ///
+    /// This operation is idempotent: calling it on a remapping that has already ended (whether
+    /// via `expired`, `reverted`, `dest_deleted`, or `manual`) returns status 200 with the
+    /// existing ended remapping unchanged. Returns status 404 if the remapping does not exist
+    /// or is in an internal `pending` state.
+    ///
+    /// In addition to `teams_read` at the route level, the caller must have edit permission on
+    /// the destination team; otherwise the request returns status 403.
+    ///
+    /// The `created_via` and `ended_via` attributes are open-ended strings; new values may be
+    /// introduced over time and clients must accept unknown values.
+    pub async fn end_team_remapping(
+        &self,
+        remapping_id: uuid::Uuid,
+    ) -> Result<
+        crate::datadogV2::model::TeamRemappingEndResponse,
+        datadog::Error<EndTeamRemappingError>,
+    > {
+        match self.end_team_remapping_with_http_info(remapping_id).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// End an active team handle remapping early, transitioning its status to `ended` with
+    /// `ended_via` set to `manual`.
+    ///
+    /// This operation is idempotent: calling it on a remapping that has already ended (whether
+    /// via `expired`, `reverted`, `dest_deleted`, or `manual`) returns status 200 with the
+    /// existing ended remapping unchanged. Returns status 404 if the remapping does not exist
+    /// or is in an internal `pending` state.
+    ///
+    /// In addition to `teams_read` at the route level, the caller must have edit permission on
+    /// the destination team; otherwise the request returns status 403.
+    ///
+    /// The `created_via` and `ended_via` attributes are open-ended strings; new values may be
+    /// introduced over time and clients must accept unknown values.
+    pub async fn end_team_remapping_with_http_info(
+        &self,
+        remapping_id: uuid::Uuid,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::TeamRemappingEndResponse>,
+        datadog::Error<EndTeamRemappingError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.end_team_remapping";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.end_team_remapping' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/team/remappings/{remapping_id}/end",
+            local_configuration.get_operation_host(local_operation_id),
+            remapping_id = datadog::urlencode(remapping_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::TeamRemappingEndResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<EndTeamRemappingError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Get a single team using the team's `id`.
     pub async fn get_team(
         &self,
@@ -3182,6 +3390,137 @@ impl TeamsAPI {
             };
         } else {
             let local_entity: Option<GetTeamPermissionSettingsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get a single team handle remapping by UUID.
+    ///
+    /// Returns both `active` and `ended` remappings. Internal `pending` remappings are never
+    /// exposed and return status 404.
+    ///
+    /// Remappings can end automatically (`expired`), when the destination team reverts to the
+    /// source handle (`reverted`), when the destination team is deleted (`dest_deleted`), or
+    /// when ended early (`manual`). The `created_via` and `ended_via` attributes are open-ended
+    /// strings; clients must accept unknown values.
+    pub async fn get_team_remapping(
+        &self,
+        remapping_id: uuid::Uuid,
+    ) -> Result<crate::datadogV2::model::TeamRemappingResponse, datadog::Error<GetTeamRemappingError>>
+    {
+        match self.get_team_remapping_with_http_info(remapping_id).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get a single team handle remapping by UUID.
+    ///
+    /// Returns both `active` and `ended` remappings. Internal `pending` remappings are never
+    /// exposed and return status 404.
+    ///
+    /// Remappings can end automatically (`expired`), when the destination team reverts to the
+    /// source handle (`reverted`), when the destination team is deleted (`dest_deleted`), or
+    /// when ended early (`manual`). The `created_via` and `ended_via` attributes are open-ended
+    /// strings; clients must accept unknown values.
+    pub async fn get_team_remapping_with_http_info(
+        &self,
+        remapping_id: uuid::Uuid,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::TeamRemappingResponse>,
+        datadog::Error<GetTeamRemappingError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_team_remapping";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_team_remapping' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/team/remappings/{remapping_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            remapping_id = datadog::urlencode(remapping_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::TeamRemappingResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetTeamRemappingError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -4152,6 +4491,217 @@ impl TeamsAPI {
             };
         } else {
             let local_entity: Option<ListTeamHierarchyMembersError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List team handle remappings in the organization.
+    ///
+    /// Use `filter[status]` to return `active` (default), `ended`, or `all` remappings.
+    /// Internal `pending` remappings are never exposed; specifying `filter[status]=pending`,
+    /// an unknown value, an empty value, or repeated `filter[status]` parameters returns status 400.
+    /// Use `filter[team_id]` to filter by destination team UUID (`dest_team_id`).
+    ///
+    /// Remappings can end in several ways (recorded in `ended_via`):
+    /// - `expired`: Ended automatically when `expires_at` was reached.
+    /// - `reverted`: The destination team changed its handle back to `source_team_handle`.
+    /// - `dest_deleted`: The destination team was deleted.
+    /// - `manual`: Ended early via `POST /api/v2/team/remappings/{remapping_id}/end`.
+    ///
+    /// The `created_via` and `ended_via` attributes are open-ended strings; new values may be
+    /// introduced over time and clients must accept unknown values.
+    ///
+    /// Use `page[limit]` and `page[offset]` for offset-limit pagination. Passing `page[number]`
+    /// or `page[size]` (even alongside valid `page[limit]` or `page[offset]` parameters) returns
+    /// status 400. The total count of matching remappings is returned in `meta.page.total`.
+    pub async fn list_team_remappings(
+        &self,
+        params: ListTeamRemappingsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::TeamRemappingsResponse,
+        datadog::Error<ListTeamRemappingsError>,
+    > {
+        match self.list_team_remappings_with_http_info(params).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    pub fn list_team_remappings_with_pagination(
+        &self,
+        mut params: ListTeamRemappingsOptionalParams,
+    ) -> impl Stream<
+        Item = Result<
+            crate::datadogV2::model::TeamRemapping,
+            datadog::Error<ListTeamRemappingsError>,
+        >,
+    > + '_ {
+        try_stream! {
+            let mut page_size: i64 = 100;
+            if params.page_limit.is_none() {
+                params.page_limit = Some(page_size);
+            } else {
+                page_size = params.page_limit.unwrap().clone();
+            }
+            loop {
+                let resp = self.list_team_remappings(params.clone()).await?;
+
+                let r = resp.data;
+                let count = r.len();
+                for team in r {
+                    yield team;
+                }
+                if count < page_size as usize {
+                    break;
+                }
+                if params.page_offset.is_none() {
+                    params.page_offset = Some(page_size.clone());
+                } else {
+                    params.page_offset = Some(params.page_offset.unwrap() + page_size.clone());
+                }
+            }
+        }
+    }
+
+    /// List team handle remappings in the organization.
+    ///
+    /// Use `filter[status]` to return `active` (default), `ended`, or `all` remappings.
+    /// Internal `pending` remappings are never exposed; specifying `filter[status]=pending`,
+    /// an unknown value, an empty value, or repeated `filter[status]` parameters returns status 400.
+    /// Use `filter[team_id]` to filter by destination team UUID (`dest_team_id`).
+    ///
+    /// Remappings can end in several ways (recorded in `ended_via`):
+    /// - `expired`: Ended automatically when `expires_at` was reached.
+    /// - `reverted`: The destination team changed its handle back to `source_team_handle`.
+    /// - `dest_deleted`: The destination team was deleted.
+    /// - `manual`: Ended early via `POST /api/v2/team/remappings/{remapping_id}/end`.
+    ///
+    /// The `created_via` and `ended_via` attributes are open-ended strings; new values may be
+    /// introduced over time and clients must accept unknown values.
+    ///
+    /// Use `page[limit]` and `page[offset]` for offset-limit pagination. Passing `page[number]`
+    /// or `page[size]` (even alongside valid `page[limit]` or `page[offset]` parameters) returns
+    /// status 400. The total count of matching remappings is returned in `meta.page.total`.
+    pub async fn list_team_remappings_with_http_info(
+        &self,
+        params: ListTeamRemappingsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::TeamRemappingsResponse>,
+        datadog::Error<ListTeamRemappingsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_team_remappings";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_team_remappings' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_team_id = params.filter_team_id;
+        let filter_status = params.filter_status;
+        let page_limit = params.page_limit;
+        let page_offset = params.page_offset;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/team/remappings",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = filter_team_id {
+            local_req_builder =
+                local_req_builder.query(&[("filter[team_id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_status {
+            local_req_builder =
+                local_req_builder.query(&[("filter[status]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_limit {
+            local_req_builder =
+                local_req_builder.query(&[("page[limit]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_offset {
+            local_req_builder =
+                local_req_builder.query(&[("page[offset]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::TeamRemappingsResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListTeamRemappingsError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
