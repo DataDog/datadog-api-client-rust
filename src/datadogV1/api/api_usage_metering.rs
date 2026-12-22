@@ -168,7 +168,8 @@ impl GetUsageLogsByIndexOptionalParams {
 pub struct GetUsageSummaryOptionalParams {
     /// Datetime in ISO-8601 format, UTC, precise to month: `[YYYY-MM]` for usage ending this month.
     pub end_month: Option<chrono::DateTime<chrono::Utc>>,
-    /// Include usage summaries for each sub-org.
+    /// Include per-organization usage summaries.
+    /// Includes the calling organization and its descendants.
     pub include_org_details: Option<bool>,
     /// Boolean to specify whether to include accounts connected to the current account as partner customers in the Datadog partner network program. Defaults to `false`.
     pub include_connected_accounts: Option<bool>,
@@ -180,7 +181,8 @@ impl GetUsageSummaryOptionalParams {
         self.end_month = Some(value);
         self
     }
-    /// Include usage summaries for each sub-org.
+    /// Include per-organization usage summaries.
+    /// Includes the calling organization and its descendants.
     pub fn include_org_details(mut self, value: bool) -> Self {
         self.include_org_details = Some(value);
         self
@@ -1026,7 +1028,9 @@ impl UsageMeteringAPI {
     /// [Get available fields for usage summary](<https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/>)
     /// to enumerate every available key at each response level.
     ///
-    /// This endpoint is only accessible for [parent-level organizations](<https://docs.datadoghq.com/account_management/multi_organization/>).
+    /// Requires the `usage_read` permission. Returns usage for the calling organization and its
+    /// descendants, including when the calling organization is a child organization.
+    /// Calling from a child organization does not grant access to its parent or siblings.
     pub async fn get_usage_summary(
         &self,
         start_month: chrono::DateTime<chrono::Utc>,
@@ -1059,7 +1063,9 @@ impl UsageMeteringAPI {
     /// [Get available fields for usage summary](<https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/>)
     /// to enumerate every available key at each response level.
     ///
-    /// This endpoint is only accessible for [parent-level organizations](<https://docs.datadoghq.com/account_management/multi_organization/>).
+    /// Requires the `usage_read` permission. Returns usage for the calling organization and its
+    /// descendants, including when the calling organization is a child organization.
+    /// Calling from a child organization does not grant access to its parent or siblings.
     pub async fn get_usage_summary_with_http_info(
         &self,
         start_month: chrono::DateTime<chrono::Utc>,
