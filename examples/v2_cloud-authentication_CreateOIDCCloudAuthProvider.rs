@@ -12,10 +12,11 @@ async fn main() {
     let body = OIDCCloudAuthProviderCreateRequest::new(OIDCCloudAuthProviderCreateData::new(
         OIDCCloudAuthProviderCreateAttributes::new(
             vec!["sdk-test".to_string()],
-            OIDCCloudAuthDiscoveryType::OIDC_DISCOVERY,
-            "https://oidc-de20b7e944abfac3.example.com".to_string(),
+            OIDCCloudAuthDiscoveryType::DIRECT_JWKS,
+            "https://example.com/oidc-de20b7e944abfac3".to_string(),
             "oidc-de20b7e944abfac3".to_string(),
-        ),
+        )
+        .jwks_url("https://www.googleapis.com/oauth2/v3/certs".to_string()),
         OIDCCloudAuthProviderType::CUSTOM_OIDC_PROVIDER_CONFIG,
     ));
     let mut configuration = datadog::Configuration::new();
