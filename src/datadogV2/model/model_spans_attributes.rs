@@ -31,6 +31,9 @@ pub struct SpansAttributes {
     /// The reason why the span was ingested.
     #[serde(rename = "ingestion_reason")]
     pub ingestion_reason: Option<String>,
+    /// The operation name of the span.
+    #[serde(rename = "operation_name")]
+    pub operation_name: Option<String>,
     /// Id of the span that's parent of this span.
     #[serde(rename = "parent_id")]
     pub parent_id: Option<String>,
@@ -57,6 +60,9 @@ pub struct SpansAttributes {
     /// Start timestamp of your span.
     #[serde(rename = "start_timestamp")]
     pub start_timestamp: Option<chrono::DateTime<chrono::Utc>>,
+    /// The status of the span (`ok` or `error`).
+    #[serde(rename = "status")]
+    pub status: Option<String>,
     /// Array of tags associated with your span.
     #[serde(rename = "tags")]
     pub tags: Option<Vec<String>>,
@@ -83,6 +89,7 @@ impl SpansAttributes {
             env: None,
             host: None,
             ingestion_reason: None,
+            operation_name: None,
             parent_id: None,
             resource_hash: None,
             resource_name: None,
@@ -91,6 +98,7 @@ impl SpansAttributes {
             single_span: None,
             span_id: None,
             start_timestamp: None,
+            status: None,
             tags: None,
             trace_id: None,
             type_: None,
@@ -132,6 +140,11 @@ impl SpansAttributes {
         self
     }
 
+    pub fn operation_name(mut self, value: String) -> Self {
+        self.operation_name = Some(value);
+        self
+    }
+
     pub fn parent_id(mut self, value: String) -> Self {
         self.parent_id = Some(value);
         self
@@ -169,6 +182,11 @@ impl SpansAttributes {
 
     pub fn start_timestamp(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.start_timestamp = Some(value);
+        self
+    }
+
+    pub fn status(mut self, value: String) -> Self {
+        self.status = Some(value);
         self
     }
 
@@ -227,6 +245,7 @@ impl<'de> Deserialize<'de> for SpansAttributes {
                 let mut env: Option<String> = None;
                 let mut host: Option<String> = None;
                 let mut ingestion_reason: Option<String> = None;
+                let mut operation_name: Option<String> = None;
                 let mut parent_id: Option<String> = None;
                 let mut resource_hash: Option<String> = None;
                 let mut resource_name: Option<String> = None;
@@ -235,6 +254,7 @@ impl<'de> Deserialize<'de> for SpansAttributes {
                 let mut single_span: Option<bool> = None;
                 let mut span_id: Option<String> = None;
                 let mut start_timestamp: Option<chrono::DateTime<chrono::Utc>> = None;
+                let mut status: Option<String> = None;
                 let mut tags: Option<Vec<String>> = None;
                 let mut trace_id: Option<String> = None;
                 let mut type_: Option<String> = None;
@@ -282,6 +302,13 @@ impl<'de> Deserialize<'de> for SpansAttributes {
                                 continue;
                             }
                             ingestion_reason =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "operation_name" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            operation_name =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "parent_id" => {
@@ -337,6 +364,12 @@ impl<'de> Deserialize<'de> for SpansAttributes {
                             start_timestamp =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "status" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            status = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "tags" => {
                             if v.is_null() {
                                 continue;
@@ -370,6 +403,7 @@ impl<'de> Deserialize<'de> for SpansAttributes {
                     env,
                     host,
                     ingestion_reason,
+                    operation_name,
                     parent_id,
                     resource_hash,
                     resource_name,
@@ -378,6 +412,7 @@ impl<'de> Deserialize<'de> for SpansAttributes {
                     single_span,
                     span_id,
                     start_timestamp,
+                    status,
                     tags,
                     trace_id,
                     type_,
