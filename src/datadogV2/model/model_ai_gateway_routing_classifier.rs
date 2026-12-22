@@ -20,6 +20,9 @@ pub struct AiGatewayRoutingClassifier {
     /// Viewable decision model, or an empty string.
     #[serde(rename = "model")]
     pub model: String,
+    /// The decision provider was deleted. An editor must select a replacement to resume this route.
+    #[serde(rename = "needs_provider")]
+    pub needs_provider: Option<bool>,
     /// Viewable decision-model provider slug, or an empty string.
     #[serde(rename = "provider")]
     pub provider: String,
@@ -40,6 +43,7 @@ impl AiGatewayRoutingClassifier {
             confidence_threshold,
             context: None,
             model,
+            needs_provider: None,
             provider,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -48,6 +52,11 @@ impl AiGatewayRoutingClassifier {
 
     pub fn context(mut self, value: String) -> Self {
         self.context = Some(value);
+        self
+    }
+
+    pub fn needs_provider(mut self, value: bool) -> Self {
+        self.needs_provider = Some(value);
         self
     }
 
@@ -80,6 +89,7 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingClassifier {
                 let mut confidence_threshold: Option<f64> = None;
                 let mut context: Option<String> = None;
                 let mut model: Option<String> = None;
+                let mut needs_provider: Option<bool> = None;
                 let mut provider: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -102,6 +112,13 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingClassifier {
                         "model" => {
                             model = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "needs_provider" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            needs_provider =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "provider" => {
                             provider = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -121,6 +138,7 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingClassifier {
                     confidence_threshold,
                     context,
                     model,
+                    needs_provider,
                     provider,
                     additional_properties,
                     _unparsed,

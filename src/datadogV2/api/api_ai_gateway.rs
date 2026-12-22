@@ -324,6 +324,22 @@ pub enum BulkCreateAiGatewayModelsError {
     UnknownValue(serde_json::Value),
 }
 
+/// ConfirmAIGatewayProviderDeletionError is a struct for typed errors of method [`AIGatewayAPI::confirm_ai_gateway_provider_deletion`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ConfirmAIGatewayProviderDeletionError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ConfirmAIGatewayRoutingRuleDeletionError is a struct for typed errors of method [`AIGatewayAPI::confirm_ai_gateway_routing_rule_deletion`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ConfirmAIGatewayRoutingRuleDeletionError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateAiGatewayBudgetError is a struct for typed errors of method [`AIGatewayAPI::create_ai_gateway_budget`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -730,6 +746,22 @@ pub enum OverrideAiGatewayBudgetInstanceCapacityError {
     UnknownValue(serde_json::Value),
 }
 
+/// PreviewAIGatewayProviderDeletionError is a struct for typed errors of method [`AIGatewayAPI::preview_ai_gateway_provider_deletion`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PreviewAIGatewayProviderDeletionError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// PreviewAIGatewayRoutingRuleDeletionError is a struct for typed errors of method [`AIGatewayAPI::preview_ai_gateway_routing_rule_deletion`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PreviewAIGatewayRoutingRuleDeletionError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ResetAiGatewayBudgetInstanceSpendError is a struct for typed errors of method [`AIGatewayAPI::reset_ai_gateway_budget_instance_spend`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1094,6 +1126,218 @@ impl AIGatewayAPI {
             };
         } else {
             let local_entity: Option<BulkCreateAiGatewayModelsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+    pub async fn confirm_ai_gateway_provider_deletion(
+        &self,
+        id: i64,
+        version: String,
+    ) -> Result<(), datadog::Error<ConfirmAIGatewayProviderDeletionError>> {
+        match self
+            .confirm_ai_gateway_provider_deletion_with_http_info(id, version)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+    pub async fn confirm_ai_gateway_provider_deletion_with_http_info(
+        &self,
+        id: i64,
+        version: String,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<ConfirmAIGatewayProviderDeletionError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.confirm_ai_gateway_provider_deletion";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.confirm_ai_gateway_provider_deletion' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/providers/{id}/deletion",
+            local_configuration.get_operation_host(local_operation_id),
+            id = id
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("version", &version.to_string())]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<ConfirmAIGatewayProviderDeletionError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+    pub async fn confirm_ai_gateway_routing_rule_deletion(
+        &self,
+        slug: String,
+        version: String,
+    ) -> Result<(), datadog::Error<ConfirmAIGatewayRoutingRuleDeletionError>> {
+        match self
+            .confirm_ai_gateway_routing_rule_deletion_with_http_info(slug, version)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+    pub async fn confirm_ai_gateway_routing_rule_deletion_with_http_info(
+        &self,
+        slug: String,
+        version: String,
+    ) -> Result<
+        datadog::ResponseContent<()>,
+        datadog::Error<ConfirmAIGatewayRoutingRuleDeletionError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.confirm_ai_gateway_routing_rule_deletion";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.confirm_ai_gateway_routing_rule_deletion' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/routing-rules/deletion",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("slug", &slug.to_string())]);
+        local_req_builder = local_req_builder.query(&[("version", &version.to_string())]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<ConfirmAIGatewayRoutingRuleDeletionError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -3175,7 +3419,7 @@ impl AIGatewayAPI {
         }
     }
 
-    /// Requires `ai_gateway_config_write` and provider View/Edit. Models and pricing inherit provider access. Every affected route and policy membership requires the corresponding Edit permission; force=true never bypasses authorization. Providers used by routing rules return provider_in_use with HTTP 409. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable; visible route entries contain id, slug, and editable. Hidden dependencies are omitted from every collection and reported only by restricted_dependencies. A blocked response changes no configuration; an authorized editor must first remove the blocking references. Retry with force=true to confirm an authorized cascade that removes provider targets and deletes rules left without targets. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted.
+    /// Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
     pub async fn delete_ai_gateway_provider(
         &self,
         id: i64,
@@ -3190,7 +3434,7 @@ impl AIGatewayAPI {
         }
     }
 
-    /// Requires `ai_gateway_config_write` and provider View/Edit. Models and pricing inherit provider access. Every affected route and policy membership requires the corresponding Edit permission; force=true never bypasses authorization. Providers used by routing rules return provider_in_use with HTTP 409. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable; visible route entries contain id, slug, and editable. Hidden dependencies are omitted from every collection and reported only by restricted_dependencies. A blocked response changes no configuration; an authorized editor must first remove the blocking references. Retry with force=true to confirm an authorized cascade that removes provider targets and deletes rules left without targets. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted.
+    /// Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
     pub async fn delete_ai_gateway_provider_with_http_info(
         &self,
         id: i64,
@@ -3380,7 +3624,7 @@ impl AIGatewayAPI {
         }
     }
 
-    /// Delete a route with `ai_gateway_config_write` and route View/Edit. Every affected route and policy membership requires the corresponding Edit permission. The force=true parameter confirms impact and never bypasses authorization. A denied or unavailable check changes no configuration. Visible dependencies include editable; hidden dependencies are omitted and reported only by restricted_dependencies. A blocked response means an authorized editor must first remove blocking references. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable. Route deletion entries contain rule, reason, and editable; update entries contain rule, removed_tiers, and editable. Each rule contains route_id, slug, tiers, created_at, and updated_at with hidden nested selections redacted. The removed_tiers array identifies original tier numbers removed entirely by the cascade. Already-authorized in-flight operations may finish. Referenced rules require force=true. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted. Restriction cleanup occurs only after confirmed deletion. Cleanup failure returns 500 with configuration_deleted=true and permissions_cleanup_failed=true; refresh instead of assuming the route still exists.
+    /// Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
     pub async fn delete_ai_gateway_routing_rule(
         &self,
         slug: String,
@@ -3395,7 +3639,7 @@ impl AIGatewayAPI {
         }
     }
 
-    /// Delete a route with `ai_gateway_config_write` and route View/Edit. Every affected route and policy membership requires the corresponding Edit permission. The force=true parameter confirms impact and never bypasses authorization. A denied or unavailable check changes no configuration. Visible dependencies include editable; hidden dependencies are omitted and reported only by restricted_dependencies. A blocked response means an authorized editor must first remove blocking references. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable. Route deletion entries contain rule, reason, and editable; update entries contain rule, removed_tiers, and editable. Each rule contains route_id, slug, tiers, created_at, and updated_at with hidden nested selections redacted. The removed_tiers array identifies original tier numbers removed entirely by the cascade. Already-authorized in-flight operations may finish. Referenced rules require force=true. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted. Restriction cleanup occurs only after confirmed deletion. Cleanup failure returns 500 with configuration_deleted=true and permissions_cleanup_failed=true; refresh instead of assuming the route still exists.
+    /// Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
     pub async fn delete_ai_gateway_routing_rule_with_http_info(
         &self,
         slug: String,
@@ -7073,6 +7317,249 @@ impl AIGatewayAPI {
             };
         } else {
             let local_entity: Option<OverrideAiGatewayBudgetInstanceCapacityError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Read the complete visible impact and its review version. This operation makes no changes.
+    pub async fn preview_ai_gateway_provider_deletion(
+        &self,
+        id: i64,
+    ) -> Result<
+        crate::datadogV2::model::AiGatewayDeletionReviewResponse,
+        datadog::Error<PreviewAIGatewayProviderDeletionError>,
+    > {
+        match self
+            .preview_ai_gateway_provider_deletion_with_http_info(id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Read the complete visible impact and its review version. This operation makes no changes.
+    pub async fn preview_ai_gateway_provider_deletion_with_http_info(
+        &self,
+        id: i64,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::AiGatewayDeletionReviewResponse>,
+        datadog::Error<PreviewAIGatewayProviderDeletionError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.preview_ai_gateway_provider_deletion";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.preview_ai_gateway_provider_deletion' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/providers/{id}/deletion",
+            local_configuration.get_operation_host(local_operation_id),
+            id = id
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::AiGatewayDeletionReviewResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<PreviewAIGatewayProviderDeletionError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Read the complete visible impact and its review version. This operation makes no changes.
+    pub async fn preview_ai_gateway_routing_rule_deletion(
+        &self,
+        slug: String,
+    ) -> Result<
+        crate::datadogV2::model::AiGatewayDeletionReviewResponse,
+        datadog::Error<PreviewAIGatewayRoutingRuleDeletionError>,
+    > {
+        match self
+            .preview_ai_gateway_routing_rule_deletion_with_http_info(slug)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Read the complete visible impact and its review version. This operation makes no changes.
+    pub async fn preview_ai_gateway_routing_rule_deletion_with_http_info(
+        &self,
+        slug: String,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::AiGatewayDeletionReviewResponse>,
+        datadog::Error<PreviewAIGatewayRoutingRuleDeletionError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.preview_ai_gateway_routing_rule_deletion";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.preview_ai_gateway_routing_rule_deletion' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/routing-rules/deletion",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("slug", &slug.to_string())]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::AiGatewayDeletionReviewResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<PreviewAIGatewayRoutingRuleDeletionError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
