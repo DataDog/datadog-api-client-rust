@@ -62250,6 +62250,9 @@ fn test_v2_list_tag_configurations(world: &mut DatadogWorld, _parameters: &HashM
     let filter_is_configurable = _parameters
         .get("filter[is_configurable]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_is_custom = _parameters
+        .get("filter[is_custom]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_tags_configured = _parameters
         .get("filter[tags_configured]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -62295,6 +62298,7 @@ fn test_v2_list_tag_configurations(world: &mut DatadogWorld, _parameters: &HashM
     let mut params = datadogV2::api_metrics::ListTagConfigurationsOptionalParams::default();
     params.filter_configured = filter_configured;
     params.filter_is_configurable = filter_is_configurable;
+    params.filter_is_custom = filter_is_custom;
     params.filter_tags_configured = filter_tags_configured;
     params.filter_metric_type = filter_metric_type;
     params.filter_include_percentiles = filter_include_percentiles;
@@ -62341,6 +62345,9 @@ fn test_v2_list_tag_configurations_with_pagination(
     let filter_is_configurable = _parameters
         .get("filter[is_configurable]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_is_custom = _parameters
+        .get("filter[is_custom]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_tags_configured = _parameters
         .get("filter[tags_configured]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -62386,6 +62393,7 @@ fn test_v2_list_tag_configurations_with_pagination(
     let mut params = datadogV2::api_metrics::ListTagConfigurationsOptionalParams::default();
     params.filter_configured = filter_configured;
     params.filter_is_configurable = filter_is_configurable;
+    params.filter_is_custom = filter_is_custom;
     params.filter_tags_configured = filter_tags_configured;
     params.filter_metric_type = filter_metric_type;
     params.filter_include_percentiles = filter_include_percentiles;
