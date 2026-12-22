@@ -26,7 +26,7 @@ pub struct CloudWorkloadSecurityAgentRuleAction {
     /// Kill system call applied on the container matching the rule
     #[serde(rename = "kill")]
     pub kill: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleKill>,
-    /// The log action applied when the rule is triggered.
+    /// The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
     #[serde(rename = "log")]
     pub log: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleActionLog>,
     /// The metadata action applied on the scope matching the rule
