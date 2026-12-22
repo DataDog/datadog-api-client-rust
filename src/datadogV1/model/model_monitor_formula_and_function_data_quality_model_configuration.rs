@@ -38,6 +38,11 @@ pub struct MonitorFormulaAndFunctionDataQualityModelConfiguration {
     #[serde(rename = "model_bounds_override")]
     pub model_bounds_override:
         Option<crate::datadogV1::model::MonitorFormulaAndFunctionDataQualityModelBoundsOverride>,
+    /// Monitor-specific context and instructions that tell the anomaly alert judge which
+    /// patterns or conditions should not trigger alerts. Values longer than
+    /// 2,000 bytes are truncated on a UTF-8 character boundary.
+    #[serde(rename = "model_instructions")]
+    pub model_instructions: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -54,6 +59,7 @@ impl MonitorFormulaAndFunctionDataQualityModelConfiguration {
             min_lower_bound_size: None,
             min_upper_bound_size: None,
             model_bounds_override: None,
+            model_instructions: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -92,6 +98,11 @@ impl MonitorFormulaAndFunctionDataQualityModelConfiguration {
         value: crate::datadogV1::model::MonitorFormulaAndFunctionDataQualityModelBoundsOverride,
     ) -> Self {
         self.model_bounds_override = Some(value);
+        self
+    }
+
+    pub fn model_instructions(mut self, value: String) -> Self {
+        self.model_instructions = Some(value);
         self
     }
 
@@ -135,6 +146,7 @@ impl<'de> Deserialize<'de> for MonitorFormulaAndFunctionDataQualityModelConfigur
                 let mut min_lower_bound_size: Option<f64> = None;
                 let mut min_upper_bound_size: Option<f64> = None;
                 let mut model_bounds_override: Option<crate::datadogV1::model::MonitorFormulaAndFunctionDataQualityModelBoundsOverride> = None;
+                let mut model_instructions: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -200,6 +212,13 @@ impl<'de> Deserialize<'de> for MonitorFormulaAndFunctionDataQualityModelConfigur
                                 }
                             }
                         }
+                        "model_instructions" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            model_instructions =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -215,6 +234,7 @@ impl<'de> Deserialize<'de> for MonitorFormulaAndFunctionDataQualityModelConfigur
                     min_lower_bound_size,
                     min_upper_bound_size,
                     model_bounds_override,
+                    model_instructions,
                     additional_properties,
                     _unparsed,
                 };
