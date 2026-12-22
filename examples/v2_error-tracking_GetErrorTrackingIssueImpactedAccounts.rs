@@ -16,8 +16,7 @@ async fn main() {
             issue_id.clone(),
             1635333071000,
             1636629071000,
-            GetErrorTrackingIssueImpactedAccountsOptionalParams::default()
-                .filter_segment_names(vec!["VIP Customers".to_string()]),
+            GetErrorTrackingIssueImpactedAccountsOptionalParams::default(),
         )
         .await;
     if let Ok(value) = resp {
