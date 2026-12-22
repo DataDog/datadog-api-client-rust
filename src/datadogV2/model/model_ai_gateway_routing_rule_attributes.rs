@@ -26,6 +26,9 @@ pub struct AiGatewayRoutingRuleAttributes {
     #[serde(rename = "fallback_status_codes")]
     pub fallback_status_codes:
         Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>>,
+    /// A route paused with `decision_provider_removed` needs a replacement decision provider. A route paused with `unsupported_ordering` needs a supported routing order. Saving a valid routing configuration resumes the route.
+    #[serde(rename = "repair_reason")]
+    pub repair_reason: Option<crate::datadogV2::model::AiGatewayRoutingRepairReason>,
     /// Stable numeric route identifier used by scoped policies and `ai-gateway-route` restriction policies.
     #[serde(rename = "route_id")]
     pub route_id: i64,
@@ -53,6 +56,7 @@ impl AiGatewayRoutingRuleAttributes {
             description: None,
             display_name: None,
             fallback_status_codes: None,
+            repair_reason: None,
             route_id,
             tiers,
             updated_at,
@@ -76,6 +80,14 @@ impl AiGatewayRoutingRuleAttributes {
         value: Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>,
     ) -> Self {
         self.fallback_status_codes = Some(value);
+        self
+    }
+
+    pub fn repair_reason(
+        mut self,
+        value: crate::datadogV2::model::AiGatewayRoutingRepairReason,
+    ) -> Self {
+        self.repair_reason = Some(value);
         self
     }
 
@@ -110,6 +122,9 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleAttributes {
                 let mut display_name: Option<String> = None;
                 let mut fallback_status_codes: Option<
                     Vec<crate::datadogV2::model::AiGatewayRoutingRuleFallbackStatusCode>,
+                > = None;
+                let mut repair_reason: Option<
+                    crate::datadogV2::model::AiGatewayRoutingRepairReason,
                 > = None;
                 let mut route_id: Option<i64> = None;
                 let mut tiers: Option<Vec<crate::datadogV2::model::AiGatewayRoutingRuleTier>> =
@@ -147,6 +162,21 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleAttributes {
                             fallback_status_codes =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "repair_reason" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            repair_reason =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _repair_reason) = repair_reason {
+                                match _repair_reason {
+                                    crate::datadogV2::model::AiGatewayRoutingRepairReason::UnparsedObject(_repair_reason) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
                         "route_id" => {
                             route_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -173,6 +203,7 @@ impl<'de> Deserialize<'de> for AiGatewayRoutingRuleAttributes {
                     description,
                     display_name,
                     fallback_status_codes,
+                    repair_reason,
                     route_id,
                     tiers,
                     updated_at,

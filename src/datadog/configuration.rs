@@ -166,6 +166,11 @@ impl Default for Configuration {
             ("v2.list_apis".to_owned(), false),
             ("v2.update_open_api".to_owned(), false),
             ("v2.bulk_create_ai_gateway_models".to_owned(), false),
+            ("v2.confirm_ai_gateway_provider_deletion".to_owned(), false),
+            (
+                "v2.confirm_ai_gateway_routing_rule_deletion".to_owned(),
+                false,
+            ),
             ("v2.create_ai_gateway_budget".to_owned(), false),
             (
                 "v2.create_ai_gateway_data_capture_override".to_owned(),
@@ -240,6 +245,11 @@ impl Default for Configuration {
             ("v2.list_ai_gateway_routing_rules".to_owned(), false),
             (
                 "v2.override_ai_gateway_budget_instance_capacity".to_owned(),
+                false,
+            ),
+            ("v2.preview_ai_gateway_provider_deletion".to_owned(), false),
+            (
+                "v2.preview_ai_gateway_routing_rule_deletion".to_owned(),
                 false,
             ),
             (

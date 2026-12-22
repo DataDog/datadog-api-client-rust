@@ -3223,6 +3223,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_update_ai_gateway_provider,
     );
     world.function_mappings.insert(
+        "v2.ConfirmAIGatewayProviderDeletion".into(),
+        test_v2_confirm_ai_gateway_provider_deletion,
+    );
+    world.function_mappings.insert(
+        "v2.PreviewAIGatewayProviderDeletion".into(),
+        test_v2_preview_ai_gateway_provider_deletion,
+    );
+    world.function_mappings.insert(
         "v2.DeleteAIGatewayModelByCanonical".into(),
         test_v2_delete_ai_gateway_model_by_canonical,
     );
@@ -3325,6 +3333,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.UpdateAiGatewayRoutingRule".into(),
         test_v2_update_ai_gateway_routing_rule,
+    );
+    world.function_mappings.insert(
+        "v2.ConfirmAIGatewayRoutingRuleDeletion".into(),
+        test_v2_confirm_ai_gateway_routing_rule_deletion,
+    );
+    world.function_mappings.insert(
+        "v2.PreviewAIGatewayRoutingRuleDeletion".into(),
+        test_v2_preview_ai_gateway_routing_rule_deletion,
     );
     world.function_mappings.insert(
         "v2.GetAiGatewayRoutingRule".into(),
@@ -23195,6 +23211,64 @@ fn test_v2_update_ai_gateway_provider(
     world.response.code = response.status.as_u16();
 }
 
+fn test_v2_confirm_ai_gateway_provider_deletion(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_ai_gateway
+        .as_ref()
+        .expect("api instance not found");
+    let id = serde_json::from_value(_parameters.get("id").unwrap().clone()).unwrap();
+    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.confirm_ai_gateway_provider_deletion_with_http_info(id, version)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_preview_ai_gateway_provider_deletion(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_ai_gateway
+        .as_ref()
+        .expect("api instance not found");
+    let id = serde_json::from_value(_parameters.get("id").unwrap().clone()).unwrap();
+    let response = match block_on(api.preview_ai_gateway_provider_deletion_with_http_info(id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_delete_ai_gateway_model_by_canonical(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -23980,6 +24054,66 @@ fn test_v2_update_ai_gateway_routing_rule(
     let slug = serde_json::from_value(_parameters.get("slug").unwrap().clone()).unwrap();
     let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
     let response = match block_on(api.update_ai_gateway_routing_rule_with_http_info(slug, body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_confirm_ai_gateway_routing_rule_deletion(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_ai_gateway
+        .as_ref()
+        .expect("api instance not found");
+    let slug = serde_json::from_value(_parameters.get("slug").unwrap().clone()).unwrap();
+    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.confirm_ai_gateway_routing_rule_deletion_with_http_info(slug, version),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_preview_ai_gateway_routing_rule_deletion(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_ai_gateway
+        .as_ref()
+        .expect("api instance not found");
+    let slug = serde_json::from_value(_parameters.get("slug").unwrap().clone()).unwrap();
+    let response = match block_on(api.preview_ai_gateway_routing_rule_deletion_with_http_info(slug))
+    {
         Ok(response) => response,
         Err(error) => {
             return match error {
