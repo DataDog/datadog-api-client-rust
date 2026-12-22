@@ -97,6 +97,7 @@ pub mod api_logs_custom_destinations;
 pub mod api_logs_metrics;
 pub mod api_logs_restriction_queries;
 pub mod api_metrics;
+pub mod api_metrics_filtering;
 pub mod api_microsoft_teams_integration;
 pub mod api_model_lab_api;
 pub mod api_monitors;
