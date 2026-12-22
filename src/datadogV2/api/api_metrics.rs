@@ -132,6 +132,8 @@ pub struct ListTagConfigurationsOptionalParams {
     pub filter_configured: Option<bool>,
     /// Only return metrics that are eligible (`true`) or ineligible (`false`) for configuration with Metrics Without Limits.
     pub filter_is_configurable: Option<bool>,
+    /// Only return custom metrics (`true`) or standard metrics (`false`).
+    pub filter_is_custom: Option<bool>,
     /// Only return metrics that have the given tag key(s) in their Metrics Without Limits configuration (included or excluded).
     pub filter_tags_configured: Option<String>,
     /// Only return metrics of the given metric type. If omitted, metrics of all types are returned.
@@ -190,6 +192,11 @@ impl ListTagConfigurationsOptionalParams {
     /// Only return metrics that are eligible (`true`) or ineligible (`false`) for configuration with Metrics Without Limits.
     pub fn filter_is_configurable(mut self, value: bool) -> Self {
         self.filter_is_configurable = Some(value);
+        self
+    }
+    /// Only return custom metrics (`true`) or standard metrics (`false`).
+    pub fn filter_is_custom(mut self, value: bool) -> Self {
+        self.filter_is_custom = Some(value);
         self
     }
     /// Only return metrics that have the given tag key(s) in their Metrics Without Limits configuration (included or excluded).
@@ -4287,6 +4294,7 @@ impl MetricsAPI {
         // unbox and build optional parameters
         let filter_configured = params.filter_configured;
         let filter_is_configurable = params.filter_is_configurable;
+        let filter_is_custom = params.filter_is_custom;
         let filter_tags_configured = params.filter_tags_configured;
         let filter_metric_type = params.filter_metric_type;
         let filter_include_percentiles = params.filter_include_percentiles;
@@ -4318,6 +4326,10 @@ impl MetricsAPI {
         if let Some(ref local_query_param) = filter_is_configurable {
             local_req_builder = local_req_builder
                 .query(&[("filter[is_configurable]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_is_custom {
+            local_req_builder =
+                local_req_builder.query(&[("filter[is_custom]", &local_query_param.to_string())]);
         };
         if let Some(ref local_query_param) = filter_tags_configured {
             local_req_builder = local_req_builder
