@@ -1193,15 +1193,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_agent_situational_knowledge";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_agent_situational_knowledge' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1358,14 +1349,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_agent_skill";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_agent_skill' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1513,15 +1496,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_security_agent_situational_knowledge";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_security_agent_situational_knowledge' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1613,14 +1587,6 @@ impl BitsSecurityAnalystAPI {
     ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteSecurityAgentSkillError>> {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_security_agent_skill";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_security_agent_skill' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -1726,15 +1692,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_agent_global_knowledge";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_agent_global_knowledge' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2107,15 +2064,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_agent_situational_knowledge";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_agent_situational_knowledge' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2229,14 +2177,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_agent_skill";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_agent_skill' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -2551,15 +2491,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_agent_situational_knowledge";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_agent_situational_knowledge' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_query = params.filter_query;
@@ -2726,14 +2657,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_agent_skills";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_agent_skills' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_status = params.filter_status;
@@ -2986,15 +2909,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_agent_global_knowledge";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_agent_global_knowledge' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3504,15 +3418,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_agent_situational_knowledge";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_agent_situational_knowledge' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -3679,14 +3584,6 @@ impl BitsSecurityAnalystAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_agent_skill";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_agent_skill' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 

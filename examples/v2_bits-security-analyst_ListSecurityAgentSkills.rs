@@ -6,9 +6,7 @@ use datadog_api_client::datadogV2::model::SecurityAgentSkillStatus;
 
 #[tokio::main]
 async fn main() {
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.create_security_agent_skill", true);
-    configuration.set_unstable_operation_enabled("v2.list_security_agent_skills", true);
+    let configuration = datadog::Configuration::new();
     let api = BitsSecurityAnalystAPI::with_config(configuration);
     let resp = api
         .list_security_agent_skills(

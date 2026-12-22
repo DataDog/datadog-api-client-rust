@@ -20,8 +20,7 @@ async fn main() {
         .tags(vec!["source:okta".to_string()]),
         SecurityAgentSkillType::SKILLS,
     ));
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.create_security_agent_skill", true);
+    let configuration = datadog::Configuration::new();
     let api = BitsSecurityAnalystAPI::with_config(configuration);
     let resp = api.create_security_agent_skill(body).await;
     if let Ok(value) = resp {
