@@ -8547,14 +8547,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_findings_automation_due_date_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_findings_automation_due_date_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -8727,15 +8719,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_findings_automation_inbox_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_findings_automation_inbox_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -8911,15 +8894,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_findings_automation_mute_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_findings_automation_mute_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -9095,14 +9069,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_findings_automation_severity_modifier_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_findings_automation_severity_modifier_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -9277,14 +9243,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_security_findings_automation_ticket_creation_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_security_findings_automation_ticket_creation_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -12330,14 +12288,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_security_findings_automation_due_date_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_security_findings_automation_due_date_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -12440,15 +12390,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_security_findings_automation_inbox_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_security_findings_automation_inbox_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -12551,15 +12492,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_security_findings_automation_mute_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_security_findings_automation_mute_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -12664,14 +12596,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_security_findings_automation_severity_modifier_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_security_findings_automation_severity_modifier_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -12772,14 +12696,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.delete_security_findings_automation_ticket_creation_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.delete_security_findings_automation_ticket_creation_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -14088,14 +14004,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.disable_security_findings_automation_default_inbox_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.disable_security_findings_automation_default_inbox_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -14874,14 +14782,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.enable_security_findings_automation_default_inbox_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.enable_security_findings_automation_default_inbox_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -17438,14 +17338,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_findings_automation_default_inbox_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_findings_automation_default_inbox_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -17558,15 +17450,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_findings_automation_due_date_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_findings_automation_due_date_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -17679,15 +17562,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_findings_automation_inbox_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_findings_automation_inbox_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -17799,15 +17673,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_findings_automation_mute_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_findings_automation_mute_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -17919,14 +17784,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_findings_automation_severity_modifier_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_findings_automation_severity_modifier_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -18039,14 +17896,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_security_findings_automation_ticket_creation_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_security_findings_automation_ticket_creation_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -23608,14 +23457,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_findings_automation_default_inbox_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_findings_automation_default_inbox_rules' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -23741,16 +23582,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_findings_automation_due_date_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg:
-                    "Operation 'v2.list_security_findings_automation_due_date_rules' is not enabled"
-                        .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_size = params.page_size;
@@ -23887,15 +23718,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_findings_automation_inbox_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_findings_automation_inbox_rules' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_size = params.page_size;
@@ -24032,15 +23854,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_findings_automation_mute_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_findings_automation_mute_rules' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_size = params.page_size;
@@ -24180,14 +23993,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_findings_automation_severity_modifier_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_findings_automation_severity_modifier_rules' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_size = params.page_size;
@@ -24330,14 +24135,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_security_findings_automation_ticket_creation_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_security_findings_automation_ticket_creation_rules' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let page_size = params.page_size;
@@ -27910,14 +27707,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.reorder_security_findings_automation_due_date_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.reorder_security_findings_automation_due_date_rules' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -28090,16 +27879,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.reorder_security_findings_automation_inbox_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg:
-                    "Operation 'v2.reorder_security_findings_automation_inbox_rules' is not enabled"
-                        .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -28270,16 +28049,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.reorder_security_findings_automation_mute_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg:
-                    "Operation 'v2.reorder_security_findings_automation_mute_rules' is not enabled"
-                        .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -28452,14 +28221,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.reorder_security_findings_automation_severity_modifier_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.reorder_security_findings_automation_severity_modifier_rules' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -28630,14 +28391,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.reorder_security_findings_automation_ticket_creation_rules";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.reorder_security_findings_automation_ticket_creation_rules' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -31787,14 +31540,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_findings_automation_due_date_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_findings_automation_due_date_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -31962,15 +31707,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_findings_automation_inbox_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_findings_automation_inbox_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -32137,15 +31873,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_findings_automation_mute_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_findings_automation_mute_rule' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -32314,14 +32041,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_findings_automation_severity_modifier_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_findings_automation_severity_modifier_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -32493,14 +32212,6 @@ impl SecurityMonitoringAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.update_security_findings_automation_ticket_creation_rule";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.update_security_findings_automation_ticket_creation_rule' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
