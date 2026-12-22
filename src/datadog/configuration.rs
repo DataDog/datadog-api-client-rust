@@ -1216,7 +1216,6 @@ impl Default for Configuration {
                 "v2.query_product_analytics_journey_timeseries".to_owned(),
                 false,
             ),
-            ("v2.query_product_analytics_list".to_owned(), false),
             (
                 "v2.query_product_analytics_retention_grid".to_owned(),
                 false,

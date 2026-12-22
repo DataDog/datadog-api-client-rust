@@ -932,14 +932,6 @@ impl ProductAnalyticsAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.query_product_analytics_list";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.query_product_analytics_list' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
