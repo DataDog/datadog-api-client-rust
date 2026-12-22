@@ -825,9 +825,14 @@ impl CaseManagementAPI {
         Self { config, client }
     }
 
-    /// Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,
-    /// that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up
-    /// to 500.
+    /// Adds insights to a work item, including Datadog resources (`MONITOR`, `SECURITY_SIGNAL`, `ERROR_TRACKING`,
+    /// `DD_DEFAULT`) and external links such as GitHub pull requests (`EXTERNAL_URL`). Linking a GitHub pull request
+    /// as an `EXTERNAL_URL` insight (with the canonical PR URL in `ref` and `resource_id`) enables PR card enrichment,
+    /// automatic status sync, and PR-based automation rules when enabled in project settings. PR metadata and
+    /// status updates also require the GitHub integration with access to the repository.
+    ///
+    /// If the work item already has an insight with the same `type` and `resource_id`, that insight stays unchanged.
+    /// Each request can include up to 100 insights, and each work item can hold up to 500.
     pub async fn add_case_insights(
         &self,
         case_id: String,
@@ -847,9 +852,14 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,
-    /// that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up
-    /// to 500.
+    /// Adds insights to a work item, including Datadog resources (`MONITOR`, `SECURITY_SIGNAL`, `ERROR_TRACKING`,
+    /// `DD_DEFAULT`) and external links such as GitHub pull requests (`EXTERNAL_URL`). Linking a GitHub pull request
+    /// as an `EXTERNAL_URL` insight (with the canonical PR URL in `ref` and `resource_id`) enables PR card enrichment,
+    /// automatic status sync, and PR-based automation rules when enabled in project settings. PR metadata and
+    /// status updates also require the GitHub integration with access to the repository.
+    ///
+    /// If the work item already has an insight with the same `type` and `resource_id`, that insight stays unchanged.
+    /// Each request can include up to 100 insights, and each work item can hold up to 500.
     pub async fn add_case_insights_with_http_info(
         &self,
         case_id: String,
@@ -4428,7 +4438,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Get the details of a work item by `case_id`.
+    /// Get the details of a work item by `case_id`, including its linked insights (`attributes.insights`) such as GitHub pull requests (`EXTERNAL_URL`), Datadog resources (`DD_DEFAULT`), monitors, and security signals.
     pub async fn get_case(
         &self,
         case_id: String,
@@ -4447,7 +4457,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Get the details of a work item by `case_id`.
+    /// Get the details of a work item by `case_id`, including its linked insights (`attributes.insights`) such as GitHub pull requests (`EXTERNAL_URL`), Datadog resources (`DD_DEFAULT`), monitors, and security signals.
     pub async fn get_case_with_http_info(
         &self,
         case_id: String,
@@ -5470,7 +5480,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Returns all links associated with a work item. Links define relationships (for example, BLOCKS) between work items. Requires entity_type and entity_id query parameters.
+    /// Returns entity-to-entity links associated with a work item (such as `BLOCKS` or `RELATES_TO` relationships between work items). Requires `entity_type` and `entity_id` query parameters. For linked GitHub pull requests, external URLs (`EXTERNAL_URL`), or Datadog resources (`DD_DEFAULT`), read `attributes.insights` from the "Get the details of a work item" endpoint.
     pub async fn list_case_links(
         &self,
         entity_type: String,
@@ -5495,7 +5505,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Returns all links associated with a work item. Links define relationships (for example, BLOCKS) between work items. Requires entity_type and entity_id query parameters.
+    /// Returns entity-to-entity links associated with a work item (such as `BLOCKS` or `RELATES_TO` relationships between work items). Requires `entity_type` and `entity_id` query parameters. For linked GitHub pull requests, external URLs (`EXTERNAL_URL`), or Datadog resources (`DD_DEFAULT`), read `attributes.insights` from the "Get the details of a work item" endpoint.
     pub async fn list_case_links_with_http_info(
         &self,
         entity_type: String,
@@ -6308,8 +6318,8 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the
-    /// server ignores `ref`.
+    /// Removes insights (including Datadog resources and external links such as GitHub pull requests) from a work
+    /// item. Each insight in the request matches on its `type` and `resource_id`, and the server ignores `ref`.
     pub async fn remove_case_insights(
         &self,
         case_id: String,
@@ -6333,8 +6343,8 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the
-    /// server ignores `ref`.
+    /// Removes insights (including Datadog resources and external links such as GitHub pull requests) from a work
+    /// item. Each insight in the request matches on its `type` and `resource_id`, and the server ignores `ref`.
     pub async fn remove_case_insights_with_http_info(
         &self,
         case_id: String,
@@ -7823,7 +7833,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint.
+    /// Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint. To attach GitHub pull requests or other external links, use the "Add insights to a work item" endpoint (`type: EXTERNAL_URL`) instead of appending link-only updates to the description.
     pub async fn update_case_description(
         &self,
         case_id: String,
@@ -7847,7 +7857,7 @@ impl CaseManagementAPI {
         }
     }
 
-    /// Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint.
+    /// Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint. To attach GitHub pull requests or other external links, use the "Add insights to a work item" endpoint (`type: EXTERNAL_URL`) instead of appending link-only updates to the description.
     pub async fn update_case_description_with_http_info(
         &self,
         case_id: String,
