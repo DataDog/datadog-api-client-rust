@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TicketCreationRuleAttributesResponse {
-    /// The action to take when the ticket creation rule matches a finding.
+    /// The action to take when the ticket creation rule matches a finding. The action needs a `project_id`, an `integration_template_id`, or both.
     #[serde(rename = "action")]
     pub action: crate::datadogV2::model::TicketCreationRuleActionResponse,
     /// The Unix timestamp in milliseconds (UTC) when the rule was created.

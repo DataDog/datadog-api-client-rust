@@ -16,10 +16,8 @@ use uuid::Uuid;
 async fn main() {
     let body = TicketCreationRuleCreateRequest::new(TicketCreationRuleDataCreate::new(
         TicketCreationRuleAttributesCreate::new(
-            TicketCreationRuleAction::new(
-                10,
+            TicketCreationRuleAction::new(10, TicketCreationTarget::JIRA).project_id(
                 Uuid::parse_str("11111111-1111-1111-1111-111111111111").expect("invalid UUID"),
-                TicketCreationTarget::JIRA,
             ),
             "Example-Security-Monitoring".to_string(),
             AutomationRuleScope::new(vec![SecurityFindingType::MISCONFIGURATION])
