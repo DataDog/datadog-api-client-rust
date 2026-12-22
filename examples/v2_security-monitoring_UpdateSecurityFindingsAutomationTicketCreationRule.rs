@@ -20,10 +20,8 @@ async fn main() {
             .expect("Invalid UUID");
     let body = TicketCreationRuleUpdateRequest::new(TicketCreationRuleDataUpdate::new(
         TicketCreationRuleAttributesCreate::new(
-            TicketCreationRuleAction::new(
-                5,
+            TicketCreationRuleAction::new(5, TicketCreationTarget::JIRA).project_id(
                 Uuid::parse_str("11111111-1111-1111-1111-111111111111").expect("invalid UUID"),
-                TicketCreationTarget::JIRA,
             ),
             "Example-Security-Monitoring".to_string(),
             AutomationRuleScope::new(vec![SecurityFindingType::MISCONFIGURATION])

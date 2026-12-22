@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct TicketCreationRuleAttributesCreate {
-    /// The action to take when the ticket creation rule matches a finding.
+    /// The action to take when the ticket creation rule matches a finding. The action needs a `project_id`, an `integration_template_id`, or both.
     #[serde(rename = "action")]
     pub action: crate::datadogV2::model::TicketCreationRuleAction,
     /// Whether the ticket creation rule is enabled. If it is omitted, the API saves it as `false` and the rule doesn't apply.

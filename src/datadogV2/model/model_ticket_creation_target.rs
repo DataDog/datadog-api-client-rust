@@ -10,6 +10,7 @@ pub enum TicketCreationTarget {
     JIRA,
     CASE_MANAGEMENT,
     LINEAR,
+    SERVICENOW,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -19,6 +20,7 @@ impl ToString for TicketCreationTarget {
             Self::JIRA => String::from("jira"),
             Self::CASE_MANAGEMENT => String::from("case_management"),
             Self::LINEAR => String::from("linear"),
+            Self::SERVICENOW => String::from("servicenow"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -46,6 +48,7 @@ impl<'de> Deserialize<'de> for TicketCreationTarget {
             "jira" => Self::JIRA,
             "case_management" => Self::CASE_MANAGEMENT,
             "linear" => Self::LINEAR,
+            "servicenow" => Self::SERVICENOW,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
