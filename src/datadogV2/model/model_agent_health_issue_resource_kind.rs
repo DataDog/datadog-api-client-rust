@@ -11,6 +11,8 @@ pub enum AgentHealthIssueResourceKind {
     DEPLOYMENT,
     CLUSTER,
     CLUSTER_AGENT,
+    CCR,
+    OPERATOR,
     OTEL,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
@@ -22,6 +24,8 @@ impl ToString for AgentHealthIssueResourceKind {
             Self::DEPLOYMENT => String::from("deployment"),
             Self::CLUSTER => String::from("cluster"),
             Self::CLUSTER_AGENT => String::from("cluster_agent"),
+            Self::CCR => String::from("ccr"),
+            Self::OPERATOR => String::from("operator"),
             Self::OTEL => String::from("otel"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
@@ -51,6 +55,8 @@ impl<'de> Deserialize<'de> for AgentHealthIssueResourceKind {
             "deployment" => Self::DEPLOYMENT,
             "cluster" => Self::CLUSTER,
             "cluster_agent" => Self::CLUSTER_AGENT,
+            "ccr" => Self::CCR,
+            "operator" => Self::OPERATOR,
             "otel" => Self::OTEL,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
