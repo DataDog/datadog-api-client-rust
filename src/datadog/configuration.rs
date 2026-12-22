@@ -316,6 +316,7 @@ impl Default for Configuration {
                 "v2.create_security_monitoring_integration_config".to_owned(),
                 false,
             ),
+            ("v2.create_signal_grouping_strategy".to_owned(), false),
             ("v2.create_static_analysis_ast".to_owned(), false),
             (
                 "v2.create_static_analysis_server_analysis".to_owned(),
@@ -343,6 +344,11 @@ impl Default for Configuration {
             ("v2.delete_security_monitoring_dataset".to_owned(), false),
             (
                 "v2.delete_security_monitoring_integration_config".to_owned(),
+                false,
+            ),
+            ("v2.delete_signal_grouping_strategy".to_owned(), false),
+            (
+                "v2.delete_signal_grouping_strategy_configuration".to_owned(),
                 false,
             ),
             (
@@ -384,6 +390,11 @@ impl Default for Configuration {
             ),
             ("v2.get_security_monitoring_rule_proposal".to_owned(), false),
             ("v2.get_signal_entities".to_owned(), false),
+            ("v2.get_signal_grouping_strategy".to_owned(), false),
+            (
+                "v2.get_signal_grouping_strategy_configuration".to_owned(),
+                false,
+            ),
             ("v2.get_single_entity_context".to_owned(), false),
             ("v2.get_static_analysis_default_rulesets".to_owned(), false),
             ("v2.get_static_analysis_node_types".to_owned(), false),
@@ -417,6 +428,7 @@ impl Default for Configuration {
                 "v2.list_security_monitoring_integration_configs".to_owned(),
                 false,
             ),
+            ("v2.list_signal_grouping_strategies".to_owned(), false),
             ("v2.list_static_analysis_codegen_rulesets".to_owned(), false),
             ("v2.list_vulnerabilities".to_owned(), false),
             ("v2.list_vulnerable_assets".to_owned(), false),
@@ -457,6 +469,11 @@ impl Default for Configuration {
             ("v2.update_security_monitoring_dataset".to_owned(), false),
             (
                 "v2.update_security_monitoring_integration_config".to_owned(),
+                false,
+            ),
+            ("v2.update_signal_grouping_strategy".to_owned(), false),
+            (
+                "v2.update_signal_grouping_strategy_configuration".to_owned(),
                 false,
             ),
             (

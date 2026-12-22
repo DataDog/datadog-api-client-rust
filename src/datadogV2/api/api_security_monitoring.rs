@@ -1380,6 +1380,81 @@ impl ListSecurityMonitoringSuppressionsOptionalParams {
     }
 }
 
+/// ListSignalGroupingStrategiesOptionalParams is a struct for passing parameters to the method [`SecurityMonitoringAPI::list_signal_grouping_strategies`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListSignalGroupingStrategiesOptionalParams {
+    /// Zero-indexed page to return. Defaults to 0.
+    pub page_number: Option<i64>,
+    /// Strategies per page. Defaults to 25 and cannot exceed 100.
+    pub page_size: Option<i64>,
+    /// Case-insensitive substring to match against the strategy name.
+    pub filter_name: Option<String>,
+    /// Return only strategies of this type.
+    pub filter_strategy_type: Option<crate::datadogV2::model::SignalGroupingStrategyType>,
+    /// Case-insensitive substring to match against the strategy name or description.
+    pub filter_query: Option<String>,
+    /// Comma-separated strategy identifiers, up to 100. Sending more than 100 identifiers returns a 400 `invalid_field` error.
+    pub filter_id: Option<String>,
+    /// Return only strategies updated at or after this time, in RFC 3339 format.
+    pub filter_updated_at_from: Option<chrono::DateTime<chrono::Utc>>,
+    /// Return only strategies updated at or before this time, in RFC 3339 format. This time must not be earlier than `filter[updated_at][from]`.
+    pub filter_updated_at_to: Option<chrono::DateTime<chrono::Utc>>,
+    /// Field and direction used to sort strategies. A leading hyphen sorts in descending order.
+    pub sort: Option<crate::datadogV2::model::SignalGroupingStrategySort>,
+}
+
+impl ListSignalGroupingStrategiesOptionalParams {
+    /// Zero-indexed page to return. Defaults to 0.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
+        self
+    }
+    /// Strategies per page. Defaults to 25 and cannot exceed 100.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+    /// Case-insensitive substring to match against the strategy name.
+    pub fn filter_name(mut self, value: String) -> Self {
+        self.filter_name = Some(value);
+        self
+    }
+    /// Return only strategies of this type.
+    pub fn filter_strategy_type(
+        mut self,
+        value: crate::datadogV2::model::SignalGroupingStrategyType,
+    ) -> Self {
+        self.filter_strategy_type = Some(value);
+        self
+    }
+    /// Case-insensitive substring to match against the strategy name or description.
+    pub fn filter_query(mut self, value: String) -> Self {
+        self.filter_query = Some(value);
+        self
+    }
+    /// Comma-separated strategy identifiers, up to 100. Sending more than 100 identifiers returns a 400 `invalid_field` error.
+    pub fn filter_id(mut self, value: String) -> Self {
+        self.filter_id = Some(value);
+        self
+    }
+    /// Return only strategies updated at or after this time, in RFC 3339 format.
+    pub fn filter_updated_at_from(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.filter_updated_at_from = Some(value);
+        self
+    }
+    /// Return only strategies updated at or before this time, in RFC 3339 format. This time must not be earlier than `filter[updated_at][from]`.
+    pub fn filter_updated_at_to(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.filter_updated_at_to = Some(value);
+        self
+    }
+    /// Field and direction used to sort strategies. A leading hyphen sorts in descending order.
+    pub fn sort(mut self, value: crate::datadogV2::model::SignalGroupingStrategySort) -> Self {
+        self.sort = Some(value);
+        self
+    }
+}
+
 /// ListVulnerabilitiesOptionalParams is a struct for passing parameters to the method [`SecurityMonitoringAPI::list_vulnerabilities`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -2348,6 +2423,14 @@ pub enum CreateServiceNowTicketsError {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateSignalGroupingStrategyError is a struct for typed errors of method [`SecurityMonitoringAPI::create_signal_grouping_strategy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateSignalGroupingStrategyError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateSignalNotificationRuleError is a struct for typed errors of method [`SecurityMonitoringAPI::create_signal_notification_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -2545,6 +2628,22 @@ pub enum DeleteSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum DeleteSecurityMonitoringSuppressionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DeleteSignalGroupingStrategyError is a struct for typed errors of method [`SecurityMonitoringAPI::delete_signal_grouping_strategy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteSignalGroupingStrategyError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DeleteSignalGroupingStrategyConfigurationError is a struct for typed errors of method [`SecurityMonitoringAPI::delete_signal_grouping_strategy_configuration`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteSignalGroupingStrategyConfigurationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -2979,6 +3078,22 @@ pub enum GetSignalEntitiesError {
     UnknownValue(serde_json::Value),
 }
 
+/// GetSignalGroupingStrategyError is a struct for typed errors of method [`SecurityMonitoringAPI::get_signal_grouping_strategy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSignalGroupingStrategyError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetSignalGroupingStrategyConfigurationError is a struct for typed errors of method [`SecurityMonitoringAPI::get_signal_grouping_strategy_configuration`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetSignalGroupingStrategyConfigurationError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// GetSignalNotificationRuleError is a struct for typed errors of method [`SecurityMonitoringAPI::get_signal_notification_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -3332,6 +3447,14 @@ pub enum ListSecurityMonitoringSignalsError {
 #[serde(untagged)]
 pub enum ListSecurityMonitoringSuppressionsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListSignalGroupingStrategiesError is a struct for typed errors of method [`SecurityMonitoringAPI::list_signal_grouping_strategies`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListSignalGroupingStrategiesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -3709,6 +3832,22 @@ pub enum UpdateSecurityMonitoringRuleError {
 #[serde(untagged)]
 pub enum UpdateSecurityMonitoringSuppressionError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateSignalGroupingStrategyError is a struct for typed errors of method [`SecurityMonitoringAPI::update_signal_grouping_strategy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateSignalGroupingStrategyError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateSignalGroupingStrategyConfigurationError is a struct for typed errors of method [`SecurityMonitoringAPI::update_signal_grouping_strategy_configuration`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateSignalGroupingStrategyConfigurationError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -10895,6 +11034,172 @@ impl SecurityMonitoringAPI {
         }
     }
 
+    /// Create a user-defined signal grouping strategy. An organization can have up to 50 user-defined strategies. Returns a 400 `strategy_limit_reached` error above this limit, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization. The API generates the strategy ID, and sending `data.id` returns a 403 error.
+    pub async fn create_signal_grouping_strategy(
+        &self,
+        body: crate::datadogV2::model::SignalGroupingStrategyCreateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SignalGroupingStrategyResponse,
+        datadog::Error<CreateSignalGroupingStrategyError>,
+    > {
+        match self
+            .create_signal_grouping_strategy_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a user-defined signal grouping strategy. An organization can have up to 50 user-defined strategies. Returns a 400 `strategy_limit_reached` error above this limit, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization. The API generates the strategy ID, and sending `data.id` returns a 403 error.
+    pub async fn create_signal_grouping_strategy_with_http_info(
+        &self,
+        body: crate::datadogV2::model::SignalGroupingStrategyCreateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SignalGroupingStrategyResponse>,
+        datadog::Error<CreateSignalGroupingStrategyError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_signal_grouping_strategy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_signal_grouping_strategy' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SignalGroupingStrategyResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateSignalGroupingStrategyError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Create a new notification rule for security signals and return the created rule.
     /// Set `selectors.trigger_source` to `security_signals`. The signal routes only return rules with that trigger
     /// source, so a rule with `security_findings` is read through `GetVulnerabilityNotificationRules` instead.
@@ -13612,6 +13917,217 @@ impl SecurityMonitoringAPI {
             })
         } else {
             let local_entity: Option<DeleteSecurityMonitoringSuppressionError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Delete a user-defined signal grouping strategy. Returns a 400 `operation_not_supported` error for a system-defined strategy.
+    pub async fn delete_signal_grouping_strategy(
+        &self,
+        strategy_id: String,
+        version: i64,
+    ) -> Result<(), datadog::Error<DeleteSignalGroupingStrategyError>> {
+        match self
+            .delete_signal_grouping_strategy_with_http_info(strategy_id, version)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete a user-defined signal grouping strategy. Returns a 400 `operation_not_supported` error for a system-defined strategy.
+    pub async fn delete_signal_grouping_strategy_with_http_info(
+        &self,
+        strategy_id: String,
+        version: i64,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteSignalGroupingStrategyError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_signal_grouping_strategy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_signal_grouping_strategy' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            strategy_id = datadog::urlencode(strategy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("version", &version.to_string())]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteSignalGroupingStrategyError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Delete the stored configuration of a signal grouping strategy, so it uses the default values again. Returns a 204 response when no configuration is stored. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    pub async fn delete_signal_grouping_strategy_configuration(
+        &self,
+        strategy_id: String,
+        version: i64,
+    ) -> Result<(), datadog::Error<DeleteSignalGroupingStrategyConfigurationError>> {
+        match self
+            .delete_signal_grouping_strategy_configuration_with_http_info(strategy_id, version)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete the stored configuration of a signal grouping strategy, so it uses the default values again. Returns a 204 response when no configuration is stored. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    pub async fn delete_signal_grouping_strategy_configuration_with_http_info(
+        &self,
+        strategy_id: String,
+        version: i64,
+    ) -> Result<
+        datadog::ResponseContent<()>,
+        datadog::Error<DeleteSignalGroupingStrategyConfigurationError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_signal_grouping_strategy_configuration";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_signal_grouping_strategy_configuration' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration",
+            local_configuration.get_operation_host(local_operation_id),
+            strategy_id = datadog::urlencode(strategy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        local_req_builder = local_req_builder.query(&[("version", &version.to_string())]);
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteSignalGroupingStrategyConfigurationError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -19852,6 +20368,250 @@ impl SecurityMonitoringAPI {
         }
     }
 
+    /// Get a signal grouping strategy by its ID. Works for both system and user-defined strategies.
+    pub async fn get_signal_grouping_strategy(
+        &self,
+        strategy_id: String,
+    ) -> Result<
+        crate::datadogV2::model::SignalGroupingStrategyResponse,
+        datadog::Error<GetSignalGroupingStrategyError>,
+    > {
+        match self
+            .get_signal_grouping_strategy_with_http_info(strategy_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get a signal grouping strategy by its ID. Works for both system and user-defined strategies.
+    pub async fn get_signal_grouping_strategy_with_http_info(
+        &self,
+        strategy_id: String,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SignalGroupingStrategyResponse>,
+        datadog::Error<GetSignalGroupingStrategyError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_signal_grouping_strategy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_signal_grouping_strategy' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            strategy_id = datadog::urlencode(strategy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SignalGroupingStrategyResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSignalGroupingStrategyError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the configuration of a signal grouping strategy. When no configuration is stored, returns the default values with `default` set to `true` and no `version`. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    pub async fn get_signal_grouping_strategy_configuration(
+        &self,
+        strategy_id: String,
+    ) -> Result<
+        crate::datadogV2::model::SignalGroupingStrategyConfigurationResponse,
+        datadog::Error<GetSignalGroupingStrategyConfigurationError>,
+    > {
+        match self
+            .get_signal_grouping_strategy_configuration_with_http_info(strategy_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the configuration of a signal grouping strategy. When no configuration is stored, returns the default values with `default` set to `true` and no `version`. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    pub async fn get_signal_grouping_strategy_configuration_with_http_info(
+        &self,
+        strategy_id: String,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SignalGroupingStrategyConfigurationResponse,
+        >,
+        datadog::Error<GetSignalGroupingStrategyConfigurationError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_signal_grouping_strategy_configuration";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_signal_grouping_strategy_configuration' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration",
+            local_configuration.get_operation_host(local_operation_id),
+            strategy_id = datadog::urlencode(strategy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SignalGroupingStrategyConfigurationResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetSignalGroupingStrategyConfigurationError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Get the details of a notification rule for security signals.
     /// Get the rule `id` from `GetSignalNotificationRules`.
     /// Returns 404 when the rule's `trigger_source` is `security_findings`; read that rule with
@@ -25796,6 +26556,177 @@ impl SecurityMonitoringAPI {
             };
         } else {
             let local_entity: Option<ListSecurityMonitoringSuppressionsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the signal grouping strategies of the organization, both system and user-defined. Results are paginated and can be filtered and sorted.
+    pub async fn list_signal_grouping_strategies(
+        &self,
+        params: ListSignalGroupingStrategiesOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::SignalGroupingStrategyListResponse,
+        datadog::Error<ListSignalGroupingStrategiesError>,
+    > {
+        match self
+            .list_signal_grouping_strategies_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the signal grouping strategies of the organization, both system and user-defined. Results are paginated and can be filtered and sorted.
+    pub async fn list_signal_grouping_strategies_with_http_info(
+        &self,
+        params: ListSignalGroupingStrategiesOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SignalGroupingStrategyListResponse>,
+        datadog::Error<ListSignalGroupingStrategiesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_signal_grouping_strategies";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_signal_grouping_strategies' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let page_number = params.page_number;
+        let page_size = params.page_size;
+        let filter_name = params.filter_name;
+        let filter_strategy_type = params.filter_strategy_type;
+        let filter_query = params.filter_query;
+        let filter_id = params.filter_id;
+        let filter_updated_at_from = params.filter_updated_at_from;
+        let filter_updated_at_to = params.filter_updated_at_to;
+        let sort = params.sort;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_name {
+            local_req_builder =
+                local_req_builder.query(&[("filter[name]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_strategy_type {
+            local_req_builder = local_req_builder
+                .query(&[("filter[strategy_type]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_query {
+            local_req_builder =
+                local_req_builder.query(&[("filter[query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_id {
+            local_req_builder =
+                local_req_builder.query(&[("filter[id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_updated_at_from {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[updated_at][from]",
+                &local_query_param.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+            )]);
+        };
+        if let Some(ref local_query_param) = filter_updated_at_to {
+            local_req_builder = local_req_builder.query(&[(
+                "filter[updated_at][to]",
+                &local_query_param.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+            )]);
+        };
+        if let Some(ref local_query_param) = sort {
+            local_req_builder =
+                local_req_builder.query(&[("sort", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SignalGroupingStrategyListResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListSignalGroupingStrategiesError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -33680,6 +34611,348 @@ impl SecurityMonitoringAPI {
             };
         } else {
             let local_entity: Option<UpdateSecurityMonitoringSuppressionError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update a user-defined signal grouping strategy. Returns a 409 `version_conflict` error when `version` is not the stored version, a 400 `operation_not_supported` error for a system-defined strategy, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization.
+    pub async fn update_signal_grouping_strategy(
+        &self,
+        strategy_id: String,
+        body: crate::datadogV2::model::SignalGroupingStrategyUpdateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SignalGroupingStrategyResponse,
+        datadog::Error<UpdateSignalGroupingStrategyError>,
+    > {
+        match self
+            .update_signal_grouping_strategy_with_http_info(strategy_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update a user-defined signal grouping strategy. Returns a 409 `version_conflict` error when `version` is not the stored version, a 400 `operation_not_supported` error for a system-defined strategy, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization.
+    pub async fn update_signal_grouping_strategy_with_http_info(
+        &self,
+        strategy_id: String,
+        body: crate::datadogV2::model::SignalGroupingStrategyUpdateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::SignalGroupingStrategyResponse>,
+        datadog::Error<UpdateSignalGroupingStrategyError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_signal_grouping_strategy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_signal_grouping_strategy' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            strategy_id = datadog::urlencode(strategy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::SignalGroupingStrategyResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateSignalGroupingStrategyError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Create or update the configuration of a signal grouping strategy. `values` must match the `configuration_schema` of the strategy. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    pub async fn update_signal_grouping_strategy_configuration(
+        &self,
+        strategy_id: String,
+        body: crate::datadogV2::model::SignalGroupingStrategyConfigurationUpdateRequest,
+    ) -> Result<
+        crate::datadogV2::model::SignalGroupingStrategyConfigurationResponse,
+        datadog::Error<UpdateSignalGroupingStrategyConfigurationError>,
+    > {
+        match self
+            .update_signal_grouping_strategy_configuration_with_http_info(strategy_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create or update the configuration of a signal grouping strategy. `values` must match the `configuration_schema` of the strategy. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+    pub async fn update_signal_grouping_strategy_configuration_with_http_info(
+        &self,
+        strategy_id: String,
+        body: crate::datadogV2::model::SignalGroupingStrategyConfigurationUpdateRequest,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::SignalGroupingStrategyConfigurationResponse,
+        >,
+        datadog::Error<UpdateSignalGroupingStrategyConfigurationError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_signal_grouping_strategy_configuration";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_signal_grouping_strategy_configuration' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration",
+            local_configuration.get_operation_host(local_operation_id),
+            strategy_id = datadog::urlencode(strategy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::SignalGroupingStrategyConfigurationResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateSignalGroupingStrategyConfigurationError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,

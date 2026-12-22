@@ -4407,6 +4407,38 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_delete_sample_log_generation_subscription,
     );
     world.function_mappings.insert(
+        "v2.ListSignalGroupingStrategies".into(),
+        test_v2_list_signal_grouping_strategies,
+    );
+    world.function_mappings.insert(
+        "v2.CreateSignalGroupingStrategy".into(),
+        test_v2_create_signal_grouping_strategy,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteSignalGroupingStrategy".into(),
+        test_v2_delete_signal_grouping_strategy,
+    );
+    world.function_mappings.insert(
+        "v2.GetSignalGroupingStrategy".into(),
+        test_v2_get_signal_grouping_strategy,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateSignalGroupingStrategy".into(),
+        test_v2_update_signal_grouping_strategy,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteSignalGroupingStrategyConfiguration".into(),
+        test_v2_delete_signal_grouping_strategy_configuration,
+    );
+    world.function_mappings.insert(
+        "v2.GetSignalGroupingStrategyConfiguration".into(),
+        test_v2_get_signal_grouping_strategy_configuration,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateSignalGroupingStrategyConfiguration".into(),
+        test_v2_update_signal_grouping_strategy_configuration,
+    );
+    world.function_mappings.insert(
         "v2.ListSecurityMonitoringSignals".into(),
         test_v2_list_security_monitoring_signals,
     );
@@ -33407,6 +33439,285 @@ fn test_v2_delete_sample_log_generation_subscription(
         serde_json::from_value(_parameters.get("content_pack_id").unwrap().clone()).unwrap();
     let response = match block_on(
         api.delete_sample_log_generation_subscription_with_http_info(content_pack_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_signal_grouping_strategies(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_name = _parameters
+        .get("filter[name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_strategy_type = _parameters
+        .get("filter[strategy_type]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_query = _parameters
+        .get("filter[query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_id = _parameters
+        .get("filter[id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_updated_at_from = _parameters
+        .get("filter[updated_at][from]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_updated_at_to = _parameters
+        .get("filter[updated_at][to]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_security_monitoring::ListSignalGroupingStrategiesOptionalParams::default();
+    params.page_number = page_number;
+    params.page_size = page_size;
+    params.filter_name = filter_name;
+    params.filter_strategy_type = filter_strategy_type;
+    params.filter_query = filter_query;
+    params.filter_id = filter_id;
+    params.filter_updated_at_from = filter_updated_at_from;
+    params.filter_updated_at_to = filter_updated_at_to;
+    params.sort = sort;
+    let response = match block_on(api.list_signal_grouping_strategies_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_signal_grouping_strategy(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_signal_grouping_strategy_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_signal_grouping_strategy(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let strategy_id =
+        serde_json::from_value(_parameters.get("strategy_id").unwrap().clone()).unwrap();
+    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.delete_signal_grouping_strategy_with_http_info(strategy_id, version)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_signal_grouping_strategy(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let strategy_id =
+        serde_json::from_value(_parameters.get("strategy_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_signal_grouping_strategy_with_http_info(strategy_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_signal_grouping_strategy(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let strategy_id =
+        serde_json::from_value(_parameters.get("strategy_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.update_signal_grouping_strategy_with_http_info(strategy_id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_signal_grouping_strategy_configuration(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let strategy_id =
+        serde_json::from_value(_parameters.get("strategy_id").unwrap().clone()).unwrap();
+    let version = serde_json::from_value(_parameters.get("version").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.delete_signal_grouping_strategy_configuration_with_http_info(strategy_id, version),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_signal_grouping_strategy_configuration(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let strategy_id =
+        serde_json::from_value(_parameters.get("strategy_id").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.get_signal_grouping_strategy_configuration_with_http_info(strategy_id),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_signal_grouping_strategy_configuration(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_security_monitoring
+        .as_ref()
+        .expect("api instance not found");
+    let strategy_id =
+        serde_json::from_value(_parameters.get("strategy_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_signal_grouping_strategy_configuration_with_http_info(strategy_id, body),
     ) {
         Ok(response) => response,
         Err(error) => {
