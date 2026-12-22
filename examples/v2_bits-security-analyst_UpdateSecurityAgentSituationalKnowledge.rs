@@ -24,11 +24,7 @@ async fn main() {
                 SecurityAgentSituationalKnowledgeType::SITUATIONAL_KNOWLEDGE,
             ),
         );
-    let mut configuration = datadog::Configuration::new();
-    configuration
-        .set_unstable_operation_enabled("v2.create_security_agent_situational_knowledge", true);
-    configuration
-        .set_unstable_operation_enabled("v2.update_security_agent_situational_knowledge", true);
+    let configuration = datadog::Configuration::new();
     let api = BitsSecurityAnalystAPI::with_config(configuration);
     let resp = api
         .update_security_agent_situational_knowledge(situational_knowledge_data_id.clone(), body)

@@ -16,8 +16,7 @@ async fn main() {
             SecurityAgentGlobalKnowledgeType::GLOBAL_KNOWLEDGE,
         ),
     );
-    let mut configuration = datadog::Configuration::new();
-    configuration.set_unstable_operation_enabled("v2.update_security_agent_global_knowledge", true);
+    let configuration = datadog::Configuration::new();
     let api = BitsSecurityAnalystAPI::with_config(configuration);
     let resp = api.update_security_agent_global_knowledge(body).await;
     if let Ok(value) = resp {
