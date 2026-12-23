@@ -7,9 +7,7 @@ use datadog_api_client::datadogV2::api_error_tracking::GetErrorTrackingIssueImpa
 async fn main() {
     // there is a valid "issue" in the system
     let issue_id = std::env::var("ISSUE_ID").unwrap();
-    let mut configuration = datadog::Configuration::new();
-    configuration
-        .set_unstable_operation_enabled("v2.get_error_tracking_issue_impacted_users", true);
+    let configuration = datadog::Configuration::new();
     let api = ErrorTrackingAPI::with_config(configuration);
     let resp = api
         .get_error_tracking_issue_impacted_users(

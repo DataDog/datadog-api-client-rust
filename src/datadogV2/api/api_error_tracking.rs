@@ -893,15 +893,6 @@ impl ErrorTrackingAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_error_tracking_issue_impacted_accounts";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_error_tracking_issue_impacted_accounts' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_query = params.filter_query;
@@ -1077,15 +1068,6 @@ impl ErrorTrackingAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_error_tracking_issue_impacted_users";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_error_tracking_issue_impacted_users' is not enabled"
-                    .to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         // unbox and build optional parameters
         let filter_query = params.filter_query;
