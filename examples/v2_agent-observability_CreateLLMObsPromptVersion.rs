@@ -15,7 +15,7 @@ async fn main() {
     let body = LLMObsCreatePromptVersionRequest::new(LLMObsCreatePromptVersionData::new(
         LLMObsCreatePromptVersionDataAttributes::new(
             LLMObsPromptTemplate::LLMObsPromptTextTemplate(
-                "You are a helpful assistant for .".to_string(),
+                "You are a helpful assistant for {{audience}}.".to_string(),
             ),
         )
         .config(BTreeMap::from([
