@@ -30,6 +30,7 @@ pub enum MonitorType {
     NETWORK_PATH_ALERT,
     DATA_JOBS_ALERT,
     LLM_OBSERVABILITY_ALERT,
+    APM_METRIC_ALERT,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -59,6 +60,7 @@ impl ToString for MonitorType {
             Self::NETWORK_PATH_ALERT => String::from("network-path alert"),
             Self::DATA_JOBS_ALERT => String::from("data-jobs alert"),
             Self::LLM_OBSERVABILITY_ALERT => String::from("llm-observability alert"),
+            Self::APM_METRIC_ALERT => String::from("apm-metric alert"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -106,6 +108,7 @@ impl<'de> Deserialize<'de> for MonitorType {
             "network-path alert" => Self::NETWORK_PATH_ALERT,
             "data-jobs alert" => Self::DATA_JOBS_ALERT,
             "llm-observability alert" => Self::LLM_OBSERVABILITY_ALERT,
+            "apm-metric alert" => Self::APM_METRIC_ALERT,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
