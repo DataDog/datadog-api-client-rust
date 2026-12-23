@@ -16,7 +16,7 @@ async fn main() {
         LLMObsCreatePromptDataAttributes::new(
             "customer-support-assistant".to_string(),
             LLMObsPromptTemplate::LLMObsPromptTextTemplate(
-                "You are a helpful assistant for .".to_string(),
+                "You are a helpful assistant for {{audience}}.".to_string(),
             ),
         )
         .config(BTreeMap::from([
