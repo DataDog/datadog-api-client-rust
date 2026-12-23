@@ -70849,10 +70849,14 @@ fn test_v2_get_trace_by_id(world: &mut DatadogWorld, _parameters: &HashMap<Strin
         .as_ref()
         .expect("api instance not found");
     let trace_id = serde_json::from_value(_parameters.get("trace_id").unwrap().clone()).unwrap();
+    let time_hint = _parameters
+        .get("time_hint")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let include_fields = _parameters
         .get("include_fields")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_apm_trace::GetTraceByIDOptionalParams::default();
+    params.time_hint = time_hint;
     params.include_fields = include_fields;
     let response = match block_on(api.get_trace_by_id_with_http_info(trace_id, params)) {
         Ok(response) => response,
