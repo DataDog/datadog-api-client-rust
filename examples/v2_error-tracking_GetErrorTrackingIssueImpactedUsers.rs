@@ -16,9 +16,7 @@ async fn main() {
             issue_id.clone(),
             1635333071000,
             1636629071000,
-            GetErrorTrackingIssueImpactedUsersOptionalParams::default()
-                .filter_segment_names(vec!["Power Users".to_string()])
-                .filter_segment_only(true),
+            GetErrorTrackingIssueImpactedUsersOptionalParams::default(),
         )
         .await;
     if let Ok(value) = resp {
