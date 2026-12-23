@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Bearer token authentication. Use a workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope.
+/// Bearer token authentication. Use a workspace-scoped OpenAI Admin key with both the `enterprise.analytics.usage.read` scope (for daily usage metrics) and the `codex.enterprise.analytics.read` scope (for Codex code-review metrics).
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -14,7 +14,7 @@ pub struct OpenAICodexIntegrationAccountBearerTokenAuthRequest {
     /// The authentication method type.
     #[serde(rename = "auth_type")]
     pub auth_type: crate::datadogV2::model::OpenAICodexIntegrationAccountBearerTokenAuthType,
-    /// Workspace-scoped OpenAI Admin key with the `codex.enterprise.analytics.read` scope. To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key.
+    /// Workspace-scoped OpenAI Admin key with both the `enterprise.analytics.usage.read` scope (for daily usage metrics) and the `codex.enterprise.analytics.read` scope (for Codex code-review metrics). To collect turn metrics, also grant `chatgpt.enterprise.compliance_logs_platform.workspace_analytics.read` to the same key.
     #[serde(rename = "token")]
     pub token: String,
     #[serde(skip)]
