@@ -575,14 +575,6 @@ impl Default for Configuration {
             ("v2.update_dataset".to_owned(), false),
             ("v2.add_error_tracking_issue_team_owner".to_owned(), false),
             ("v2.get_error_tracking_ingestion_summary".to_owned(), false),
-            (
-                "v2.get_error_tracking_issue_impacted_accounts".to_owned(),
-                false,
-            ),
-            (
-                "v2.get_error_tracking_issue_impacted_users".to_owned(),
-                false,
-            ),
             ("v2.get_issue_impact".to_owned(), false),
             ("v2.list_error_tracking_skip_reasons".to_owned(), false),
             (
