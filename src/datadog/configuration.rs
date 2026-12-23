@@ -573,6 +573,19 @@ impl Default for Configuration {
             ("v2.get_all_datasets".to_owned(), false),
             ("v2.get_dataset".to_owned(), false),
             ("v2.update_dataset".to_owned(), false),
+            (
+                "v2.create_deployment_gate_evaluation_feedback".to_owned(),
+                false,
+            ),
+            (
+                "v2.list_deployment_gate_evaluation_feedback".to_owned(),
+                false,
+            ),
+            ("v2.list_deployment_gate_feedback".to_owned(), false),
+            (
+                "v2.update_deployment_gate_evaluation_feedback".to_owned(),
+                false,
+            ),
             ("v2.add_error_tracking_issue_team_owner".to_owned(), false),
             ("v2.get_error_tracking_ingestion_summary".to_owned(), false),
             (

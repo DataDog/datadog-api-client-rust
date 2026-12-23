@@ -5296,6 +5296,18 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_list_deployment_rule_evaluations_with_pagination,
     );
     world.function_mappings.insert(
+        "v2.ListDeploymentGateEvaluationFeedback".into(),
+        test_v2_list_deployment_gate_evaluation_feedback,
+    );
+    world.function_mappings.insert(
+        "v2.CreateDeploymentGateEvaluationFeedback".into(),
+        test_v2_create_deployment_gate_evaluation_feedback,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateDeploymentGateEvaluationFeedback".into(),
+        test_v2_update_deployment_gate_evaluation_feedback,
+    );
+    world.function_mappings.insert(
         "v2.GetDeploymentGateRules".into(),
         test_v2_get_deployment_gate_rules,
     );
@@ -5324,6 +5336,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.UpdateDeploymentGate".into(),
         test_v2_update_deployment_gate,
+    );
+    world.function_mappings.insert(
+        "v2.ListDeploymentGateFeedback".into(),
+        test_v2_list_deployment_gate_feedback,
+    );
+    world.function_mappings.insert(
+        "v2.ListDeploymentGateFeedbackWithPagination".into(),
+        test_v2_list_deployment_gate_feedback_with_pagination,
     );
     world.function_mappings.insert(
         "v2.TriggerDeploymentGatesEvaluation".into(),
@@ -41449,6 +41469,97 @@ fn test_v2_list_deployment_rule_evaluations_with_pagination(
     world.response.code = 200;
 }
 
+fn test_v2_list_deployment_gate_evaluation_feedback(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_deployment_gates
+        .as_ref()
+        .expect("api instance not found");
+    let id = serde_json::from_value(_parameters.get("id").unwrap().clone()).unwrap();
+    let response = match block_on(api.list_deployment_gate_evaluation_feedback_with_http_info(id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_create_deployment_gate_evaluation_feedback(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_deployment_gates
+        .as_ref()
+        .expect("api instance not found");
+    let id = serde_json::from_value(_parameters.get("id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.create_deployment_gate_evaluation_feedback_with_http_info(id, body)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_deployment_gate_evaluation_feedback(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_deployment_gates
+        .as_ref()
+        .expect("api instance not found");
+    let id = serde_json::from_value(_parameters.get("id").unwrap().clone()).unwrap();
+    let feedback_id =
+        serde_json::from_value(_parameters.get("feedback_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_deployment_gate_evaluation_feedback_with_http_info(id, feedback_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_get_deployment_gate_rules(
     world: &mut DatadogWorld,
     _parameters: &HashMap<String, Value>,
@@ -41656,6 +41767,91 @@ fn test_v2_update_deployment_gate(world: &mut DatadogWorld, _parameters: &HashMa
     };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_deployment_gate_feedback(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_deployment_gates
+        .as_ref()
+        .expect("api instance not found");
+    let id = serde_json::from_value(_parameters.get("id").unwrap().clone()).unwrap();
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_deployment_gates::ListDeploymentGateFeedbackOptionalParams::default();
+    params.page_size = page_size;
+    params.page_cursor = page_cursor;
+    let response = match block_on(api.list_deployment_gate_feedback_with_http_info(id, params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+fn test_v2_list_deployment_gate_feedback_with_pagination(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_deployment_gates
+        .as_ref()
+        .expect("api instance not found");
+    let id = serde_json::from_value(_parameters.get("id").unwrap().clone()).unwrap();
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_cursor = _parameters
+        .get("page[cursor]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_deployment_gates::ListDeploymentGateFeedbackOptionalParams::default();
+    params.page_size = page_size;
+    params.page_cursor = page_cursor;
+    let response = api.list_deployment_gate_feedback_with_pagination(id, params);
+    let mut result = Vec::new();
+
+    block_on(async {
+        pin_mut!(response);
+
+        while let Some(resp) = response.next().await {
+            match resp {
+                Ok(response) => {
+                    result.push(response);
+                }
+                Err(error) => {
+                    return match error {
+                        Error::ResponseError(e) => {
+                            if let Some(entity) = e.entity {
+                                world.response.object = serde_json::to_value(entity).unwrap();
+                            }
+                        }
+                        _ => panic!("error parsing response: {}", error),
+                    };
+                }
+            }
+        }
+    });
+    world.response.object = serde_json::to_value(result).unwrap();
+    world.response.code = 200;
 }
 
 fn test_v2_trigger_deployment_gates_evaluation(
