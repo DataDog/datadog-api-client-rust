@@ -1,5 +1,6 @@
 // Create an incident todo returns "CREATED" response
 use datadog_api_client::datadog;
+use datadog_api_client::datadogV2::api_incidents::CreateIncidentTodoOptionalParams;
 use datadog_api_client::datadogV2::api_incidents::IncidentsAPI;
 use datadog_api_client::datadogV2::model::IncidentTodoAssignee;
 use datadog_api_client::datadogV2::model::IncidentTodoAttributes;
@@ -24,7 +25,11 @@ async fn main() {
     configuration.set_unstable_operation_enabled("v2.create_incident_todo", true);
     let api = IncidentsAPI::with_config(configuration);
     let resp = api
-        .create_incident_todo(incident_data_id.clone(), body)
+        .create_incident_todo(
+            incident_data_id.clone(),
+            body,
+            CreateIncidentTodoOptionalParams::default(),
+        )
         .await;
     if let Ok(value) = resp {
         println!("{:#?}", value);
