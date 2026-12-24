@@ -14,9 +14,9 @@ pub struct JiraIssueTemplatesResponse {
     /// Array of Jira issue template data objects
     #[serde(rename = "data")]
     pub data: Vec<crate::datadogV2::model::JiraIssueTemplateData>,
-    /// Array of Jira account data objects
+    /// Array of Jira account references included in the response
     #[serde(rename = "included")]
-    pub included: Option<Vec<crate::datadogV2::model::JiraAccountData>>,
+    pub included: Option<Vec<crate::datadogV2::model::JiraAccountReference>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -36,7 +36,7 @@ impl JiraIssueTemplatesResponse {
         }
     }
 
-    pub fn included(mut self, value: Vec<crate::datadogV2::model::JiraAccountData>) -> Self {
+    pub fn included(mut self, value: Vec<crate::datadogV2::model::JiraAccountReference>) -> Self {
         self.included = Some(value);
         self
     }
@@ -68,7 +68,7 @@ impl<'de> Deserialize<'de> for JiraIssueTemplatesResponse {
                 M: MapAccess<'a>,
             {
                 let mut data: Option<Vec<crate::datadogV2::model::JiraIssueTemplateData>> = None;
-                let mut included: Option<Vec<crate::datadogV2::model::JiraAccountData>> = None;
+                let mut included: Option<Vec<crate::datadogV2::model::JiraAccountReference>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
