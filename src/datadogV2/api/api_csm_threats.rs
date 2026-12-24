@@ -198,7 +198,7 @@ pub enum UpdateCSMThreatsAgentRuleError {
 
 /// Workload Protection monitors file, network, and process activity across your environment to detect real-time threats to your infrastructure. See [Workload Protection](<https://docs.datadoghq.com/security/workload_protection/>) for more information on setting up Workload Protection.
 ///
-/// **Note**: The `/api/v2/security_monitoring/cloud_workload_security` endpoints are deprecated. Use the `/api/v2/remote_config/products/cws` endpoints on all sites, including US1-FED.
+/// **Note**: The `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints are deprecated. Use the `/api/v2/remote_config/products/cws/agent_rules` endpoints on all sites, including US1-FED and US2-FED.
 #[derive(Debug, Clone)]
 pub struct CSMThreatsAPI {
     config: datadog::Configuration,
@@ -1389,6 +1389,8 @@ impl CSMThreatsAPI {
     /// The query is always scoped to Workload Protection agent events. Internal agent events are excluded
     /// unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.
     ///
+    /// This endpoint is rate limited to `60` requests per minute per organization.
+    ///
     /// [1]: <https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination>
     pub async fn search_csm_threats_agent_events(
         &self,
@@ -1463,6 +1465,8 @@ impl CSMThreatsAPI {
     ///
     /// The query is always scoped to Workload Protection agent events. Internal agent events are excluded
     /// unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.
+    ///
+    /// This endpoint is rate limited to `60` requests per minute per organization.
     ///
     /// [1]: <https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination>
     pub async fn search_csm_threats_agent_events_with_http_info(
