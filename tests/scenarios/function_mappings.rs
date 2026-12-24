@@ -3613,6 +3613,10 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_list_catalog_entity_with_pagination,
     );
     world.function_mappings.insert(
+        "v2.UpdateCatalogEntity".into(),
+        test_v2_update_catalog_entity,
+    );
+    world.function_mappings.insert(
         "v2.UpsertCatalogEntity".into(),
         test_v2_upsert_catalog_entity,
     );
@@ -26484,6 +26488,31 @@ fn test_v2_list_catalog_entity_with_pagination(
     });
     world.response.object = serde_json::to_value(result).unwrap();
     world.response.code = 200;
+}
+
+fn test_v2_update_catalog_entity(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_software_catalog
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.update_catalog_entity_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
 }
 
 fn test_v2_upsert_catalog_entity(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
