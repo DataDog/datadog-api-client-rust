@@ -1,0 +1,76 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+use serde::de::{Error, MapAccess, Visitor};
+use serde::{Deserialize, Deserializer, Serialize};
+use serde_with::skip_serializing_none;
+use std::fmt::{self, Formatter};
+
+/// Sort configuration for dataset list queries.
+#[non_exhaustive]
+#[skip_serializing_none]
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct DatasetListQuerySort {
+    /// Fields.
+    #[serde(rename = "fields")]
+    pub fields: Vec<crate::datadogV1_20270101::model::DatasetSortField>,
+    #[serde(skip)]
+    #[serde(default)]
+    pub(crate) _unparsed: bool,
+}
+
+impl DatasetListQuerySort {
+    pub fn new(
+        fields: Vec<crate::datadogV1_20270101::model::DatasetSortField>,
+    ) -> DatasetListQuerySort {
+        DatasetListQuerySort {
+            fields,
+            _unparsed: false,
+        }
+    }
+}
+
+impl<'de> Deserialize<'de> for DatasetListQuerySort {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        struct DatasetListQuerySortVisitor;
+        impl<'a> Visitor<'a> for DatasetListQuerySortVisitor {
+            type Value = DatasetListQuerySort;
+
+            fn expecting(&self, f: &mut Formatter<'_>) -> fmt::Result {
+                f.write_str("a mapping")
+            }
+
+            fn visit_map<M>(self, mut map: M) -> Result<Self::Value, M::Error>
+            where
+                M: MapAccess<'a>,
+            {
+                let mut fields: Option<Vec<crate::datadogV1_20270101::model::DatasetSortField>> =
+                    None;
+                let mut _unparsed = false;
+
+                while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
+                    match k.as_str() {
+                        "fields" => {
+                            fields = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        &_ => {
+                            return Err(serde::de::Error::custom(
+                                "Additional properties not allowed",
+                            ));
+                        }
+                    }
+                }
+                let fields = fields.ok_or_else(|| M::Error::missing_field("fields"))?;
+
+                let content = DatasetListQuerySort { fields, _unparsed };
+
+                Ok(content)
+            }
+        }
+
+        deserializer.deserialize_any(DatasetListQuerySortVisitor)
+    }
+}
