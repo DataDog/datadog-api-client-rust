@@ -45,6 +45,7 @@ pub struct ApiInstances {
     pub v2_api_fleet_automation: Option<datadogV2::api_fleet_automation::FleetAutomationAPI>,
     pub v2_api_actions_datastores: Option<datadogV2::api_actions_datastores::ActionsDatastoresAPI>,
     pub v2_api_action_connection: Option<datadogV2::api_action_connection::ActionConnectionAPI>,
+    pub v2_api_action_platform: Option<datadogV2::api_action_platform::ActionPlatformAPI>,
     pub v2_api_execution_policy: Option<datadogV2::api_execution_policy::ExecutionPolicyAPI>,
     pub v2_api_agent_health: Option<datadogV2::api_agent_health::AgentHealthAPI>,
     pub v2_api_agentless_scanning: Option<datadogV2::api_agentless_scanning::AgentlessScanningAPI>,
@@ -586,6 +587,14 @@ pub fn initialize_api_instance(world: &mut DatadogWorld, api: String) {
         "ActionConnection" => {
             world.api_instances.v2_api_action_connection = Some(
                 datadogV2::api_action_connection::ActionConnectionAPI::with_client_and_config(
+                    world.config.clone(),
+                    world.http_client.as_ref().unwrap().clone(),
+                ),
+            );
+        }
+        "ActionPlatform" => {
+            world.api_instances.v2_api_action_platform = Some(
+                datadogV2::api_action_platform::ActionPlatformAPI::with_client_and_config(
                     world.config.clone(),
                     world.http_client.as_ref().unwrap().clone(),
                 ),
@@ -2620,6 +2629,42 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
     world.function_mappings.insert(
         "v2.UpdateActionConnection".into(),
         test_v2_update_action_connection,
+    );
+    world.function_mappings.insert(
+        "v2.ListActionConnections".into(),
+        test_v2_list_action_connections,
+    );
+    world.function_mappings.insert(
+        "v2.ListActionConnectionsWithPagination".into(),
+        test_v2_list_action_connections_with_pagination,
+    );
+    world.function_mappings.insert(
+        "v2.ListActionPlatformSavedActions".into(),
+        test_v2_list_action_platform_saved_actions,
+    );
+    world.function_mappings.insert(
+        "v2.ListActionPlatformSavedActionsWithPagination".into(),
+        test_v2_list_action_platform_saved_actions_with_pagination,
+    );
+    world.function_mappings.insert(
+        "v2.CreateActionPlatformSavedAction".into(),
+        test_v2_create_action_platform_saved_action,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteActionPlatformSavedAction".into(),
+        test_v2_delete_action_platform_saved_action,
+    );
+    world.function_mappings.insert(
+        "v2.UpdateActionPlatformSavedAction".into(),
+        test_v2_update_action_platform_saved_action,
+    );
+    world.function_mappings.insert(
+        "v2.ListActionPlatformBundles".into(),
+        test_v2_list_action_platform_bundles,
+    );
+    world.function_mappings.insert(
+        "v2.GetActionPlatformBundle".into(),
+        test_v2_get_action_platform_bundle,
     );
     world.function_mappings.insert(
         "v2.ListExecutionPolicies".into(),
@@ -18073,6 +18118,414 @@ fn test_v2_update_action_connection(
             };
         }
     };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_action_connections(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_integration = _parameters
+        .get("filter[integration]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_search = _parameters
+        .get("filter[search]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_tags = _parameters
+        .get("filter[tags]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_environment = _parameters
+        .get("filter[environment]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_connection_ids = _parameters
+        .get("filter[connection_ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_creator_ids = _parameters
+        .get("filter[creator_ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include = _parameters
+        .get("include")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_action_platform::ListActionConnectionsOptionalParams::default();
+    params.page_size = page_size;
+    params.page_number = page_number;
+    params.filter_integration = filter_integration;
+    params.filter_search = filter_search;
+    params.filter_tags = filter_tags;
+    params.filter_environment = filter_environment;
+    params.filter_connection_ids = filter_connection_ids;
+    params.filter_creator_ids = filter_creator_ids;
+    params.sort = sort;
+    params.include = include;
+    let response = match block_on(api.list_action_connections_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+fn test_v2_list_action_connections_with_pagination(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_integration = _parameters
+        .get("filter[integration]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_search = _parameters
+        .get("filter[search]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_tags = _parameters
+        .get("filter[tags]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_environment = _parameters
+        .get("filter[environment]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_connection_ids = _parameters
+        .get("filter[connection_ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_creator_ids = _parameters
+        .get("filter[creator_ids]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include = _parameters
+        .get("include")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params = datadogV2::api_action_platform::ListActionConnectionsOptionalParams::default();
+    params.page_size = page_size;
+    params.page_number = page_number;
+    params.filter_integration = filter_integration;
+    params.filter_search = filter_search;
+    params.filter_tags = filter_tags;
+    params.filter_environment = filter_environment;
+    params.filter_connection_ids = filter_connection_ids;
+    params.filter_creator_ids = filter_creator_ids;
+    params.sort = sort;
+    params.include = include;
+    let response = api.list_action_connections_with_pagination(params);
+    let mut result = Vec::new();
+
+    block_on(async {
+        pin_mut!(response);
+
+        while let Some(resp) = response.next().await {
+            match resp {
+                Ok(response) => {
+                    result.push(response);
+                }
+                Err(error) => {
+                    return match error {
+                        Error::ResponseError(e) => {
+                            if let Some(entity) = e.entity {
+                                world.response.object = serde_json::to_value(entity).unwrap();
+                            }
+                        }
+                        _ => panic!("error parsing response: {}", error),
+                    };
+                }
+            }
+        }
+    });
+    world.response.object = serde_json::to_value(result).unwrap();
+    world.response.code = 200;
+}
+
+fn test_v2_list_action_platform_saved_actions(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_search_text_like = _parameters
+        .get("filter[search_text_like]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let client = _parameters
+        .get("client")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_action_platform::ListActionPlatformSavedActionsOptionalParams::default();
+    params.page_size = page_size;
+    params.page_number = page_number;
+    params.filter_search_text_like = filter_search_text_like;
+    params.client = client;
+    let response = match block_on(api.list_action_platform_saved_actions_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+fn test_v2_list_action_platform_saved_actions_with_pagination(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_number = _parameters
+        .get("page[number]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_search_text_like = _parameters
+        .get("filter[search_text_like]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let client = _parameters
+        .get("client")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_action_platform::ListActionPlatformSavedActionsOptionalParams::default();
+    params.page_size = page_size;
+    params.page_number = page_number;
+    params.filter_search_text_like = filter_search_text_like;
+    params.client = client;
+    let response = api.list_action_platform_saved_actions_with_pagination(params);
+    let mut result = Vec::new();
+
+    block_on(async {
+        pin_mut!(response);
+
+        while let Some(resp) = response.next().await {
+            match resp {
+                Ok(response) => {
+                    result.push(response);
+                }
+                Err(error) => {
+                    return match error {
+                        Error::ResponseError(e) => {
+                            if let Some(entity) = e.entity {
+                                world.response.object = serde_json::to_value(entity).unwrap();
+                            }
+                        }
+                        _ => panic!("error parsing response: {}", error),
+                    };
+                }
+            }
+        }
+    });
+    world.response.object = serde_json::to_value(result).unwrap();
+    world.response.code = 200;
+}
+
+fn test_v2_create_action_platform_saved_action(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_action_platform_saved_action_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_action_platform_saved_action(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let saved_action_id =
+        serde_json::from_value(_parameters.get("saved_action_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.delete_action_platform_saved_action_with_http_info(saved_action_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_update_action_platform_saved_action(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let saved_action_id =
+        serde_json::from_value(_parameters.get("saved_action_id").unwrap().clone()).unwrap();
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(
+        api.update_action_platform_saved_action_with_http_info(saved_action_id, body),
+    ) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_list_action_platform_bundles(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let client = _parameters
+        .get("client")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_integrations = _parameters
+        .get("filter[integrations]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_environments = _parameters
+        .get("filter[environments]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_action_platform::ListActionPlatformBundlesOptionalParams::default();
+    params.client = client;
+    params.filter_integrations = filter_integrations;
+    params.filter_environments = filter_environments;
+    let response = match block_on(api.list_action_platform_bundles_with_http_info(params)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_action_platform_bundle(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_action_platform
+        .as_ref()
+        .expect("api instance not found");
+    let bundle_name =
+        serde_json::from_value(_parameters.get("bundle_name").unwrap().clone()).unwrap();
+    let client = _parameters
+        .get("client")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let mut params =
+        datadogV2::api_action_platform::GetActionPlatformBundleOptionalParams::default();
+    params.client = client;
+    let response =
+        match block_on(api.get_action_platform_bundle_with_http_info(bundle_name, params)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
     world.response.object = serde_json::to_value(response.entity).unwrap();
     world.response.code = response.status.as_u16();
 }

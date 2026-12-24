@@ -1,0 +1,172 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+use serde::de::{Error, MapAccess, Visitor};
+use serde::{Deserialize, Deserializer, Serialize};
+use serde_with::skip_serializing_none;
+use std::fmt::{self, Formatter};
+
+/// Request attributes.
+#[non_exhaustive]
+#[skip_serializing_none]
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct ActionPlatformCreateSavedActionRequestAttributes {
+    /// Action display name.
+    #[serde(rename = "actionDisplayName")]
+    pub action_display_name: String,
+    /// Fully qualified action name.
+    #[serde(rename = "actionFqn")]
+    pub action_fqn: String,
+    /// Saved action description.
+    #[serde(rename = "description")]
+    pub description: Option<String>,
+    /// Saved action name.
+    #[serde(rename = "name")]
+    pub name: String,
+    /// Saved action configuration supplied on write. The integration is computed by the server.
+    #[serde(rename = "snippetData")]
+    pub snippet_data: crate::datadogV2::model::ActionPlatformSavedActionRequestSnippet,
+    /// Saved action visibility.
+    #[serde(rename = "visibility")]
+    pub visibility: crate::datadogV2::model::ActionPlatformSavedActionAttributesVisibility,
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+    #[serde(skip)]
+    #[serde(default)]
+    pub(crate) _unparsed: bool,
+}
+
+impl ActionPlatformCreateSavedActionRequestAttributes {
+    pub fn new(
+        action_display_name: String,
+        action_fqn: String,
+        name: String,
+        snippet_data: crate::datadogV2::model::ActionPlatformSavedActionRequestSnippet,
+        visibility: crate::datadogV2::model::ActionPlatformSavedActionAttributesVisibility,
+    ) -> ActionPlatformCreateSavedActionRequestAttributes {
+        ActionPlatformCreateSavedActionRequestAttributes {
+            action_display_name,
+            action_fqn,
+            description: None,
+            name,
+            snippet_data,
+            visibility,
+            additional_properties: std::collections::BTreeMap::new(),
+            _unparsed: false,
+        }
+    }
+
+    pub fn description(mut self, value: String) -> Self {
+        self.description = Some(value);
+        self
+    }
+
+    pub fn additional_properties(
+        mut self,
+        value: std::collections::BTreeMap<String, serde_json::Value>,
+    ) -> Self {
+        self.additional_properties = value;
+        self
+    }
+}
+
+impl<'de> Deserialize<'de> for ActionPlatformCreateSavedActionRequestAttributes {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        struct ActionPlatformCreateSavedActionRequestAttributesVisitor;
+        impl<'a> Visitor<'a> for ActionPlatformCreateSavedActionRequestAttributesVisitor {
+            type Value = ActionPlatformCreateSavedActionRequestAttributes;
+
+            fn expecting(&self, f: &mut Formatter<'_>) -> fmt::Result {
+                f.write_str("a mapping")
+            }
+
+            fn visit_map<M>(self, mut map: M) -> Result<Self::Value, M::Error>
+            where
+                M: MapAccess<'a>,
+            {
+                let mut action_display_name: Option<String> = None;
+                let mut action_fqn: Option<String> = None;
+                let mut description: Option<String> = None;
+                let mut name: Option<String> = None;
+                let mut snippet_data: Option<
+                    crate::datadogV2::model::ActionPlatformSavedActionRequestSnippet,
+                > = None;
+                let mut visibility: Option<
+                    crate::datadogV2::model::ActionPlatformSavedActionAttributesVisibility,
+                > = None;
+                let mut additional_properties: std::collections::BTreeMap<
+                    String,
+                    serde_json::Value,
+                > = std::collections::BTreeMap::new();
+                let mut _unparsed = false;
+
+                while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
+                    match k.as_str() {
+                        "actionDisplayName" => {
+                            action_display_name =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "actionFqn" => {
+                            action_fqn = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "description" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            description =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "name" => {
+                            name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "snippetData" => {
+                            snippet_data =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "visibility" => {
+                            visibility = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _visibility) = visibility {
+                                match _visibility {
+                                    crate::datadogV2::model::ActionPlatformSavedActionAttributesVisibility::UnparsedObject(_visibility) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
+                        &_ => {
+                            if let Ok(value) = serde_json::from_value(v.clone()) {
+                                additional_properties.insert(k, value);
+                            }
+                        }
+                    }
+                }
+                let action_display_name = action_display_name
+                    .ok_or_else(|| M::Error::missing_field("action_display_name"))?;
+                let action_fqn = action_fqn.ok_or_else(|| M::Error::missing_field("action_fqn"))?;
+                let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
+                let snippet_data =
+                    snippet_data.ok_or_else(|| M::Error::missing_field("snippet_data"))?;
+                let visibility = visibility.ok_or_else(|| M::Error::missing_field("visibility"))?;
+
+                let content = ActionPlatformCreateSavedActionRequestAttributes {
+                    action_display_name,
+                    action_fqn,
+                    description,
+                    name,
+                    snippet_data,
+                    visibility,
+                    additional_properties,
+                    _unparsed,
+                };
+
+                Ok(content)
+            }
+        }
+
+        deserializer.deserialize_any(ActionPlatformCreateSavedActionRequestAttributesVisitor)
+    }
+}

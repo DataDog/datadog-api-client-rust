@@ -4,6 +4,7 @@
 
 pub mod api;
 pub use self::api::api_action_connection;
+pub use self::api::api_action_platform;
 pub use self::api::api_actions_datastores;
 pub use self::api::api_agent_health;
 pub use self::api::api_agent_observability;
