@@ -64,6 +64,22 @@ impl CreateIncidentImpactOptionalParams {
     }
 }
 
+/// CreateIncidentStatusOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::create_incident_status`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct CreateIncidentStatusOptionalParams {
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    pub include: Option<String>,
+}
+
+impl CreateIncidentStatusOptionalParams {
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
 /// CreateIncidentUserDefinedFieldOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::create_incident_user_defined_field`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -170,6 +186,22 @@ pub struct GetIncidentNotificationTemplateOptionalParams {
 
 impl GetIncidentNotificationTemplateOptionalParams {
     /// Comma-separated list of relationships to include. Supported values: `created_by_user`, `last_modified_by_user`, `incident_type`
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
+/// GetIncidentStatusOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::get_incident_status`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetIncidentStatusOptionalParams {
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    pub include: Option<String>,
+}
+
+impl GetIncidentStatusOptionalParams {
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
     pub fn include(mut self, value: String) -> Self {
         self.include = Some(value);
         self
@@ -422,6 +454,43 @@ impl ListIncidentRulesOptionalParams {
     /// Filter rules by incident type UUID.
     pub fn incident_type_uuid(mut self, value: uuid::Uuid) -> Self {
         self.incident_type_uuid = Some(value);
+        self
+    }
+}
+
+/// ListIncidentStatusesOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::list_incident_statuses`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListIncidentStatusesOptionalParams {
+    /// Only return statuses that belong to this incident type.
+    pub filter_incident_type: Option<uuid::Uuid>,
+    /// Only return statuses that are enabled (`true`) or disabled (`false`).
+    pub filter_enabled: Option<bool>,
+    /// Whether to include deleted statuses.
+    pub filter_with_archived: Option<bool>,
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    pub include: Option<String>,
+}
+
+impl ListIncidentStatusesOptionalParams {
+    /// Only return statuses that belong to this incident type.
+    pub fn filter_incident_type(mut self, value: uuid::Uuid) -> Self {
+        self.filter_incident_type = Some(value);
+        self
+    }
+    /// Only return statuses that are enabled (`true`) or disabled (`false`).
+    pub fn filter_enabled(mut self, value: bool) -> Self {
+        self.filter_enabled = Some(value);
+        self
+    }
+    /// Whether to include deleted statuses.
+    pub fn filter_with_archived(mut self, value: bool) -> Self {
+        self.filter_with_archived = Some(value);
+        self
+    }
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
         self
     }
 }
@@ -712,6 +781,22 @@ impl UpdateIncidentNotificationTemplateOptionalParams {
     }
 }
 
+/// UpdateIncidentStatusOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::update_incident_status`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct UpdateIncidentStatusOptionalParams {
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    pub include: Option<String>,
+}
+
+impl UpdateIncidentStatusOptionalParams {
+    /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
 /// UpdateIncidentUserDefinedFieldOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::update_incident_user_defined_field`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -885,6 +970,14 @@ pub enum CreateIncidentServiceNowRecordError {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateIncidentStatusError is a struct for typed errors of method [`IncidentsAPI::create_incident_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateIncidentStatusError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateIncidentTodoError is a struct for typed errors of method [`IncidentsAPI::create_incident_todo`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1044,6 +1137,14 @@ pub enum DeleteIncidentRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// DeleteIncidentStatusError is a struct for typed errors of method [`IncidentsAPI::delete_incident_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteIncidentStatusError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// DeleteIncidentTodoError is a struct for typed errors of method [`IncidentsAPI::delete_incident_todo`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1163,6 +1264,14 @@ pub enum GetIncidentResponderError {
 #[serde(untagged)]
 pub enum GetIncidentRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetIncidentStatusError is a struct for typed errors of method [`IncidentsAPI::get_incident_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetIncidentStatusError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -1313,6 +1422,14 @@ pub enum ListIncidentRespondersError {
 #[serde(untagged)]
 pub enum ListIncidentRulesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListIncidentStatusesError is a struct for typed errors of method [`IncidentsAPI::list_incident_statuses`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListIncidentStatusesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -1507,6 +1624,14 @@ pub enum UpdateIncidentPostmortemTemplateError {
 #[serde(untagged)]
 pub enum UpdateIncidentRuleError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateIncidentStatusError is a struct for typed errors of method [`IncidentsAPI::update_incident_status`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateIncidentStatusError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -4334,6 +4459,182 @@ impl IncidentsAPI {
         }
     }
 
+    /// Create a status for an incident type. An incident type can have at most 30 statuses, and at most 10 in each category.
+    pub async fn create_incident_status(
+        &self,
+        body: crate::datadogV2::model::IncidentStatusRequest,
+        params: CreateIncidentStatusOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::IncidentStatusResponse,
+        datadog::Error<CreateIncidentStatusError>,
+    > {
+        match self
+            .create_incident_status_with_http_info(body, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a status for an incident type. An incident type can have at most 30 statuses, and at most 10 in each category.
+    pub async fn create_incident_status_with_http_info(
+        &self,
+        body: crate::datadogV2::model::IncidentStatusRequest,
+        params: CreateIncidentStatusOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::IncidentStatusResponse>,
+        datadog::Error<CreateIncidentStatusError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_incident_status";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_incident_status' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/incidents/config/statuses",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::IncidentStatusResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateIncidentStatusError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Create an incident todo.
     pub async fn create_incident_todo(
         &self,
@@ -6642,6 +6943,102 @@ impl IncidentsAPI {
         }
     }
 
+    /// Delete an incident status. The status is archived and is only listed when `filter[with_archived]` is `true`. The default status, and statuses that incidents currently use, cannot be deleted.
+    pub async fn delete_incident_status(
+        &self,
+        status_id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<DeleteIncidentStatusError>> {
+        match self.delete_incident_status_with_http_info(status_id).await {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete an incident status. The status is archived and is only listed when `filter[with_archived]` is `true`. The default status, and statuses that incidents currently use, cannot be deleted.
+    pub async fn delete_incident_status_with_http_info(
+        &self,
+        status_id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteIncidentStatusError>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_incident_status";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_incident_status' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/incidents/config/statuses/{status_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            status_id = datadog::urlencode(status_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteIncidentStatusError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Delete an incident todo.
     pub async fn delete_incident_todo(
         &self,
@@ -8240,6 +8637,136 @@ impl IncidentsAPI {
             };
         } else {
             let local_entity: Option<GetIncidentRuleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get a single incident status. Deleted statuses are not returned.
+    pub async fn get_incident_status(
+        &self,
+        status_id: uuid::Uuid,
+        params: GetIncidentStatusOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::IncidentStatusResponse,
+        datadog::Error<GetIncidentStatusError>,
+    > {
+        match self
+            .get_incident_status_with_http_info(status_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get a single incident status. Deleted statuses are not returned.
+    pub async fn get_incident_status_with_http_info(
+        &self,
+        status_id: uuid::Uuid,
+        params: GetIncidentStatusOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::IncidentStatusResponse>,
+        datadog::Error<GetIncidentStatusError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_incident_status";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_incident_status' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/incidents/config/statuses/{status_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            status_id = datadog::urlencode(status_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::IncidentStatusResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetIncidentStatusError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -10517,6 +11044,145 @@ impl IncidentsAPI {
             };
         } else {
             let local_entity: Option<ListIncidentRulesError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the statuses that incidents can be in. Each incident type has its own set of statuses, grouped into the `live`, `resolved`, and `completed` categories. Deleted statuses are excluded unless `filter[with_archived]` is `true`.
+    pub async fn list_incident_statuses(
+        &self,
+        params: ListIncidentStatusesOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::IncidentStatusesResponse,
+        datadog::Error<ListIncidentStatusesError>,
+    > {
+        match self.list_incident_statuses_with_http_info(params).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the statuses that incidents can be in. Each incident type has its own set of statuses, grouped into the `live`, `resolved`, and `completed` categories. Deleted statuses are excluded unless `filter[with_archived]` is `true`.
+    pub async fn list_incident_statuses_with_http_info(
+        &self,
+        params: ListIncidentStatusesOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::IncidentStatusesResponse>,
+        datadog::Error<ListIncidentStatusesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_incident_statuses";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_incident_statuses' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let filter_incident_type = params.filter_incident_type;
+        let filter_enabled = params.filter_enabled;
+        let filter_with_archived = params.filter_with_archived;
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/incidents/config/statuses",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = filter_incident_type {
+            local_req_builder = local_req_builder
+                .query(&[("filter[incident-type]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_enabled {
+            local_req_builder =
+                local_req_builder.query(&[("filter[enabled]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_with_archived {
+            local_req_builder = local_req_builder
+                .query(&[("filter[with_archived]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::IncidentStatusesResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListIncidentStatusesError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -14090,6 +14756,185 @@ impl IncidentsAPI {
             };
         } else {
             let local_entity: Option<UpdateIncidentRuleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update an incident status. Only the attributes in the request are changed. A status's name and category cannot be changed; to change them, delete the status and create a new one.
+    pub async fn update_incident_status(
+        &self,
+        status_id: uuid::Uuid,
+        body: crate::datadogV2::model::IncidentStatusPatchRequest,
+        params: UpdateIncidentStatusOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::IncidentStatusResponse,
+        datadog::Error<UpdateIncidentStatusError>,
+    > {
+        match self
+            .update_incident_status_with_http_info(status_id, body, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update an incident status. Only the attributes in the request are changed. A status's name and category cannot be changed; to change them, delete the status and create a new one.
+    pub async fn update_incident_status_with_http_info(
+        &self,
+        status_id: uuid::Uuid,
+        body: crate::datadogV2::model::IncidentStatusPatchRequest,
+        params: UpdateIncidentStatusOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::IncidentStatusResponse>,
+        datadog::Error<UpdateIncidentStatusError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_incident_status";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_incident_status' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/incidents/config/statuses/{status_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            status_id = datadog::urlencode(status_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::IncidentStatusResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateIncidentStatusError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
