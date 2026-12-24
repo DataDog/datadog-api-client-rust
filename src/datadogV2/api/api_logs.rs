@@ -8,6 +8,7 @@ use flate2::{
     Compression,
 };
 use futures_core::stream::Stream;
+use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -121,6 +122,30 @@ impl SubmitLogOptionalParams {
 #[serde(untagged)]
 pub enum AggregateLogsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// CreateLogsPatternsQueryError is a struct for typed errors of method [`LogsAPI::create_logs_patterns_query`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLogsPatternsQueryError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DeleteLogsPatternsQueryError is a struct for typed errors of method [`LogsAPI::delete_logs_patterns_query`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteLogsPatternsQueryError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetLogsPatternsQueryError is a struct for typed errors of method [`LogsAPI::get_logs_patterns_query`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetLogsPatternsQueryError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -368,6 +393,426 @@ impl LogsAPI {
             };
         } else {
             let local_entity: Option<AggregateLogsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Group the logs matching a query into patterns: log messages with their variable parts,
+    /// such as IDs, numbers, or IP addresses, replaced by wildcards. Each pattern comes with its
+    /// volume over time, sample logs, and a search query that matches its logs.
+    ///
+    /// When more logs match the query than `options.sample_size`, the patterns are computed on a
+    /// sample. Set `options.scaled` to also get counts extrapolated to all matching logs.
+    ///
+    /// The query runs asynchronously:
+    ///
+    /// 1. This request starts the query and returns its first results.
+    /// 2. If `data.attributes.status` is `running`, poll
+    ///    [Get a logs patterns query](#get-a-logs-patterns-query) with `data.id` until the status
+    ///    is `done` or `cancelled`. To stop the query early, use
+    ///    [Cancel a logs patterns query](#cancel-a-logs-patterns-query).
+    /// 3. When the status is `done`, the results are final.
+    pub async fn create_logs_patterns_query(
+        &self,
+        body: crate::datadogV2::model::LogsPatternsQueryRequest,
+    ) -> Result<
+        crate::datadogV2::model::LogsPatternsQueryResponse,
+        datadog::Error<CreateLogsPatternsQueryError>,
+    > {
+        match self.create_logs_patterns_query_with_http_info(body).await {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Group the logs matching a query into patterns: log messages with their variable parts,
+    /// such as IDs, numbers, or IP addresses, replaced by wildcards. Each pattern comes with its
+    /// volume over time, sample logs, and a search query that matches its logs.
+    ///
+    /// When more logs match the query than `options.sample_size`, the patterns are computed on a
+    /// sample. Set `options.scaled` to also get counts extrapolated to all matching logs.
+    ///
+    /// The query runs asynchronously:
+    ///
+    /// 1. This request starts the query and returns its first results.
+    /// 2. If `data.attributes.status` is `running`, poll
+    ///    [Get a logs patterns query](#get-a-logs-patterns-query) with `data.id` until the status
+    ///    is `done` or `cancelled`. To stop the query early, use
+    ///    [Cancel a logs patterns query](#cancel-a-logs-patterns-query).
+    /// 3. When the status is `done`, the results are final.
+    pub async fn create_logs_patterns_query_with_http_info(
+        &self,
+        body: crate::datadogV2::model::LogsPatternsQueryRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::LogsPatternsQueryResponse>,
+        datadog::Error<CreateLogsPatternsQueryError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_logs_patterns_query";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_logs_patterns_query' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/logs/patterns",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::LogsPatternsQueryResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateLogsPatternsQueryError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Cancel a running logs patterns query started with
+    /// [Start a logs patterns query](#start-a-logs-patterns-query). Returns `410` if the query
+    /// has already expired.
+    pub async fn delete_logs_patterns_query(
+        &self,
+        request_id: String,
+    ) -> Result<(), datadog::Error<DeleteLogsPatternsQueryError>> {
+        match self
+            .delete_logs_patterns_query_with_http_info(request_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Cancel a running logs patterns query started with
+    /// [Start a logs patterns query](#start-a-logs-patterns-query). Returns `410` if the query
+    /// has already expired.
+    pub async fn delete_logs_patterns_query_with_http_info(
+        &self,
+        request_id: String,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteLogsPatternsQueryError>> {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_logs_patterns_query";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_logs_patterns_query' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/logs/patterns/{request_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            request_id = datadog::urlencode(request_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteLogsPatternsQueryError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get the status and the latest results of a logs patterns query started with
+    /// [Start a logs patterns query](#start-a-logs-patterns-query). Poll it while
+    /// `data.attributes.status` is `running`. After the query expires, this endpoint returns `410`.
+    /// To get results again, start a new query.
+    pub async fn get_logs_patterns_query(
+        &self,
+        request_id: String,
+    ) -> Result<
+        crate::datadogV2::model::LogsPatternsQueryResponse,
+        datadog::Error<GetLogsPatternsQueryError>,
+    > {
+        match self
+            .get_logs_patterns_query_with_http_info(request_id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get the status and the latest results of a logs patterns query started with
+    /// [Start a logs patterns query](#start-a-logs-patterns-query). Poll it while
+    /// `data.attributes.status` is `running`. After the query expires, this endpoint returns `410`.
+    /// To get results again, start a new query.
+    pub async fn get_logs_patterns_query_with_http_info(
+        &self,
+        request_id: String,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::LogsPatternsQueryResponse>,
+        datadog::Error<GetLogsPatternsQueryError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_logs_patterns_query";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_logs_patterns_query' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/logs/patterns/{request_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            request_id = datadog::urlencode(request_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::LogsPatternsQueryResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetLogsPatternsQueryError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,

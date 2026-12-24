@@ -7738,6 +7738,18 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         test_v2_list_logs_with_pagination,
     );
     world.function_mappings.insert(
+        "v2.CreateLogsPatternsQuery".into(),
+        test_v2_create_logs_patterns_query,
+    );
+    world.function_mappings.insert(
+        "v2.DeleteLogsPatternsQuery".into(),
+        test_v2_delete_logs_patterns_query,
+    );
+    world.function_mappings.insert(
+        "v2.GetLogsPatternsQuery".into(),
+        test_v2_get_logs_patterns_query,
+    );
+    world.function_mappings.insert(
         "v2.ListArchiveSearches".into(),
         test_v2_list_archive_searches,
     );
@@ -61735,6 +61747,89 @@ fn test_v2_list_logs_with_pagination(
     });
     world.response.object = serde_json::to_value(result).unwrap();
     world.response.code = 200;
+}
+
+fn test_v2_create_logs_patterns_query(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_logs
+        .as_ref()
+        .expect("api instance not found");
+    let body = serde_json::from_value(_parameters.get("body").unwrap().clone()).unwrap();
+    let response = match block_on(api.create_logs_patterns_query_with_http_info(body)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_delete_logs_patterns_query(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_logs
+        .as_ref()
+        .expect("api instance not found");
+    let request_id =
+        serde_json::from_value(_parameters.get("request_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.delete_logs_patterns_query_with_http_info(request_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_get_logs_patterns_query(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
+    let api = world
+        .api_instances
+        .v2_api_logs
+        .as_ref()
+        .expect("api instance not found");
+    let request_id =
+        serde_json::from_value(_parameters.get("request_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.get_logs_patterns_query_with_http_info(request_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
 }
 
 fn test_v2_list_archive_searches(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
