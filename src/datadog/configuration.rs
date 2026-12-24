@@ -757,6 +757,10 @@ impl Default for Configuration {
             ("v2.get_incident_user_defined_role".to_owned(), false),
             ("v2.get_org_settings_by_incident_type".to_owned(), false),
             ("v2.import_incident".to_owned(), false),
+            (
+                "v2.import_incident_user_defined_field_values".to_owned(),
+                false,
+            ),
             ("v2.link_page_to_incident".to_owned(), false),
             ("v2.list_global_incident_handles".to_owned(), false),
             ("v2.list_incident_attachments".to_owned(), false),
