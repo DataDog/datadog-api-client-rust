@@ -1,0 +1,242 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+use serde::de::{Error, MapAccess, Visitor};
+use serde::{Deserialize, Deserializer, Serialize};
+use serde_with::skip_serializing_none;
+use std::fmt::{self, Formatter};
+
+/// The embedded app widget displays an App Builder app on a dashboard. Exactly one of `app_id` or `template_id` must be provided; they cannot be provided together.
+#[non_exhaustive]
+#[skip_serializing_none]
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct EmbeddedAppWidgetDefinitionAppId {
+    /// UUID of the App Builder app to embed.
+    #[serde(rename = "app_id")]
+    pub app_id: String,
+    /// The description of the widget.
+    #[serde(rename = "description")]
+    pub description: Option<String>,
+    /// Inputs.
+    #[serde(rename = "inputs")]
+    pub inputs: Option<Vec<crate::datadogV1_20270101::model::AppBuilderInputValue>>,
+    /// Optional free-form notes associated with the widget.
+    #[serde(rename = "notes")]
+    pub notes: Option<String>,
+    /// Widget Time.
+    #[serde(rename = "time")]
+    pub time: Option<crate::datadogV1_20270101::model::WidgetTime>,
+    /// Title of the widget.
+    #[serde(rename = "title")]
+    pub title: Option<String>,
+    /// Widget Text Align.
+    #[serde(rename = "title_align")]
+    pub title_align: Option<crate::datadogV1_20270101::model::WidgetTextAlign>,
+    /// Size of the title.
+    #[serde(rename = "title_size")]
+    pub title_size: Option<String>,
+    /// Type of the embedded app widget.
+    #[serde(rename = "type")]
+    pub type_: crate::datadogV1_20270101::model::EmbeddedAppWidgetDefinitionType,
+    #[serde(skip)]
+    #[serde(default)]
+    pub(crate) _unparsed: bool,
+}
+
+impl EmbeddedAppWidgetDefinitionAppId {
+    pub fn new(
+        app_id: String,
+        type_: crate::datadogV1_20270101::model::EmbeddedAppWidgetDefinitionType,
+    ) -> EmbeddedAppWidgetDefinitionAppId {
+        EmbeddedAppWidgetDefinitionAppId {
+            app_id,
+            description: None,
+            inputs: None,
+            notes: None,
+            time: None,
+            title: None,
+            title_align: None,
+            title_size: None,
+            type_,
+            _unparsed: false,
+        }
+    }
+
+    pub fn description(mut self, value: String) -> Self {
+        self.description = Some(value);
+        self
+    }
+
+    pub fn inputs(
+        mut self,
+        value: Vec<crate::datadogV1_20270101::model::AppBuilderInputValue>,
+    ) -> Self {
+        self.inputs = Some(value);
+        self
+    }
+
+    pub fn notes(mut self, value: String) -> Self {
+        self.notes = Some(value);
+        self
+    }
+
+    pub fn time(mut self, value: crate::datadogV1_20270101::model::WidgetTime) -> Self {
+        self.time = Some(value);
+        self
+    }
+
+    pub fn title(mut self, value: String) -> Self {
+        self.title = Some(value);
+        self
+    }
+
+    pub fn title_align(mut self, value: crate::datadogV1_20270101::model::WidgetTextAlign) -> Self {
+        self.title_align = Some(value);
+        self
+    }
+
+    pub fn title_size(mut self, value: String) -> Self {
+        self.title_size = Some(value);
+        self
+    }
+}
+
+impl<'de> Deserialize<'de> for EmbeddedAppWidgetDefinitionAppId {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        struct EmbeddedAppWidgetDefinitionAppIdVisitor;
+        impl<'a> Visitor<'a> for EmbeddedAppWidgetDefinitionAppIdVisitor {
+            type Value = EmbeddedAppWidgetDefinitionAppId;
+
+            fn expecting(&self, f: &mut Formatter<'_>) -> fmt::Result {
+                f.write_str("a mapping")
+            }
+
+            fn visit_map<M>(self, mut map: M) -> Result<Self::Value, M::Error>
+            where
+                M: MapAccess<'a>,
+            {
+                let mut app_id: Option<String> = None;
+                let mut description: Option<String> = None;
+                let mut inputs: Option<
+                    Vec<crate::datadogV1_20270101::model::AppBuilderInputValue>,
+                > = None;
+                let mut notes: Option<String> = None;
+                let mut time: Option<crate::datadogV1_20270101::model::WidgetTime> = None;
+                let mut title: Option<String> = None;
+                let mut title_align: Option<crate::datadogV1_20270101::model::WidgetTextAlign> =
+                    None;
+                let mut title_size: Option<String> = None;
+                let mut type_: Option<
+                    crate::datadogV1_20270101::model::EmbeddedAppWidgetDefinitionType,
+                > = None;
+                let mut _unparsed = false;
+
+                while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
+                    match k.as_str() {
+                        "app_id" => {
+                            app_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "description" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            description =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "inputs" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            inputs = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "notes" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            notes = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "time" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            time = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _time) = time {
+                                match _time {
+                                    crate::datadogV1_20270101::model::WidgetTime::UnparsedObject(_time) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
+                        "title" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            title = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "title_align" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            title_align =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _title_align) = title_align {
+                                match _title_align {
+                                    crate::datadogV1_20270101::model::WidgetTextAlign::UnparsedObject(_title_align) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
+                        "title_size" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            title_size = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "type" => {
+                            type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _type_) = type_ {
+                                match _type_ {
+                                    crate::datadogV1_20270101::model::EmbeddedAppWidgetDefinitionType::UnparsedObject(_type_) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
+                        &_ => {
+                            return Err(serde::de::Error::custom(
+                                "Additional properties not allowed",
+                            ));
+                        }
+                    }
+                }
+                let app_id = app_id.ok_or_else(|| M::Error::missing_field("app_id"))?;
+                let type_ = type_.ok_or_else(|| M::Error::missing_field("type_"))?;
+
+                let content = EmbeddedAppWidgetDefinitionAppId {
+                    app_id,
+                    description,
+                    inputs,
+                    notes,
+                    time,
+                    title,
+                    title_align,
+                    title_size,
+                    type_,
+                    _unparsed,
+                };
+
+                Ok(content)
+            }
+        }
+
+        deserializer.deserialize_any(EmbeddedAppWidgetDefinitionAppIdVisitor)
+    }
+}
