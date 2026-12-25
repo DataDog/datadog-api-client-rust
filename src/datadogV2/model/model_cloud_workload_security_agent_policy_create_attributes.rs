@@ -11,19 +11,28 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CloudWorkloadSecurityAgentPolicyCreateAttributes {
+    /// The ID of a custom policy to copy. The new policy starts with the rules of that policy and, unless
+    /// `hostTags` or `hostTagsLists` is set, its host tags.
+    /// Datadog-managed policies cannot be cloned.
+    #[serde(rename = "clones")]
+    pub clones: Option<String>,
     /// The description of the policy
     #[serde(rename = "description")]
     pub description: Option<String>,
-    /// Whether the policy is enabled
+    /// Whether the policy is enabled. Defaults to `true`. A policy created with `clones` is always created disabled.
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
-    /// The host tags defining where this policy is deployed
+    /// The host tags defining where this policy is deployed.
+    /// Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
+    #[deprecated]
     #[serde(rename = "hostTags")]
     pub host_tags: Option<Vec<String>>,
-    /// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+    /// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+    /// are linked with OR.
+    /// `hostTags` and `hostTagsLists` cannot both be set.
     #[serde(rename = "hostTagsLists")]
     pub host_tags_lists: Option<Vec<Vec<String>>>,
-    /// The name of the policy
+    /// The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
     #[serde(rename = "name")]
     pub name: String,
     #[serde(flatten)]
@@ -35,7 +44,9 @@ pub struct CloudWorkloadSecurityAgentPolicyCreateAttributes {
 
 impl CloudWorkloadSecurityAgentPolicyCreateAttributes {
     pub fn new(name: String) -> CloudWorkloadSecurityAgentPolicyCreateAttributes {
+        #[allow(deprecated)]
         CloudWorkloadSecurityAgentPolicyCreateAttributes {
+            clones: None,
             description: None,
             enabled: None,
             host_tags: None,
@@ -46,21 +57,31 @@ impl CloudWorkloadSecurityAgentPolicyCreateAttributes {
         }
     }
 
+    #[allow(deprecated)]
+    pub fn clones(mut self, value: String) -> Self {
+        self.clones = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn host_tags(mut self, value: Vec<String>) -> Self {
         self.host_tags = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn host_tags_lists(mut self, value: Vec<Vec<String>>) -> Self {
         self.host_tags_lists = Some(value);
         self
@@ -92,6 +113,7 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyCreateAttributes 
             where
                 M: MapAccess<'a>,
             {
+                let mut clones: Option<String> = None;
                 let mut description: Option<String> = None;
                 let mut enabled: Option<bool> = None;
                 let mut host_tags: Option<Vec<String>> = None;
@@ -105,6 +127,12 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyCreateAttributes 
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "clones" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            clones = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "description" => {
                             if v.is_null() {
                                 continue;
@@ -143,7 +171,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyCreateAttributes 
                 }
                 let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
 
+                #[allow(deprecated)]
                 let content = CloudWorkloadSecurityAgentPolicyCreateAttributes {
+                    clones,
                     description,
                     enabled,
                     host_tags,
