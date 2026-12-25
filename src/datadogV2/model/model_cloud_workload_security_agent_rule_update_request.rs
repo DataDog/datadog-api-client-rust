@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CloudWorkloadSecurityAgentRuleUpdateRequest {
-    /// Object for a single Agent rule
+    /// Object for a single Agent rule. On the `remote_config/products/cws/agent_rules` endpoint, `id` is required and must match the `agent_rule_id` path parameter, otherwise the request returns a `400` error.
     #[serde(rename = "data")]
     pub data: crate::datadogV2::model::CloudWorkloadSecurityAgentRuleUpdateData,
     #[serde(flatten)]

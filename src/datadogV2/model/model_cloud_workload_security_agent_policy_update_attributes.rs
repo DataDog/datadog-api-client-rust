@@ -17,15 +17,24 @@ pub struct CloudWorkloadSecurityAgentPolicyUpdateAttributes {
     /// Whether the policy is enabled
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
-    /// The host tags defining where this policy is deployed
+    /// The host tags defining where this policy is deployed.
+    /// Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
+    #[deprecated]
     #[serde(rename = "hostTags")]
     pub host_tags: Option<Vec<String>>,
-    /// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+    /// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+    /// are linked with OR.
+    /// `hostTags` and `hostTagsLists` cannot both be set.
     #[serde(rename = "hostTagsLists")]
     pub host_tags_lists: Option<Vec<Vec<String>>>,
-    /// The name of the policy
+    /// The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
     #[serde(rename = "name")]
     pub name: Option<String>,
+    /// The new status of rules in the policy. Each rule ID can appear only once.
+    /// A rule of another custom policy that is not in this policy yet is added to it.
+    #[serde(rename = "rules")]
+    pub rules:
+        Option<Vec<crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyRuleStatusUpdate>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -35,39 +44,55 @@ pub struct CloudWorkloadSecurityAgentPolicyUpdateAttributes {
 
 impl CloudWorkloadSecurityAgentPolicyUpdateAttributes {
     pub fn new() -> CloudWorkloadSecurityAgentPolicyUpdateAttributes {
+        #[allow(deprecated)]
         CloudWorkloadSecurityAgentPolicyUpdateAttributes {
             description: None,
             enabled: None,
             host_tags: None,
             host_tags_lists: None,
             name: None,
+            rules: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
+    #[allow(deprecated)]
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn host_tags(mut self, value: Vec<String>) -> Self {
         self.host_tags = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn host_tags_lists(mut self, value: Vec<Vec<String>>) -> Self {
         self.host_tags_lists = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn rules(
+        mut self,
+        value: Vec<crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyRuleStatusUpdate>,
+    ) -> Self {
+        self.rules = Some(value);
         self
     }
 
@@ -108,6 +133,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyUpdateAttributes 
                 let mut host_tags: Option<Vec<String>> = None;
                 let mut host_tags_lists: Option<Vec<Vec<String>>> = None;
                 let mut name: Option<String> = None;
+                let mut rules: Option<
+                    Vec<crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyRuleStatusUpdate>,
+                > = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -148,6 +176,12 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyUpdateAttributes 
                             }
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "rules" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            rules = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -156,12 +190,14 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyUpdateAttributes 
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = CloudWorkloadSecurityAgentPolicyUpdateAttributes {
                     description,
                     enabled,
                     host_tags,
                     host_tags_lists,
                     name,
+                    rules,
                     additional_properties,
                     _unparsed,
                 };
