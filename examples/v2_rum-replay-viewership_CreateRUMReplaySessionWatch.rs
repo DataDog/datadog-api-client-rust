@@ -11,13 +11,16 @@ use uuid::Uuid;
 #[tokio::main]
 async fn main() {
     let body = Watch::new(
-        WatchData::new(WatchDataType::RUM_REPLAY_WATCH).attributes(WatchDataAttributes::new(
-            Uuid::parse_str("abcd1234-0000-0000-abcd-1234abcd5678").expect("invalid UUID"),
-            "11111111-2222-3333-4444-555555555555".to_string(),
-            DateTime::parse_from_rfc3339("2026-01-13T17:15:53.208340+00:00")
-                .expect("Failed to parse datetime")
-                .with_timezone(&Utc),
-        )),
+        WatchData::new(WatchDataType::RUM_REPLAY_WATCH).attributes(
+            WatchDataAttributes::new(
+                Uuid::parse_str("abcd1234-0000-0000-abcd-1234abcd5678").expect("invalid UUID"),
+                "11111111-2222-3333-4444-555555555555".to_string(),
+                DateTime::parse_from_rfc3339("2026-01-13T17:15:53.208340+00:00")
+                    .expect("Failed to parse datetime")
+                    .with_timezone(&Utc),
+            )
+            .data_source("replay".to_string()),
+        ),
     );
     let configuration = datadog::Configuration::new();
     let api = RUMReplayViewershipAPI::with_config(configuration);

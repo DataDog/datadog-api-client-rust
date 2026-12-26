@@ -14,12 +14,12 @@ use std::io::Write;
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct AddRUMReplaySessionToPlaylistOptionalParams {
-    /// Data source type. Valid values: 'rum' or 'product_analytics'. Defaults to 'rum'.
+    /// Data source type. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`. When this parameter is omitted, a session without a replay returns `404`.
     pub data_source: Option<String>,
 }
 
 impl AddRUMReplaySessionToPlaylistOptionalParams {
-    /// Data source type. Valid values: 'rum' or 'product_analytics'. Defaults to 'rum'.
+    /// Data source type. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`. When this parameter is omitted, a session without a replay returns `404`.
     pub fn data_source(mut self, value: String) -> Self {
         self.data_source = Some(value);
         self
