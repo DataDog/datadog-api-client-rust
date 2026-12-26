@@ -18,6 +18,10 @@ async fn main() {
             .cost_microcents_per_minute(None)
             .input_tokens_per_minute(None)
             .mode(AiGatewayRateLimitMode::ALERT)
+            .monitor_tags(Some(vec![
+                "team:ml-platform".to_string(),
+                "env:prod".to_string(),
+            ]))
             .output_tokens_per_minute(None)
             .requests_per_minute(None)
             .tags(None)
