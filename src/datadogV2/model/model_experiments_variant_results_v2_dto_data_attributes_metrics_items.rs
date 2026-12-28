@@ -45,9 +45,18 @@ pub struct ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
     /// Name of the property used to split this metric result.
     #[serde(rename = "sub_metric_property_name")]
     pub sub_metric_property_name: Option<String>,
+    /// Read-only. The `pipeline_column_suffix` of the metric SQL model property for this breakout. The breakout's
+/// warehouse column is `aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>`. Absent on rows
+/// without a breakout.
+    #[serde(rename = "sub_metric_property_suffix")]
+    pub sub_metric_property_suffix: Option<String>,
     /// Property value represented by this split metric result.
     #[serde(rename = "sub_metric_property_value")]
     pub sub_metric_property_value: Option<String>,
+    /// Read-only. The `pipeline_column_suffix` of the property value for this breakout. Absent on rows without a
+/// breakout.
+    #[serde(rename = "sub_metric_value_suffix")]
+    pub sub_metric_value_suffix: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -69,7 +78,9 @@ impl ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
             metric_name: None,
             numerator: None,
             sub_metric_property_name: None,
+            sub_metric_property_suffix: None,
             sub_metric_property_value: None,
+            sub_metric_value_suffix: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -139,8 +150,18 @@ impl ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
         self
     }
 
+    pub fn sub_metric_property_suffix(mut self, value: String) -> Self {
+        self.sub_metric_property_suffix = Some(value);
+        self
+    }
+
     pub fn sub_metric_property_value(mut self, value: String) -> Self {
         self.sub_metric_property_value = Some(value);
+        self
+    }
+
+    pub fn sub_metric_value_suffix(mut self, value: String) -> Self {
+        self.sub_metric_value_suffix = Some(value);
         self
     }
 
@@ -189,7 +210,9 @@ impl<'de> Deserialize<'de> for ExperimentsVariantResultsV2DTODataAttributesMetri
                 let mut metric_name: Option<String> = None;
                 let mut numerator: Option<Option<f64>> = None;
                 let mut sub_metric_property_name: Option<String> = None;
+                let mut sub_metric_property_suffix: Option<String> = None;
                 let mut sub_metric_property_value: Option<String> = None;
+                let mut sub_metric_value_suffix: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -279,11 +302,25 @@ impl<'de> Deserialize<'de> for ExperimentsVariantResultsV2DTODataAttributesMetri
                             sub_metric_property_name =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "sub_metric_property_suffix" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            sub_metric_property_suffix =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "sub_metric_property_value" => {
                             if v.is_null() {
                                 continue;
                             }
                             sub_metric_property_value =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "sub_metric_value_suffix" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            sub_metric_value_suffix =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
@@ -306,7 +343,9 @@ impl<'de> Deserialize<'de> for ExperimentsVariantResultsV2DTODataAttributesMetri
                     metric_name,
                     numerator,
                     sub_metric_property_name,
+                    sub_metric_property_suffix,
                     sub_metric_property_value,
+                    sub_metric_value_suffix,
                     additional_properties,
                     _unparsed,
                 };
