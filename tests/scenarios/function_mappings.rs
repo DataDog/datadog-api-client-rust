@@ -78960,6 +78960,9 @@ fn test_v2_list_spans_get(world: &mut DatadogWorld, _parameters: &HashMap<String
     let page_limit = _parameters
         .get("page[limit]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_fields = _parameters
+        .get("include_fields")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_spans::ListSpansGetOptionalParams::default();
     params.filter_query = filter_query;
     params.filter_from = filter_from;
@@ -78967,6 +78970,7 @@ fn test_v2_list_spans_get(world: &mut DatadogWorld, _parameters: &HashMap<String
     params.sort = sort;
     params.page_cursor = page_cursor;
     params.page_limit = page_limit;
+    params.include_fields = include_fields;
     let response = match block_on(api.list_spans_get_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
@@ -79011,6 +79015,9 @@ fn test_v2_list_spans_get_with_pagination(
     let page_limit = _parameters
         .get("page[limit]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_fields = _parameters
+        .get("include_fields")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_spans::ListSpansGetOptionalParams::default();
     params.filter_query = filter_query;
     params.filter_from = filter_from;
@@ -79018,6 +79025,7 @@ fn test_v2_list_spans_get_with_pagination(
     params.sort = sort;
     params.page_cursor = page_cursor;
     params.page_limit = page_limit;
+    params.include_fields = include_fields;
     let response = api.list_spans_get_with_pagination(params);
     let mut result = Vec::new();
 

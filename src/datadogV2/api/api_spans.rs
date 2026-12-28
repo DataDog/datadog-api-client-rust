@@ -40,6 +40,14 @@ pub struct ListSpansGetOptionalParams {
     pub page_cursor: Option<String>,
     /// Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
     pub page_limit: Option<i32>,
+    /// Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute
+    /// paths and tag keys, with or without a leading `@`, and `*` matches any run of characters.
+    /// Selecting a parent such as `error` or `http` returns its whole object.
+    /// The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`,
+    /// `resource_name`, `status`, and timestamps are always returned.
+    /// When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+    /// Values may be passed as repeated query parameters or as a single comma-separated value.
+    pub include_fields: Option<Vec<String>>,
 }
 
 impl ListSpansGetOptionalParams {
@@ -83,6 +91,17 @@ impl ListSpansGetOptionalParams {
     /// Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
     pub fn page_limit(mut self, value: i32) -> Self {
         self.page_limit = Some(value);
+        self
+    }
+    /// Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute
+    /// paths and tag keys, with or without a leading `@`, and `*` matches any run of characters.
+    /// Selecting a parent such as `error` or `http` returns its whole object.
+    /// The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`,
+    /// `resource_name`, `status`, and timestamps are always returned.
+    /// When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+    /// Values may be passed as repeated query parameters or as a single comma-separated value.
+    pub fn include_fields(mut self, value: Vec<String>) -> Self {
+        self.include_fields = Some(value);
         self
     }
 }
@@ -647,6 +666,7 @@ impl SpansAPI {
         let sort = params.sort;
         let page_cursor = params.page_cursor;
         let page_limit = params.page_limit;
+        let include_fields = params.include_fields;
 
         let local_client = &self.client;
 
@@ -680,6 +700,12 @@ impl SpansAPI {
         if let Some(ref local_query_param) = page_limit {
             local_req_builder =
                 local_req_builder.query(&[("page[limit]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local) = include_fields {
+            for param in local {
+                local_req_builder =
+                    local_req_builder.query(&[("include_fields", &param.to_string())]);
+            }
         };
 
         // build headers
