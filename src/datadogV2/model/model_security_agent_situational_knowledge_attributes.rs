@@ -15,7 +15,12 @@ pub struct SecurityAgentSituationalKnowledgeAttributes {
     #[serialize_always]
     #[serde(rename = "applicable_datasource")]
     pub applicable_datasource: Option<String>,
-    /// The UUID of the user who saved this version.
+    /// Who saved this version: `bits` when Bits Security Analyst wrote the entry and no person has changed it since,
+    /// otherwise `user`.
+    #[serde(rename = "author_type")]
+    pub author_type: Option<crate::datadogV2::model::SecurityAgentSituationalKnowledgeAuthorType>,
+    /// The UUID of the user who saved this version. `00000000-0000-0000-0000-000000000000` when Bits Security
+    /// Analyst saved it (see `author_type`).
     #[serde(rename = "author_uuid")]
     pub author_uuid: String,
     /// The note Bits Security Analyst reads.
@@ -25,6 +30,9 @@ pub struct SecurityAgentSituationalKnowledgeAttributes {
     #[serialize_always]
     #[serde(rename = "expiration_time")]
     pub expiration_time: Option<chrono::DateTime<chrono::Utc>>,
+    /// Whether Bits Security Analyst learned the entry. Stays `true` after a person edits it.
+    #[serde(rename = "learned_by_bits")]
+    pub learned_by_bits: Option<bool>,
     /// When this version was saved.
     #[serde(rename = "modified_at")]
     pub modified_at: chrono::DateTime<chrono::Utc>,
@@ -64,9 +72,11 @@ impl SecurityAgentSituationalKnowledgeAttributes {
     ) -> SecurityAgentSituationalKnowledgeAttributes {
         SecurityAgentSituationalKnowledgeAttributes {
             applicable_datasource,
+            author_type: None,
             author_uuid,
             content,
             expiration_time,
+            learned_by_bits: None,
             modified_at,
             status,
             tags,
@@ -75,6 +85,19 @@ impl SecurityAgentSituationalKnowledgeAttributes {
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn author_type(
+        mut self,
+        value: crate::datadogV2::model::SecurityAgentSituationalKnowledgeAuthorType,
+    ) -> Self {
+        self.author_type = Some(value);
+        self
+    }
+
+    pub fn learned_by_bits(mut self, value: bool) -> Self {
+        self.learned_by_bits = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -104,9 +127,13 @@ impl<'de> Deserialize<'de> for SecurityAgentSituationalKnowledgeAttributes {
                 M: MapAccess<'a>,
             {
                 let mut applicable_datasource: Option<Option<String>> = None;
+                let mut author_type: Option<
+                    crate::datadogV2::model::SecurityAgentSituationalKnowledgeAuthorType,
+                > = None;
                 let mut author_uuid: Option<String> = None;
                 let mut content: Option<String> = None;
                 let mut expiration_time: Option<Option<chrono::DateTime<chrono::Utc>>> = None;
+                let mut learned_by_bits: Option<bool> = None;
                 let mut modified_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut status: Option<
                     crate::datadogV2::model::SecurityAgentSituationalKnowledgeStatus,
@@ -126,6 +153,21 @@ impl<'de> Deserialize<'de> for SecurityAgentSituationalKnowledgeAttributes {
                             applicable_datasource =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "author_type" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            author_type =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _author_type) = author_type {
+                                match _author_type {
+                                    crate::datadogV2::model::SecurityAgentSituationalKnowledgeAuthorType::UnparsedObject(_author_type) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
                         "author_uuid" => {
                             author_uuid =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -135,6 +177,13 @@ impl<'de> Deserialize<'de> for SecurityAgentSituationalKnowledgeAttributes {
                         }
                         "expiration_time" => {
                             expiration_time =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "learned_by_bits" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            learned_by_bits =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "modified_at" => {
@@ -184,9 +233,11 @@ impl<'de> Deserialize<'de> for SecurityAgentSituationalKnowledgeAttributes {
 
                 let content = SecurityAgentSituationalKnowledgeAttributes {
                     applicable_datasource,
+                    author_type,
                     author_uuid,
                     content,
                     expiration_time,
+                    learned_by_bits,
                     modified_at,
                     status,
                     tags,

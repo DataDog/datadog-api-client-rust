@@ -285,6 +285,9 @@ pub struct ListSecurityAgentSituationalKnowledgeOptionalParams {
     pub filter_expires_before: Option<chrono::DateTime<chrono::Utc>>,
     /// Only return entries that expire at or after this time, and entries that never expire.
     pub filter_expires_after: Option<chrono::DateTime<chrono::Utc>>,
+    /// When `true`, only return entries Bits Security Analyst learned, including ones a person has since edited.
+    /// When `false`, only return entries from any other source. An empty value is read as no filter.
+    pub filter_learned_by_bits: Option<bool>,
     /// Sort field, prefixed with `-` for descending. `title` sorts by title, or by content for entries without a
     /// title.
     pub sort: Option<crate::datadogV2::model::SecurityAgentSituationalKnowledgeSort>,
@@ -327,6 +330,12 @@ impl ListSecurityAgentSituationalKnowledgeOptionalParams {
     /// Only return entries that expire at or after this time, and entries that never expire.
     pub fn filter_expires_after(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.filter_expires_after = Some(value);
+        self
+    }
+    /// When `true`, only return entries Bits Security Analyst learned, including ones a person has since edited.
+    /// When `false`, only return entries from any other source. An empty value is read as no filter.
+    pub fn filter_learned_by_bits(mut self, value: bool) -> Self {
+        self.filter_learned_by_bits = Some(value);
         self
     }
     /// Sort field, prefixed with `-` for descending. `title` sorts by title, or by content for entries without a
@@ -2499,6 +2508,7 @@ impl BitsSecurityAnalystAPI {
         let filter_author_uuid = params.filter_author_uuid;
         let filter_expires_before = params.filter_expires_before;
         let filter_expires_after = params.filter_expires_after;
+        let filter_learned_by_bits = params.filter_learned_by_bits;
         let sort = params.sort;
         let page_number = params.page_number;
         let page_size = params.page_size;
@@ -2542,6 +2552,10 @@ impl BitsSecurityAnalystAPI {
                 "filter[expires_after]",
                 &local_query_param.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
             )]);
+        };
+        if let Some(ref local_query_param) = filter_learned_by_bits {
+            local_req_builder = local_req_builder
+                .query(&[("filter[learned_by_bits]", &local_query_param.to_string())]);
         };
         if let Some(ref local_query_param) = sort {
             local_req_builder =
