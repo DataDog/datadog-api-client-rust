@@ -9,6 +9,8 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 pub enum CommitmentsCommitmentType {
     RESERVED_INSTANCES,
     SAVINGS_PLANS,
+    PRE_PURCHASE_PLANS,
+    FLEX_CUD,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -17,6 +19,8 @@ impl ToString for CommitmentsCommitmentType {
         match self {
             Self::RESERVED_INSTANCES => String::from("ri"),
             Self::SAVINGS_PLANS => String::from("sp"),
+            Self::PRE_PURCHASE_PLANS => String::from("ppp"),
+            Self::FLEX_CUD => String::from("flex-cud"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -43,6 +47,8 @@ impl<'de> Deserialize<'de> for CommitmentsCommitmentType {
         Ok(match s.as_str() {
             "ri" => Self::RESERVED_INSTANCES,
             "sp" => Self::SAVINGS_PLANS,
+            "ppp" => Self::PRE_PURCHASE_PLANS,
+            "flex-cud" => Self::FLEX_CUD,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

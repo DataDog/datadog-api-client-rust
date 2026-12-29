@@ -13,10 +13,10 @@ async fn main() {
     let resp = api
         .get_commitments_commitment_list(
             CommitmentsProvider::AWS,
-            "ec2".to_string(),
             1788220800000,
             1790812799000,
             GetCommitmentsCommitmentListOptionalParams::default()
+                .product("ec2".to_string())
                 .commitment_type(CommitmentsCommitmentType::RESERVED_INSTANCES),
         )
         .await;

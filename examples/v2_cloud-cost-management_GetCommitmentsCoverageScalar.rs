@@ -12,7 +12,6 @@ async fn main() {
     let resp = api
         .get_commitments_coverage_scalar(
             CommitmentsProvider::AWS,
-            "product".to_string(),
             9223372036854775807,
             9223372036854775807,
             GetCommitmentsCoverageScalarOptionalParams::default(),
