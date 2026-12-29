@@ -275,6 +275,43 @@ impl ImportIncidentOptionalParams {
     }
 }
 
+/// ImportIncidentUserDefinedFieldValuesOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::import_incident_user_defined_field_values`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ImportIncidentUserDefinedFieldValuesOptionalParams {
+    /// A CSV file with a header row. Each distinct, non-empty value in the selected column becomes a valid value of the field. Required.
+    pub file: Option<Vec<u8>>,
+    /// The header of the column to read values from. Matching is case-insensitive and ignores surrounding whitespace. At least one of `column_name` and `column_idx` is required. If neither is provided, the request returns HTTP 400 Bad Request.
+    pub column_name: Option<String>,
+    /// The zero-based index of the column to read values from. Takes precedence over `column_name`.
+    pub column_idx: Option<i64>,
+    /// Whether to replace the field's existing valid values with the imported ones. When `false`, imported values are appended to the existing ones.
+    pub replace_values: Option<bool>,
+}
+
+impl ImportIncidentUserDefinedFieldValuesOptionalParams {
+    /// A CSV file with a header row. Each distinct, non-empty value in the selected column becomes a valid value of the field. Required.
+    pub fn file(mut self, value: Vec<u8>) -> Self {
+        self.file = Some(value);
+        self
+    }
+    /// The header of the column to read values from. Matching is case-insensitive and ignores surrounding whitespace. At least one of `column_name` and `column_idx` is required. If neither is provided, the request returns HTTP 400 Bad Request.
+    pub fn column_name(mut self, value: String) -> Self {
+        self.column_name = Some(value);
+        self
+    }
+    /// The zero-based index of the column to read values from. Takes precedence over `column_name`.
+    pub fn column_idx(mut self, value: i64) -> Self {
+        self.column_idx = Some(value);
+        self
+    }
+    /// Whether to replace the field's existing valid values with the imported ones. When `false`, imported values are appended to the existing ones.
+    pub fn replace_values(mut self, value: bool) -> Self {
+        self.replace_values = Some(value);
+        self
+    }
+}
+
 /// ListGlobalIncidentHandlesOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::list_global_incident_handles`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -1348,6 +1385,15 @@ pub enum GetOrgSettingsByIncidentTypeError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ImportIncidentError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ImportIncidentUserDefinedFieldValuesError is a struct for typed errors of method [`IncidentsAPI::import_incident_user_defined_field_values`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ImportIncidentUserDefinedFieldValuesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -9784,6 +9830,175 @@ impl IncidentsAPI {
             };
         } else {
             let local_entity: Option<ImportIncidentError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Import valid values into an incident user-defined field from a column of a CSV file. Only dropdown, multiselect, and autocomplete fields accept imported values, and reserved fields cannot be changed. The import fails if it would leave the field with duplicate values. If the field's default value is not among the resulting values, the default value is cleared.
+    pub async fn import_incident_user_defined_field_values(
+        &self,
+        field_id: String,
+        params: ImportIncidentUserDefinedFieldValuesOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::IncidentUserDefinedFieldResponse,
+        datadog::Error<ImportIncidentUserDefinedFieldValuesError>,
+    > {
+        match self
+            .import_incident_user_defined_field_values_with_http_info(field_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Import valid values into an incident user-defined field from a column of a CSV file. Only dropdown, multiselect, and autocomplete fields accept imported values, and reserved fields cannot be changed. The import fails if it would leave the field with duplicate values. If the field's default value is not among the resulting values, the default value is cleared.
+    pub async fn import_incident_user_defined_field_values_with_http_info(
+        &self,
+        field_id: String,
+        params: ImportIncidentUserDefinedFieldValuesOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::IncidentUserDefinedFieldResponse>,
+        datadog::Error<ImportIncidentUserDefinedFieldValuesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.import_incident_user_defined_field_values";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.import_incident_user_defined_field_values' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let file = params.file;
+        let column_name = params.column_name;
+        let column_idx = params.column_idx;
+        let replace_values = params.replace_values;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/incidents/config/fields/{field_id}/values/import",
+            local_configuration.get_operation_host(local_operation_id),
+            field_id = datadog::urlencode(field_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = column_name {
+            local_req_builder =
+                local_req_builder.query(&[("column_name", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = column_idx {
+            local_req_builder =
+                local_req_builder.query(&[("column_idx", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = replace_values {
+            local_req_builder =
+                local_req_builder.query(&[("replace_values", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            "Content-Type",
+            HeaderValue::from_static("multipart/form-data"),
+        );
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build form parameters
+        if let Some(file) = file {
+            let mut local_form = form_data_builder::FormData::new(Vec::new());
+            let cursor = std::io::Cursor::new(file);
+            if let Err(e) = local_form.write_file(
+                "file",
+                cursor,
+                Some("file".as_ref()),
+                "application/octet-stream",
+            ) {
+                return Err(crate::datadog::Error::Io(e));
+            };
+            headers.insert(
+                "Content-Type",
+                local_form.content_type_header().parse().unwrap(),
+            );
+            let form_result = local_form.finish();
+            match form_result {
+                Ok(form) => local_req_builder = local_req_builder.body(form),
+                Err(e) => return Err(crate::datadog::Error::Io(e)),
+            };
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::IncidentUserDefinedFieldResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ImportIncidentUserDefinedFieldValuesError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
