@@ -359,6 +359,7 @@ impl RestrictionPoliciesAPI {
     /// - Synthetic Global Variables: `synthetics-global-variable`
     /// - Synthetic Tests: `synthetics-test`
     /// - Synthetic Private Locations: `synthetics-private-location`
+    /// - Synthetic Downtimes: `synthetics-downtime`
     /// - Monitors: `monitor`
     /// - Workflows: `workflow`
     /// - App Builder Apps: `app-builder-app`
@@ -412,6 +413,7 @@ impl RestrictionPoliciesAPI {
     /// Synthetic Global Variables  | `viewer`, `editor`
     /// Synthetic Tests             | `viewer`, `editor`
     /// Synthetic Private Locations | `viewer`, `editor`
+    /// Synthetic Downtimes         | `viewer`, `editor`
     /// Monitors                    | `viewer`, `editor`
     /// Reference Tables            | `viewer`, `editor`
     /// Workflows                   | `viewer`, `runner`, `editor`
@@ -479,6 +481,7 @@ impl RestrictionPoliciesAPI {
     /// - Synthetic Global Variables: `synthetics-global-variable`
     /// - Synthetic Tests: `synthetics-test`
     /// - Synthetic Private Locations: `synthetics-private-location`
+    /// - Synthetic Downtimes: `synthetics-downtime`
     /// - Monitors: `monitor`
     /// - Workflows: `workflow`
     /// - App Builder Apps: `app-builder-app`
@@ -532,6 +535,7 @@ impl RestrictionPoliciesAPI {
     /// Synthetic Global Variables  | `viewer`, `editor`
     /// Synthetic Tests             | `viewer`, `editor`
     /// Synthetic Private Locations | `viewer`, `editor`
+    /// Synthetic Downtimes         | `viewer`, `editor`
     /// Monitors                    | `viewer`, `editor`
     /// Reference Tables            | `viewer`, `editor`
     /// Workflows                   | `viewer`, `runner`, `editor`
