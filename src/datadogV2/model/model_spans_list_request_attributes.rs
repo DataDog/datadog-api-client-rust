@@ -14,6 +14,14 @@ pub struct SpansListRequestAttributes {
     /// The search and filter query settings.
     #[serde(rename = "filter")]
     pub filter: Option<crate::datadogV2::model::SpansQueryFilter>,
+    /// Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute
+    /// paths and tag keys, with or without a leading `@`, and `*` matches any run of characters.
+    /// Selecting a parent such as `error` or `http` returns its whole object.
+    /// The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`,
+    /// `resource_name`, `status`, and timestamps are always returned.
+    /// When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+    #[serde(rename = "include_fields")]
+    pub include_fields: Option<Vec<String>>,
     /// Global query options that are used during the query.
     /// Note: You should only supply timezone or time offset but not both otherwise the query will fail.
     #[serde(rename = "options")]
@@ -39,6 +47,7 @@ impl SpansListRequestAttributes {
     pub fn new() -> SpansListRequestAttributes {
         SpansListRequestAttributes {
             filter: None,
+            include_fields: None,
             options: None,
             page: None,
             sort: None,
@@ -49,6 +58,11 @@ impl SpansListRequestAttributes {
 
     pub fn filter(mut self, value: crate::datadogV2::model::SpansQueryFilter) -> Self {
         self.filter = Some(value);
+        self
+    }
+
+    pub fn include_fields(mut self, value: Vec<String>) -> Self {
+        self.include_fields = Some(value);
         self
     }
 
@@ -100,6 +114,7 @@ impl<'de> Deserialize<'de> for SpansListRequestAttributes {
                 M: MapAccess<'a>,
             {
                 let mut filter: Option<crate::datadogV2::model::SpansQueryFilter> = None;
+                let mut include_fields: Option<Vec<String>> = None;
                 let mut options: Option<crate::datadogV2::model::SpansQueryOptions> = None;
                 let mut page: Option<crate::datadogV2::model::SpansListRequestPage> = None;
                 let mut sort: Option<crate::datadogV2::model::SpansSort> = None;
@@ -116,6 +131,13 @@ impl<'de> Deserialize<'de> for SpansListRequestAttributes {
                                 continue;
                             }
                             filter = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "include_fields" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            include_fields =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "options" => {
                             if v.is_null() {
@@ -153,6 +175,7 @@ impl<'de> Deserialize<'de> for SpansListRequestAttributes {
 
                 let content = SpansListRequestAttributes {
                     filter,
+                    include_fields,
                     options,
                     page,
                     sort,
