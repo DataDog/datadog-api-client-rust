@@ -124,7 +124,7 @@ impl ListCaseTimelineOptionalParams {
 pub struct SearchCasesOptionalParams {
     /// Number of items to return per page. The maximum allowed value is 100.
     pub page_size: Option<i64>,
-    /// Specific page number to return.
+    /// Page number to return, starting at 1.
     pub page_number: Option<i64>,
     /// Specify which field to sort
     pub sort_field: Option<crate::datadogV2::model::CaseSortableField>,
@@ -142,7 +142,7 @@ impl SearchCasesOptionalParams {
         self.page_size = Some(value);
         self
     }
-    /// Specific page number to return.
+    /// Page number to return, starting at 1.
     pub fn page_number(mut self, value: i64) -> Self {
         self.page_number = Some(value);
         self
