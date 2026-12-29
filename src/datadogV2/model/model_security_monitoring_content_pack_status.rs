@@ -14,6 +14,7 @@ pub enum SecurityMonitoringContentPackStatus {
     WARNING,
     BROKEN,
     NOT_CONFIGURED,
+    UNRESOLVED,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -27,6 +28,7 @@ impl ToString for SecurityMonitoringContentPackStatus {
             Self::WARNING => String::from("warning"),
             Self::BROKEN => String::from("broken"),
             Self::NOT_CONFIGURED => String::from("not_configured"),
+            Self::UNRESOLVED => String::from("unresolved"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -58,6 +60,7 @@ impl<'de> Deserialize<'de> for SecurityMonitoringContentPackStatus {
             "warning" => Self::WARNING,
             "broken" => Self::BROKEN,
             "not_configured" => Self::NOT_CONFIGURED,
+            "unresolved" => Self::UNRESOLVED,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),

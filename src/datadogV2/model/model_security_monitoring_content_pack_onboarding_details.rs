@@ -12,12 +12,17 @@ use std::fmt::{self, Formatter};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SecurityMonitoringContentPackOnboardingDetails {
     /// The installation status of the related integration.
-    #[serde(rename = "integration_installed_status")]
+    #[serde(
+        rename = "integration_installed_status",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
     pub integration_installed_status:
-        Option<crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus>,
+        Option<Option<crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus>>,
     /// Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
+    #[serialize_always]
     #[serde(rename = "logs_seen_from_any_index")]
-    pub logs_seen_from_any_index: bool,
+    pub logs_seen_from_any_index: Option<bool>,
     /// Type for onboarding content pack details.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::SecurityMonitoringContentPackOnboardingDetailsType,
@@ -30,7 +35,7 @@ pub struct SecurityMonitoringContentPackOnboardingDetails {
 
 impl SecurityMonitoringContentPackOnboardingDetails {
     pub fn new(
-        logs_seen_from_any_index: bool,
+        logs_seen_from_any_index: Option<bool>,
         type_: crate::datadogV2::model::SecurityMonitoringContentPackOnboardingDetailsType,
     ) -> SecurityMonitoringContentPackOnboardingDetails {
         SecurityMonitoringContentPackOnboardingDetails {
@@ -44,7 +49,7 @@ impl SecurityMonitoringContentPackOnboardingDetails {
 
     pub fn integration_installed_status(
         mut self,
-        value: crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus,
+        value: Option<crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus>,
     ) -> Self {
         self.integration_installed_status = Some(value);
         self
@@ -77,9 +82,9 @@ impl<'de> Deserialize<'de> for SecurityMonitoringContentPackOnboardingDetails {
                 M: MapAccess<'a>,
             {
                 let mut integration_installed_status: Option<
-                    crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus,
+                    Option<crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus>,
                 > = None;
-                let mut logs_seen_from_any_index: Option<bool> = None;
+                let mut logs_seen_from_any_index: Option<Option<bool>> = None;
                 let mut type_: Option<
                     crate::datadogV2::model::SecurityMonitoringContentPackOnboardingDetailsType,
                 > = None;
@@ -92,16 +97,13 @@ impl<'de> Deserialize<'de> for SecurityMonitoringContentPackOnboardingDetails {
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
                         "integration_installed_status" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             integration_installed_status =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _integration_installed_status) =
                                 integration_installed_status
                             {
                                 match _integration_installed_status {
-                                    crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus::UnparsedObject(_integration_installed_status) => {
+                                    Some(crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus::UnparsedObject(_integration_installed_status)) => {
                                         _unparsed = true;
                                     },
                                     _ => {}
