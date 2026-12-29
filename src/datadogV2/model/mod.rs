@@ -6312,6 +6312,8 @@ pub mod model_fleet_deployment_v2;
 pub use self::model_fleet_deployment_v2::FleetDeploymentV2;
 pub mod model_fleet_deployment_v2_attributes;
 pub use self::model_fleet_deployment_v2_attributes::FleetDeploymentV2Attributes;
+pub mod model_fleet_deployment_package_upgrade_v2_dry_run_result;
+pub use self::model_fleet_deployment_package_upgrade_v2_dry_run_result::FleetDeploymentPackageUpgradeV2DryRunResult;
 pub mod model_fleet_deployments_v2_response_meta;
 pub use self::model_fleet_deployments_v2_response_meta::FleetDeploymentsV2ResponseMeta;
 pub mod model_fleet_deployments_v2_page;

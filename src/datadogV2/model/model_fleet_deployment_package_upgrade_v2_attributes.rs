@@ -11,6 +11,12 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct FleetDeploymentPackageUpgradeV2Attributes {
+    /// Set to `true` to validate the target packages and versions against the catalog
+    /// and resolve target hosts without creating or starting a deployment. At runtime,
+    /// dry-run requests return HTTP 200 with `data.id` set to `"dry-run"` and the
+    /// validation result in `data.attributes.dry_run`.
+    #[serde(rename = "dry_run")]
+    pub dry_run: Option<bool>,
     /// Query used to filter and select target hosts for the deployment. Uses the Datadog query syntax.
     #[serde(rename = "filter_query")]
     pub filter_query: String,
@@ -30,11 +36,17 @@ impl FleetDeploymentPackageUpgradeV2Attributes {
         target_packages: Vec<crate::datadogV2::model::FleetDeploymentPackage>,
     ) -> FleetDeploymentPackageUpgradeV2Attributes {
         FleetDeploymentPackageUpgradeV2Attributes {
+            dry_run: None,
             filter_query,
             target_packages,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn dry_run(mut self, value: bool) -> Self {
+        self.dry_run = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -63,6 +75,7 @@ impl<'de> Deserialize<'de> for FleetDeploymentPackageUpgradeV2Attributes {
             where
                 M: MapAccess<'a>,
             {
+                let mut dry_run: Option<bool> = None;
                 let mut filter_query: Option<String> = None;
                 let mut target_packages: Option<
                     Vec<crate::datadogV2::model::FleetDeploymentPackage>,
@@ -75,6 +88,12 @@ impl<'de> Deserialize<'de> for FleetDeploymentPackageUpgradeV2Attributes {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "dry_run" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            dry_run = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "filter_query" => {
                             filter_query =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -96,6 +115,7 @@ impl<'de> Deserialize<'de> for FleetDeploymentPackageUpgradeV2Attributes {
                     target_packages.ok_or_else(|| M::Error::missing_field("target_packages"))?;
 
                 let content = FleetDeploymentPackageUpgradeV2Attributes {
+                    dry_run,
                     filter_query,
                     target_packages,
                     additional_properties,
