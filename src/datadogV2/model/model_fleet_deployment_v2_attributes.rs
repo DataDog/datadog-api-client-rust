@@ -18,6 +18,11 @@ pub struct FleetDeploymentV2Attributes {
     /// Absent for package deployments, which have no configuration file operations.
     #[serde(rename = "config_operations")]
     pub config_operations: Option<Vec<crate::datadogV2::model::FleetDeploymentOperation>>,
+    /// Validation result of a package upgrade deployment dry run. Populated only when
+    /// `dry_run` is `true` on `POST /api/v2/fleet/deployments/upgrade`; absent on real
+    /// deployments and list responses.
+    #[serde(rename = "dry_run")]
+    pub dry_run: Option<crate::datadogV2::model::FleetDeploymentPackageUpgradeV2DryRunResult>,
     /// Duration of the deployment in seconds, computed as `finished_at - started_at`.
     /// Zero if the deployment has not finished.
     #[serde(rename = "duration_seconds")]
@@ -69,6 +74,7 @@ impl FleetDeploymentV2Attributes {
         FleetDeploymentV2Attributes {
             author: None,
             config_operations: None,
+            dry_run: None,
             duration_seconds: None,
             error_summary: None,
             estimated_finished_at: None,
@@ -96,6 +102,14 @@ impl FleetDeploymentV2Attributes {
         value: Vec<crate::datadogV2::model::FleetDeploymentOperation>,
     ) -> Self {
         self.config_operations = Some(value);
+        self
+    }
+
+    pub fn dry_run(
+        mut self,
+        value: crate::datadogV2::model::FleetDeploymentPackageUpgradeV2DryRunResult,
+    ) -> Self {
+        self.dry_run = Some(value);
         self
     }
 
@@ -195,6 +209,9 @@ impl<'de> Deserialize<'de> for FleetDeploymentV2Attributes {
                 let mut config_operations: Option<
                     Vec<crate::datadogV2::model::FleetDeploymentOperation>,
                 > = None;
+                let mut dry_run: Option<
+                    crate::datadogV2::model::FleetDeploymentPackageUpgradeV2DryRunResult,
+                > = None;
                 let mut duration_seconds: Option<i64> = None;
                 let mut error_summary: Option<String> = None;
                 let mut estimated_finished_at: Option<i64> = None;
@@ -227,6 +244,12 @@ impl<'de> Deserialize<'de> for FleetDeploymentV2Attributes {
                             }
                             config_operations =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "dry_run" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            dry_run = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "duration_seconds" => {
                             if v.is_null() {
@@ -320,6 +343,7 @@ impl<'de> Deserialize<'de> for FleetDeploymentV2Attributes {
                 let content = FleetDeploymentV2Attributes {
                     author,
                     config_operations,
+                    dry_run,
                     duration_seconds,
                     error_summary,
                     estimated_finished_at,
