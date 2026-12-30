@@ -20,7 +20,8 @@ pub struct CampaignResponseAttributes {
     /// The due date of the campaign.
     #[serde(rename = "due_date")]
     pub due_date: Option<chrono::DateTime<chrono::Utc>>,
-    /// Entity scope query to filter entities for this campaign.
+    /// The legacy entity query that filters the entities of the campaign. Read the `policy_scope` resource in `included` instead.
+    #[deprecated]
     #[serde(rename = "entity_scope")]
     pub entity_scope: Option<String>,
     /// Guidance for the campaign.
@@ -29,19 +30,22 @@ pub struct CampaignResponseAttributes {
     /// The unique key for the campaign.
     #[serde(rename = "key")]
     pub key: String,
-    /// Time of last campaign modification.
+    /// Time of last campaign modification. Omitted until the campaign is first modified.
     #[serde(rename = "modified_at")]
-    pub modified_at: chrono::DateTime<chrono::Utc>,
+    pub modified_at: Option<chrono::DateTime<chrono::Utc>>,
     /// The name of the campaign.
     #[serde(rename = "name")]
     pub name: String,
-    /// The UUID of the campaign owner.
+    /// The ID of the team that owns the campaign.
     #[serde(rename = "owner")]
     pub owner: String,
+    /// The priority of the campaign, such as `high`, `medium`, or `low`. Omitted when not set; `no_priority` in a request clears it.
+    #[serde(rename = "priority")]
+    pub priority: Option<String>,
     /// The start date of the campaign.
     #[serde(rename = "start_date")]
     pub start_date: chrono::DateTime<chrono::Utc>,
-    /// The status of the campaign.
+    /// The status of the campaign, such as `not_started`, `in_progress`, or `completed`.
     #[serde(rename = "status")]
     pub status: String,
     #[serde(flatten)]
@@ -55,12 +59,12 @@ impl CampaignResponseAttributes {
     pub fn new(
         created_at: chrono::DateTime<chrono::Utc>,
         key: String,
-        modified_at: chrono::DateTime<chrono::Utc>,
         name: String,
         owner: String,
         start_date: chrono::DateTime<chrono::Utc>,
         status: String,
     ) -> CampaignResponseAttributes {
+        #[allow(deprecated)]
         CampaignResponseAttributes {
             created_at,
             description: None,
@@ -68,9 +72,10 @@ impl CampaignResponseAttributes {
             entity_scope: None,
             guidance: None,
             key,
-            modified_at,
+            modified_at: None,
             name,
             owner,
+            priority: None,
             start_date,
             status,
             additional_properties: std::collections::BTreeMap::new(),
@@ -78,23 +83,39 @@ impl CampaignResponseAttributes {
         }
     }
 
+    #[allow(deprecated)]
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn due_date(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.due_date = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn entity_scope(mut self, value: String) -> Self {
         self.entity_scope = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn guidance(mut self, value: String) -> Self {
         self.guidance = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn modified_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
+        self.modified_at = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn priority(mut self, value: String) -> Self {
+        self.priority = Some(value);
         self
     }
 
@@ -133,6 +154,7 @@ impl<'de> Deserialize<'de> for CampaignResponseAttributes {
                 let mut modified_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut name: Option<String> = None;
                 let mut owner: Option<String> = None;
+                let mut priority: Option<String> = None;
                 let mut start_date: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut status: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
@@ -176,6 +198,9 @@ impl<'de> Deserialize<'de> for CampaignResponseAttributes {
                             key = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "modified_at" => {
+                            if v.is_null() {
+                                continue;
+                            }
                             modified_at =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -184,6 +209,12 @@ impl<'de> Deserialize<'de> for CampaignResponseAttributes {
                         }
                         "owner" => {
                             owner = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "priority" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            priority = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "start_date" => {
                             start_date = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -200,13 +231,12 @@ impl<'de> Deserialize<'de> for CampaignResponseAttributes {
                 }
                 let created_at = created_at.ok_or_else(|| M::Error::missing_field("created_at"))?;
                 let key = key.ok_or_else(|| M::Error::missing_field("key"))?;
-                let modified_at =
-                    modified_at.ok_or_else(|| M::Error::missing_field("modified_at"))?;
                 let name = name.ok_or_else(|| M::Error::missing_field("name"))?;
                 let owner = owner.ok_or_else(|| M::Error::missing_field("owner"))?;
                 let start_date = start_date.ok_or_else(|| M::Error::missing_field("start_date"))?;
                 let status = status.ok_or_else(|| M::Error::missing_field("status"))?;
 
+                #[allow(deprecated)]
                 let content = CampaignResponseAttributes {
                     created_at,
                     description,
@@ -217,6 +247,7 @@ impl<'de> Deserialize<'de> for CampaignResponseAttributes {
                     modified_at,
                     name,
                     owner,
+                    priority,
                     start_date,
                     status,
                     additional_properties,

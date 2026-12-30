@@ -17,7 +17,7 @@ pub struct OutcomesResponseDataItem {
     /// The unique ID for a rule outcome.
     #[serde(rename = "id")]
     pub id: Option<String>,
-    /// The JSON:API relationship to a scorecard rule.
+    /// The JSON:API relationships of an outcome.
     #[serde(rename = "relationships")]
     pub relationships: Option<crate::datadogV2::model::RuleOutcomeRelationships>,
     /// The JSON:API type for an outcome.

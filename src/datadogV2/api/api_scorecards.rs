@@ -17,19 +17,19 @@ use std::io::Write;
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetScorecardCampaignOptionalParams {
-    /// Include related data (for example, scores).
+    /// Set to `scores` to return the score of the campaign and of its rules in `included`. Other values return 400.
     pub include: Option<String>,
-    /// Include metadata (entity and rule counts).
+    /// Set to `true` to return the entity and rule counts of the campaign in its `meta`.
     pub include_meta: Option<bool>,
 }
 
 impl GetScorecardCampaignOptionalParams {
-    /// Include related data (for example, scores).
+    /// Set to `scores` to return the score of the campaign and of its rules in `included`. Other values return 400.
     pub fn include(mut self, value: String) -> Self {
         self.include = Some(value);
         self
     }
-    /// Include metadata (entity and rule counts).
+    /// Set to `true` to return the entity and rule counts of the campaign in its `meta`.
     pub fn include_meta(mut self, value: bool) -> Self {
         self.include_meta = Some(value);
         self
@@ -40,20 +40,50 @@ impl GetScorecardCampaignOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct ListScorecardCampaignsOptionalParams {
-    /// Maximum number of campaigns to return.
+    /// Maximum number of campaigns to return, up to 25. Larger values are lowered to 25.
+    pub page_size: Option<i64>,
+    /// Deprecated. Maximum number of campaigns to return. Use `page[size]` instead.
     pub page_limit: Option<i64>,
     /// Offset for pagination.
     pub page_offset: Option<i64>,
     /// Filter campaigns by name (full-text search).
     pub filter_campaign_name: Option<String>,
-    /// Filter campaigns by status.
+    /// Filter campaigns by status, as a comma-separated list of `not_started`, `in_progress`, and `completed`. Other values return 400.
     pub filter_campaign_status: Option<String>,
-    /// Filter campaigns by owner UUID.
+    /// Filter campaigns by owning team IDs, as a comma-separated list.
     pub filter_campaign_owner: Option<String>,
+    /// Filter campaigns by IDs, as a comma-separated list of UUIDs. Other values return 400.
+    pub filter_campaign_id: Option<String>,
+    /// Return campaigns that contain one of these rules, as a comma-separated list of rule IDs.
+    pub filter_rule_id: Option<String>,
+    /// Return campaigns that contain a rule of one of these levels, as a comma-separated list. Values that are not numbers return 400.
+    pub filter_rule_level: Option<String>,
+    /// Return campaigns that contain a rule with this name.
+    pub filter_rule_name: Option<String>,
+    /// Return campaigns that contain a rule owned by one of these team handles, as a comma-separated list.
+    pub filter_rule_owner: Option<String>,
+    /// Return campaigns that contain a rule of one of these scorecards, as a comma-separated list of scorecard IDs.
+    pub filter_rule_scorecard_id: Option<String>,
+    /// Return campaigns that contain an enabled (`true`) or disabled (`false`) rule.
+    pub filter_rule_enabled: Option<bool>,
+    /// Return campaigns that contain a custom (`true`) or built-in (`false`) rule.
+    pub filter_rule_custom: Option<bool>,
+    /// Comma-separated list of fields to sort by: `name`, `key`, `urgency`, `due_date`, `status`, `priority`, `created_at`, or `modified_at`.
+    /// Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+    pub sort: Option<String>,
+    /// Set to `scores` to return the score of each campaign and of its rules in `included`. Other values return 400.
+    pub include: Option<String>,
+    /// Set to `true` to return the entity and rule counts of each campaign in its `meta`.
+    pub include_meta: Option<bool>,
 }
 
 impl ListScorecardCampaignsOptionalParams {
-    /// Maximum number of campaigns to return.
+    /// Maximum number of campaigns to return, up to 25. Larger values are lowered to 25.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+    /// Deprecated. Maximum number of campaigns to return. Use `page[size]` instead.
     pub fn page_limit(mut self, value: i64) -> Self {
         self.page_limit = Some(value);
         self
@@ -68,14 +98,70 @@ impl ListScorecardCampaignsOptionalParams {
         self.filter_campaign_name = Some(value);
         self
     }
-    /// Filter campaigns by status.
+    /// Filter campaigns by status, as a comma-separated list of `not_started`, `in_progress`, and `completed`. Other values return 400.
     pub fn filter_campaign_status(mut self, value: String) -> Self {
         self.filter_campaign_status = Some(value);
         self
     }
-    /// Filter campaigns by owner UUID.
+    /// Filter campaigns by owning team IDs, as a comma-separated list.
     pub fn filter_campaign_owner(mut self, value: String) -> Self {
         self.filter_campaign_owner = Some(value);
+        self
+    }
+    /// Filter campaigns by IDs, as a comma-separated list of UUIDs. Other values return 400.
+    pub fn filter_campaign_id(mut self, value: String) -> Self {
+        self.filter_campaign_id = Some(value);
+        self
+    }
+    /// Return campaigns that contain one of these rules, as a comma-separated list of rule IDs.
+    pub fn filter_rule_id(mut self, value: String) -> Self {
+        self.filter_rule_id = Some(value);
+        self
+    }
+    /// Return campaigns that contain a rule of one of these levels, as a comma-separated list. Values that are not numbers return 400.
+    pub fn filter_rule_level(mut self, value: String) -> Self {
+        self.filter_rule_level = Some(value);
+        self
+    }
+    /// Return campaigns that contain a rule with this name.
+    pub fn filter_rule_name(mut self, value: String) -> Self {
+        self.filter_rule_name = Some(value);
+        self
+    }
+    /// Return campaigns that contain a rule owned by one of these team handles, as a comma-separated list.
+    pub fn filter_rule_owner(mut self, value: String) -> Self {
+        self.filter_rule_owner = Some(value);
+        self
+    }
+    /// Return campaigns that contain a rule of one of these scorecards, as a comma-separated list of scorecard IDs.
+    pub fn filter_rule_scorecard_id(mut self, value: String) -> Self {
+        self.filter_rule_scorecard_id = Some(value);
+        self
+    }
+    /// Return campaigns that contain an enabled (`true`) or disabled (`false`) rule.
+    pub fn filter_rule_enabled(mut self, value: bool) -> Self {
+        self.filter_rule_enabled = Some(value);
+        self
+    }
+    /// Return campaigns that contain a custom (`true`) or built-in (`false`) rule.
+    pub fn filter_rule_custom(mut self, value: bool) -> Self {
+        self.filter_rule_custom = Some(value);
+        self
+    }
+    /// Comma-separated list of fields to sort by: `name`, `key`, `urgency`, `due_date`, `status`, `priority`, `created_at`, or `modified_at`.
+    /// Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+    pub fn sort(mut self, value: String) -> Self {
+        self.sort = Some(value);
+        self
+    }
+    /// Set to `scores` to return the score of each campaign and of its rules in `included`. Other values return 400.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+    /// Set to `true` to return the entity and rule counts of each campaign in its `meta`.
+    pub fn include_meta(mut self, value: bool) -> Self {
+        self.include_meta = Some(value);
         self
     }
 }
@@ -84,30 +170,51 @@ impl ListScorecardCampaignsOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct ListScorecardOutcomesOptionalParams {
-    /// Number of items to return per page. The maximum allowed value is 100.
+    /// Number of outcomes to return, up to 1000.
     pub page_size: Option<i64>,
     /// Specific offset to use as the beginning of the returned page.
     pub page_offset: Option<i64>,
-    /// Include related rule details in the response.
+    /// Comma-separated list of related resources to return in `included`: `rule`, `entity`, `scorecard`, and `execution_state` (with `rule`, the latest evaluation and indexing of each rule). Unknown values are ignored.
     pub include: Option<String>,
-    /// Return only specified values in the outcome attributes.
+    /// Comma-separated list of fields to sort by: `entity`, `entity.kind`, `entity.name`, `rule`, `rule.name`, `source`, `state`, `created_at`, `modified_at`, or `modified_by`.
+    /// Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+    pub sort: Option<String>,
+    /// Deprecated. Return only specified values in the outcome attributes.
     pub fields_outcome: Option<String>,
     /// Return only specified values in the included rule details.
     pub fields_rule: Option<String>,
-    /// Filter outcomes on a specific service name.
+    /// Deprecated. Filter outcomes on a specific service name. Use `filter[entity][reference]=service:NAME` or `filter[entity][query]` instead.
     pub filter_outcome_service_name: Option<String>,
-    /// Filter outcomes by a specific state.
+    /// Filter outcomes by state, as a comma-separated list of `pass`, `fail`, `skip`, and `n/a` (no data). Other values return 400.
     pub filter_outcome_state: Option<String>,
-    /// Filter outcomes based on whether a rule is enabled or disabled.
+    /// Deprecated. Filter outcomes based on whether a rule is enabled or disabled. Use `filter[rule][is_enabled]` instead.
     pub filter_rule_enabled: Option<bool>,
-    /// Filter outcomes based on rule ID.
+    /// Filter outcomes on whether their rule is enabled (`true`) or disabled (`false`).
+    pub filter_rule_is_enabled: Option<bool>,
+    /// Filter outcomes on whether their rule is a custom rule (`true`) or a built-in rule (`false`).
+    pub filter_rule_is_custom: Option<bool>,
+    /// Filter outcomes on rule IDs, as a comma-separated list.
     pub filter_rule_id: Option<String>,
     /// Filter outcomes based on rule name.
     pub filter_rule_name: Option<String>,
+    /// Filter outcomes on rule levels, as a comma-separated list.
+    pub filter_rule_level: Option<String>,
+    /// Filter outcomes on the team handles that own their rule, as a comma-separated list.
+    pub filter_rule_owner: Option<String>,
+    /// Filter outcomes on the scorecards of their rule, as a comma-separated list of scorecard IDs.
+    pub filter_rule_scorecard_id: Option<String>,
+    /// Filter outcomes on the campaigns that contain their entity and rule, as a comma-separated list of campaign IDs.
+    pub filter_campaign_id: Option<String>,
+    /// Filter outcomes on one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+    pub filter_entity_reference: Option<String>,
+    /// Filter outcomes with an entity query, such as `kind:service AND team:my-team`. An invalid query returns 400.
+    pub filter_entity_query: Option<String>,
+    /// Filter outcomes on entity tags, as a comma-separated list. An outcome matches when its entity has any of the tags.
+    pub filter_entity_tags: Option<String>,
 }
 
 impl ListScorecardOutcomesOptionalParams {
-    /// Number of items to return per page. The maximum allowed value is 100.
+    /// Number of outcomes to return, up to 1000.
     pub fn page_size(mut self, value: i64) -> Self {
         self.page_size = Some(value);
         self
@@ -117,12 +224,18 @@ impl ListScorecardOutcomesOptionalParams {
         self.page_offset = Some(value);
         self
     }
-    /// Include related rule details in the response.
+    /// Comma-separated list of related resources to return in `included`: `rule`, `entity`, `scorecard`, and `execution_state` (with `rule`, the latest evaluation and indexing of each rule). Unknown values are ignored.
     pub fn include(mut self, value: String) -> Self {
         self.include = Some(value);
         self
     }
-    /// Return only specified values in the outcome attributes.
+    /// Comma-separated list of fields to sort by: `entity`, `entity.kind`, `entity.name`, `rule`, `rule.name`, `source`, `state`, `created_at`, `modified_at`, or `modified_by`.
+    /// Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+    pub fn sort(mut self, value: String) -> Self {
+        self.sort = Some(value);
+        self
+    }
+    /// Deprecated. Return only specified values in the outcome attributes.
     pub fn fields_outcome(mut self, value: String) -> Self {
         self.fields_outcome = Some(value);
         self
@@ -132,22 +245,32 @@ impl ListScorecardOutcomesOptionalParams {
         self.fields_rule = Some(value);
         self
     }
-    /// Filter outcomes on a specific service name.
+    /// Deprecated. Filter outcomes on a specific service name. Use `filter[entity][reference]=service:NAME` or `filter[entity][query]` instead.
     pub fn filter_outcome_service_name(mut self, value: String) -> Self {
         self.filter_outcome_service_name = Some(value);
         self
     }
-    /// Filter outcomes by a specific state.
+    /// Filter outcomes by state, as a comma-separated list of `pass`, `fail`, `skip`, and `n/a` (no data). Other values return 400.
     pub fn filter_outcome_state(mut self, value: String) -> Self {
         self.filter_outcome_state = Some(value);
         self
     }
-    /// Filter outcomes based on whether a rule is enabled or disabled.
+    /// Deprecated. Filter outcomes based on whether a rule is enabled or disabled. Use `filter[rule][is_enabled]` instead.
     pub fn filter_rule_enabled(mut self, value: bool) -> Self {
         self.filter_rule_enabled = Some(value);
         self
     }
-    /// Filter outcomes based on rule ID.
+    /// Filter outcomes on whether their rule is enabled (`true`) or disabled (`false`).
+    pub fn filter_rule_is_enabled(mut self, value: bool) -> Self {
+        self.filter_rule_is_enabled = Some(value);
+        self
+    }
+    /// Filter outcomes on whether their rule is a custom rule (`true`) or a built-in rule (`false`).
+    pub fn filter_rule_is_custom(mut self, value: bool) -> Self {
+        self.filter_rule_is_custom = Some(value);
+        self
+    }
+    /// Filter outcomes on rule IDs, as a comma-separated list.
     pub fn filter_rule_id(mut self, value: String) -> Self {
         self.filter_rule_id = Some(value);
         self
@@ -155,6 +278,41 @@ impl ListScorecardOutcomesOptionalParams {
     /// Filter outcomes based on rule name.
     pub fn filter_rule_name(mut self, value: String) -> Self {
         self.filter_rule_name = Some(value);
+        self
+    }
+    /// Filter outcomes on rule levels, as a comma-separated list.
+    pub fn filter_rule_level(mut self, value: String) -> Self {
+        self.filter_rule_level = Some(value);
+        self
+    }
+    /// Filter outcomes on the team handles that own their rule, as a comma-separated list.
+    pub fn filter_rule_owner(mut self, value: String) -> Self {
+        self.filter_rule_owner = Some(value);
+        self
+    }
+    /// Filter outcomes on the scorecards of their rule, as a comma-separated list of scorecard IDs.
+    pub fn filter_rule_scorecard_id(mut self, value: String) -> Self {
+        self.filter_rule_scorecard_id = Some(value);
+        self
+    }
+    /// Filter outcomes on the campaigns that contain their entity and rule, as a comma-separated list of campaign IDs.
+    pub fn filter_campaign_id(mut self, value: String) -> Self {
+        self.filter_campaign_id = Some(value);
+        self
+    }
+    /// Filter outcomes on one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+    pub fn filter_entity_reference(mut self, value: String) -> Self {
+        self.filter_entity_reference = Some(value);
+        self
+    }
+    /// Filter outcomes with an entity query, such as `kind:service AND team:my-team`. An invalid query returns 400.
+    pub fn filter_entity_query(mut self, value: String) -> Self {
+        self.filter_entity_query = Some(value);
+        self
+    }
+    /// Filter outcomes on entity tags, as a comma-separated list. An outcome matches when its entity has any of the tags.
+    pub fn filter_entity_tags(mut self, value: String) -> Self {
+        self.filter_entity_tags = Some(value);
         self
     }
 }
@@ -167,9 +325,15 @@ pub struct ListScorecardRulesOptionalParams {
     pub page_size: Option<i64>,
     /// Specific offset to use as the beginning of the returned page.
     pub page_offset: Option<i64>,
-    /// Include related scorecard details in the response.
+    /// Comma-separated list of related resources to return in `included`. Unknown values are ignored.
+    /// - `scorecard`: the scorecard of each rule.
+    /// - `policy_scope`: the entities each rule applies to.
+    /// - `policy_scope_diagnostics`: the parts of a legacy `scope_query` that the policy scope cannot express.
+    /// - `scope`: the legacy scope of each rule. Use `policy_scope` instead.
+    /// - `template`: the default DDSQL query of built-in rules.
+    /// - `execution_state`: the latest evaluation and indexing of each rule, to know when its outcomes are up to date.
     pub include: Option<String>,
-    /// Filter the rules on a rule ID.
+    /// Filter the rules on rule IDs, as a comma-separated list.
     pub filter_rule_id: Option<String>,
     /// Filter for enabled rules only.
     pub filter_rule_enabled: Option<bool>,
@@ -196,12 +360,18 @@ impl ListScorecardRulesOptionalParams {
         self.page_offset = Some(value);
         self
     }
-    /// Include related scorecard details in the response.
+    /// Comma-separated list of related resources to return in `included`. Unknown values are ignored.
+    /// - `scorecard`: the scorecard of each rule.
+    /// - `policy_scope`: the entities each rule applies to.
+    /// - `policy_scope_diagnostics`: the parts of a legacy `scope_query` that the policy scope cannot express.
+    /// - `scope`: the legacy scope of each rule. Use `policy_scope` instead.
+    /// - `template`: the default DDSQL query of built-in rules.
+    /// - `execution_state`: the latest evaluation and indexing of each rule, to know when its outcomes are up to date.
     pub fn include(mut self, value: String) -> Self {
         self.include = Some(value);
         self
     }
-    /// Filter the rules on a rule ID.
+    /// Filter the rules on rule IDs, as a comma-separated list.
     pub fn filter_rule_id(mut self, value: String) -> Self {
         self.filter_rule_id = Some(value);
         self
@@ -254,11 +424,26 @@ pub struct ListScorecardScoresOptionalParams {
     pub filter_rule_is_custom: Option<bool>,
     /// Filter scores to show only enabled rules.
     pub filter_rule_is_enabled: Option<bool>,
-    /// Sort scores by field. Use a hyphen prefix for descending order. Options: score, numerator, denominator, total_pass, total_fail, total_skip, total_no_data.
+    /// Filter scores by the team handles that own the rules, comma-separated.
+    pub filter_rule_owner: Option<String>,
+    /// Filter scores to the entities and rules of these campaigns, as a comma-separated list of campaign IDs.
+    pub filter_campaign_id: Option<String>,
+    /// Filter scores to one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+    pub filter_entity_reference: Option<String>,
+    /// Filter scores with an entity query, such as `kind:service AND team:my-team`. Use it for entity tags, facets, negations, and wildcards. An invalid query returns 400.
+    pub filter_entity_query: Option<String>,
+    /// Filter scores on entity tags, as a comma-separated list. An entity matches when it has any of the tags.
+    pub filter_entity_tags: Option<String>,
+    /// Sparse fieldset for scores: return only these score attributes. `level` (with `by-entity`) adds the rule level, and `total_entities` (with `by-team`) adds the number of entities. Requesting both returns 400.
+    pub fields_score: Option<String>,
+    /// Comma-separated list of fields to sort by: `score`, `id`, `count` (the denominator), `total_fail`, or `entity_name` (with `by-entity` only).
+    /// Prefix a field with `-` to sort in descending order. Other fields are ignored.
     pub sort: Option<String>,
     /// Offset for pagination.
     pub page_offset: Option<i64>,
-    /// Number of scores to return. Max is 1000.
+    /// Number of scores to return, up to 10,000. Larger values are lowered to 10,000.
+    pub page_size: Option<i64>,
+    /// Deprecated. Number of scores to return, up to 10,000. Use `page[size]` instead.
     pub page_limit: Option<i64>,
 }
 
@@ -293,7 +478,38 @@ impl ListScorecardScoresOptionalParams {
         self.filter_rule_is_enabled = Some(value);
         self
     }
-    /// Sort scores by field. Use a hyphen prefix for descending order. Options: score, numerator, denominator, total_pass, total_fail, total_skip, total_no_data.
+    /// Filter scores by the team handles that own the rules, comma-separated.
+    pub fn filter_rule_owner(mut self, value: String) -> Self {
+        self.filter_rule_owner = Some(value);
+        self
+    }
+    /// Filter scores to the entities and rules of these campaigns, as a comma-separated list of campaign IDs.
+    pub fn filter_campaign_id(mut self, value: String) -> Self {
+        self.filter_campaign_id = Some(value);
+        self
+    }
+    /// Filter scores to one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+    pub fn filter_entity_reference(mut self, value: String) -> Self {
+        self.filter_entity_reference = Some(value);
+        self
+    }
+    /// Filter scores with an entity query, such as `kind:service AND team:my-team`. Use it for entity tags, facets, negations, and wildcards. An invalid query returns 400.
+    pub fn filter_entity_query(mut self, value: String) -> Self {
+        self.filter_entity_query = Some(value);
+        self
+    }
+    /// Filter scores on entity tags, as a comma-separated list. An entity matches when it has any of the tags.
+    pub fn filter_entity_tags(mut self, value: String) -> Self {
+        self.filter_entity_tags = Some(value);
+        self
+    }
+    /// Sparse fieldset for scores: return only these score attributes. `level` (with `by-entity`) adds the rule level, and `total_entities` (with `by-team`) adds the number of entities. Requesting both returns 400.
+    pub fn fields_score(mut self, value: String) -> Self {
+        self.fields_score = Some(value);
+        self
+    }
+    /// Comma-separated list of fields to sort by: `score`, `id`, `count` (the denominator), `total_fail`, or `entity_name` (with `by-entity` only).
+    /// Prefix a field with `-` to sort in descending order. Other fields are ignored.
     pub fn sort(mut self, value: String) -> Self {
         self.sort = Some(value);
         self
@@ -303,7 +519,12 @@ impl ListScorecardScoresOptionalParams {
         self.page_offset = Some(value);
         self
     }
-    /// Number of scores to return. Max is 1000.
+    /// Number of scores to return, up to 10,000. Larger values are lowered to 10,000.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+    /// Deprecated. Number of scores to return, up to 10,000. Use `page[size]` instead.
     pub fn page_limit(mut self, value: i64) -> Self {
         self.page_limit = Some(value);
         self
@@ -405,6 +626,15 @@ pub enum GetScorecardCampaignError {
     UnknownValue(serde_json::Value),
 }
 
+/// LinkWorkflowToScorecardRuleError is a struct for typed errors of method [`ScorecardsAPI::link_workflow_to_scorecard_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum LinkWorkflowToScorecardRuleError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ListScorecardCampaignsError is a struct for typed errors of method [`ScorecardsAPI::list_scorecard_campaigns`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -444,6 +674,15 @@ pub enum ListScorecardScoresError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListScorecardsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UnlinkWorkflowFromScorecardRuleError is a struct for typed errors of method [`ScorecardsAPI::unlink_workflow_from_scorecard_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UnlinkWorkflowFromScorecardRuleError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -548,7 +787,8 @@ impl ScorecardsAPI {
         Self { config, client }
     }
 
-    /// Creates a new scorecard campaign.
+    /// Creates a new scorecard campaign. A key already used in the organization returns 409.
+    /// The response includes the campaign's `policy_scope` in `included` when the campaign has a scope.
     pub async fn create_scorecard_campaign(
         &self,
         body: crate::datadogV2::model::CreateCampaignRequest,
@@ -570,7 +810,8 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Creates a new scorecard campaign.
+    /// Creates a new scorecard campaign. A key already used in the organization returns 409.
+    /// The response includes the campaign's `policy_scope` in `included` when the campaign has a scope.
     pub async fn create_scorecard_campaign_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateCampaignRequest,
@@ -868,7 +1109,10 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Creates a new rule.
+    /// Creates a new rule. `enabled` defaults to `true` and `level` defaults to `3`.
+    /// To create a rule evaluated by Datadog, send `policy_type: ddsql` with a DDSQL query in `policy_definition`; Datadog runs the query before saving the rule.
+    /// To create a manual rule, omit both and post its outcomes with the outcomes API, or link a workflow that posts them.
+    /// A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
     pub async fn create_scorecard_rule(
         &self,
         body: crate::datadogV2::model::CreateRuleRequest,
@@ -888,7 +1132,10 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Creates a new rule.
+    /// Creates a new rule. `enabled` defaults to `true` and `level` defaults to `3`.
+    /// To create a rule evaluated by Datadog, send `policy_type: ddsql` with a DDSQL query in `policy_definition`; Datadog runs the query before saving the rule.
+    /// To create a manual rule, omit both and post its outcomes with the outcomes API, or link a workflow that posts them.
+    /// A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
     pub async fn create_scorecard_rule_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateRuleRequest,
@@ -1021,7 +1268,7 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Deletes a single campaign by ID or key.
+    /// Deletes a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
     pub async fn delete_scorecard_campaign(
         &self,
         campaign_id: String,
@@ -1035,7 +1282,7 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Deletes a single campaign by ID or key.
+    /// Deletes a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
     pub async fn delete_scorecard_campaign_with_http_info(
         &self,
         campaign_id: String,
@@ -1112,7 +1359,8 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Deletes a single rule.
+    /// Deletes a single rule. When it is the last rule of its scorecard, the scorecard is deleted too, and the response is 200 with the deleted rule in `data`.
+    /// Otherwise, the response is 204 with no body.
     pub async fn delete_scorecard_rule(
         &self,
         rule_id: String,
@@ -1123,7 +1371,8 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Deletes a single rule.
+    /// Deletes a single rule. When it is the last rule of its scorecard, the scorecard is deleted too, and the response is 200 with the deleted rule in `data`.
+    /// Otherwise, the response is 204 with no body.
     pub async fn delete_scorecard_rule_with_http_info(
         &self,
         rule_id: String,
@@ -1200,7 +1449,7 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Fetches a single campaign by ID or key.
+    /// Fetches a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
     pub async fn get_scorecard_campaign(
         &self,
         campaign_id: String,
@@ -1224,7 +1473,7 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Fetches a single campaign by ID or key.
+    /// Fetches a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
     pub async fn get_scorecard_campaign_with_http_info(
         &self,
         campaign_id: String,
@@ -1324,7 +1573,112 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Fetches all scorecard campaigns.
+    /// Links a workflow to a rule, replacing any workflow already linked. Linking does not run the workflow: the workflow runs on its own trigger, such as a schedule, and posts the rule's outcomes with the outcomes API.
+    /// The link lets the Scorecards UI show the workflow and its runs on the rule. Datadog checks only that `workflow_id` is a UUID, not that the workflow exists.
+    pub async fn link_workflow_to_scorecard_rule(
+        &self,
+        rule_id: String,
+        workflow_id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<LinkWorkflowToScorecardRuleError>> {
+        match self
+            .link_workflow_to_scorecard_rule_with_http_info(rule_id, workflow_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Links a workflow to a rule, replacing any workflow already linked. Linking does not run the workflow: the workflow runs on its own trigger, such as a schedule, and posts the rule's outcomes with the outcomes API.
+    /// The link lets the Scorecards UI show the workflow and its runs on the rule. Datadog checks only that `workflow_id` is a UUID, not that the workflow exists.
+    pub async fn link_workflow_to_scorecard_rule_with_http_info(
+        &self,
+        rule_id: String,
+        workflow_id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<LinkWorkflowToScorecardRuleError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.link_workflow_to_scorecard_rule";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.link_workflow_to_scorecard_rule' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/scorecard/rules/{rule_id}/workflow/{workflow_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            rule_id = datadog::urlencode(rule_id),
+            workflow_id = datadog::urlencode(workflow_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<LinkWorkflowToScorecardRuleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Fetches all scorecard campaigns. Filters on campaign attributes and on rules combine: a campaign is returned when it matches the campaign filters and contains at least one rule that matches the rule filters.
     pub async fn list_scorecard_campaigns(
         &self,
         params: ListScorecardCampaignsOptionalParams,
@@ -1346,7 +1700,7 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Fetches all scorecard campaigns.
+    /// Fetches all scorecard campaigns. Filters on campaign attributes and on rules combine: a campaign is returned when it matches the campaign filters and contains at least one rule that matches the rule filters.
     pub async fn list_scorecard_campaigns_with_http_info(
         &self,
         params: ListScorecardCampaignsOptionalParams,
@@ -1358,11 +1712,23 @@ impl ScorecardsAPI {
         let local_operation_id = "v2.list_scorecard_campaigns";
 
         // unbox and build optional parameters
+        let page_size = params.page_size;
         let page_limit = params.page_limit;
         let page_offset = params.page_offset;
         let filter_campaign_name = params.filter_campaign_name;
         let filter_campaign_status = params.filter_campaign_status;
         let filter_campaign_owner = params.filter_campaign_owner;
+        let filter_campaign_id = params.filter_campaign_id;
+        let filter_rule_id = params.filter_rule_id;
+        let filter_rule_level = params.filter_rule_level;
+        let filter_rule_name = params.filter_rule_name;
+        let filter_rule_owner = params.filter_rule_owner;
+        let filter_rule_scorecard_id = params.filter_rule_scorecard_id;
+        let filter_rule_enabled = params.filter_rule_enabled;
+        let filter_rule_custom = params.filter_rule_custom;
+        let sort = params.sort;
+        let include = params.include;
+        let include_meta = params.include_meta;
 
         let local_client = &self.client;
 
@@ -1373,6 +1739,10 @@ impl ScorecardsAPI {
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = page_limit {
             local_req_builder =
                 local_req_builder.query(&[("page[limit]", &local_query_param.to_string())]);
@@ -1392,6 +1762,50 @@ impl ScorecardsAPI {
         if let Some(ref local_query_param) = filter_campaign_owner {
             local_req_builder = local_req_builder
                 .query(&[("filter[campaign][owner]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_campaign_id {
+            local_req_builder = local_req_builder
+                .query(&[("filter[campaign][id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_id {
+            local_req_builder =
+                local_req_builder.query(&[("filter[rule][id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_level {
+            local_req_builder =
+                local_req_builder.query(&[("filter[rule][level]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_name {
+            local_req_builder =
+                local_req_builder.query(&[("filter[rule][name]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_owner {
+            local_req_builder =
+                local_req_builder.query(&[("filter[rule][owner]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_scorecard_id {
+            local_req_builder = local_req_builder
+                .query(&[("filter[rule][scorecard_id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_enabled {
+            local_req_builder = local_req_builder
+                .query(&[("filter[rule][enabled]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_custom {
+            local_req_builder = local_req_builder
+                .query(&[("filter[rule][custom]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = sort {
+            local_req_builder =
+                local_req_builder.query(&[("sort", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = include_meta {
+            local_req_builder =
+                local_req_builder.query(&[("include_meta", &local_query_param.to_string())]);
         };
 
         // build headers
@@ -1460,7 +1874,9 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Fetches all rule outcomes.
+    /// Fetches rule outcomes. The request must have at least one of these filters, or it returns 400: `filter[rule][id]`, `filter[rule][scorecard_id]`, `filter[rule][name]`, `filter[rule][level]`, `filter[rule][owner]`, `filter[rule][is_enabled]`, `filter[rule][is_custom]`, `filter[campaign][id]`, `filter[entity][tags]`, `filter[entity][query]`, `filter[entity][reference]`, or the deprecated `filter[outcome][service_name]`.
+    /// To list the outcomes of every enabled rule, add `filter[rule][is_enabled]=true`.
+    /// Outcomes written through the API show up after asynchronous processing, usually within a few minutes.
     pub async fn list_scorecard_outcomes(
         &self,
         params: ListScorecardOutcomesOptionalParams,
@@ -1490,7 +1906,7 @@ impl ScorecardsAPI {
         >,
     > + '_ {
         try_stream! {
-            let mut page_size: i64 = 10;
+            let mut page_size: i64 = 1000;
             if params.page_size.is_none() {
                 params.page_size = Some(page_size);
             } else {
@@ -1517,7 +1933,9 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Fetches all rule outcomes.
+    /// Fetches rule outcomes. The request must have at least one of these filters, or it returns 400: `filter[rule][id]`, `filter[rule][scorecard_id]`, `filter[rule][name]`, `filter[rule][level]`, `filter[rule][owner]`, `filter[rule][is_enabled]`, `filter[rule][is_custom]`, `filter[campaign][id]`, `filter[entity][tags]`, `filter[entity][query]`, `filter[entity][reference]`, or the deprecated `filter[outcome][service_name]`.
+    /// To list the outcomes of every enabled rule, add `filter[rule][is_enabled]=true`.
+    /// Outcomes written through the API show up after asynchronous processing, usually within a few minutes.
     pub async fn list_scorecard_outcomes_with_http_info(
         &self,
         params: ListScorecardOutcomesOptionalParams,
@@ -1532,13 +1950,23 @@ impl ScorecardsAPI {
         let page_size = params.page_size;
         let page_offset = params.page_offset;
         let include = params.include;
+        let sort = params.sort;
         let fields_outcome = params.fields_outcome;
         let fields_rule = params.fields_rule;
         let filter_outcome_service_name = params.filter_outcome_service_name;
         let filter_outcome_state = params.filter_outcome_state;
         let filter_rule_enabled = params.filter_rule_enabled;
+        let filter_rule_is_enabled = params.filter_rule_is_enabled;
+        let filter_rule_is_custom = params.filter_rule_is_custom;
         let filter_rule_id = params.filter_rule_id;
         let filter_rule_name = params.filter_rule_name;
+        let filter_rule_level = params.filter_rule_level;
+        let filter_rule_owner = params.filter_rule_owner;
+        let filter_rule_scorecard_id = params.filter_rule_scorecard_id;
+        let filter_campaign_id = params.filter_campaign_id;
+        let filter_entity_reference = params.filter_entity_reference;
+        let filter_entity_query = params.filter_entity_query;
+        let filter_entity_tags = params.filter_entity_tags;
 
         let local_client = &self.client;
 
@@ -1560,6 +1988,10 @@ impl ScorecardsAPI {
         if let Some(ref local_query_param) = include {
             local_req_builder =
                 local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = sort {
+            local_req_builder =
+                local_req_builder.query(&[("sort", &local_query_param.to_string())]);
         };
         if let Some(ref local_query_param) = fields_outcome {
             local_req_builder =
@@ -1583,6 +2015,14 @@ impl ScorecardsAPI {
             local_req_builder = local_req_builder
                 .query(&[("filter[rule][enabled]", &local_query_param.to_string())]);
         };
+        if let Some(ref local_query_param) = filter_rule_is_enabled {
+            local_req_builder = local_req_builder
+                .query(&[("filter[rule][is_enabled]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_is_custom {
+            local_req_builder = local_req_builder
+                .query(&[("filter[rule][is_custom]", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_rule_id {
             local_req_builder =
                 local_req_builder.query(&[("filter[rule][id]", &local_query_param.to_string())]);
@@ -1590,6 +2030,34 @@ impl ScorecardsAPI {
         if let Some(ref local_query_param) = filter_rule_name {
             local_req_builder =
                 local_req_builder.query(&[("filter[rule][name]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_level {
+            local_req_builder =
+                local_req_builder.query(&[("filter[rule][level]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_owner {
+            local_req_builder =
+                local_req_builder.query(&[("filter[rule][owner]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_rule_scorecard_id {
+            local_req_builder = local_req_builder
+                .query(&[("filter[rule][scorecard_id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_campaign_id {
+            local_req_builder = local_req_builder
+                .query(&[("filter[campaign][id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_entity_reference {
+            local_req_builder = local_req_builder
+                .query(&[("filter[entity][reference]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_entity_query {
+            local_req_builder = local_req_builder
+                .query(&[("filter[entity][query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_entity_tags {
+            local_req_builder = local_req_builder
+                .query(&[("filter[entity][tags]", &local_query_param.to_string())]);
         };
 
         // build headers
@@ -1897,8 +2365,15 @@ impl ScorecardsAPI {
         let filter_rule_scorecard_id = params.filter_rule_scorecard_id;
         let filter_rule_is_custom = params.filter_rule_is_custom;
         let filter_rule_is_enabled = params.filter_rule_is_enabled;
+        let filter_rule_owner = params.filter_rule_owner;
+        let filter_campaign_id = params.filter_campaign_id;
+        let filter_entity_reference = params.filter_entity_reference;
+        let filter_entity_query = params.filter_entity_query;
+        let filter_entity_tags = params.filter_entity_tags;
+        let fields_score = params.fields_score;
         let sort = params.sort;
         let page_offset = params.page_offset;
+        let page_size = params.page_size;
         let page_limit = params.page_limit;
 
         let local_client = &self.client;
@@ -1935,6 +2410,30 @@ impl ScorecardsAPI {
             local_req_builder = local_req_builder
                 .query(&[("filter[rule][is_enabled]", &local_query_param.to_string())]);
         };
+        if let Some(ref local_query_param) = filter_rule_owner {
+            local_req_builder =
+                local_req_builder.query(&[("filter[rule][owner]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_campaign_id {
+            local_req_builder = local_req_builder
+                .query(&[("filter[campaign][id]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_entity_reference {
+            local_req_builder = local_req_builder
+                .query(&[("filter[entity][reference]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_entity_query {
+            local_req_builder = local_req_builder
+                .query(&[("filter[entity][query]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_entity_tags {
+            local_req_builder = local_req_builder
+                .query(&[("filter[entity][tags]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = fields_score {
+            local_req_builder =
+                local_req_builder.query(&[("fields[score]", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = sort {
             local_req_builder =
                 local_req_builder.query(&[("sort", &local_query_param.to_string())]);
@@ -1942,6 +2441,10 @@ impl ScorecardsAPI {
         if let Some(ref local_query_param) = page_offset {
             local_req_builder =
                 local_req_builder.query(&[("page[offset]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
         };
         if let Some(ref local_query_param) = page_limit {
             local_req_builder =
@@ -2150,7 +2653,111 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Updates an existing campaign.
+    /// Removes the link between a rule and its workflow. The workflow itself is not changed and keeps running on its own trigger.
+    /// Returns 204 also when no workflow is linked.
+    pub async fn unlink_workflow_from_scorecard_rule(
+        &self,
+        rule_id: String,
+    ) -> Result<(), datadog::Error<UnlinkWorkflowFromScorecardRuleError>> {
+        match self
+            .unlink_workflow_from_scorecard_rule_with_http_info(rule_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Removes the link between a rule and its workflow. The workflow itself is not changed and keeps running on its own trigger.
+    /// Returns 204 also when no workflow is linked.
+    pub async fn unlink_workflow_from_scorecard_rule_with_http_info(
+        &self,
+        rule_id: String,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<UnlinkWorkflowFromScorecardRuleError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.unlink_workflow_from_scorecard_rule";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.unlink_workflow_from_scorecard_rule' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/scorecard/rules/{rule_id}/workflow",
+            local_configuration.get_operation_host(local_operation_id),
+            rule_id = datadog::urlencode(rule_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<UnlinkWorkflowFromScorecardRuleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Updates an existing campaign, selected by ID or key: a `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
+    /// The update replaces the campaign; see the request attributes for the fields that are required or cleared. The ID and the key of a campaign cannot be changed.
     pub async fn update_scorecard_campaign(
         &self,
         campaign_id: String,
@@ -2176,7 +2783,8 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Updates an existing campaign.
+    /// Updates an existing campaign, selected by ID or key: a `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
+    /// The update replaces the campaign; see the request attributes for the fields that are required or cleared. The ID and the key of a campaign cannot be changed.
     pub async fn update_scorecard_campaign_with_http_info(
         &self,
         campaign_id: String,
@@ -2444,7 +3052,10 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Updates an existing rule.
+    /// Updates an existing rule. The update replaces the rule: an omitted `description`, `owner`, or scope is cleared, and an omitted `enabled` becomes `true`.
+    /// An omitted `level` is kept, and omitting both `policy_type` and `policy_definition` keeps the stored policy.
+    /// For a rule defined in a Git repository, the policy and scope in the request are ignored.
+    /// A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
     pub async fn update_scorecard_rule(
         &self,
         rule_id: String,
@@ -2468,7 +3079,10 @@ impl ScorecardsAPI {
         }
     }
 
-    /// Updates an existing rule.
+    /// Updates an existing rule. The update replaces the rule: an omitted `description`, `owner`, or scope is cleared, and an omitted `enabled` becomes `true`.
+    /// An omitted `level` is kept, and omitting both `policy_type` and `policy_definition` keeps the stored policy.
+    /// For a rule defined in a Git repository, the policy and scope in the request are ignored.
+    /// A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
     pub async fn update_scorecard_rule_with_http_info(
         &self,
         rule_id: String,

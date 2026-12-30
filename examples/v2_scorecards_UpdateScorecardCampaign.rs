@@ -2,7 +2,10 @@
 use chrono::{DateTime, Utc};
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_scorecards::ScorecardsAPI;
+use datadog_api_client::datadogV2::model::CampaignPriority;
 use datadog_api_client::datadogV2::model::CampaignType;
+use datadog_api_client::datadogV2::model::ScorecardPolicyScope;
+use datadog_api_client::datadogV2::model::ScorecardPolicyScopeEntry;
 use datadog_api_client::datadogV2::model::UpdateCampaignRequest;
 use datadog_api_client::datadogV2::model::UpdateCampaignRequestAttributes;
 use datadog_api_client::datadogV2::model::UpdateCampaignRequestData;
@@ -30,7 +33,11 @@ async fn main() {
         )
         .entity_scope("kind:service AND team:platform".to_string())
         .guidance("Please ensure all services pass the security requirements.".to_string())
-        .key("q1-security-2024".to_string()),
+        .key("q1-security-2024".to_string())
+        .policy_scope(ScorecardPolicyScope::new(vec![
+            ScorecardPolicyScopeEntry::new("service".to_string(), "team:my-team".to_string()),
+        ]))
+        .priority(CampaignPriority::HIGH),
         CampaignType::CAMPAIGN,
     ));
     let configuration = datadog::Configuration::new();

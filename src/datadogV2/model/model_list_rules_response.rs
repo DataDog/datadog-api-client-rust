@@ -14,6 +14,10 @@ pub struct ListRulesResponse {
     /// Array of rule details.
     #[serde(rename = "data")]
     pub data: Option<Vec<crate::datadogV2::model::ListRulesResponseDataItem>>,
+    /// Resources related to the returned rules. On create and update, it holds the rule's `policy_scope` when the rule has one; a `ddsql` rule saved without a scope has none.
+    /// On list, it holds the resources requested with `include`.
+    #[serde(rename = "included")]
+    pub included: Option<Vec<crate::datadogV2::model::RuleResponseIncludedItem>>,
     /// Links attributes.
     #[serde(rename = "links")]
     pub links: Option<crate::datadogV2::model::ListRulesResponseLinks>,
@@ -28,6 +32,7 @@ impl ListRulesResponse {
     pub fn new() -> ListRulesResponse {
         ListRulesResponse {
             data: None,
+            included: None,
             links: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -36,6 +41,14 @@ impl ListRulesResponse {
 
     pub fn data(mut self, value: Vec<crate::datadogV2::model::ListRulesResponseDataItem>) -> Self {
         self.data = Some(value);
+        self
+    }
+
+    pub fn included(
+        mut self,
+        value: Vec<crate::datadogV2::model::RuleResponseIncludedItem>,
+    ) -> Self {
+        self.included = Some(value);
         self
     }
 
@@ -78,6 +91,8 @@ impl<'de> Deserialize<'de> for ListRulesResponse {
             {
                 let mut data: Option<Vec<crate::datadogV2::model::ListRulesResponseDataItem>> =
                     None;
+                let mut included: Option<Vec<crate::datadogV2::model::RuleResponseIncludedItem>> =
+                    None;
                 let mut links: Option<crate::datadogV2::model::ListRulesResponseLinks> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -92,6 +107,12 @@ impl<'de> Deserialize<'de> for ListRulesResponse {
                                 continue;
                             }
                             data = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "included" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            included = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "links" => {
                             if v.is_null() {
@@ -109,6 +130,7 @@ impl<'de> Deserialize<'de> for ListRulesResponse {
 
                 let content = ListRulesResponse {
                     data,
+                    included,
                     links,
                     additional_properties,
                     _unparsed,

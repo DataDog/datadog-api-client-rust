@@ -14,6 +14,10 @@ pub struct CreateRuleResponse {
     /// Create rule response data.
     #[serde(rename = "data")]
     pub data: Option<crate::datadogV2::model::CreateRuleResponseData>,
+    /// Resources related to the returned rules. On create and update, it holds the rule's `policy_scope` when the rule has one; a `ddsql` rule saved without a scope has none.
+    /// On list, it holds the resources requested with `include`.
+    #[serde(rename = "included")]
+    pub included: Option<Vec<crate::datadogV2::model::RuleResponseIncludedItem>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,6 +29,7 @@ impl CreateRuleResponse {
     pub fn new() -> CreateRuleResponse {
         CreateRuleResponse {
             data: None,
+            included: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -32,6 +37,14 @@ impl CreateRuleResponse {
 
     pub fn data(mut self, value: crate::datadogV2::model::CreateRuleResponseData) -> Self {
         self.data = Some(value);
+        self
+    }
+
+    pub fn included(
+        mut self,
+        value: Vec<crate::datadogV2::model::RuleResponseIncludedItem>,
+    ) -> Self {
+        self.included = Some(value);
         self
     }
 
@@ -68,6 +81,8 @@ impl<'de> Deserialize<'de> for CreateRuleResponse {
                 M: MapAccess<'a>,
             {
                 let mut data: Option<crate::datadogV2::model::CreateRuleResponseData> = None;
+                let mut included: Option<Vec<crate::datadogV2::model::RuleResponseIncludedItem>> =
+                    None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -82,6 +97,12 @@ impl<'de> Deserialize<'de> for CreateRuleResponse {
                             }
                             data = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "included" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            included = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -92,6 +113,7 @@ impl<'de> Deserialize<'de> for CreateRuleResponse {
 
                 let content = CreateRuleResponse {
                     data,
+                    included,
                     additional_properties,
                     _unparsed,
                 };

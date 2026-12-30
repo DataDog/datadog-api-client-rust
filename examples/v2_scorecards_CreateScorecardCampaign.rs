@@ -2,36 +2,32 @@
 use chrono::{DateTime, Utc};
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_scorecards::ScorecardsAPI;
-use datadog_api_client::datadogV2::model::CampaignStatus;
+use datadog_api_client::datadogV2::model::CampaignPriority;
 use datadog_api_client::datadogV2::model::CampaignType;
 use datadog_api_client::datadogV2::model::CreateCampaignRequest;
 use datadog_api_client::datadogV2::model::CreateCampaignRequestAttributes;
 use datadog_api_client::datadogV2::model::CreateCampaignRequestData;
+use datadog_api_client::datadogV2::model::ScorecardPolicyScope;
+use datadog_api_client::datadogV2::model::ScorecardPolicyScopeEntry;
 
 #[tokio::main]
 async fn main() {
+    // there is a valid "create_scorecard_rule" in the system
+    let create_scorecard_rule_data_id = std::env::var("CREATE_SCORECARD_RULE_DATA_ID").unwrap();
     let body = CreateCampaignRequest::new(CreateCampaignRequestData::new(
         CreateCampaignRequestAttributes::new(
-            "q1-security-2024".to_string(),
-            "Q1 Security Campaign".to_string(),
+            "examplescorecard".to_string(),
+            "Example-Scorecard".to_string(),
             "550e8400-e29b-41d4-a716-446655440000".to_string(),
-            vec![
-                "q8MQxk8TCqrHnWkx".to_string(),
-                "r9NRyl9UDrsIoXly".to_string(),
-            ],
-            DateTime::parse_from_rfc3339("2024-01-01T00:00:00+00:00")
+            vec![create_scorecard_rule_data_id.clone()],
+            DateTime::parse_from_rfc3339("2026-01-01T00:00:00+00:00")
                 .expect("Failed to parse datetime")
                 .with_timezone(&Utc),
         )
-        .description("Campaign to improve security posture for Q1 2024.".to_string())
-        .due_date(
-            DateTime::parse_from_rfc3339("2024-03-31T23:59:59+00:00")
-                .expect("Failed to parse datetime")
-                .with_timezone(&Utc),
-        )
-        .entity_scope("kind:service AND team:platform".to_string())
-        .guidance("Please ensure all services pass the security requirements.".to_string())
-        .status(CampaignStatus::IN_PROGRESS),
+        .policy_scope(ScorecardPolicyScope::new(vec![
+            ScorecardPolicyScopeEntry::new("service".to_string(), "*:*".to_string()),
+        ]))
+        .priority(CampaignPriority::HIGH),
         CampaignType::CAMPAIGN,
     ));
     let configuration = datadog::Configuration::new();

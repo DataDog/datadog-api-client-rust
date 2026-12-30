@@ -6,7 +6,8 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Attributes for updating a campaign.
+/// Attributes for updating a campaign. The update replaces the campaign: `name`, `owner_id`, `status`, `start_date`, and `rule_ids` are required, and an omitted `description`, `guidance`, `policy_scope`, `entity_scope`, `due_date`, or `priority` is cleared.
+/// Unknown rule IDs in `rule_ids` return 400.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -17,28 +18,36 @@ pub struct UpdateCampaignRequestAttributes {
     /// The due date of the campaign.
     #[serde(rename = "due_date")]
     pub due_date: Option<chrono::DateTime<chrono::Utc>>,
-    /// Entity scope query to filter entities for this campaign.
+    /// The legacy entity query that filters the entities of the campaign, up to 2,000 characters. Use `policy_scope` instead.
+    #[deprecated]
     #[serde(rename = "entity_scope")]
     pub entity_scope: Option<String>,
-    /// Guidance for the campaign.
+    /// Guidance for the campaign, up to 20,000 characters.
     #[serde(rename = "guidance")]
     pub guidance: Option<String>,
-    /// The unique key for the campaign.
+    /// Ignored. The key of a campaign cannot be changed.
+    #[deprecated]
     #[serde(rename = "key")]
     pub key: Option<String>,
     /// The name of the campaign.
     #[serde(rename = "name")]
     pub name: String,
-    /// The UUID of the campaign owner.
+    /// The ID of the team that owns the campaign, a UUID. Datadog checks only the UUID format, not that the team exists.
     #[serde(rename = "owner_id")]
     pub owner_id: String,
+    /// The entities a rule or campaign applies to, as one entity query per kind. Replaces `scope_query` on rules and `entity_scope` on campaigns; do not send both.
+    #[serde(rename = "policy_scope")]
+    pub policy_scope: Option<crate::datadogV2::model::ScorecardPolicyScope>,
+    /// The priority of the campaign.
+    #[serde(rename = "priority")]
+    pub priority: Option<crate::datadogV2::model::CampaignPriority>,
     /// Array of rule IDs associated with this campaign.
     #[serde(rename = "rule_ids")]
     pub rule_ids: Vec<String>,
     /// The start date of the campaign.
     #[serde(rename = "start_date")]
     pub start_date: chrono::DateTime<chrono::Utc>,
-    /// The status of the campaign.
+    /// The status of the campaign. One of `not_started`, `in_progress`, or `completed`; other values return 400.
     #[serde(rename = "status")]
     pub status: String,
     #[serde(flatten)]
@@ -56,6 +65,7 @@ impl UpdateCampaignRequestAttributes {
         start_date: chrono::DateTime<chrono::Utc>,
         status: String,
     ) -> UpdateCampaignRequestAttributes {
+        #[allow(deprecated)]
         UpdateCampaignRequestAttributes {
             description: None,
             due_date: None,
@@ -64,6 +74,8 @@ impl UpdateCampaignRequestAttributes {
             key: None,
             name,
             owner_id,
+            policy_scope: None,
+            priority: None,
             rule_ids,
             start_date,
             status,
@@ -72,28 +84,45 @@ impl UpdateCampaignRequestAttributes {
         }
     }
 
+    #[allow(deprecated)]
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn due_date(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.due_date = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn entity_scope(mut self, value: String) -> Self {
         self.entity_scope = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn guidance(mut self, value: String) -> Self {
         self.guidance = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn key(mut self, value: String) -> Self {
         self.key = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn policy_scope(mut self, value: crate::datadogV2::model::ScorecardPolicyScope) -> Self {
+        self.policy_scope = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn priority(mut self, value: crate::datadogV2::model::CampaignPriority) -> Self {
+        self.priority = Some(value);
         self
     }
 
@@ -130,6 +159,8 @@ impl<'de> Deserialize<'de> for UpdateCampaignRequestAttributes {
                 let mut key: Option<String> = None;
                 let mut name: Option<String> = None;
                 let mut owner_id: Option<String> = None;
+                let mut policy_scope: Option<crate::datadogV2::model::ScorecardPolicyScope> = None;
+                let mut priority: Option<crate::datadogV2::model::CampaignPriority> = None;
                 let mut rule_ids: Option<Vec<String>> = None;
                 let mut start_date: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut status: Option<String> = None;
@@ -179,6 +210,29 @@ impl<'de> Deserialize<'de> for UpdateCampaignRequestAttributes {
                         "owner_id" => {
                             owner_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "policy_scope" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            policy_scope =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "priority" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            priority = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _priority) = priority {
+                                match _priority {
+                                    crate::datadogV2::model::CampaignPriority::UnparsedObject(
+                                        _priority,
+                                    ) => {
+                                        _unparsed = true;
+                                    }
+                                    _ => {}
+                                }
+                            }
+                        }
                         "rule_ids" => {
                             rule_ids = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
@@ -201,6 +255,7 @@ impl<'de> Deserialize<'de> for UpdateCampaignRequestAttributes {
                 let start_date = start_date.ok_or_else(|| M::Error::missing_field("start_date"))?;
                 let status = status.ok_or_else(|| M::Error::missing_field("status"))?;
 
+                #[allow(deprecated)]
                 let content = UpdateCampaignRequestAttributes {
                     description,
                     due_date,
@@ -209,6 +264,8 @@ impl<'de> Deserialize<'de> for UpdateCampaignRequestAttributes {
                     key,
                     name,
                     owner_id,
+                    policy_scope,
+                    priority,
                     rule_ids,
                     start_date,
                     status,

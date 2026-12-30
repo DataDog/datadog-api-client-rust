@@ -11,7 +11,8 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CreateCampaignRequestData {
-    /// Attributes for creating a new campaign.
+    /// Attributes for creating a new campaign. `status` defaults to `not_started`.
+    /// The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::CreateCampaignRequestAttributes,
     /// The JSON:API type for campaigns.

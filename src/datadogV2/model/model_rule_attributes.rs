@@ -11,10 +11,13 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct RuleAttributes {
-    /// The scorecard name to which this rule must belong.
+    /// The scorecard name to which this rule must belong. Use `scorecard_name` instead.
     #[deprecated]
     #[serde(rename = "category")]
     pub category: Option<String>,
+    /// Commit of the Git repository the rule was last ingested from. Set for rules managed in Git.
+    #[serde(rename = "commit_sha")]
+    pub commit_sha: Option<String>,
     /// Creation time of the rule outcome.
     #[serde(rename = "created_at")]
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
@@ -27,6 +30,9 @@ pub struct RuleAttributes {
     /// If enabled, the rule is calculated as part of the score.
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
+    /// How a rule defined in a Git repository was ingested. Omitted for rules managed through the API or the UI.
+    #[serde(rename = "ingestion_source")]
+    pub ingestion_source: Option<String>,
     /// The maturity level of the rule (1, 2, or 3).
     #[serde(rename = "level")]
     pub level: Option<i32>,
@@ -36,15 +42,30 @@ pub struct RuleAttributes {
     /// Name of the rule.
     #[serde(rename = "name")]
     pub name: Option<String>,
-    /// Owner of the rule.
+    /// Handle of the team that owns the rule. Datadog does not check that the team exists.
     #[serde(rename = "owner")]
     pub owner: Option<String>,
-    /// A query to filter which entities this rule applies to.
+    /// The DDSQL query that evaluates a `ddsql` rule. See `policy_definition` in the create request for the query contract.
+    #[serde(rename = "policy_definition")]
+    pub policy_definition: Option<String>,
+    /// How the rule is evaluated: `ddsql` for a rule evaluated by the DDSQL query in `policy_definition`, or `manual` for a rule whose outcomes come from a linked workflow or from the outcomes API.
+    /// Omitted for a manual rule created without a policy type. Built-in rules can return other values, such as `com.datadoghq.*` types.
+    #[serde(rename = "policy_type")]
+    pub policy_type: Option<String>,
+    /// The legacy query that filters which entities this rule applies to.
+    /// Read the `policy_scope` resource instead, returned in `included` on create and update, and with `include=policy_scope` on list.
+    #[deprecated]
     #[serde(rename = "scope_query")]
     pub scope_query: Option<String>,
     /// The scorecard name to which this rule must belong.
     #[serde(rename = "scorecard_name")]
     pub scorecard_name: Option<String>,
+    /// Path of the file that defines the rule in its Git repository. Set for rules managed in Git.
+    #[serde(rename = "source_file_path")]
+    pub source_file_path: Option<String>,
+    /// ID of the Git repository that defines the rule. Set for rules managed in Git, whose policy and scope cannot be changed through the API.
+    #[serde(rename = "source_repo_id")]
+    pub source_repo_id: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -57,16 +78,22 @@ impl RuleAttributes {
         #[allow(deprecated)]
         RuleAttributes {
             category: None,
+            commit_sha: None,
             created_at: None,
             custom: None,
             description: None,
             enabled: None,
+            ingestion_source: None,
             level: None,
             modified_at: None,
             name: None,
             owner: None,
+            policy_definition: None,
+            policy_type: None,
             scope_query: None,
             scorecard_name: None,
+            source_file_path: None,
+            source_repo_id: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -75,6 +102,12 @@ impl RuleAttributes {
     #[allow(deprecated)]
     pub fn category(mut self, value: String) -> Self {
         self.category = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn commit_sha(mut self, value: String) -> Self {
+        self.commit_sha = Some(value);
         self
     }
 
@@ -103,6 +136,12 @@ impl RuleAttributes {
     }
 
     #[allow(deprecated)]
+    pub fn ingestion_source(mut self, value: String) -> Self {
+        self.ingestion_source = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn level(mut self, value: i32) -> Self {
         self.level = Some(value);
         self
@@ -127,6 +166,18 @@ impl RuleAttributes {
     }
 
     #[allow(deprecated)]
+    pub fn policy_definition(mut self, value: String) -> Self {
+        self.policy_definition = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn policy_type(mut self, value: String) -> Self {
+        self.policy_type = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
     pub fn scope_query(mut self, value: String) -> Self {
         self.scope_query = Some(value);
         self
@@ -135,6 +186,18 @@ impl RuleAttributes {
     #[allow(deprecated)]
     pub fn scorecard_name(mut self, value: String) -> Self {
         self.scorecard_name = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn source_file_path(mut self, value: String) -> Self {
+        self.source_file_path = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn source_repo_id(mut self, value: String) -> Self {
+        self.source_repo_id = Some(value);
         self
     }
 
@@ -171,16 +234,22 @@ impl<'de> Deserialize<'de> for RuleAttributes {
                 M: MapAccess<'a>,
             {
                 let mut category: Option<String> = None;
+                let mut commit_sha: Option<String> = None;
                 let mut created_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut custom: Option<bool> = None;
                 let mut description: Option<String> = None;
                 let mut enabled: Option<bool> = None;
+                let mut ingestion_source: Option<String> = None;
                 let mut level: Option<i32> = None;
                 let mut modified_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut name: Option<String> = None;
                 let mut owner: Option<String> = None;
+                let mut policy_definition: Option<String> = None;
+                let mut policy_type: Option<String> = None;
                 let mut scope_query: Option<String> = None;
                 let mut scorecard_name: Option<String> = None;
+                let mut source_file_path: Option<String> = None;
+                let mut source_repo_id: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -194,6 +263,12 @@ impl<'de> Deserialize<'de> for RuleAttributes {
                                 continue;
                             }
                             category = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "commit_sha" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            commit_sha = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "created_at" => {
                             if v.is_null() {
@@ -220,6 +295,13 @@ impl<'de> Deserialize<'de> for RuleAttributes {
                             }
                             enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "ingestion_source" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            ingestion_source =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "level" => {
                             if v.is_null() {
                                 continue;
@@ -245,6 +327,20 @@ impl<'de> Deserialize<'de> for RuleAttributes {
                             }
                             owner = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "policy_definition" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            policy_definition =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "policy_type" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            policy_type =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "scope_query" => {
                             if v.is_null() {
                                 continue;
@@ -259,6 +355,20 @@ impl<'de> Deserialize<'de> for RuleAttributes {
                             scorecard_name =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "source_file_path" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            source_file_path =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "source_repo_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            source_repo_id =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -270,16 +380,22 @@ impl<'de> Deserialize<'de> for RuleAttributes {
                 #[allow(deprecated)]
                 let content = RuleAttributes {
                     category,
+                    commit_sha,
                     created_at,
                     custom,
                     description,
                     enabled,
+                    ingestion_source,
                     level,
                     modified_at,
                     name,
                     owner,
+                    policy_definition,
+                    policy_type,
                     scope_query,
                     scorecard_name,
+                    source_file_path,
+                    source_repo_id,
                     additional_properties,
                     _unparsed,
                 };
