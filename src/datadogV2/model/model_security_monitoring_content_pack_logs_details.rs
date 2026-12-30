@@ -15,19 +15,23 @@ pub struct SecurityMonitoringContentPackLogsDetails {
     #[serde(rename = "cp_activation")]
     pub cp_activation: crate::datadogV2::model::SecurityMonitoringContentPackActivation,
     /// Timestamp bucket indicating when logs were last collected.
+    #[serialize_always]
     #[serde(rename = "data_last_seen")]
-    pub data_last_seen: crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket,
+    pub data_last_seen:
+        Option<crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket>,
     /// Whether filters (Security Filters or Index Query depending on the pricing model) are
     /// present and correctly configured to route logs into Cloud SIEM.
     #[serde(rename = "filters_configured")]
     pub filters_configured: bool,
     /// The installation status of the related integration.
+    #[serialize_always]
     #[serde(rename = "integration_installed_status")]
     pub integration_installed_status:
-        crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus,
+        Option<crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus>,
     /// Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
+    #[serialize_always]
     #[serde(rename = "logs_seen_from_any_index")]
-    pub logs_seen_from_any_index: bool,
+    pub logs_seen_from_any_index: Option<bool>,
     /// Whether the Cloud SIEM index configuration is incorrect (only applies to certain pricing models).
     #[serde(rename = "siem_index_incorrect")]
     pub siem_index_incorrect: bool,
@@ -44,10 +48,14 @@ pub struct SecurityMonitoringContentPackLogsDetails {
 impl SecurityMonitoringContentPackLogsDetails {
     pub fn new(
         cp_activation: crate::datadogV2::model::SecurityMonitoringContentPackActivation,
-        data_last_seen: crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket,
+        data_last_seen: Option<
+            crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket,
+        >,
         filters_configured: bool,
-        integration_installed_status: crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus,
-        logs_seen_from_any_index: bool,
+        integration_installed_status: Option<
+            crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus,
+        >,
+        logs_seen_from_any_index: Option<bool>,
         siem_index_incorrect: bool,
         type_: crate::datadogV2::model::SecurityFilterFilteredDataType,
     ) -> SecurityMonitoringContentPackLogsDetails {
@@ -94,13 +102,13 @@ impl<'de> Deserialize<'de> for SecurityMonitoringContentPackLogsDetails {
                     crate::datadogV2::model::SecurityMonitoringContentPackActivation,
                 > = None;
                 let mut data_last_seen: Option<
-                    crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket,
+                    Option<crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket>,
                 > = None;
                 let mut filters_configured: Option<bool> = None;
                 let mut integration_installed_status: Option<
-                    crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus,
+                    Option<crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus>,
                 > = None;
-                let mut logs_seen_from_any_index: Option<bool> = None;
+                let mut logs_seen_from_any_index: Option<Option<bool>> = None;
                 let mut siem_index_incorrect: Option<bool> = None;
                 let mut type_: Option<crate::datadogV2::model::SecurityFilterFilteredDataType> =
                     None;
@@ -129,7 +137,7 @@ impl<'de> Deserialize<'de> for SecurityMonitoringContentPackLogsDetails {
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _data_last_seen) = data_last_seen {
                                 match _data_last_seen {
-                                    crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket::UnparsedObject(_data_last_seen) => {
+                                    Some(crate::datadogV2::model::SecurityMonitoringContentPackTimestampBucket::UnparsedObject(_data_last_seen)) => {
                                         _unparsed = true;
                                     },
                                     _ => {}
@@ -147,7 +155,7 @@ impl<'de> Deserialize<'de> for SecurityMonitoringContentPackLogsDetails {
                                 integration_installed_status
                             {
                                 match _integration_installed_status {
-                                    crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus::UnparsedObject(_integration_installed_status) => {
+                                    Some(crate::datadogV2::model::SecurityMonitoringContentPackIntegrationStatus::UnparsedObject(_integration_installed_status)) => {
                                         _unparsed = true;
                                     },
                                     _ => {}
