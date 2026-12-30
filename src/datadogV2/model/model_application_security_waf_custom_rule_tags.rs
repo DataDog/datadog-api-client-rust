@@ -17,6 +17,7 @@ pub struct ApplicationSecurityWafCustomRuleTags {
     #[serde(rename = "category")]
     pub category: crate::datadogV2::model::ApplicationSecurityWafCustomRuleTagsCategory,
     /// The type of the WAF rule, associated with the category will form the security activity.
+    /// Set it to `_auto` to let Datadog infer the type from the endpoint (method and route) of the matched request.
     #[serde(rename = "type")]
     pub type_: String,
     #[serde(flatten)]
