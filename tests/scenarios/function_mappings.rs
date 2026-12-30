@@ -77916,6 +77916,9 @@ fn test_v2_list_security_agent_situational_knowledge(
     let filter_expires_after = _parameters
         .get("filter[expires_after]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_learned_by_bits = _parameters
+        .get("filter[learned_by_bits]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let sort = _parameters
         .get("sort")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -77932,6 +77935,7 @@ fn test_v2_list_security_agent_situational_knowledge(
     params.filter_author_uuid = filter_author_uuid;
     params.filter_expires_before = filter_expires_before;
     params.filter_expires_after = filter_expires_after;
+    params.filter_learned_by_bits = filter_learned_by_bits;
     params.sort = sort;
     params.page_number = page_number;
     params.page_size = page_size;
