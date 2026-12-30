@@ -11,7 +11,8 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct UpdateCampaignRequestData {
-    /// Attributes for updating a campaign.
+    /// Attributes for updating a campaign. The update replaces the campaign: `name`, `owner_id`, `status`, `start_date`, and `rule_ids` are required, and an omitted `description`, `guidance`, `policy_scope`, `entity_scope`, `due_date`, or `priority` is cleared.
+    /// Unknown rule IDs in `rule_ids` return 400.
     #[serde(rename = "attributes")]
     pub attributes: crate::datadogV2::model::UpdateCampaignRequestAttributes,
     /// The JSON:API type for campaigns.

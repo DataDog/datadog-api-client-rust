@@ -14,6 +14,9 @@ pub struct ListRulesResponseLinks {
     /// Link for the next set of rules.
     #[serde(rename = "next")]
     pub next: Option<String>,
+    /// Link for the previous set of rules. Omitted when the offset is lower than the page size.
+    #[serde(rename = "previous")]
+    pub previous: Option<String>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,6 +28,7 @@ impl ListRulesResponseLinks {
     pub fn new() -> ListRulesResponseLinks {
         ListRulesResponseLinks {
             next: None,
+            previous: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -32,6 +36,11 @@ impl ListRulesResponseLinks {
 
     pub fn next(mut self, value: String) -> Self {
         self.next = Some(value);
+        self
+    }
+
+    pub fn previous(mut self, value: String) -> Self {
+        self.previous = Some(value);
         self
     }
 
@@ -68,6 +77,7 @@ impl<'de> Deserialize<'de> for ListRulesResponseLinks {
                 M: MapAccess<'a>,
             {
                 let mut next: Option<String> = None;
+                let mut previous: Option<String> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -82,6 +92,12 @@ impl<'de> Deserialize<'de> for ListRulesResponseLinks {
                             }
                             next = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "previous" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            previous = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -92,6 +108,7 @@ impl<'de> Deserialize<'de> for ListRulesResponseLinks {
 
                 let content = ListRulesResponseLinks {
                     next,
+                    previous,
                     additional_properties,
                     _unparsed,
                 };

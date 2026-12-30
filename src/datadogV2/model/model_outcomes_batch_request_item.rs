@@ -17,7 +17,7 @@ pub struct OutcomesBatchRequestItem {
     /// The unique ID for a scorecard rule.
     #[serde(rename = "rule_id")]
     pub rule_id: String,
-    /// The unique name for a service in the catalog.
+    /// The unique name for a service in the catalog. Deprecated with this endpoint; use `entity_reference` with `POST /api/v2/scorecard/outcomes` instead.
     #[serde(rename = "service_name")]
     pub service_name: String,
     /// The state of the rule evaluation.

@@ -9439,6 +9439,14 @@ pub fn collect_function_calls(world: &mut DatadogWorld) {
         "v2.UpdateScorecardRule".into(),
         test_v2_update_scorecard_rule,
     );
+    world.function_mappings.insert(
+        "v2.UnlinkWorkflowFromScorecardRule".into(),
+        test_v2_unlink_workflow_from_scorecard_rule,
+    );
+    world.function_mappings.insert(
+        "v2.LinkWorkflowToScorecardRule".into(),
+        test_v2_link_workflow_to_scorecard_rule,
+    );
     world
         .function_mappings
         .insert("v2.ListScorecards".into(), test_v2_list_scorecards);
@@ -76262,6 +76270,9 @@ fn test_v2_list_scorecard_campaigns(
         .v2_api_scorecards
         .as_ref()
         .expect("api instance not found");
+    let page_size = _parameters
+        .get("page[size]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let page_limit = _parameters
         .get("page[limit]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -76277,12 +76288,57 @@ fn test_v2_list_scorecard_campaigns(
     let filter_campaign_owner = _parameters
         .get("filter[campaign][owner]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_campaign_id = _parameters
+        .get("filter[campaign][id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_id = _parameters
+        .get("filter[rule][id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_level = _parameters
+        .get("filter[rule][level]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_name = _parameters
+        .get("filter[rule][name]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_owner = _parameters
+        .get("filter[rule][owner]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_scorecard_id = _parameters
+        .get("filter[rule][scorecard_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_enabled = _parameters
+        .get("filter[rule][enabled]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_custom = _parameters
+        .get("filter[rule][custom]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include = _parameters
+        .get("include")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let include_meta = _parameters
+        .get("include_meta")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_scorecards::ListScorecardCampaignsOptionalParams::default();
+    params.page_size = page_size;
     params.page_limit = page_limit;
     params.page_offset = page_offset;
     params.filter_campaign_name = filter_campaign_name;
     params.filter_campaign_status = filter_campaign_status;
     params.filter_campaign_owner = filter_campaign_owner;
+    params.filter_campaign_id = filter_campaign_id;
+    params.filter_rule_id = filter_rule_id;
+    params.filter_rule_level = filter_rule_level;
+    params.filter_rule_name = filter_rule_name;
+    params.filter_rule_owner = filter_rule_owner;
+    params.filter_rule_scorecard_id = filter_rule_scorecard_id;
+    params.filter_rule_enabled = filter_rule_enabled;
+    params.filter_rule_custom = filter_rule_custom;
+    params.sort = sort;
+    params.include = include;
+    params.include_meta = include_meta;
     let response = match block_on(api.list_scorecard_campaigns_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
@@ -76438,6 +76494,9 @@ fn test_v2_list_scorecard_outcomes(world: &mut DatadogWorld, _parameters: &HashM
     let include = _parameters
         .get("include")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let fields_outcome = _parameters
         .get("fields[outcome]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -76453,23 +76512,60 @@ fn test_v2_list_scorecard_outcomes(world: &mut DatadogWorld, _parameters: &HashM
     let filter_rule_enabled = _parameters
         .get("filter[rule][enabled]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_is_enabled = _parameters
+        .get("filter[rule][is_enabled]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_is_custom = _parameters
+        .get("filter[rule][is_custom]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_rule_id = _parameters
         .get("filter[rule][id]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_rule_name = _parameters
         .get("filter[rule][name]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_level = _parameters
+        .get("filter[rule][level]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_owner = _parameters
+        .get("filter[rule][owner]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_scorecard_id = _parameters
+        .get("filter[rule][scorecard_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_campaign_id = _parameters
+        .get("filter[campaign][id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_reference = _parameters
+        .get("filter[entity][reference]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_query = _parameters
+        .get("filter[entity][query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_tags = _parameters
+        .get("filter[entity][tags]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_scorecards::ListScorecardOutcomesOptionalParams::default();
     params.page_size = page_size;
     params.page_offset = page_offset;
     params.include = include;
+    params.sort = sort;
     params.fields_outcome = fields_outcome;
     params.fields_rule = fields_rule;
     params.filter_outcome_service_name = filter_outcome_service_name;
     params.filter_outcome_state = filter_outcome_state;
     params.filter_rule_enabled = filter_rule_enabled;
+    params.filter_rule_is_enabled = filter_rule_is_enabled;
+    params.filter_rule_is_custom = filter_rule_is_custom;
     params.filter_rule_id = filter_rule_id;
     params.filter_rule_name = filter_rule_name;
+    params.filter_rule_level = filter_rule_level;
+    params.filter_rule_owner = filter_rule_owner;
+    params.filter_rule_scorecard_id = filter_rule_scorecard_id;
+    params.filter_campaign_id = filter_campaign_id;
+    params.filter_entity_reference = filter_entity_reference;
+    params.filter_entity_query = filter_entity_query;
+    params.filter_entity_tags = filter_entity_tags;
     let response = match block_on(api.list_scorecard_outcomes_with_http_info(params)) {
         Ok(response) => response,
         Err(error) => {
@@ -76505,6 +76601,9 @@ fn test_v2_list_scorecard_outcomes_with_pagination(
     let include = _parameters
         .get("include")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let sort = _parameters
+        .get("sort")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let fields_outcome = _parameters
         .get("fields[outcome]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
@@ -76520,23 +76619,60 @@ fn test_v2_list_scorecard_outcomes_with_pagination(
     let filter_rule_enabled = _parameters
         .get("filter[rule][enabled]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_is_enabled = _parameters
+        .get("filter[rule][is_enabled]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_is_custom = _parameters
+        .get("filter[rule][is_custom]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_rule_id = _parameters
         .get("filter[rule][id]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let filter_rule_name = _parameters
         .get("filter[rule][name]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_level = _parameters
+        .get("filter[rule][level]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_owner = _parameters
+        .get("filter[rule][owner]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_scorecard_id = _parameters
+        .get("filter[rule][scorecard_id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_campaign_id = _parameters
+        .get("filter[campaign][id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_reference = _parameters
+        .get("filter[entity][reference]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_query = _parameters
+        .get("filter[entity][query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_tags = _parameters
+        .get("filter[entity][tags]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let mut params = datadogV2::api_scorecards::ListScorecardOutcomesOptionalParams::default();
     params.page_size = page_size;
     params.page_offset = page_offset;
     params.include = include;
+    params.sort = sort;
     params.fields_outcome = fields_outcome;
     params.fields_rule = fields_rule;
     params.filter_outcome_service_name = filter_outcome_service_name;
     params.filter_outcome_state = filter_outcome_state;
     params.filter_rule_enabled = filter_rule_enabled;
+    params.filter_rule_is_enabled = filter_rule_is_enabled;
+    params.filter_rule_is_custom = filter_rule_is_custom;
     params.filter_rule_id = filter_rule_id;
     params.filter_rule_name = filter_rule_name;
+    params.filter_rule_level = filter_rule_level;
+    params.filter_rule_owner = filter_rule_owner;
+    params.filter_rule_scorecard_id = filter_rule_scorecard_id;
+    params.filter_campaign_id = filter_campaign_id;
+    params.filter_entity_reference = filter_entity_reference;
+    params.filter_entity_query = filter_entity_query;
+    params.filter_entity_tags = filter_entity_tags;
     let response = api.list_scorecard_outcomes_with_pagination(params);
     let mut result = Vec::new();
 
@@ -76839,6 +76975,65 @@ fn test_v2_update_scorecard_rule(world: &mut DatadogWorld, _parameters: &HashMap
     world.response.code = response.status.as_u16();
 }
 
+fn test_v2_unlink_workflow_from_scorecard_rule(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_scorecards
+        .as_ref()
+        .expect("api instance not found");
+    let rule_id = serde_json::from_value(_parameters.get("rule_id").unwrap().clone()).unwrap();
+    let response = match block_on(api.unlink_workflow_from_scorecard_rule_with_http_info(rule_id)) {
+        Ok(response) => response,
+        Err(error) => {
+            return match error {
+                Error::ResponseError(e) => {
+                    world.response.code = e.status.as_u16();
+                    if let Some(entity) = e.entity {
+                        world.response.object = serde_json::to_value(entity).unwrap();
+                    }
+                }
+                _ => panic!("error parsing response: {error}"),
+            };
+        }
+    };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
+fn test_v2_link_workflow_to_scorecard_rule(
+    world: &mut DatadogWorld,
+    _parameters: &HashMap<String, Value>,
+) {
+    let api = world
+        .api_instances
+        .v2_api_scorecards
+        .as_ref()
+        .expect("api instance not found");
+    let rule_id = serde_json::from_value(_parameters.get("rule_id").unwrap().clone()).unwrap();
+    let workflow_id =
+        serde_json::from_value(_parameters.get("workflow_id").unwrap().clone()).unwrap();
+    let response =
+        match block_on(api.link_workflow_to_scorecard_rule_with_http_info(rule_id, workflow_id)) {
+            Ok(response) => response,
+            Err(error) => {
+                return match error {
+                    Error::ResponseError(e) => {
+                        world.response.code = e.status.as_u16();
+                        if let Some(entity) = e.entity {
+                            world.response.object = serde_json::to_value(entity).unwrap();
+                        }
+                    }
+                    _ => panic!("error parsing response: {error}"),
+                };
+            }
+        };
+    world.response.object = serde_json::to_value(response.entity).unwrap();
+    world.response.code = response.status.as_u16();
+}
+
 fn test_v2_list_scorecards(world: &mut DatadogWorld, _parameters: &HashMap<String, Value>) {
     let api = world
         .api_instances
@@ -76910,11 +77105,32 @@ fn test_v2_list_scorecard_scores(world: &mut DatadogWorld, _parameters: &HashMap
     let filter_rule_is_enabled = _parameters
         .get("filter[rule][is_enabled]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_rule_owner = _parameters
+        .get("filter[rule][owner]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_campaign_id = _parameters
+        .get("filter[campaign][id]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_reference = _parameters
+        .get("filter[entity][reference]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_query = _parameters
+        .get("filter[entity][query]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let filter_entity_tags = _parameters
+        .get("filter[entity][tags]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let fields_score = _parameters
+        .get("fields[score]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let sort = _parameters
         .get("sort")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let page_offset = _parameters
         .get("page[offset]")
+        .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
+    let page_size = _parameters
+        .get("page[size]")
         .and_then(|param| Some(serde_json::from_value(param.clone()).unwrap()));
     let page_limit = _parameters
         .get("page[limit]")
@@ -76926,8 +77142,15 @@ fn test_v2_list_scorecard_scores(world: &mut DatadogWorld, _parameters: &HashMap
     params.filter_rule_scorecard_id = filter_rule_scorecard_id;
     params.filter_rule_is_custom = filter_rule_is_custom;
     params.filter_rule_is_enabled = filter_rule_is_enabled;
+    params.filter_rule_owner = filter_rule_owner;
+    params.filter_campaign_id = filter_campaign_id;
+    params.filter_entity_reference = filter_entity_reference;
+    params.filter_entity_query = filter_entity_query;
+    params.filter_entity_tags = filter_entity_tags;
+    params.fields_score = fields_score;
     params.sort = sort;
     params.page_offset = page_offset;
+    params.page_size = page_size;
     params.page_limit = page_limit;
     let response = match block_on(api.list_scorecard_scores_with_http_info(aggregation, params)) {
         Ok(response) => response,

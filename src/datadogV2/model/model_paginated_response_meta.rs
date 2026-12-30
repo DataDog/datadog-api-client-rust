@@ -14,6 +14,9 @@ pub struct PaginatedResponseMeta {
     /// Number of entities in this response.
     #[serde(rename = "count")]
     pub count: i64,
+    /// On campaign lists, the number of campaigns that match the filters. `total` is then the number of campaigns in the organization.
+    #[serde(rename = "filtered_total")]
+    pub filtered_total: Option<i64>,
     /// Pagination limit.
     #[serde(rename = "limit")]
     pub limit: i64,
@@ -34,12 +37,18 @@ impl PaginatedResponseMeta {
     pub fn new(count: i64, limit: i64, offset: i64, total: i64) -> PaginatedResponseMeta {
         PaginatedResponseMeta {
             count,
+            filtered_total: None,
             limit,
             offset,
             total,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn filtered_total(mut self, value: i64) -> Self {
+        self.filtered_total = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -69,6 +78,7 @@ impl<'de> Deserialize<'de> for PaginatedResponseMeta {
                 M: MapAccess<'a>,
             {
                 let mut count: Option<i64> = None;
+                let mut filtered_total: Option<i64> = None;
                 let mut limit: Option<i64> = None;
                 let mut offset: Option<i64> = None;
                 let mut total: Option<i64> = None;
@@ -82,6 +92,13 @@ impl<'de> Deserialize<'de> for PaginatedResponseMeta {
                     match k.as_str() {
                         "count" => {
                             count = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "filtered_total" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            filtered_total =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "limit" => {
                             limit = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -106,6 +123,7 @@ impl<'de> Deserialize<'de> for PaginatedResponseMeta {
 
                 let content = PaginatedResponseMeta {
                     count,
+                    filtered_total,
                     limit,
                     offset,
                     total,

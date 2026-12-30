@@ -14,6 +14,9 @@ pub struct ListCampaignsResponse {
     /// Array of campaigns.
     #[serde(rename = "data")]
     pub data: Vec<crate::datadogV2::model::CampaignResponseData>,
+    /// Resources related to the returned campaigns. Holds the policy scope of each campaign that has one, and the scores returned with `include=scores`.
+    #[serde(rename = "included")]
+    pub included: Option<Vec<crate::datadogV2::model::CampaignResponseIncludedItem>>,
     /// Metadata for scores response.
     #[serde(rename = "meta")]
     pub meta: crate::datadogV2::model::PaginatedResponseMeta,
@@ -31,10 +34,19 @@ impl ListCampaignsResponse {
     ) -> ListCampaignsResponse {
         ListCampaignsResponse {
             data,
+            included: None,
             meta,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn included(
+        mut self,
+        value: Vec<crate::datadogV2::model::CampaignResponseIncludedItem>,
+    ) -> Self {
+        self.included = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -64,6 +76,9 @@ impl<'de> Deserialize<'de> for ListCampaignsResponse {
                 M: MapAccess<'a>,
             {
                 let mut data: Option<Vec<crate::datadogV2::model::CampaignResponseData>> = None;
+                let mut included: Option<
+                    Vec<crate::datadogV2::model::CampaignResponseIncludedItem>,
+                > = None;
                 let mut meta: Option<crate::datadogV2::model::PaginatedResponseMeta> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -75,6 +90,12 @@ impl<'de> Deserialize<'de> for ListCampaignsResponse {
                     match k.as_str() {
                         "data" => {
                             data = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "included" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            included = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "meta" => {
                             meta = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -91,6 +112,7 @@ impl<'de> Deserialize<'de> for ListCampaignsResponse {
 
                 let content = ListCampaignsResponse {
                     data,
+                    included,
                     meta,
                     additional_properties,
                     _unparsed,

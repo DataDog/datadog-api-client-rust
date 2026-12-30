@@ -14,9 +14,9 @@ pub struct OutcomesResponse {
     /// List of rule outcomes.
     #[serde(rename = "data")]
     pub data: Option<Vec<crate::datadogV2::model::OutcomesResponseDataItem>>,
-    /// Array of rule details.
+    /// Resources related to the returned outcomes, requested with `include`. Sparse fieldsets (`fields[<type>]`) can remove their attributes.
     #[serde(rename = "included")]
-    pub included: Option<Vec<crate::datadogV2::model::OutcomesResponseIncludedItem>>,
+    pub included: Option<Vec<crate::datadogV2::model::OutcomesResponseIncludedResource>>,
     /// Pagination links for rule outcomes.
     #[serde(rename = "links")]
     pub links: Option<crate::datadogV2::model::OutcomesResponseLinks>,
@@ -49,7 +49,7 @@ impl OutcomesResponse {
 
     pub fn included(
         mut self,
-        value: Vec<crate::datadogV2::model::OutcomesResponseIncludedItem>,
+        value: Vec<crate::datadogV2::model::OutcomesResponseIncludedResource>,
     ) -> Self {
         self.included = Some(value);
         self
@@ -99,7 +99,7 @@ impl<'de> Deserialize<'de> for OutcomesResponse {
             {
                 let mut data: Option<Vec<crate::datadogV2::model::OutcomesResponseDataItem>> = None;
                 let mut included: Option<
-                    Vec<crate::datadogV2::model::OutcomesResponseIncludedItem>,
+                    Vec<crate::datadogV2::model::OutcomesResponseIncludedResource>,
                 > = None;
                 let mut links: Option<crate::datadogV2::model::OutcomesResponseLinks> = None;
                 let mut meta: Option<crate::datadogV2::model::PaginatedResponseMeta> = None;

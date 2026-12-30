@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Attributes of the included rule.
+/// The rule of an outcome, returned with `include=rule`.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -16,10 +16,13 @@ pub struct OutcomesResponseIncludedItem {
     pub attributes: Option<crate::datadogV2::model::OutcomesResponseIncludedRuleAttributes>,
     /// The unique ID for a scorecard rule.
     #[serde(rename = "id")]
-    pub id: Option<String>,
+    pub id: String,
+    /// Resources related to the included rule.
+    #[serde(rename = "relationships")]
+    pub relationships: Option<crate::datadogV2::model::OutcomeIncludedRuleRelationships>,
     /// The JSON:API type for scorecard rules.
     #[serde(rename = "type")]
-    pub type_: Option<crate::datadogV2::model::RuleType>,
+    pub type_: crate::datadogV2::model::RuleType,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -28,11 +31,15 @@ pub struct OutcomesResponseIncludedItem {
 }
 
 impl OutcomesResponseIncludedItem {
-    pub fn new() -> OutcomesResponseIncludedItem {
+    pub fn new(
+        id: String,
+        type_: crate::datadogV2::model::RuleType,
+    ) -> OutcomesResponseIncludedItem {
         OutcomesResponseIncludedItem {
             attributes: None,
-            id: None,
-            type_: None,
+            id,
+            relationships: None,
+            type_,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -46,13 +53,11 @@ impl OutcomesResponseIncludedItem {
         self
     }
 
-    pub fn id(mut self, value: String) -> Self {
-        self.id = Some(value);
-        self
-    }
-
-    pub fn type_(mut self, value: crate::datadogV2::model::RuleType) -> Self {
-        self.type_ = Some(value);
+    pub fn relationships(
+        mut self,
+        value: crate::datadogV2::model::OutcomeIncludedRuleRelationships,
+    ) -> Self {
+        self.relationships = Some(value);
         self
     }
 
@@ -62,12 +67,6 @@ impl OutcomesResponseIncludedItem {
     ) -> Self {
         self.additional_properties = value;
         self
-    }
-}
-
-impl Default for OutcomesResponseIncludedItem {
-    fn default() -> Self {
-        Self::new()
     }
 }
 
@@ -92,6 +91,9 @@ impl<'de> Deserialize<'de> for OutcomesResponseIncludedItem {
                     crate::datadogV2::model::OutcomesResponseIncludedRuleAttributes,
                 > = None;
                 let mut id: Option<String> = None;
+                let mut relationships: Option<
+                    crate::datadogV2::model::OutcomeIncludedRuleRelationships,
+                > = None;
                 let mut type_: Option<crate::datadogV2::model::RuleType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -108,15 +110,16 @@ impl<'de> Deserialize<'de> for OutcomesResponseIncludedItem {
                             attributes = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "id" => {
-                            if v.is_null() {
-                                continue;
-                            }
                             id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
-                        "type" => {
+                        "relationships" => {
                             if v.is_null() {
                                 continue;
                             }
+                            relationships =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "type" => {
                             type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _type_) = type_ {
                                 match _type_ {
@@ -134,10 +137,13 @@ impl<'de> Deserialize<'de> for OutcomesResponseIncludedItem {
                         }
                     }
                 }
+                let id = id.ok_or_else(|| M::Error::missing_field("id"))?;
+                let type_ = type_.ok_or_else(|| M::Error::missing_field("type_"))?;
 
                 let content = OutcomesResponseIncludedItem {
                     attributes,
                     id,
+                    relationships,
                     type_,
                     additional_properties,
                     _unparsed,

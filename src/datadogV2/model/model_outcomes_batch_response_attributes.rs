@@ -14,18 +14,23 @@ pub struct OutcomesBatchResponseAttributes {
     /// Creation time of the rule outcome.
     #[serde(rename = "created_at")]
     pub created_at: Option<chrono::DateTime<chrono::Utc>>,
-    /// Time of last rule outcome modification.
+    /// Time of last rule outcome modification. Can be omitted.
     #[serde(rename = "modified_at")]
     pub modified_at: Option<chrono::DateTime<chrono::Utc>>,
     /// Any remarks regarding the scorecard rule's evaluation, and supports HTML hyperlinks.
     #[serde(rename = "remarks")]
     pub remarks: Option<String>,
-    /// The unique name for a service in the catalog.
+    /// The unique name for a service in the catalog. Use the `entity` relationship instead.
+    #[deprecated]
     #[serde(rename = "service_name")]
     pub service_name: Option<String>,
-    /// The state of the rule evaluation.
+    /// What wrote the outcome: `dd_evaluator` (a DDSQL rule evaluation), `dd_workflow` (a workflow), `dd_ui`, `dd_sdk` (a Datadog API client), `dd_terraform`, `api`, `user`, or `system`.
+    /// On writes, it comes from the `DD-Origin` header when it holds a known value, else from the `User-Agent` header; it defaults to `api`.
+    #[serde(rename = "source")]
+    pub source: Option<String>,
+    /// The state of an outcome. `n/a` means the rule has no data for the entity; it cannot be written.
     #[serde(rename = "state")]
-    pub state: Option<crate::datadogV2::model::State>,
+    pub state: Option<crate::datadogV2::model::OutcomeState>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -35,38 +40,51 @@ pub struct OutcomesBatchResponseAttributes {
 
 impl OutcomesBatchResponseAttributes {
     pub fn new() -> OutcomesBatchResponseAttributes {
+        #[allow(deprecated)]
         OutcomesBatchResponseAttributes {
             created_at: None,
             modified_at: None,
             remarks: None,
             service_name: None,
+            source: None,
             state: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
 
+    #[allow(deprecated)]
     pub fn created_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.created_at = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn modified_at(mut self, value: chrono::DateTime<chrono::Utc>) -> Self {
         self.modified_at = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn remarks(mut self, value: String) -> Self {
         self.remarks = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn service_name(mut self, value: String) -> Self {
         self.service_name = Some(value);
         self
     }
 
-    pub fn state(mut self, value: crate::datadogV2::model::State) -> Self {
+    #[allow(deprecated)]
+    pub fn source(mut self, value: String) -> Self {
+        self.source = Some(value);
+        self
+    }
+
+    #[allow(deprecated)]
+    pub fn state(mut self, value: crate::datadogV2::model::OutcomeState) -> Self {
         self.state = Some(value);
         self
     }
@@ -107,7 +125,8 @@ impl<'de> Deserialize<'de> for OutcomesBatchResponseAttributes {
                 let mut modified_at: Option<chrono::DateTime<chrono::Utc>> = None;
                 let mut remarks: Option<String> = None;
                 let mut service_name: Option<String> = None;
-                let mut state: Option<crate::datadogV2::model::State> = None;
+                let mut source: Option<String> = None;
+                let mut state: Option<crate::datadogV2::model::OutcomeState> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -142,6 +161,12 @@ impl<'de> Deserialize<'de> for OutcomesBatchResponseAttributes {
                             service_name =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "source" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            source = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "state" => {
                             if v.is_null() {
                                 continue;
@@ -149,7 +174,9 @@ impl<'de> Deserialize<'de> for OutcomesBatchResponseAttributes {
                             state = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _state) = state {
                                 match _state {
-                                    crate::datadogV2::model::State::UnparsedObject(_state) => {
+                                    crate::datadogV2::model::OutcomeState::UnparsedObject(
+                                        _state,
+                                    ) => {
                                         _unparsed = true;
                                     }
                                     _ => {}
@@ -164,11 +191,13 @@ impl<'de> Deserialize<'de> for OutcomesBatchResponseAttributes {
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = OutcomesBatchResponseAttributes {
                     created_at,
                     modified_at,
                     remarks,
                     service_name,
+                    source,
                     state,
                     additional_properties,
                     _unparsed,

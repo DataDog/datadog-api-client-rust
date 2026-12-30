@@ -17,6 +17,12 @@ pub struct CampaignResponseData {
     /// The unique ID of the campaign.
     #[serde(rename = "id")]
     pub id: String,
+    /// Counts for the campaign, returned with `include_meta=true`. Counts can lag a few minutes behind a change to the campaign or its rules.
+    #[serde(rename = "meta")]
+    pub meta: Option<crate::datadogV2::model::CampaignMeta>,
+    /// Resources related to a campaign.
+    #[serde(rename = "relationships")]
+    pub relationships: Option<crate::datadogV2::model::CampaignRelationships>,
     /// The JSON:API type for campaigns.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::CampaignType,
@@ -36,10 +42,22 @@ impl CampaignResponseData {
         CampaignResponseData {
             attributes,
             id,
+            meta: None,
+            relationships: None,
             type_,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn meta(mut self, value: crate::datadogV2::model::CampaignMeta) -> Self {
+        self.meta = Some(value);
+        self
+    }
+
+    pub fn relationships(mut self, value: crate::datadogV2::model::CampaignRelationships) -> Self {
+        self.relationships = Some(value);
+        self
     }
 
     pub fn additional_properties(
@@ -71,6 +89,9 @@ impl<'de> Deserialize<'de> for CampaignResponseData {
                 let mut attributes: Option<crate::datadogV2::model::CampaignResponseAttributes> =
                     None;
                 let mut id: Option<String> = None;
+                let mut meta: Option<crate::datadogV2::model::CampaignMeta> = None;
+                let mut relationships: Option<crate::datadogV2::model::CampaignRelationships> =
+                    None;
                 let mut type_: Option<crate::datadogV2::model::CampaignType> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
@@ -85,6 +106,19 @@ impl<'de> Deserialize<'de> for CampaignResponseData {
                         }
                         "id" => {
                             id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "meta" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            meta = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "relationships" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            relationships =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "type" => {
                             type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -113,6 +147,8 @@ impl<'de> Deserialize<'de> for CampaignResponseData {
                 let content = CampaignResponseData {
                     attributes,
                     id,
+                    meta,
+                    relationships,
                     type_,
                     additional_properties,
                     _unparsed,
