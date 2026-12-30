@@ -30,21 +30,26 @@ pub struct CommitmentsAzureComputeSPCommitment {
     /// The start date of the commitment.
     #[serde(rename = "start_date")]
     pub start_date: Option<String>,
+    /// Status of an Azure Savings Plan.
+    #[serde(rename = "status")]
+    pub status: crate::datadogV2::model::CommitmentsAzureSPStatus,
     /// The commitment term in whole months. Omitted when the term is unknown.
     #[serde(rename = "term_length_months")]
     pub term_length_months: Option<i64>,
     /// The utilization percentage of the commitment, from 0 to 100.
     #[serde(rename = "utilization")]
     pub utilization: Option<f64>,
-    #[serde(flatten)]
-    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
     #[serde(default)]
     pub(crate) _unparsed: bool,
 }
 
 impl CommitmentsAzureComputeSPCommitment {
-    pub fn new(benefit_name: String, commitment_id: String) -> CommitmentsAzureComputeSPCommitment {
+    pub fn new(
+        benefit_name: String,
+        commitment_id: String,
+        status: crate::datadogV2::model::CommitmentsAzureSPStatus,
+    ) -> CommitmentsAzureComputeSPCommitment {
         CommitmentsAzureComputeSPCommitment {
             benefit_name,
             commitment_id,
@@ -52,9 +57,9 @@ impl CommitmentsAzureComputeSPCommitment {
             expiration_date: None,
             savings_plan_type: None,
             start_date: None,
+            status,
             term_length_months: None,
             utilization: None,
-            additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
     }
@@ -88,14 +93,6 @@ impl CommitmentsAzureComputeSPCommitment {
         self.utilization = Some(value);
         self
     }
-
-    pub fn additional_properties(
-        mut self,
-        value: std::collections::BTreeMap<String, serde_json::Value>,
-    ) -> Self {
-        self.additional_properties = value;
-        self
-    }
 }
 
 impl<'de> Deserialize<'de> for CommitmentsAzureComputeSPCommitment {
@@ -121,12 +118,9 @@ impl<'de> Deserialize<'de> for CommitmentsAzureComputeSPCommitment {
                 let mut expiration_date: Option<String> = None;
                 let mut savings_plan_type: Option<String> = None;
                 let mut start_date: Option<String> = None;
+                let mut status: Option<crate::datadogV2::model::CommitmentsAzureSPStatus> = None;
                 let mut term_length_months: Option<i64> = None;
                 let mut utilization: Option<f64> = None;
-                let mut additional_properties: std::collections::BTreeMap<
-                    String,
-                    serde_json::Value,
-                > = std::collections::BTreeMap::new();
                 let mut _unparsed = false;
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
@@ -166,6 +160,17 @@ impl<'de> Deserialize<'de> for CommitmentsAzureComputeSPCommitment {
                             }
                             start_date = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "status" => {
+                            status = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                            if let Some(ref _status) = status {
+                                match _status {
+                                    crate::datadogV2::model::CommitmentsAzureSPStatus::UnparsedObject(_status) => {
+                                        _unparsed = true;
+                                    },
+                                    _ => {}
+                                }
+                            }
+                        }
                         "term_length_months" => {
                             if v.is_null() {
                                 continue;
@@ -181,9 +186,9 @@ impl<'de> Deserialize<'de> for CommitmentsAzureComputeSPCommitment {
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         &_ => {
-                            if let Ok(value) = serde_json::from_value(v.clone()) {
-                                additional_properties.insert(k, value);
-                            }
+                            return Err(serde::de::Error::custom(
+                                "Additional properties not allowed",
+                            ));
                         }
                     }
                 }
@@ -191,6 +196,7 @@ impl<'de> Deserialize<'de> for CommitmentsAzureComputeSPCommitment {
                     benefit_name.ok_or_else(|| M::Error::missing_field("benefit_name"))?;
                 let commitment_id =
                     commitment_id.ok_or_else(|| M::Error::missing_field("commitment_id"))?;
+                let status = status.ok_or_else(|| M::Error::missing_field("status"))?;
 
                 let content = CommitmentsAzureComputeSPCommitment {
                     benefit_name,
@@ -199,9 +205,9 @@ impl<'de> Deserialize<'de> for CommitmentsAzureComputeSPCommitment {
                     expiration_date,
                     savings_plan_type,
                     start_date,
+                    status,
                     term_length_months,
                     utilization,
-                    additional_properties,
                     _unparsed,
                 };
 

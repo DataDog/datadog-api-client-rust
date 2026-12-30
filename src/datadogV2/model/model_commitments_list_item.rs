@@ -18,6 +18,10 @@ pub enum CommitmentsListItem {
     CommitmentsAzureComputeSPCommitment(
         Box<crate::datadogV2::model::CommitmentsAzureComputeSPCommitment>,
     ),
+    CommitmentsAzurePrePurchasePlanCommitment(
+        Box<crate::datadogV2::model::CommitmentsAzurePrePurchasePlanCommitment>,
+    ),
+    CommitmentsGcpFlexCUDCommitment(Box<crate::datadogV2::model::CommitmentsGcpFlexCUDCommitment>),
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -75,6 +79,22 @@ impl<'de> Deserialize<'de> for CommitmentsListItem {
         {
             if !_v._unparsed {
                 return Ok(CommitmentsListItem::CommitmentsAzureComputeSPCommitment(_v));
+            }
+        }
+        if let Ok(_v) = serde_json::from_value::<
+            Box<crate::datadogV2::model::CommitmentsAzurePrePurchasePlanCommitment>,
+        >(value.clone())
+        {
+            if !_v._unparsed {
+                return Ok(CommitmentsListItem::CommitmentsAzurePrePurchasePlanCommitment(_v));
+            }
+        }
+        if let Ok(_v) = serde_json::from_value::<
+            Box<crate::datadogV2::model::CommitmentsGcpFlexCUDCommitment>,
+        >(value.clone())
+        {
+            if !_v._unparsed {
+                return Ok(CommitmentsListItem::CommitmentsGcpFlexCUDCommitment(_v));
             }
         }
 

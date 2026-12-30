@@ -12,7 +12,6 @@ async fn main() {
     let resp = api
         .get_commitments_utilization_timeseries(
             CommitmentsProvider::AWS,
-            "product".to_string(),
             9223372036854775807,
             9223372036854775807,
             GetCommitmentsUtilizationTimeseriesOptionalParams::default(),

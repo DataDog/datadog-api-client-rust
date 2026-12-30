@@ -70,19 +70,44 @@ impl GetBudgetOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsCommitmentListOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
-    /// Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    /// Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+    /// plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+    /// discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     pub commitment_type: Option<crate::datadogV2::model::CommitmentsCommitmentType>,
 }
 
 impl GetCommitmentsCommitmentListOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
         self
     }
-    /// Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    /// Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+    /// plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+    /// discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     pub fn commitment_type(
         mut self,
         value: crate::datadogV2::model::CommitmentsCommitmentType,
@@ -96,11 +121,32 @@ impl GetCommitmentsCommitmentListOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsCoverageScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
 }
 
 impl GetCommitmentsCoverageScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
@@ -112,11 +158,32 @@ impl GetCommitmentsCoverageScalarOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsCoverageTimeseriesOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
 }
 
 impl GetCommitmentsCoverageTimeseriesOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
@@ -128,11 +195,32 @@ impl GetCommitmentsCoverageTimeseriesOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsOnDemandHotspotsScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
 }
 
 impl GetCommitmentsOnDemandHotspotsScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
@@ -144,11 +232,32 @@ impl GetCommitmentsOnDemandHotspotsScalarOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsSavingsScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
 }
 
 impl GetCommitmentsSavingsScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
@@ -160,11 +269,32 @@ impl GetCommitmentsSavingsScalarOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsSavingsTimeseriesOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
 }
 
 impl GetCommitmentsSavingsTimeseriesOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
@@ -176,19 +306,44 @@ impl GetCommitmentsSavingsTimeseriesOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsUtilizationScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
-    /// Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    /// Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+    /// plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+    /// discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     pub commitment_type: Option<crate::datadogV2::model::CommitmentsCommitmentType>,
 }
 
 impl GetCommitmentsUtilizationScalarOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
         self
     }
-    /// Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    /// Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+    /// plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+    /// discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     pub fn commitment_type(
         mut self,
         value: crate::datadogV2::model::CommitmentsCommitmentType,
@@ -202,19 +357,44 @@ impl GetCommitmentsUtilizationScalarOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct GetCommitmentsUtilizationTimeseriesOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub product: Option<String>,
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub product_scope: Option<crate::datadogV2::model::CommitmentsProductScope>,
     /// Optional filter expression to narrow down results.
     pub filter_by: Option<String>,
-    /// Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    /// Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+    /// plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+    /// discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     pub commitment_type: Option<crate::datadogV2::model::CommitmentsCommitmentType>,
 }
 
 impl GetCommitmentsUtilizationTimeseriesOptionalParams {
+    /// Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+    /// when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+    pub fn product(mut self, value: String) -> Self {
+        self.product = Some(value);
+        self
+    }
+    /// Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+    /// Defaults to `single`.
+    pub fn product_scope(
+        mut self,
+        value: crate::datadogV2::model::CommitmentsProductScope,
+    ) -> Self {
+        self.product_scope = Some(value);
+        self
+    }
     /// Optional filter expression to narrow down results.
     pub fn filter_by(mut self, value: String) -> Self {
         self.filter_by = Some(value);
         self
     }
-    /// Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+    /// Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+    /// plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+    /// discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
     pub fn commitment_type(
         mut self,
         value: crate::datadogV2::model::CommitmentsCommitmentType,
@@ -3739,11 +3919,10 @@ impl CloudCostManagementAPI {
         }
     }
 
-    /// Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their utilization details. The response schema varies based on the provider, product, and commitment type.
+    /// Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The response schema varies based on the provider, product, and commitment type.
     pub async fn get_commitments_commitment_list(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsCommitmentListOptionalParams,
@@ -3752,7 +3931,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsCommitmentListError>,
     > {
         match self
-            .get_commitments_commitment_list_with_http_info(provider, product, start, end, params)
+            .get_commitments_commitment_list_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -3768,11 +3947,10 @@ impl CloudCostManagementAPI {
         }
     }
 
-    /// Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their utilization details. The response schema varies based on the provider, product, and commitment type.
+    /// Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The response schema varies based on the provider, product, and commitment type.
     pub async fn get_commitments_commitment_list_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsCommitmentListOptionalParams,
@@ -3792,6 +3970,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
         let commitment_type = params.commitment_type;
 
@@ -3805,9 +3985,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
@@ -3887,7 +4074,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_coverage_scalar(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsCoverageScalarOptionalParams,
@@ -3896,7 +4082,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsCoverageScalarError>,
     > {
         match self
-            .get_commitments_coverage_scalar_with_http_info(provider, product, start, end, params)
+            .get_commitments_coverage_scalar_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -3916,7 +4102,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_coverage_scalar_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsCoverageScalarOptionalParams,
@@ -3936,6 +4121,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
 
         let local_client = &self.client;
@@ -3948,9 +4135,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
@@ -4026,7 +4220,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_coverage_timeseries(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsCoverageTimeseriesOptionalParams,
@@ -4035,9 +4228,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsCoverageTimeseriesError>,
     > {
         match self
-            .get_commitments_coverage_timeseries_with_http_info(
-                provider, product, start, end, params,
-            )
+            .get_commitments_coverage_timeseries_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -4057,7 +4248,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_coverage_timeseries_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsCoverageTimeseriesOptionalParams,
@@ -4078,6 +4268,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
 
         let local_client = &self.client;
@@ -4090,9 +4282,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
@@ -4169,7 +4368,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_on_demand_hotspots_scalar(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsOnDemandHotspotsScalarOptionalParams,
@@ -4178,9 +4376,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsOnDemandHotspotsScalarError>,
     > {
         match self
-            .get_commitments_on_demand_hotspots_scalar_with_http_info(
-                provider, product, start, end, params,
-            )
+            .get_commitments_on_demand_hotspots_scalar_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -4200,7 +4396,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_on_demand_hotspots_scalar_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsOnDemandHotspotsScalarOptionalParams,
@@ -4223,6 +4418,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
 
         let local_client = &self.client;
@@ -4235,9 +4432,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
@@ -4314,7 +4518,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_savings_scalar(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsSavingsScalarOptionalParams,
@@ -4323,7 +4526,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsSavingsScalarError>,
     > {
         match self
-            .get_commitments_savings_scalar_with_http_info(provider, product, start, end, params)
+            .get_commitments_savings_scalar_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -4343,7 +4546,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_savings_scalar_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsSavingsScalarOptionalParams,
@@ -4363,6 +4565,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
 
         let local_client = &self.client;
@@ -4375,9 +4579,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
@@ -4453,7 +4664,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_savings_timeseries(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsSavingsTimeseriesOptionalParams,
@@ -4462,9 +4672,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsSavingsTimeseriesError>,
     > {
         match self
-            .get_commitments_savings_timeseries_with_http_info(
-                provider, product, start, end, params,
-            )
+            .get_commitments_savings_timeseries_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -4484,7 +4692,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_savings_timeseries_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsSavingsTimeseriesOptionalParams,
@@ -4504,6 +4711,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
 
         let local_client = &self.client;
@@ -4516,9 +4725,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
@@ -4595,7 +4811,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_utilization_scalar(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsUtilizationScalarOptionalParams,
@@ -4604,9 +4819,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsUtilizationScalarError>,
     > {
         match self
-            .get_commitments_utilization_scalar_with_http_info(
-                provider, product, start, end, params,
-            )
+            .get_commitments_utilization_scalar_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -4626,7 +4839,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_utilization_scalar_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsUtilizationScalarOptionalParams,
@@ -4646,6 +4858,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
         let commitment_type = params.commitment_type;
 
@@ -4659,9 +4873,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
@@ -4742,7 +4963,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_utilization_timeseries(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsUtilizationTimeseriesOptionalParams,
@@ -4751,9 +4971,7 @@ impl CloudCostManagementAPI {
         datadog::Error<GetCommitmentsUtilizationTimeseriesError>,
     > {
         match self
-            .get_commitments_utilization_timeseries_with_http_info(
-                provider, product, start, end, params,
-            )
+            .get_commitments_utilization_timeseries_with_http_info(provider, start, end, params)
             .await
         {
             Ok(response_content) => {
@@ -4773,7 +4991,6 @@ impl CloudCostManagementAPI {
     pub async fn get_commitments_utilization_timeseries_with_http_info(
         &self,
         provider: crate::datadogV2::model::CommitmentsProvider,
-        product: String,
         start: i64,
         end: i64,
         params: GetCommitmentsUtilizationTimeseriesOptionalParams,
@@ -4794,6 +5011,8 @@ impl CloudCostManagementAPI {
         }
 
         // unbox and build optional parameters
+        let product = params.product;
+        let product_scope = params.product_scope;
         let filter_by = params.filter_by;
         let commitment_type = params.commitment_type;
 
@@ -4807,9 +5026,16 @@ impl CloudCostManagementAPI {
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
 
         local_req_builder = local_req_builder.query(&[("provider", &provider.to_string())]);
-        local_req_builder = local_req_builder.query(&[("product", &product.to_string())]);
         local_req_builder = local_req_builder.query(&[("start", &start.to_string())]);
         local_req_builder = local_req_builder.query(&[("end", &end.to_string())]);
+        if let Some(ref local_query_param) = product {
+            local_req_builder =
+                local_req_builder.query(&[("product", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = product_scope {
+            local_req_builder =
+                local_req_builder.query(&[("productScope", &local_query_param.to_string())]);
+        };
         if let Some(ref local_query_param) = filter_by {
             local_req_builder =
                 local_req_builder.query(&[("filterBy", &local_query_param.to_string())]);
