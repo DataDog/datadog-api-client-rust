@@ -1,6 +1,7 @@
 // Update an incident todo returns "OK" response
 use datadog_api_client::datadog;
 use datadog_api_client::datadogV2::api_incidents::IncidentsAPI;
+use datadog_api_client::datadogV2::api_incidents::UpdateIncidentTodoOptionalParams;
 use datadog_api_client::datadogV2::model::IncidentTodoAssignee;
 use datadog_api_client::datadogV2::model::IncidentTodoAttributes;
 use datadog_api_client::datadogV2::model::IncidentTodoPatchData;
@@ -33,6 +34,7 @@ async fn main() {
             incident_data_id.clone(),
             incident_todo_data_id.clone(),
             body,
+            UpdateIncidentTodoOptionalParams::default(),
         )
         .await;
     if let Ok(value) = resp {

@@ -80,6 +80,25 @@ impl CreateIncidentStatusOptionalParams {
     }
 }
 
+/// CreateIncidentTodoOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::create_incident_todo`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct CreateIncidentTodoOptionalParams {
+    /// Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
+    pub expected_follow_up_mode: Option<crate::datadogV2::model::IncidentTodoExpectedFollowUpMode>,
+}
+
+impl CreateIncidentTodoOptionalParams {
+    /// Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
+    pub fn expected_follow_up_mode(
+        mut self,
+        value: crate::datadogV2::model::IncidentTodoExpectedFollowUpMode,
+    ) -> Self {
+        self.expected_follow_up_mode = Some(value);
+        self
+    }
+}
+
 /// CreateIncidentUserDefinedFieldOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::create_incident_user_defined_field`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -150,12 +169,19 @@ impl DeleteIncidentNotificationTemplateOptionalParams {
 pub struct GetIncidentOptionalParams {
     /// Specifies which types of related objects should be included in the response.
     pub include: Option<Vec<crate::datadogV2::model::IncidentRelatedObject>>,
+    /// Include the incident organization's follow-up mode in `meta.follow_up_mode` when available.
+    pub include_follow_up_mode: Option<bool>,
 }
 
 impl GetIncidentOptionalParams {
     /// Specifies which types of related objects should be included in the response.
     pub fn include(mut self, value: Vec<crate::datadogV2::model::IncidentRelatedObject>) -> Self {
         self.include = Some(value);
+        self
+    }
+    /// Include the incident organization's follow-up mode in `meta.follow_up_mode` when available.
+    pub fn include_follow_up_mode(mut self, value: bool) -> Self {
+        self.include_follow_up_mode = Some(value);
         self
     }
 }
@@ -809,6 +835,39 @@ impl UpdateIncidentStatusOptionalParams {
     /// Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
     pub fn include(mut self, value: String) -> Self {
         self.include = Some(value);
+        self
+    }
+}
+
+/// UpdateIncidentTodoOptionalParams is a struct for passing parameters to the method [`IncidentsAPI::update_incident_todo`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct UpdateIncidentTodoOptionalParams {
+    /// Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
+    pub expected_follow_up_mode: Option<crate::datadogV2::model::IncidentTodoExpectedFollowUpMode>,
+    /// Comma-separated fields to update. Supported fields are `content`, `assignees`, `completed`, and `due_date`. Other request body fields keep their current values.
+    pub update_fields: Option<String>,
+    /// Keep an existing completion timestamp when the request supplies a timestamp. A null completion value still reopens the todo.
+    pub preserve_completion_time: Option<bool>,
+}
+
+impl UpdateIncidentTodoOptionalParams {
+    /// Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
+    pub fn expected_follow_up_mode(
+        mut self,
+        value: crate::datadogV2::model::IncidentTodoExpectedFollowUpMode,
+    ) -> Self {
+        self.expected_follow_up_mode = Some(value);
+        self
+    }
+    /// Comma-separated fields to update. Supported fields are `content`, `assignees`, `completed`, and `due_date`. Other request body fields keep their current values.
+    pub fn update_fields(mut self, value: String) -> Self {
+        self.update_fields = Some(value);
+        self
+    }
+    /// Keep an existing completion timestamp when the request supplies a timestamp. A null completion value still reopens the todo.
+    pub fn preserve_completion_time(mut self, value: bool) -> Self {
+        self.preserve_completion_time = Some(value);
         self
     }
 }
@@ -4680,12 +4739,13 @@ impl IncidentsAPI {
         &self,
         incident_id: String,
         body: crate::datadogV2::model::IncidentTodoCreateRequest,
+        params: CreateIncidentTodoOptionalParams,
     ) -> Result<
         crate::datadogV2::model::IncidentTodoResponse,
         datadog::Error<CreateIncidentTodoError>,
     > {
         match self
-            .create_incident_todo_with_http_info(incident_id, body)
+            .create_incident_todo_with_http_info(incident_id, body, params)
             .await
         {
             Ok(response_content) => {
@@ -4706,6 +4766,7 @@ impl IncidentsAPI {
         &self,
         incident_id: String,
         body: crate::datadogV2::model::IncidentTodoCreateRequest,
+        params: CreateIncidentTodoOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::IncidentTodoResponse>,
         datadog::Error<CreateIncidentTodoError>,
@@ -4721,6 +4782,9 @@ impl IncidentsAPI {
             return Err(datadog::Error::UnstableOperationDisabledError(local_error));
         }
 
+        // unbox and build optional parameters
+        let expected_follow_up_mode = params.expected_follow_up_mode;
+
         let local_client = &self.client;
 
         let local_uri_str = format!(
@@ -4730,6 +4794,11 @@ impl IncidentsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = expected_follow_up_mode {
+            local_req_builder = local_req_builder
+                .query(&[("expected_follow_up_mode", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -7904,6 +7973,7 @@ impl IncidentsAPI {
 
         // unbox and build optional parameters
         let include = params.include;
+        let include_follow_up_mode = params.include_follow_up_mode;
 
         let local_client = &self.client;
 
@@ -7925,6 +7995,10 @@ impl IncidentsAPI {
                     .join(",")
                     .to_string(),
             )]);
+        };
+        if let Some(ref local_query_param) = include_follow_up_mode {
+            local_req_builder = local_req_builder
+                .query(&[("include_follow_up_mode", &local_query_param.to_string())]);
         };
 
         // build headers
@@ -15284,12 +15358,13 @@ impl IncidentsAPI {
         incident_id: String,
         todo_id: String,
         body: crate::datadogV2::model::IncidentTodoPatchRequest,
+        params: UpdateIncidentTodoOptionalParams,
     ) -> Result<
         crate::datadogV2::model::IncidentTodoResponse,
         datadog::Error<UpdateIncidentTodoError>,
     > {
         match self
-            .update_incident_todo_with_http_info(incident_id, todo_id, body)
+            .update_incident_todo_with_http_info(incident_id, todo_id, body, params)
             .await
         {
             Ok(response_content) => {
@@ -15311,6 +15386,7 @@ impl IncidentsAPI {
         incident_id: String,
         todo_id: String,
         body: crate::datadogV2::model::IncidentTodoPatchRequest,
+        params: UpdateIncidentTodoOptionalParams,
     ) -> Result<
         datadog::ResponseContent<crate::datadogV2::model::IncidentTodoResponse>,
         datadog::Error<UpdateIncidentTodoError>,
@@ -15326,6 +15402,11 @@ impl IncidentsAPI {
             return Err(datadog::Error::UnstableOperationDisabledError(local_error));
         }
 
+        // unbox and build optional parameters
+        let expected_follow_up_mode = params.expected_follow_up_mode;
+        let update_fields = params.update_fields;
+        let preserve_completion_time = params.preserve_completion_time;
+
         let local_client = &self.client;
 
         let local_uri_str = format!(
@@ -15336,6 +15417,19 @@ impl IncidentsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = expected_follow_up_mode {
+            local_req_builder = local_req_builder
+                .query(&[("expected_follow_up_mode", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = update_fields {
+            local_req_builder =
+                local_req_builder.query(&[("update_fields", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = preserve_completion_time {
+            local_req_builder = local_req_builder
+                .query(&[("preserve_completion_time", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
