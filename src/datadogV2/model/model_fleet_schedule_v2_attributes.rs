@@ -51,10 +51,10 @@ pub struct FleetScheduleV2Attributes {
     /// User handle of the person who last updated the schedule.
     #[serde(rename = "updated_by")]
     pub updated_by: Option<String>,
-    /// Number of major versions behind the latest to target for upgrades.
+    /// Number of minor versions behind the latest to target for upgrades.
     /// - 0: Always upgrade to the latest version.
-    /// - 1: Upgrade to latest minus 1 major version.
-    /// - 2: Upgrade to latest minus 2 major versions.
+    /// - 1: Upgrade to latest minus 1 minor version.
+    /// - 2: Upgrade to latest minus 2 minor versions.
     #[serde(rename = "version_to_latest")]
     pub version_to_latest: Option<i64>,
     #[serde(flatten)]
