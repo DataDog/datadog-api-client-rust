@@ -133,34 +133,89 @@ impl ListMonitorsOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct SearchMonitorGroupsOptionalParams {
-    /// After entering a search query on the [Triggered Monitors page][1], use the query parameter value in the
-    /// URL of the page as a value for this parameter. For more information, see the [Manage Monitors documentation][2].
+    /// Search query to filter monitor groups.
     ///
-    /// The query can contain any number of space-separated monitor attributes, for instance: `query="type:metric group_status:alert"`.
+    /// Supported facets:
     ///
-    /// [1]: <https://app.datadoghq.com/monitors/triggered>
-    /// [2]: /monitors/manage/#triggered-monitors
+    /// * `id`
+    /// * `title`
+    /// * `status`
+    /// * `type`
+    /// * `priority`
+    /// * `team`
+    /// * `service`
+    /// * `env`
+    /// * `tag`
+    /// * `scope`
+    /// * `metric`
+    /// * `notification`
+    /// * `creator`
+    /// * `muted`
+    /// * `group`
+    /// * `group_status`
+    /// * `triggered`
+    ///
+    /// Valid values for `status` and `group_status`: `ok`, `alert`, `warn`, and `"no data"`.
+    ///
+    /// The value of `triggered` is a number of minutes. For example, `triggered:60` returns the groups that triggered in the last 60 minutes.
+    ///
+    /// Examples:
+    ///
+    /// * Filter by group: `group:"host:web-1"`
+    /// * Filter by group status: `group_status:alert`
+    /// * Combine filters: `service:web group_status:(alert OR warn)`
+    /// * Filter by tag: `tag:"region:us-east-1"`
     pub query: Option<String>,
     /// Page to start paginating from.
     pub page: Option<i64>,
     /// Number of monitors to return per page.
     pub per_page: Option<i64>,
-    /// String for sort order, composed of field and sort order separate by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
+    /// String for sort order, composed of field and sort order separated by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
     ///
     /// * `name`
     /// * `status`
+    /// * `group`
     /// * `tags`
+    /// * `triggered`
+    /// * `priority`
+    /// * `muted_elapsed`
+    /// * `muted_left`
     pub sort: Option<String>,
 }
 
 impl SearchMonitorGroupsOptionalParams {
-    /// After entering a search query on the [Triggered Monitors page][1], use the query parameter value in the
-    /// URL of the page as a value for this parameter. For more information, see the [Manage Monitors documentation][2].
+    /// Search query to filter monitor groups.
     ///
-    /// The query can contain any number of space-separated monitor attributes, for instance: `query="type:metric group_status:alert"`.
+    /// Supported facets:
     ///
-    /// [1]: <https://app.datadoghq.com/monitors/triggered>
-    /// [2]: /monitors/manage/#triggered-monitors
+    /// * `id`
+    /// * `title`
+    /// * `status`
+    /// * `type`
+    /// * `priority`
+    /// * `team`
+    /// * `service`
+    /// * `env`
+    /// * `tag`
+    /// * `scope`
+    /// * `metric`
+    /// * `notification`
+    /// * `creator`
+    /// * `muted`
+    /// * `group`
+    /// * `group_status`
+    /// * `triggered`
+    ///
+    /// Valid values for `status` and `group_status`: `ok`, `alert`, `warn`, and `"no data"`.
+    ///
+    /// The value of `triggered` is a number of minutes. For example, `triggered:60` returns the groups that triggered in the last 60 minutes.
+    ///
+    /// Examples:
+    ///
+    /// * Filter by group: `group:"host:web-1"`
+    /// * Filter by group status: `group_status:alert`
+    /// * Combine filters: `service:web group_status:(alert OR warn)`
+    /// * Filter by tag: `tag:"region:us-east-1"`
     pub fn query(mut self, value: String) -> Self {
         self.query = Some(value);
         self
@@ -175,11 +230,16 @@ impl SearchMonitorGroupsOptionalParams {
         self.per_page = Some(value);
         self
     }
-    /// String for sort order, composed of field and sort order separate by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
+    /// String for sort order, composed of field and sort order separated by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
     ///
     /// * `name`
     /// * `status`
+    /// * `group`
     /// * `tags`
+    /// * `triggered`
+    /// * `priority`
+    /// * `muted_elapsed`
+    /// * `muted_left`
     pub fn sort(mut self, value: String) -> Self {
         self.sort = Some(value);
         self
@@ -190,36 +250,83 @@ impl SearchMonitorGroupsOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct SearchMonitorsOptionalParams {
-    /// After entering a search query in your [Manage Monitor page][1] use the query parameter value in the
-    /// URL of the page as value for this parameter. Consult the dedicated [manage monitor documentation][2]
-    /// page to learn more.
+    /// Search query to filter monitors.
     ///
-    /// The query can contain any number of space-separated monitor attributes, for instance `query="type:metric status:alert"`.
+    /// Supported facets:
     ///
-    /// [1]: <https://app.datadoghq.com/monitors/manage>
-    /// [2]: /monitors/manage/#find-the-monitors
+    /// * `id`
+    /// * `title`
+    /// * `status`
+    /// * `type`
+    /// * `priority`
+    /// * `team`
+    /// * `service`
+    /// * `env`
+    /// * `tag`
+    /// * `scope`
+    /// * `metric`
+    /// * `notification`
+    /// * `creator`
+    /// * `muted`
+    /// * `query`
+    ///
+    /// Valid values for `status`: `ok`, `alert`, `warn`, and `"no data"`.
+    ///
+    /// Examples:
+    ///
+    /// * Filter by facet: `status:alert team:my-team`
+    /// * Combine filters: `team:my-team AND (status:alert OR status:warn)`
+    /// * Filter by tag: `tag:"region:us-east-1"`
+    /// * Filter by status: `status:"no data"`
     pub query: Option<String>,
     /// Page to start paginating from.
     pub page: Option<i64>,
     /// Number of monitors to return per page.
     pub per_page: Option<i64>,
-    /// String for sort order, composed of field and sort order separate by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
+    /// String for sort order, composed of field and sort order separated by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
     ///
     /// * `name`
     /// * `status`
     /// * `tags`
+    /// * `triggered`
+    /// * `created`
+    /// * `modified`
+    /// * `priority`
+    /// * `muted_elapsed`
+    /// * `muted_left`
+    /// * `creator`
     pub sort: Option<String>,
 }
 
 impl SearchMonitorsOptionalParams {
-    /// After entering a search query in your [Manage Monitor page][1] use the query parameter value in the
-    /// URL of the page as value for this parameter. Consult the dedicated [manage monitor documentation][2]
-    /// page to learn more.
+    /// Search query to filter monitors.
     ///
-    /// The query can contain any number of space-separated monitor attributes, for instance `query="type:metric status:alert"`.
+    /// Supported facets:
     ///
-    /// [1]: <https://app.datadoghq.com/monitors/manage>
-    /// [2]: /monitors/manage/#find-the-monitors
+    /// * `id`
+    /// * `title`
+    /// * `status`
+    /// * `type`
+    /// * `priority`
+    /// * `team`
+    /// * `service`
+    /// * `env`
+    /// * `tag`
+    /// * `scope`
+    /// * `metric`
+    /// * `notification`
+    /// * `creator`
+    /// * `muted`
+    /// * `query`
+    ///
+    /// Valid values for `status`: `ok`, `alert`, `warn`, and `"no data"`.
+    ///
+    /// Examples:
+    ///
+    /// * Filter by facet: `status:alert team:my-team`
+    /// * Combine filters: `team:my-team AND (status:alert OR status:warn)`
+    /// * Filter by tag: `tag:"region:us-east-1"`
+    /// * Filter by status: `status:"no data"`
     pub fn query(mut self, value: String) -> Self {
         self.query = Some(value);
         self
@@ -234,11 +341,18 @@ impl SearchMonitorsOptionalParams {
         self.per_page = Some(value);
         self
     }
-    /// String for sort order, composed of field and sort order separate by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
+    /// String for sort order, composed of field and sort order separated by a comma, for example `name,asc`. Supported sort directions: `asc`, `desc`. Supported fields:
     ///
     /// * `name`
     /// * `status`
     /// * `tags`
+    /// * `triggered`
+    /// * `created`
+    /// * `modified`
+    /// * `priority`
+    /// * `muted_elapsed`
+    /// * `muted_left`
+    /// * `creator`
     pub fn sort(mut self, value: String) -> Self {
         self.sort = Some(value);
         self
