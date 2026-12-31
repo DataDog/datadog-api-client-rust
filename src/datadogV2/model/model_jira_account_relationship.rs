@@ -11,9 +11,9 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct JiraAccountRelationship {
-    /// Data object for a Jira account
+    /// Reference to a Jira account resource
     #[serde(rename = "data")]
-    pub data: crate::datadogV2::model::JiraAccountData,
+    pub data: crate::datadogV2::model::JiraAccountReference,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -22,7 +22,7 @@ pub struct JiraAccountRelationship {
 }
 
 impl JiraAccountRelationship {
-    pub fn new(data: crate::datadogV2::model::JiraAccountData) -> JiraAccountRelationship {
+    pub fn new(data: crate::datadogV2::model::JiraAccountReference) -> JiraAccountRelationship {
         JiraAccountRelationship {
             data,
             additional_properties: std::collections::BTreeMap::new(),
@@ -56,7 +56,7 @@ impl<'de> Deserialize<'de> for JiraAccountRelationship {
             where
                 M: MapAccess<'a>,
             {
-                let mut data: Option<crate::datadogV2::model::JiraAccountData> = None;
+                let mut data: Option<crate::datadogV2::model::JiraAccountReference> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
