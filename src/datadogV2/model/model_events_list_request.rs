@@ -22,6 +22,8 @@ pub struct EventsListRequest {
     #[serde(rename = "page")]
     pub page: Option<crate::datadogV2::model::EventsRequestPage>,
     /// The sort parameters when querying events.
+    /// The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+    /// so one page may not reach the end of the time range.
     #[serde(rename = "sort")]
     pub sort: Option<crate::datadogV2::model::EventsSort>,
     #[serde(flatten)]
