@@ -3,7 +3,7 @@
 // Copyright 2019-Present Datadog, Inc.
 use serde::{Deserialize, Deserializer, Serialize};
 
-/// The `OktaAPIToken` `api_token`.
+/// Your [Okta API token](<https://developer.okta.com/docs/guides/create-an-api-token/main/>). Note: don't provide the `SSWS ` prefix.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]

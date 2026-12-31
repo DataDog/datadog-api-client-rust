@@ -3,7 +3,7 @@
 // Copyright 2019-Present Datadog, Inc.
 use serde::{Deserialize, Deserializer, Serialize};
 
-/// The `OktaAPITokenUpdate` `domain`.
+/// [Locate the domain](<https://developer.okta.com/docs/guides/find-your-domain/main/>) associated with your Okta organization (e.g., `example.okta.com`)
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
