@@ -88,6 +88,9 @@ pub struct GetTraceByIDOptionalParams {
     /// When omitted, all tags are returned.
     /// Values may be passed as repeated query parameters or as a single comma-separated value.
     pub include_fields: Option<Vec<String>>,
+    /// Optional Unix time hint, in seconds, used to optimize the lookup of the trace
+    /// in long-term storage.
+    pub time_hint: Option<i32>,
 }
 
 impl GetTraceByIDOptionalParams {
@@ -100,6 +103,12 @@ impl GetTraceByIDOptionalParams {
     /// Values may be passed as repeated query parameters or as a single comma-separated value.
     pub fn include_fields(mut self, value: Vec<String>) -> Self {
         self.include_fields = Some(value);
+        self
+    }
+    /// Optional Unix time hint, in seconds, used to optimize the lookup of the trace
+    /// in long-term storage.
+    pub fn time_hint(mut self, value: i32) -> Self {
+        self.time_hint = Some(value);
         self
     }
 }
@@ -418,6 +427,7 @@ impl APMTraceAPI {
 
         // unbox and build optional parameters
         let include_fields = params.include_fields;
+        let time_hint = params.time_hint;
 
         let local_client = &self.client;
 
@@ -434,6 +444,10 @@ impl APMTraceAPI {
                 local_req_builder =
                     local_req_builder.query(&[("include_fields", &param.to_string())]);
             }
+        };
+        if let Some(ref local_query_param) = time_hint {
+            local_req_builder =
+                local_req_builder.query(&[("time_hint", &local_query_param.to_string())]);
         };
 
         // build headers
