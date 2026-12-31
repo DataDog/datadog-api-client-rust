@@ -14,6 +14,9 @@ pub struct PatchMaintenanceRequest {
     /// The data object for updating a maintenance.
     #[serde(rename = "data")]
     pub data: Option<crate::datadogV2::model::PatchMaintenanceRequestData>,
+    /// The supported metadata for a maintenance request.
+    #[serde(rename = "meta")]
+    pub meta: Option<crate::datadogV2::model::MaintenanceRequestMeta>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -25,6 +28,7 @@ impl PatchMaintenanceRequest {
     pub fn new() -> PatchMaintenanceRequest {
         PatchMaintenanceRequest {
             data: None,
+            meta: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
@@ -32,6 +36,11 @@ impl PatchMaintenanceRequest {
 
     pub fn data(mut self, value: crate::datadogV2::model::PatchMaintenanceRequestData) -> Self {
         self.data = Some(value);
+        self
+    }
+
+    pub fn meta(mut self, value: crate::datadogV2::model::MaintenanceRequestMeta) -> Self {
+        self.meta = Some(value);
         self
     }
 
@@ -68,6 +77,7 @@ impl<'de> Deserialize<'de> for PatchMaintenanceRequest {
                 M: MapAccess<'a>,
             {
                 let mut data: Option<crate::datadogV2::model::PatchMaintenanceRequestData> = None;
+                let mut meta: Option<crate::datadogV2::model::MaintenanceRequestMeta> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,
@@ -82,6 +92,12 @@ impl<'de> Deserialize<'de> for PatchMaintenanceRequest {
                             }
                             data = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "meta" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            meta = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         &_ => {
                             if let Ok(value) = serde_json::from_value(v.clone()) {
                                 additional_properties.insert(k, value);
@@ -92,6 +108,7 @@ impl<'de> Deserialize<'de> for PatchMaintenanceRequest {
 
                 let content = PatchMaintenanceRequest {
                     data,
+                    meta,
                     additional_properties,
                     _unparsed,
                 };
