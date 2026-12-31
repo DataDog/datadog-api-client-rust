@@ -61,7 +61,7 @@ pub struct SearchServiceLevelObjectiveAttributes {
     /// The name of the service level objective object.
     #[serde(rename = "name")]
     pub name: Option<String>,
-    /// calculated status and error budget remaining.
+    /// Calculated status and error budget remaining.
     #[serde(rename = "overall_status")]
     pub overall_status: Option<Vec<crate::datadogV1::model::SLOOverallStatuses>>,
     /// A metric-based SLO. **Required if type is `metric`**. Note that Datadog only allows the sum by aggregator
