@@ -33,7 +33,8 @@ pub struct CloudWorkloadSecurityAgentPolicyAttributes {
     /// Whether the Agent policy is enabled
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
-    /// The host tags defining where this policy is deployed
+    /// The host tags defining where this policy is deployed. Deprecated: use `hostTagsLists` instead.
+    #[deprecated]
     #[serde(rename = "hostTags")]
     pub host_tags: Option<Vec<String>>,
     /// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
@@ -54,9 +55,6 @@ pub struct CloudWorkloadSecurityAgentPolicyAttributes {
     /// The version of the policy
     #[serde(rename = "policyVersion")]
     pub policy_version: Option<String>,
-    /// The priority of the policy
-    #[serde(rename = "priority")]
-    pub priority: Option<i64>,
     /// The number of rules in this policy
     #[serde(rename = "ruleCount")]
     pub rule_count: Option<i32>,
@@ -66,9 +64,6 @@ pub struct CloudWorkloadSecurityAgentPolicyAttributes {
     /// Timestamp in milliseconds when the policy was last updated
     #[serde(rename = "updateDate")]
     pub update_date: Option<i64>,
-    /// When the policy was last updated, timestamp in milliseconds
-    #[serde(rename = "updatedAt")]
-    pub updated_at: Option<i64>,
     /// The attributes of the user who last updated the policy
     #[serde(rename = "updater")]
     pub updater: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyUpdaterAttributes>,
@@ -84,6 +79,7 @@ pub struct CloudWorkloadSecurityAgentPolicyAttributes {
 
 impl CloudWorkloadSecurityAgentPolicyAttributes {
     pub fn new() -> CloudWorkloadSecurityAgentPolicyAttributes {
+        #[allow(deprecated)]
         CloudWorkloadSecurityAgentPolicyAttributes {
             blocking_rules_count: None,
             content_pack_update_available: None,
@@ -98,11 +94,9 @@ impl CloudWorkloadSecurityAgentPolicyAttributes {
             pinned: None,
             policy_type: None,
             policy_version: None,
-            priority: None,
             rule_count: None,
             source_default_policy_id: None,
             update_date: None,
-            updated_at: None,
             updater: None,
             versions: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -110,96 +104,103 @@ impl CloudWorkloadSecurityAgentPolicyAttributes {
         }
     }
 
+    #[allow(deprecated)]
     pub fn blocking_rules_count(mut self, value: i32) -> Self {
         self.blocking_rules_count = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn content_pack_update_available(mut self, value: Option<bool>) -> Self {
         self.content_pack_update_available = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn datadog_managed(mut self, value: bool) -> Self {
         self.datadog_managed = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn description(mut self, value: String) -> Self {
         self.description = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn disabled_rules_count(mut self, value: i32) -> Self {
         self.disabled_rules_count = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn enabled(mut self, value: bool) -> Self {
         self.enabled = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn host_tags(mut self, value: Vec<String>) -> Self {
         self.host_tags = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn host_tags_lists(mut self, value: Vec<Vec<String>>) -> Self {
         self.host_tags_lists = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn monitoring_rules_count(mut self, value: i32) -> Self {
         self.monitoring_rules_count = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn pinned(mut self, value: bool) -> Self {
         self.pinned = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn policy_type(mut self, value: String) -> Self {
         self.policy_type = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn policy_version(mut self, value: String) -> Self {
         self.policy_version = Some(value);
         self
     }
 
-    pub fn priority(mut self, value: i64) -> Self {
-        self.priority = Some(value);
-        self
-    }
-
+    #[allow(deprecated)]
     pub fn rule_count(mut self, value: i32) -> Self {
         self.rule_count = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn source_default_policy_id(mut self, value: String) -> Self {
         self.source_default_policy_id = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn update_date(mut self, value: i64) -> Self {
         self.update_date = Some(value);
         self
     }
 
-    pub fn updated_at(mut self, value: i64) -> Self {
-        self.updated_at = Some(value);
-        self
-    }
-
+    #[allow(deprecated)]
     pub fn updater(
         mut self,
         value: crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyUpdaterAttributes,
@@ -208,6 +209,7 @@ impl CloudWorkloadSecurityAgentPolicyAttributes {
         self
     }
 
+    #[allow(deprecated)]
     pub fn versions(
         mut self,
         value: Vec<crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyVersion>,
@@ -261,11 +263,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyAttributes {
                 let mut pinned: Option<bool> = None;
                 let mut policy_type: Option<String> = None;
                 let mut policy_version: Option<String> = None;
-                let mut priority: Option<i64> = None;
                 let mut rule_count: Option<i32> = None;
                 let mut source_default_policy_id: Option<String> = None;
                 let mut update_date: Option<i64> = None;
-                let mut updated_at: Option<i64> = None;
                 let mut updater: Option<
                     crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyUpdaterAttributes,
                 > = None;
@@ -364,12 +364,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyAttributes {
                             policy_version =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
-                        "priority" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            priority = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
                         "ruleCount" => {
                             if v.is_null() {
                                 continue;
@@ -389,12 +383,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyAttributes {
                             }
                             update_date =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
-                        "updatedAt" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            updated_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "updater" => {
                             if v.is_null() {
@@ -416,6 +404,7 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyAttributes {
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = CloudWorkloadSecurityAgentPolicyAttributes {
                     blocking_rules_count,
                     content_pack_update_available,
@@ -430,11 +419,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentPolicyAttributes {
                     pinned,
                     policy_type,
                     policy_version,
-                    priority,
                     rule_count,
                     source_default_policy_id,
                     update_date,
-                    updated_at,
                     updater,
                     versions,
                     additional_properties,

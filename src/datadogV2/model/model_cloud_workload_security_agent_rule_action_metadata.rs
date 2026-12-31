@@ -6,20 +6,22 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// The metadata action applied on the scope matching the rule
+/// The metadata action applied on the scope matching the rule.
+/// It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+/// `network_filter`.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct CloudWorkloadSecurityAgentRuleActionMetadata {
-    /// The image tag of the metadata action
+    /// The image tags of the metadata action
     #[serde(rename = "image_tag")]
-    pub image_tag: Option<String>,
-    /// The service of the metadata action
+    pub image_tag: Option<Vec<String>>,
+    /// The services of the metadata action
     #[serde(rename = "service")]
-    pub service: Option<String>,
-    /// The short image of the metadata action
+    pub service: Option<Vec<String>>,
+    /// The short images of the metadata action
     #[serde(rename = "short_image")]
-    pub short_image: Option<String>,
+    pub short_image: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(skip)]
@@ -38,17 +40,17 @@ impl CloudWorkloadSecurityAgentRuleActionMetadata {
         }
     }
 
-    pub fn image_tag(mut self, value: String) -> Self {
+    pub fn image_tag(mut self, value: Vec<String>) -> Self {
         self.image_tag = Some(value);
         self
     }
 
-    pub fn service(mut self, value: String) -> Self {
+    pub fn service(mut self, value: Vec<String>) -> Self {
         self.service = Some(value);
         self
     }
 
-    pub fn short_image(mut self, value: String) -> Self {
+    pub fn short_image(mut self, value: Vec<String>) -> Self {
         self.short_image = Some(value);
         self
     }
@@ -85,9 +87,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleActionMetadata {
             where
                 M: MapAccess<'a>,
             {
-                let mut image_tag: Option<String> = None;
-                let mut service: Option<String> = None;
-                let mut short_image: Option<String> = None;
+                let mut image_tag: Option<Vec<String>> = None;
+                let mut service: Option<Vec<String>> = None;
+                let mut short_image: Option<Vec<String>> = None;
                 let mut additional_properties: std::collections::BTreeMap<
                     String,
                     serde_json::Value,

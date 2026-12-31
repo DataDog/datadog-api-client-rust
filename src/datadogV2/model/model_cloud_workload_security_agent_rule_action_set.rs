@@ -32,7 +32,7 @@ pub struct CloudWorkloadSecurityAgentRuleActionSet {
     /// Whether the value of the set action is private.
     #[serde(rename = "private")]
     pub private: Option<bool>,
-    /// The scope of the set action.
+    /// The scope of the set action: `process`, `container`, or `cgroup`.
     #[serde(rename = "scope")]
     pub scope: Option<String>,
     /// The scope field of the set action.
@@ -44,7 +44,7 @@ pub struct CloudWorkloadSecurityAgentRuleActionSet {
     /// The time to live of the set action.
     #[serde(rename = "ttl")]
     pub ttl: Option<i64>,
-    /// The value of the set action
+    /// The value of the set action. An array of strings sets a list of values.
     #[serde(rename = "value")]
     pub value: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleActionSetValue>,
     #[serde(flatten)]

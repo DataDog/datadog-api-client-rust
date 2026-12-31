@@ -16,14 +16,36 @@ use std::io::Write;
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct DeleteCSMThreatsAgentRuleOptionalParams {
-    /// The ID of the Agent policy
+    /// Deprecated and ignored. The rule is deleted from every policy that contains it.
     pub policy_id: Option<String>,
 }
 
 impl DeleteCSMThreatsAgentRuleOptionalParams {
-    /// The ID of the Agent policy
+    /// Deprecated and ignored. The rule is deleted from every policy that contains it.
     pub fn policy_id(mut self, value: String) -> Self {
         self.policy_id = Some(value);
+        self
+    }
+}
+
+/// DownloadCSMThreatsPolicyOptionalParams is a struct for passing parameters to the method [`CSMThreatsAPI::download_csm_threats_policy`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct DownloadCSMThreatsPolicyOptionalParams {
+    /// The IDs of the policies to download. Repeat the parameter to download several policies.
+    /// Without it, the `CWS_CUSTOM-canary` policy (or, if it does not exist, the legacy custom policy) and the
+    /// Datadog-managed policies are downloaded.
+    /// An unknown policy ID returns a `404` error.
+    pub policy_ids: Option<Vec<String>>,
+}
+
+impl DownloadCSMThreatsPolicyOptionalParams {
+    /// The IDs of the policies to download. Repeat the parameter to download several policies.
+    /// Without it, the `CWS_CUSTOM-canary` policy (or, if it does not exist, the legacy custom policy) and the
+    /// Datadog-managed policies are downloaded.
+    /// An unknown policy ID returns a `404` error.
+    pub fn policy_ids(mut self, value: Vec<String>) -> Self {
+        self.policy_ids = Some(value);
         self
     }
 }
@@ -44,18 +66,57 @@ impl GetCSMThreatsAgentRuleOptionalParams {
     }
 }
 
+/// ListCSMThreatsAgentPoliciesOptionalParams is a struct for passing parameters to the method [`CSMThreatsAPI::list_csm_threats_agent_policies`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListCSMThreatsAgentPoliciesOptionalParams {
+    /// A search query to filter the Agent policies: free text, `attribute:value` terms such as `enabled:true`
+    /// (negated with `-`, several values with `attribute:(a OR b)`), or both.
+    /// Supported attributes are `enabled`, `datadogManaged`, `policyId`, `name`, `creator`, `policyType`, and
+    /// `automatedResponse`.
+    /// An unknown attribute or an invalid value returns a `400` error.
+    pub query: Option<String>,
+}
+
+impl ListCSMThreatsAgentPoliciesOptionalParams {
+    /// A search query to filter the Agent policies: free text, `attribute:value` terms such as `enabled:true`
+    /// (negated with `-`, several values with `attribute:(a OR b)`), or both.
+    /// Supported attributes are `enabled`, `datadogManaged`, `policyId`, `name`, `creator`, `policyType`, and
+    /// `automatedResponse`.
+    /// An unknown attribute or an invalid value returns a `400` error.
+    pub fn query(mut self, value: String) -> Self {
+        self.query = Some(value);
+        self
+    }
+}
+
 /// ListCSMThreatsAgentRulesOptionalParams is a struct for passing parameters to the method [`CSMThreatsAPI::list_csm_threats_agent_rules`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct ListCSMThreatsAgentRulesOptionalParams {
     /// The ID of the Agent policy
     pub policy_id: Option<String>,
+    /// A search query to filter the Agent rules: free text, `attribute:value` terms such as `name:my_agent_rule`
+    /// (negated with `-`, several values with `attribute:(a OR b)`), or both.
+    /// Supported attributes are `agentRuleId`, `name`, `description`, `category`, `defaultRule`, `automatedResponse`,
+    /// `agentPlatform`, `policyName`, `policyId`, `creator`, `tag`, `tactic`, and `technique`.
+    /// An unknown attribute or an invalid value returns a `400` error.
+    pub query: Option<String>,
 }
 
 impl ListCSMThreatsAgentRulesOptionalParams {
     /// The ID of the Agent policy
     pub fn policy_id(mut self, value: String) -> Self {
         self.policy_id = Some(value);
+        self
+    }
+    /// A search query to filter the Agent rules: free text, `attribute:value` terms such as `name:my_agent_rule`
+    /// (negated with `-`, several values with `attribute:(a OR b)`), or both.
+    /// Supported attributes are `agentRuleId`, `name`, `description`, `category`, `defaultRule`, `automatedResponse`,
+    /// `agentPlatform`, `policyName`, `policyId`, `creator`, `tag`, `tactic`, and `technique`.
+    /// An unknown attribute or an invalid value returns a `400` error.
+    pub fn query(mut self, value: String) -> Self {
+        self.query = Some(value);
         self
     }
 }
@@ -81,12 +142,12 @@ impl SearchCSMThreatsAgentEventsOptionalParams {
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
 pub struct UpdateCSMThreatsAgentRuleOptionalParams {
-    /// The ID of the Agent policy
+    /// Deprecated and ignored. To choose the policies to update, set the `policy_id`, `monitoring`, or `disabled` attributes of the request body instead.
     pub policy_id: Option<String>,
 }
 
 impl UpdateCSMThreatsAgentRuleOptionalParams {
-    /// The ID of the Agent policy
+    /// Deprecated and ignored. To choose the policies to update, set the `policy_id`, `monitoring`, or `disabled` attributes of the request body instead.
     pub fn policy_id(mut self, value: String) -> Self {
         self.policy_id = Some(value);
         self
@@ -273,6 +334,9 @@ impl CSMThreatsAPI {
     }
 
     /// Create a new Workload Protection policy with the given parameters.
+    ///
+    /// The policy name must be unique: a name already used by another policy returns a `400` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     pub async fn create_csm_threats_agent_policy(
         &self,
         body: crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyCreateRequest,
@@ -298,6 +362,9 @@ impl CSMThreatsAPI {
     }
 
     /// Create a new Workload Protection policy with the given parameters.
+    ///
+    /// The policy name must be unique: a name already used by another policy returns a `400` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     pub async fn create_csm_threats_agent_policy_with_http_info(
         &self,
         body: crate::datadogV2::model::CloudWorkloadSecurityAgentPolicyCreateRequest,
@@ -439,6 +506,16 @@ impl CSMThreatsAPI {
     ///
     /// If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.
     /// To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.
+    /// An unknown `policy_id` returns a `404` error. Instead of `policy_id`, `monitoring` and `disabled` can list the
+    /// policies
+    /// where the rule is enabled or disabled; they cannot be combined with `policy_id`.
+    /// Without `monitoring` or `disabled`, the rule is created disabled unless `enabled` is `true`, or `enabled` is
+    /// not set and the rule has a `kill` or `network_filter` action that is not disabled.
+    /// With them, the rule is enabled in the `monitoring` policies even when `enabled` is not set;
+    /// set `enabled` to `false` to create the rule disabled in every listed policy.
+    ///
+    /// The rule name must be unique: a name already used by another rule returns a `400` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     ///
     /// To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
     /// Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
@@ -474,6 +551,16 @@ impl CSMThreatsAPI {
     ///
     /// If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.
     /// To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.
+    /// An unknown `policy_id` returns a `404` error. Instead of `policy_id`, `monitoring` and `disabled` can list the
+    /// policies
+    /// where the rule is enabled or disabled; they cannot be combined with `policy_id`.
+    /// Without `monitoring` or `disabled`, the rule is created disabled unless `enabled` is `true`, or `enabled` is
+    /// not set and the rule has a `kill` or `network_filter` action that is not disabled.
+    /// With them, the rule is enabled in the `monitoring` policies even when `enabled` is not set;
+    /// set `enabled` to `false` to create the rule disabled in every listed policy.
+    ///
+    /// The rule name must be unique: a name already used by another rule returns a `400` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     ///
     /// To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
     /// Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
@@ -612,7 +699,8 @@ impl CSMThreatsAPI {
 
     /// Delete a specific Workload Protection policy.
     ///
-    /// Datadog-managed policies cannot be deleted. This action cannot be undone.
+    /// Datadog-managed policies cannot be deleted: the request returns a `400` error. This action cannot be undone.
+    /// While a deployment impacting the policy is ongoing, the request returns a `423` error.
     pub async fn delete_csm_threats_agent_policy(
         &self,
         policy_id: String,
@@ -628,7 +716,8 @@ impl CSMThreatsAPI {
 
     /// Delete a specific Workload Protection policy.
     ///
-    /// Datadog-managed policies cannot be deleted. This action cannot be undone.
+    /// Datadog-managed policies cannot be deleted: the request returns a `400` error. This action cannot be undone.
+    /// While a deployment impacting the policy is ongoing, the request returns a `423` error.
     pub async fn delete_csm_threats_agent_policy_with_http_info(
         &self,
         policy_id: String,
@@ -708,7 +797,8 @@ impl CSMThreatsAPI {
 
     /// Delete a specific Workload Protection agent rule.
     ///
-    /// The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.
+    /// The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted: the request
+    /// returns a `400` error.
     /// This action cannot be undone.
     pub async fn delete_csm_threats_agent_rule(
         &self,
@@ -726,7 +816,8 @@ impl CSMThreatsAPI {
 
     /// Delete a specific Workload Protection agent rule.
     ///
-    /// The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.
+    /// The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted: the request
+    /// returns a `400` error.
     /// This action cannot be undone.
     pub async fn delete_csm_threats_agent_rule_with_http_info(
         &self,
@@ -813,13 +904,20 @@ impl CSMThreatsAPI {
         }
     }
 
-    /// The download endpoint generates a Workload Protection policy file from your currently active
-    /// Workload Protection agent rules, and downloads them as a `.policy` file. This file can then be deployed to
+    /// The download endpoint generates Workload Protection policy files from your currently active
+    /// Workload Protection agent rules, and downloads them as a ZIP archive of `.policy` files. These files can then be
+    /// deployed to
     /// your agents to update the policy running in your environment.
+    ///
+    /// Set `policy_ids` to choose the policies to download.
     pub async fn download_csm_threats_policy(
         &self,
+        params: DownloadCSMThreatsPolicyOptionalParams,
     ) -> Result<Vec<u8>, datadog::Error<DownloadCSMThreatsPolicyError>> {
-        match self.download_csm_threats_policy_with_http_info().await {
+        match self
+            .download_csm_threats_policy_with_http_info(params)
+            .await
+        {
             Ok(response_content) => {
                 if let Some(e) = response_content.entity {
                     Ok(e)
@@ -833,15 +931,22 @@ impl CSMThreatsAPI {
         }
     }
 
-    /// The download endpoint generates a Workload Protection policy file from your currently active
-    /// Workload Protection agent rules, and downloads them as a `.policy` file. This file can then be deployed to
+    /// The download endpoint generates Workload Protection policy files from your currently active
+    /// Workload Protection agent rules, and downloads them as a ZIP archive of `.policy` files. These files can then be
+    /// deployed to
     /// your agents to update the policy running in your environment.
+    ///
+    /// Set `policy_ids` to choose the policies to download.
     pub async fn download_csm_threats_policy_with_http_info(
         &self,
+        params: DownloadCSMThreatsPolicyOptionalParams,
     ) -> Result<datadog::ResponseContent<Vec<u8>>, datadog::Error<DownloadCSMThreatsPolicyError>>
     {
         let local_configuration = &self.config;
         let local_operation_id = "v2.download_csm_threats_policy";
+
+        // unbox and build optional parameters
+        let policy_ids = params.policy_ids;
 
         let local_client = &self.client;
 
@@ -851,6 +956,12 @@ impl CSMThreatsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local) = policy_ids {
+            for param in local {
+                local_req_builder = local_req_builder.query(&[("policy_ids", &param.to_string())]);
+            }
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -1148,13 +1259,19 @@ impl CSMThreatsAPI {
     }
 
     /// Get the list of Workload Protection policies.
+    ///
+    /// Set `query` to only return the policies that match a search query.
     pub async fn list_csm_threats_agent_policies(
         &self,
+        params: ListCSMThreatsAgentPoliciesOptionalParams,
     ) -> Result<
         crate::datadogV2::model::CloudWorkloadSecurityAgentPoliciesListResponse,
         datadog::Error<ListCSMThreatsAgentPoliciesError>,
     > {
-        match self.list_csm_threats_agent_policies_with_http_info().await {
+        match self
+            .list_csm_threats_agent_policies_with_http_info(params)
+            .await
+        {
             Ok(response_content) => {
                 if let Some(e) = response_content.entity {
                     Ok(e)
@@ -1169,8 +1286,11 @@ impl CSMThreatsAPI {
     }
 
     /// Get the list of Workload Protection policies.
+    ///
+    /// Set `query` to only return the policies that match a search query.
     pub async fn list_csm_threats_agent_policies_with_http_info(
         &self,
+        params: ListCSMThreatsAgentPoliciesOptionalParams,
     ) -> Result<
         datadog::ResponseContent<
             crate::datadogV2::model::CloudWorkloadSecurityAgentPoliciesListResponse,
@@ -1180,6 +1300,9 @@ impl CSMThreatsAPI {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_csm_threats_agent_policies";
 
+        // unbox and build optional parameters
+        let query = params.query;
+
         let local_client = &self.client;
 
         let local_uri_str = format!(
@@ -1188,6 +1311,11 @@ impl CSMThreatsAPI {
         );
         let mut local_req_builder =
             local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = query {
+            local_req_builder =
+                local_req_builder.query(&[("query", &local_query_param.to_string())]);
+        };
 
         // build headers
         let mut headers = HeaderMap::new();
@@ -1259,6 +1387,8 @@ impl CSMThreatsAPI {
     /// Get the list of Workload Protection agent rules.
     ///
     /// Set `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.
+    /// An unknown `policy_id` returns a `404` error.
+    /// Set `query` to only return the rules that match a search query.
     pub async fn list_csm_threats_agent_rules(
         &self,
         params: ListCSMThreatsAgentRulesOptionalParams,
@@ -1286,6 +1416,8 @@ impl CSMThreatsAPI {
     /// Get the list of Workload Protection agent rules.
     ///
     /// Set `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.
+    /// An unknown `policy_id` returns a `404` error.
+    /// Set `query` to only return the rules that match a search query.
     pub async fn list_csm_threats_agent_rules_with_http_info(
         &self,
         params: ListCSMThreatsAgentRulesOptionalParams,
@@ -1300,6 +1432,7 @@ impl CSMThreatsAPI {
 
         // unbox and build optional parameters
         let policy_id = params.policy_id;
+        let query = params.query;
 
         let local_client = &self.client;
 
@@ -1313,6 +1446,10 @@ impl CSMThreatsAPI {
         if let Some(ref local_query_param) = policy_id {
             local_req_builder =
                 local_req_builder.query(&[("policy_id", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = query {
+            local_req_builder =
+                local_req_builder.query(&[("query", &local_query_param.to_string())]);
         };
 
         // build headers
@@ -1602,6 +1739,13 @@ impl CSMThreatsAPI {
 
     /// Update a specific Workload Protection policy.
     /// Returns the policy object when the request is successful.
+    ///
+    /// Datadog-managed policies cannot be updated: the request returns a `400` error.
+    /// The policy name must be unique: a name already used by another policy returns a `400` error.
+    /// Use `rules` to change the status of rules in the policy. Making a rule `blocking` without the
+    /// `security_monitoring_cws_agent_rules_actions` permission returns a `403` error.
+    /// While a deployment impacting the policy is ongoing, the request returns a `423` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     pub async fn update_csm_threats_agent_policy(
         &self,
         policy_id: String,
@@ -1629,6 +1773,13 @@ impl CSMThreatsAPI {
 
     /// Update a specific Workload Protection policy.
     /// Returns the policy object when the request is successful.
+    ///
+    /// Datadog-managed policies cannot be updated: the request returns a `400` error.
+    /// The policy name must be unique: a name already used by another policy returns a `400` error.
+    /// Use `rules` to change the status of rules in the policy. Making a rule `blocking` without the
+    /// `security_monitoring_cws_agent_rules_actions` permission returns a `403` error.
+    /// While a deployment impacting the policy is ongoing, the request returns a `423` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     pub async fn update_csm_threats_agent_policy_with_http_info(
         &self,
         policy_id: String,
@@ -1772,6 +1923,12 @@ impl CSMThreatsAPI {
     ///
     /// To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
     /// Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
+    ///
+    /// The request body `data.id` is required and must match the `agent_rule_id` path parameter, otherwise the request
+    /// returns a `400` error.
+    /// The `policy_id` attribute cannot be combined with `monitoring` or `disabled`.
+    /// While a deployment impacting the rule's policies is ongoing, the request returns a `423` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     pub async fn update_csm_threats_agent_rule(
         &self,
         agent_rule_id: String,
@@ -1806,6 +1963,12 @@ impl CSMThreatsAPI {
     ///
     /// To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
     /// Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
+    ///
+    /// The request body `data.id` is required and must match the `agent_rule_id` path parameter, otherwise the request
+    /// returns a `400` error.
+    /// The `policy_id` attribute cannot be combined with `monitoring` or `disabled`.
+    /// While a deployment impacting the rule's policies is ongoing, the request returns a `423` error.
+    /// A `409` error means the policies were changed by another request at the same time; retry the request.
     pub async fn update_csm_threats_agent_rule_with_http_info(
         &self,
         agent_rule_id: String,

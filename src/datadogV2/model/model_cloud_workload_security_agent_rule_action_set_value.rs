@@ -3,7 +3,7 @@
 // Copyright 2019-Present Datadog, Inc.
 use serde::{Deserialize, Deserializer, Serialize};
 
-/// The value of the set action
+/// The value of the set action. An array of strings sets a list of values.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
@@ -11,6 +11,7 @@ pub enum CloudWorkloadSecurityAgentRuleActionSetValue {
     String(String),
     I32(i32),
     Bool(bool),
+    CloudWorkloadSecurityAgentRuleActionSetValueList(Vec<String>),
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -28,6 +29,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleActionSetValue {
         }
         if let Ok(_v) = serde_json::from_value::<bool>(value.clone()) {
             return Ok(CloudWorkloadSecurityAgentRuleActionSetValue::Bool(_v));
+        }
+        if let Ok(_v) = serde_json::from_value::<Vec<String>>(value.clone()) {
+            return Ok(CloudWorkloadSecurityAgentRuleActionSetValue::CloudWorkloadSecurityAgentRuleActionSetValueList(_v));
         }
 
         return Ok(

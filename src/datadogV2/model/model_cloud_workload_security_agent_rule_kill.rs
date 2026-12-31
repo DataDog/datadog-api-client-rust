@@ -17,7 +17,7 @@ pub struct CloudWorkloadSecurityAgentRuleKill {
     /// Whether the automatic executable safeguard of the kill action is disabled.
     #[serde(rename = "disable_executable_disarmer")]
     pub disable_executable_disarmer: Option<bool>,
-    /// The scope of the kill action.
+    /// The scope of the kill action: `process`, `container`, or `cgroup`.
     #[serde(rename = "scope")]
     pub scope: Option<String>,
     /// Supported signals for the kill system call

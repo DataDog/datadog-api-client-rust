@@ -14,10 +14,10 @@ pub struct CloudWorkloadSecurityAgentRuleActionNetworkFilter {
     /// The filter expression of the network filter action.
     #[serde(rename = "filter")]
     pub filter: Option<String>,
-    /// The policy of the network filter action.
+    /// The policy of the network filter action: `drop` or `allow`.
     #[serde(rename = "policy")]
     pub policy: Option<String>,
-    /// The scope of the network filter action.
+    /// The scope of the network filter action: `process` or `cgroup`.
     #[serde(rename = "scope")]
     pub scope: Option<String>,
     #[serde(flatten)]

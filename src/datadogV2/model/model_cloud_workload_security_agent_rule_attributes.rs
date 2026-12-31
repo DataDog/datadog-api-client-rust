@@ -18,7 +18,7 @@ pub struct CloudWorkloadSecurityAgentRuleAttributes {
         with = "::serde_with::rust::double_option"
     )]
     pub actions: Option<Option<Vec<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleAction>>>,
-    /// The version of the Agent
+    /// The version of the Agent. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     #[serde(rename = "agentConstraint")]
     pub agent_constraint: Option<String>,
     /// The version constraint of the Datadog Agent the rule applies to
@@ -27,7 +27,7 @@ pub struct CloudWorkloadSecurityAgentRuleAttributes {
     /// The category of the Agent rule
     #[serde(rename = "category")]
     pub category: Option<String>,
-    /// The ID of the user who created the rule
+    /// The ID of the user who created the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     #[serde(rename = "creationAuthorUuId")]
     pub creation_author_uu_id: Option<String>,
     /// When the Agent rule was created, timestamp in milliseconds
@@ -72,19 +72,16 @@ pub struct CloudWorkloadSecurityAgentRuleAttributes {
     /// Whether the rule is silent.
     #[serde(rename = "silent")]
     pub silent: Option<bool>,
-    /// The ID of the user who updated the rule
+    /// The ID of the user who updated the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     #[serde(rename = "updateAuthorUuId")]
     pub update_author_uu_id: Option<String>,
     /// Timestamp in milliseconds when the Agent rule was last updated
     #[serde(rename = "updateDate")]
     pub update_date: Option<i64>,
-    /// When the Agent rule was last updated, timestamp in milliseconds
-    #[serde(rename = "updatedAt")]
-    pub updated_at: Option<i64>,
     /// The attributes of the user who last updated the Agent rule
     #[serde(rename = "updater")]
     pub updater: Option<crate::datadogV2::model::CloudWorkloadSecurityAgentRuleUpdaterAttributes>,
-    /// The version of the Agent rule
+    /// The version of the Agent rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
     #[serde(rename = "version")]
     pub version: Option<i64>,
     #[serde(flatten)]
@@ -118,7 +115,6 @@ impl CloudWorkloadSecurityAgentRuleAttributes {
             silent: None,
             update_author_uu_id: None,
             update_date: None,
-            updated_at: None,
             updater: None,
             version: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -237,11 +233,6 @@ impl CloudWorkloadSecurityAgentRuleAttributes {
         self
     }
 
-    pub fn updated_at(mut self, value: i64) -> Self {
-        self.updated_at = Some(value);
-        self
-    }
-
     pub fn updater(
         mut self,
         value: crate::datadogV2::model::CloudWorkloadSecurityAgentRuleUpdaterAttributes,
@@ -312,7 +303,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleAttributes {
                 let mut silent: Option<bool> = None;
                 let mut update_author_uu_id: Option<String> = None;
                 let mut update_date: Option<i64> = None;
-                let mut updated_at: Option<i64> = None;
                 let mut updater: Option<
                     crate::datadogV2::model::CloudWorkloadSecurityAgentRuleUpdaterAttributes,
                 > = None;
@@ -457,12 +447,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleAttributes {
                             update_date =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
-                        "updatedAt" => {
-                            if v.is_null() {
-                                continue;
-                            }
-                            updated_at = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
-                        }
                         "updater" => {
                             if v.is_null() {
                                 continue;
@@ -505,7 +489,6 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleAttributes {
                     silent,
                     update_author_uu_id,
                     update_date,
-                    updated_at,
                     updater,
                     version,
                     additional_properties,

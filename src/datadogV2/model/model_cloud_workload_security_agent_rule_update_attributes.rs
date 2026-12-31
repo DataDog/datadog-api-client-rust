@@ -21,22 +21,28 @@ pub struct CloudWorkloadSecurityAgentRuleUpdateAttributes {
     /// Constrain the rule to specific versions of the Datadog Agent
     #[serde(rename = "agent_version")]
     pub agent_version: Option<String>,
-    /// The description of the Agent rule
+    /// The description of the Agent rule, at most 1000 characters long
     #[serde(rename = "description")]
     pub description: Option<String>,
-    /// The disabled policies that the rule belongs to
+    /// The disabled policies that the rule belongs to. Cannot be combined with `policy_id`.
     #[serde(rename = "disabled")]
     pub disabled: Option<Vec<String>>,
     /// Whether the Agent rule is enabled
     #[serde(rename = "enabled")]
     pub enabled: Option<bool>,
-    /// The SECL expression of the Agent rule
+    /// The rate limiting duration of the Agent rule, in nanoseconds.
+    #[serde(rename = "every")]
+    pub every: Option<i64>,
+    /// The SECL expression of the Agent rule, at most 4096 characters long
     #[serde(rename = "expression")]
     pub expression: Option<String>,
-    /// The monitoring policies that the rule belongs to
+    /// The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and underscores, and is at most 255 characters long.
+    #[serde(rename = "group_id")]
+    pub group_id: Option<String>,
+    /// The monitoring policies that the rule belongs to. Cannot be combined with `policy_id`.
     #[serde(rename = "monitoring")]
     pub monitoring: Option<Vec<String>>,
-    /// The ID of the policy where the Agent rule is saved
+    /// The ID of the policy where the Agent rule is saved. Cannot be combined with `monitoring` or `disabled`.
     #[serde(rename = "policy_id")]
     pub policy_id: Option<String>,
     /// The list of product tags associated with the rule
@@ -60,7 +66,9 @@ impl CloudWorkloadSecurityAgentRuleUpdateAttributes {
             description: None,
             disabled: None,
             enabled: None,
+            every: None,
             expression: None,
+            group_id: None,
             monitoring: None,
             policy_id: None,
             product_tags: None,
@@ -98,8 +106,18 @@ impl CloudWorkloadSecurityAgentRuleUpdateAttributes {
         self
     }
 
+    pub fn every(mut self, value: i64) -> Self {
+        self.every = Some(value);
+        self
+    }
+
     pub fn expression(mut self, value: String) -> Self {
         self.expression = Some(value);
+        self
+    }
+
+    pub fn group_id(mut self, value: String) -> Self {
+        self.group_id = Some(value);
         self
     }
 
@@ -162,7 +180,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleUpdateAttributes {
                 let mut description: Option<String> = None;
                 let mut disabled: Option<Vec<String>> = None;
                 let mut enabled: Option<bool> = None;
+                let mut every: Option<i64> = None;
                 let mut expression: Option<String> = None;
+                let mut group_id: Option<String> = None;
                 let mut monitoring: Option<Vec<String>> = None;
                 let mut policy_id: Option<String> = None;
                 let mut product_tags: Option<Vec<String>> = None;
@@ -204,11 +224,23 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleUpdateAttributes {
                             }
                             enabled = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "every" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            every = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "expression" => {
                             if v.is_null() {
                                 continue;
                             }
                             expression = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "group_id" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            group_id = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "monitoring" => {
                             if v.is_null() {
@@ -249,7 +281,9 @@ impl<'de> Deserialize<'de> for CloudWorkloadSecurityAgentRuleUpdateAttributes {
                     description,
                     disabled,
                     enabled,
+                    every,
                     expression,
+                    group_id,
                     monitoring,
                     policy_id,
                     product_tags,
