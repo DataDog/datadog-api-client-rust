@@ -8,9 +8,26 @@ use flate2::{
     Compression,
 };
 use futures_core::stream::Stream;
+use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
+
+/// CreateOnCallConfigurationPolicyOptionalParams is a struct for passing parameters to the method [`OnCallAPI::create_on_call_configuration_policy`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct CreateOnCallConfigurationPolicyOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub include: Option<String>,
+}
+
+impl CreateOnCallConfigurationPolicyOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
 
 /// CreateOnCallEscalationPolicyOptionalParams is a struct for passing parameters to the method [`OnCallAPI::create_on_call_escalation_policy`]
 #[non_exhaustive]
@@ -54,6 +71,22 @@ pub struct CreateScheduleOverridesOptionalParams {
 
 impl CreateScheduleOverridesOptionalParams {
     /// Comma-separated list of included relationships to be returned. Allowed values: `user`, `overridden_user`, `user.color`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
+/// GetOnCallConfigurationPolicyOptionalParams is a struct for passing parameters to the method [`OnCallAPI::get_on_call_configuration_policy`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct GetOnCallConfigurationPolicyOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub include: Option<String>,
+}
+
+impl GetOnCallConfigurationPolicyOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
     pub fn include(mut self, value: String) -> Self {
         self.include = Some(value);
         self
@@ -189,6 +222,62 @@ impl GetUserNotificationRuleOptionalParams {
     /// Comma-separated list of included relationships to be returned. Allowed values: `channel`.
     pub fn include(mut self, value: String) -> Self {
         self.include = Some(value);
+        self
+    }
+}
+
+/// ListOnCallConfigurationPoliciesOptionalParams is a struct for passing parameters to the method [`OnCallAPI::list_on_call_configuration_policies`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListOnCallConfigurationPoliciesOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub include: Option<String>,
+}
+
+impl ListOnCallConfigurationPoliciesOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
+/// ListOnCallConfigurationPolicyViolationsOptionalParams is a struct for passing parameters to the method [`OnCallAPI::list_on_call_configuration_policy_violations`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListOnCallConfigurationPolicyViolationsOptionalParams {
+    /// How to group violations.
+    pub group_by: Option<crate::datadogV2::model::ConfigurationPolicyViolationGroupBy>,
+    /// Comma-separated list of team IDs. Only violations for these teams are returned.
+    pub filter_team_ids: Option<String>,
+    /// Number of groups per page. Defaults to 50, maximum 200.
+    pub page_size: Option<i64>,
+    /// Page number, starting at 0.
+    pub page_number: Option<i64>,
+}
+
+impl ListOnCallConfigurationPolicyViolationsOptionalParams {
+    /// How to group violations.
+    pub fn group_by(
+        mut self,
+        value: crate::datadogV2::model::ConfigurationPolicyViolationGroupBy,
+    ) -> Self {
+        self.group_by = Some(value);
+        self
+    }
+    /// Comma-separated list of team IDs. Only violations for these teams are returned.
+    pub fn filter_team_ids(mut self, value: String) -> Self {
+        self.filter_team_ids = Some(value);
+        self
+    }
+    /// Number of groups per page. Defaults to 50, maximum 200.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+    /// Page number, starting at 0.
+    pub fn page_number(mut self, value: i64) -> Self {
+        self.page_number = Some(value);
         self
     }
 }
@@ -339,6 +428,38 @@ impl ListOnCallSchedulesOptionalParams {
     }
 }
 
+/// ListOnCallUserConfigurationPoliciesOptionalParams is a struct for passing parameters to the method [`OnCallAPI::list_on_call_user_configuration_policies`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListOnCallUserConfigurationPoliciesOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub include: Option<String>,
+}
+
+impl ListOnCallUserConfigurationPoliciesOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
+/// ListOnCallUserConfigurationPolicyViolationsOptionalParams is a struct for passing parameters to the method [`OnCallAPI::list_on_call_user_configuration_policy_violations`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListOnCallUserConfigurationPolicyViolationsOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub include: Option<String>,
+}
+
+impl ListOnCallUserConfigurationPolicyViolationsOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
 /// ListScheduleOverridesOptionalParams is a struct for passing parameters to the method [`OnCallAPI::list_schedule_overrides`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -401,6 +522,22 @@ impl SetOnCallTeamRoutingRulesOptionalParams {
     }
 }
 
+/// UpdateOnCallConfigurationPolicyOptionalParams is a struct for passing parameters to the method [`OnCallAPI::update_on_call_configuration_policy`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct UpdateOnCallConfigurationPolicyOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub include: Option<String>,
+}
+
+impl UpdateOnCallConfigurationPolicyOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
 /// UpdateOnCallEscalationPolicyOptionalParams is a struct for passing parameters to the method [`OnCallAPI::update_on_call_escalation_policy`]
 #[non_exhaustive]
 #[derive(Clone, Default, Debug)]
@@ -447,6 +584,31 @@ impl UpdateUserNotificationRuleOptionalParams {
         self.include = Some(value);
         self
     }
+}
+
+/// ValidateOnCallConfigurationPoliciesOptionalParams is a struct for passing parameters to the method [`OnCallAPI::validate_on_call_configuration_policies`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ValidateOnCallConfigurationPoliciesOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub include: Option<String>,
+}
+
+impl ValidateOnCallConfigurationPoliciesOptionalParams {
+    /// Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+    pub fn include(mut self, value: String) -> Self {
+        self.include = Some(value);
+        self
+    }
+}
+
+/// CreateOnCallConfigurationPolicyError is a struct for typed errors of method [`OnCallAPI::create_on_call_configuration_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOnCallConfigurationPolicyError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
 }
 
 /// CreateOnCallEscalationPolicyError is a struct for typed errors of method [`OnCallAPI::create_on_call_escalation_policy`]
@@ -503,6 +665,15 @@ pub enum CreateUserNotificationRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// DeleteOnCallConfigurationPolicyError is a struct for typed errors of method [`OnCallAPI::delete_on_call_configuration_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteOnCallConfigurationPolicyError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// DeleteOnCallEscalationPolicyError is a struct for typed errors of method [`OnCallAPI::delete_on_call_escalation_policy`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -543,6 +714,15 @@ pub enum DeleteUserNotificationChannelError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteUserNotificationRuleError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// GetOnCallConfigurationPolicyError is a struct for typed errors of method [`OnCallAPI::get_on_call_configuration_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOnCallConfigurationPolicyError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -637,6 +817,24 @@ pub enum GetUserNotificationRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// ListOnCallConfigurationPoliciesError is a struct for typed errors of method [`OnCallAPI::list_on_call_configuration_policies`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOnCallConfigurationPoliciesError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListOnCallConfigurationPolicyViolationsError is a struct for typed errors of method [`OnCallAPI::list_on_call_configuration_policy_violations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOnCallConfigurationPolicyViolationsError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ListOnCallEscalationPoliciesError is a struct for typed errors of method [`OnCallAPI::list_on_call_escalation_policies`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -668,6 +866,24 @@ pub enum ListOnCallSchedulesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListOnCallTeamsError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListOnCallUserConfigurationPoliciesError is a struct for typed errors of method [`OnCallAPI::list_on_call_user_configuration_policies`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOnCallUserConfigurationPoliciesError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListOnCallUserConfigurationPolicyViolationsError is a struct for typed errors of method [`OnCallAPI::list_on_call_user_configuration_policy_violations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOnCallUserConfigurationPolicyViolationsError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -708,6 +924,15 @@ pub enum SetOnCallTeamRoutingRulesError {
     UnknownValue(serde_json::Value),
 }
 
+/// UpdateOnCallConfigurationPolicyError is a struct for typed errors of method [`OnCallAPI::update_on_call_configuration_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateOnCallConfigurationPolicyError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// UpdateOnCallEscalationPolicyError is a struct for typed errors of method [`OnCallAPI::update_on_call_escalation_policy`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -730,6 +955,15 @@ pub enum UpdateOnCallScheduleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateUserNotificationRuleError {
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ValidateOnCallConfigurationPoliciesError is a struct for typed errors of method [`OnCallAPI::validate_on_call_configuration_policies`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ValidateOnCallConfigurationPoliciesError {
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -808,6 +1042,185 @@ impl OnCallAPI {
         client: reqwest_middleware::ClientWithMiddleware,
     ) -> Self {
         Self { config, client }
+    }
+
+    /// Create a configuration policy. Responders on the policy's teams, or on every team with routing rules when no teams are set, must keep a notification rule that satisfies the policy's scope.
+    /// Returns `400` when the organization has reached its configuration policy limit.
+    pub async fn create_on_call_configuration_policy(
+        &self,
+        body: crate::datadogV2::model::ConfigurationPolicyCreateRequest,
+        params: CreateOnCallConfigurationPolicyOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ConfigurationPolicyResponse,
+        datadog::Error<CreateOnCallConfigurationPolicyError>,
+    > {
+        match self
+            .create_on_call_configuration_policy_with_http_info(body, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a configuration policy. Responders on the policy's teams, or on every team with routing rules when no teams are set, must keep a notification rule that satisfies the policy's scope.
+    /// Returns `400` when the organization has reached its configuration policy limit.
+    pub async fn create_on_call_configuration_policy_with_http_info(
+        &self,
+        body: crate::datadogV2::model::ConfigurationPolicyCreateRequest,
+        params: CreateOnCallConfigurationPolicyOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ConfigurationPolicyResponse>,
+        datadog::Error<CreateOnCallConfigurationPolicyError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_on_call_configuration_policy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_on_call_configuration_policy' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/configuration-policies",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ConfigurationPolicyResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateOnCallConfigurationPolicyError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
     }
 
     /// Create a new On-Call escalation policy
@@ -1773,6 +2186,107 @@ impl OnCallAPI {
         }
     }
 
+    /// Delete a configuration policy.
+    pub async fn delete_on_call_configuration_policy(
+        &self,
+        policy_id: String,
+    ) -> Result<(), datadog::Error<DeleteOnCallConfigurationPolicyError>> {
+        match self
+            .delete_on_call_configuration_policy_with_http_info(policy_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete a configuration policy.
+    pub async fn delete_on_call_configuration_policy_with_http_info(
+        &self,
+        policy_id: String,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteOnCallConfigurationPolicyError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_on_call_configuration_policy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_on_call_configuration_policy' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/configuration-policies/{policy_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            policy_id = datadog::urlencode(policy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteOnCallConfigurationPolicyError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Delete an On-Call escalation policy
     pub async fn delete_on_call_escalation_policy(
         &self,
@@ -2229,6 +2743,136 @@ impl OnCallAPI {
             })
         } else {
             let local_entity: Option<DeleteUserNotificationRuleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Get a configuration policy, with its compliance score as of its last evaluation.
+    pub async fn get_on_call_configuration_policy(
+        &self,
+        policy_id: String,
+        params: GetOnCallConfigurationPolicyOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ConfigurationPolicyResponse,
+        datadog::Error<GetOnCallConfigurationPolicyError>,
+    > {
+        match self
+            .get_on_call_configuration_policy_with_http_info(policy_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Get a configuration policy, with its compliance score as of its last evaluation.
+    pub async fn get_on_call_configuration_policy_with_http_info(
+        &self,
+        policy_id: String,
+        params: GetOnCallConfigurationPolicyOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ConfigurationPolicyResponse>,
+        datadog::Error<GetOnCallConfigurationPolicyError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.get_on_call_configuration_policy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.get_on_call_configuration_policy' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/configuration-policies/{policy_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            policy_id = datadog::urlencode(policy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ConfigurationPolicyResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<GetOnCallConfigurationPolicyError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -3428,6 +4072,285 @@ impl OnCallAPI {
         }
     }
 
+    /// List the configuration policies in the organization, with each policy's compliance score as of its last evaluation.
+    /// Returns `403` until configuration policies are enabled for the organization.
+    pub async fn list_on_call_configuration_policies(
+        &self,
+        params: ListOnCallConfigurationPoliciesOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ConfigurationPoliciesResponse,
+        datadog::Error<ListOnCallConfigurationPoliciesError>,
+    > {
+        match self
+            .list_on_call_configuration_policies_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the configuration policies in the organization, with each policy's compliance score as of its last evaluation.
+    /// Returns `403` until configuration policies are enabled for the organization.
+    pub async fn list_on_call_configuration_policies_with_http_info(
+        &self,
+        params: ListOnCallConfigurationPoliciesOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ConfigurationPoliciesResponse>,
+        datadog::Error<ListOnCallConfigurationPoliciesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_on_call_configuration_policies";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_on_call_configuration_policies' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/configuration-policies",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ConfigurationPoliciesResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListOnCallConfigurationPoliciesError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the responders who don't comply with a configuration policy, grouped by user or by team, as of the policy's last evaluation.
+    pub async fn list_on_call_configuration_policy_violations(
+        &self,
+        policy_id: String,
+        params: ListOnCallConfigurationPolicyViolationsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ConfigurationPolicyViolationGroupsResponse,
+        datadog::Error<ListOnCallConfigurationPolicyViolationsError>,
+    > {
+        match self
+            .list_on_call_configuration_policy_violations_with_http_info(policy_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the responders who don't comply with a configuration policy, grouped by user or by team, as of the policy's last evaluation.
+    pub async fn list_on_call_configuration_policy_violations_with_http_info(
+        &self,
+        policy_id: String,
+        params: ListOnCallConfigurationPolicyViolationsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::ConfigurationPolicyViolationGroupsResponse,
+        >,
+        datadog::Error<ListOnCallConfigurationPolicyViolationsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_on_call_configuration_policy_violations";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_on_call_configuration_policy_violations' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let group_by = params.group_by;
+        let filter_team_ids = params.filter_team_ids;
+        let page_size = params.page_size;
+        let page_number = params.page_number;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/configuration-policies/{policy_id}/violations",
+            local_configuration.get_operation_host(local_operation_id),
+            policy_id = datadog::urlencode(policy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = group_by {
+            local_req_builder =
+                local_req_builder.query(&[("group_by", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = filter_team_ids {
+            local_req_builder =
+                local_req_builder.query(&[("filter[team_ids]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_number {
+            local_req_builder =
+                local_req_builder.query(&[("page[number]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ConfigurationPolicyViolationGroupsResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListOnCallConfigurationPolicyViolationsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Retrieve a paginated list of On-Call escalation policies, sorted by name.
     pub async fn list_on_call_escalation_policies(
         &self,
@@ -4052,6 +4975,267 @@ impl OnCallAPI {
         }
     }
 
+    /// List the configuration policies that apply to a user, with whether the user's current notification rules comply with each one.
+    pub async fn list_on_call_user_configuration_policies(
+        &self,
+        user_id: String,
+        params: ListOnCallUserConfigurationPoliciesOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::UserConfigurationPoliciesResponse,
+        datadog::Error<ListOnCallUserConfigurationPoliciesError>,
+    > {
+        match self
+            .list_on_call_user_configuration_policies_with_http_info(user_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the configuration policies that apply to a user, with whether the user's current notification rules comply with each one.
+    pub async fn list_on_call_user_configuration_policies_with_http_info(
+        &self,
+        user_id: String,
+        params: ListOnCallUserConfigurationPoliciesOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::UserConfigurationPoliciesResponse>,
+        datadog::Error<ListOnCallUserConfigurationPoliciesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_on_call_user_configuration_policies";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_on_call_user_configuration_policies' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/users/{user_id}/configuration-policies",
+            local_configuration.get_operation_host(local_operation_id),
+            user_id = datadog::urlencode(user_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::UserConfigurationPoliciesResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListOnCallUserConfigurationPoliciesError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the configuration policies a user violates as of each policy's last evaluation.
+    pub async fn list_on_call_user_configuration_policy_violations(
+        &self,
+        user_id: String,
+        params: ListOnCallUserConfigurationPolicyViolationsOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ConfigurationPoliciesResponse,
+        datadog::Error<ListOnCallUserConfigurationPolicyViolationsError>,
+    > {
+        match self
+            .list_on_call_user_configuration_policy_violations_with_http_info(user_id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the configuration policies a user violates as of each policy's last evaluation.
+    pub async fn list_on_call_user_configuration_policy_violations_with_http_info(
+        &self,
+        user_id: String,
+        params: ListOnCallUserConfigurationPolicyViolationsOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ConfigurationPoliciesResponse>,
+        datadog::Error<ListOnCallUserConfigurationPolicyViolationsError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_on_call_user_configuration_policy_violations";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_on_call_user_configuration_policy_violations' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/users/{user_id}/configuration-policies/violations",
+            local_configuration.get_operation_host(local_operation_id),
+            user_id = datadog::urlencode(user_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ConfigurationPoliciesResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListOnCallUserConfigurationPolicyViolationsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Retrieve a list of overrides for the specified On-Call schedule within a given time range.
     pub async fn list_schedule_overrides(
         &self,
@@ -4634,6 +5818,186 @@ impl OnCallAPI {
         }
     }
 
+    /// Replace a configuration policy. Every attribute must be sent. When `data.id` is set, it must match `policy_id`.
+    pub async fn update_on_call_configuration_policy(
+        &self,
+        policy_id: String,
+        body: crate::datadogV2::model::ConfigurationPolicyUpdateRequest,
+        params: UpdateOnCallConfigurationPolicyOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ConfigurationPolicyResponse,
+        datadog::Error<UpdateOnCallConfigurationPolicyError>,
+    > {
+        match self
+            .update_on_call_configuration_policy_with_http_info(policy_id, body, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Replace a configuration policy. Every attribute must be sent. When `data.id` is set, it must match `policy_id`.
+    pub async fn update_on_call_configuration_policy_with_http_info(
+        &self,
+        policy_id: String,
+        body: crate::datadogV2::model::ConfigurationPolicyUpdateRequest,
+        params: UpdateOnCallConfigurationPolicyOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ConfigurationPolicyResponse>,
+        datadog::Error<UpdateOnCallConfigurationPolicyError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_on_call_configuration_policy";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_on_call_configuration_policy' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/configuration-policies/{policy_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            policy_id = datadog::urlencode(policy_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::ConfigurationPolicyResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateOnCallConfigurationPolicyError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Update an On-Call escalation policy
     pub async fn update_on_call_escalation_policy(
         &self,
@@ -5134,6 +6498,186 @@ impl OnCallAPI {
             };
         } else {
             let local_entity: Option<UpdateUserNotificationRuleError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Check a pending change to the caller's own notification rules against the configuration policies that apply to the caller, without saving it.
+    /// This endpoint never blocks: it returns `200` with the enforced policies the change would break in `data` and the suggested ones in `meta.unenforced_policies`.
+    pub async fn validate_on_call_configuration_policies(
+        &self,
+        body: crate::datadogV2::model::ConfigurationPolicyValidationRequest,
+        params: ValidateOnCallConfigurationPoliciesOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::ConfigurationPolicyValidationResponse,
+        datadog::Error<ValidateOnCallConfigurationPoliciesError>,
+    > {
+        match self
+            .validate_on_call_configuration_policies_with_http_info(body, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Check a pending change to the caller's own notification rules against the configuration policies that apply to the caller, without saving it.
+    /// This endpoint never blocks: it returns `200` with the enforced policies the change would break in `data` and the suggested ones in `meta.unenforced_policies`.
+    pub async fn validate_on_call_configuration_policies_with_http_info(
+        &self,
+        body: crate::datadogV2::model::ConfigurationPolicyValidationRequest,
+        params: ValidateOnCallConfigurationPoliciesOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::ConfigurationPolicyValidationResponse>,
+        datadog::Error<ValidateOnCallConfigurationPoliciesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.validate_on_call_configuration_policies";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.validate_on_call_configuration_policies' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let include = params.include;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/on-call/configuration-policies/validate",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = include {
+            local_req_builder =
+                local_req_builder.query(&[("include", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::ConfigurationPolicyValidationResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ValidateOnCallConfigurationPoliciesError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
