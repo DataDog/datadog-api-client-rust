@@ -352,7 +352,7 @@ impl EventsAPI {
         }
     }
 
-    /// Get the details of an event by `event_id`.
+    /// Get the details of an event by `event_id`. Use `attributes.attributes.evt.uid` from a list or search result when that field is present. The top-level `id` of a list or search result is a different identifier and is not accepted here.
     pub async fn get_event(
         &self,
         event_id: String,
@@ -371,7 +371,7 @@ impl EventsAPI {
         }
     }
 
-    /// Get the details of an event by `event_id`.
+    /// Get the details of an event by `event_id`. Use `attributes.attributes.evt.uid` from a list or search result when that field is present. The top-level `id` of a list or search result is a different identifier and is not accepted here.
     pub async fn get_event_with_http_info(
         &self,
         event_id: String,
