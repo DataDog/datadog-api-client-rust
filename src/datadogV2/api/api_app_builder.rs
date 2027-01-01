@@ -326,7 +326,12 @@ pub enum UpdateProtectionLevelError {
     UnknownValue(serde_json::Value),
 }
 
-/// Datadog App Builder provides a low-code solution to rapidly develop and integrate secure, customized applications into your monitoring stack that are built to accelerate remediation at scale. These API endpoints allow you to create, read, update, delete, and publish apps.
+/// Use these endpoints to create, read, update, delete, and publish low-code or classic App Builder apps. To build
+/// a new code-based app, use [Datadog Apps](<https://docs.datadoghq.com/actions/datadog_apps/>) instead.
+///
+/// Datadog Apps are built as code with React and TypeScript, stored in source control, and deployed from the
+/// command line. Scaffold a new app with `npm create @datadog/apps@latest`. If you use an AI coding agent,
+/// install the [`datadog-app` skill](<https://github.com/datadog-labs/agent-skills/tree/main/dd-apps/datadog-app>).
 #[derive(Debug, Clone)]
 pub struct AppBuilderAPI {
     config: datadog::Configuration,
@@ -400,7 +405,15 @@ impl AppBuilderAPI {
         Self { config, client }
     }
 
-    /// Create a new app, returning the app ID. This API requires a [registered application key](<https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>). Alternatively, you can configure these permissions [in the UI](<https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>).
+    /// Create a low-code or classic App Builder app, returning the app ID. To build a new code-based app, use
+    /// [Datadog Apps](<https://docs.datadoghq.com/actions/datadog_apps/>) instead. Scaffold one with
+    /// `npm create @datadog/apps@latest`. If you use an AI coding agent, install the
+    /// [`datadog-app` skill](<https://github.com/datadog-labs/agent-skills/tree/main/dd-apps/datadog-app>).
+    ///
+    /// This API requires a
+    /// [registered application key](<https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>).
+    /// Alternatively, you can configure these permissions
+    /// [in the UI](<https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>).
     pub async fn create_app(
         &self,
         body: crate::datadogV2::model::CreateAppRequest,
@@ -419,7 +432,15 @@ impl AppBuilderAPI {
         }
     }
 
-    /// Create a new app, returning the app ID. This API requires a [registered application key](<https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>). Alternatively, you can configure these permissions [in the UI](<https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>).
+    /// Create a low-code or classic App Builder app, returning the app ID. To build a new code-based app, use
+    /// [Datadog Apps](<https://docs.datadoghq.com/actions/datadog_apps/>) instead. Scaffold one with
+    /// `npm create @datadog/apps@latest`. If you use an AI coding agent, install the
+    /// [`datadog-app` skill](<https://github.com/datadog-labs/agent-skills/tree/main/dd-apps/datadog-app>).
+    ///
+    /// This API requires a
+    /// [registered application key](<https://docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key>).
+    /// Alternatively, you can configure these permissions
+    /// [in the UI](<https://docs.datadoghq.com/account_management/api-app-keys/#actions-api-access>).
     pub async fn create_app_with_http_info(
         &self,
         body: crate::datadogV2::model::CreateAppRequest,
