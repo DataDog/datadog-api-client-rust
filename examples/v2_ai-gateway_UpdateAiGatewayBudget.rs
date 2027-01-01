@@ -17,6 +17,10 @@ async fn main() {
             .capacity_microcents(120000000)
             .enabled(true)
             .enforcement(AiGatewayBudgetEnforcement::BLOCK)
+            .monitor_tags(Some(vec![
+                "team:ml-platform".to_string(),
+                "env:prod".to_string(),
+            ]))
             .name("Coding agents".to_string())
             .reason("Temporary capacity increase approved for an incident".to_string())
             .selector(vec![AiGatewayBudgetSelectorEntry::new(

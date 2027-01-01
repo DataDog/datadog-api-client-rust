@@ -22,6 +22,9 @@ pub struct AiGatewayBudgetCreateAttributes {
     /// Action taken when spend exceeds the budget.
     #[serde(rename = "enforcement")]
     pub enforcement: crate::datadogV2::model::AiGatewayBudgetEnforcement,
+    /// Tags added to the Datadog monitor that alerts on this budget as `key:value` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys `managed_by`, `rate_limit_id`, `budget_id`, `aigw_rl_revision` and `aigw_rl_msg` are reserved.
+    #[serde(rename = "monitor_tags")]
+    pub monitor_tags: Option<Vec<String>>,
     /// Human-readable resource name.
     #[serde(rename = "name")]
     pub name: String,
@@ -70,6 +73,7 @@ impl AiGatewayBudgetCreateAttributes {
             bindings: None,
             capacity_microcents,
             enforcement,
+            monitor_tags: None,
             name,
             selector: None,
             tags: None,
@@ -88,6 +92,11 @@ impl AiGatewayBudgetCreateAttributes {
         value: Vec<crate::datadogV2::model::AiGatewayBudgetInitialBinding>,
     ) -> Self {
         self.bindings = Some(value);
+        self
+    }
+
+    pub fn monitor_tags(mut self, value: Vec<String>) -> Self {
+        self.monitor_tags = Some(value);
         self
     }
 
@@ -156,6 +165,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetCreateAttributes {
                 let mut capacity_microcents: Option<i64> = None;
                 let mut enforcement: Option<crate::datadogV2::model::AiGatewayBudgetEnforcement> =
                     None;
+                let mut monitor_tags: Option<Vec<String>> = None;
                 let mut name: Option<String> = None;
                 let mut selector: Option<
                     Option<Vec<crate::datadogV2::model::AiGatewayBudgetSelectorEntry>>,
@@ -197,6 +207,13 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetCreateAttributes {
                                     _ => {}
                                 }
                             }
+                        }
+                        "monitor_tags" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_tags =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -267,6 +284,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetCreateAttributes {
                     bindings,
                     capacity_microcents,
                     enforcement,
+                    monitor_tags,
                     name,
                     selector,
                     tags,

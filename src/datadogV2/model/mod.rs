@@ -1698,6 +1698,8 @@ pub mod model_ai_gateway_budget_list_attributes;
 pub use self::model_ai_gateway_budget_list_attributes::AiGatewayBudgetListAttributes;
 pub mod model_ai_gateway_budget_enforcement;
 pub use self::model_ai_gateway_budget_enforcement::AiGatewayBudgetEnforcement;
+pub mod model_ai_gateway_monitor_status;
+pub use self::model_ai_gateway_monitor_status::AiGatewayMonitorStatus;
 pub mod model_ai_gateway_budget_reporting_summary;
 pub use self::model_ai_gateway_budget_reporting_summary::AiGatewayBudgetReportingSummary;
 pub mod model_ai_gateway_budget_limit_mode;

@@ -30,6 +30,13 @@ pub struct AiGatewayBudgetUpdateAttributes {
     /// The check detects only scope changes whose timestamps differ at millisecond precision.
     #[serde(rename = "expected_scope_updated_at")]
     pub expected_scope_updated_at: Option<String>,
+    /// Replaces the tags added to the budget's Datadog monitor and updates the monitor. An empty array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor Gateway rejects the monitor with the new tags.
+    #[serde(
+        rename = "monitor_tags",
+        default,
+        with = "::serde_with::rust::double_option"
+    )]
+    pub monitor_tags: Option<Option<Vec<String>>>,
     /// Human-readable resource name.
     #[serde(rename = "name")]
     pub name: Option<String>,
@@ -85,6 +92,7 @@ impl AiGatewayBudgetUpdateAttributes {
             enabled: None,
             enforcement: None,
             expected_scope_updated_at: None,
+            monitor_tags: None,
             name: None,
             reason: None,
             selector: None,
@@ -123,6 +131,11 @@ impl AiGatewayBudgetUpdateAttributes {
 
     pub fn expected_scope_updated_at(mut self, value: String) -> Self {
         self.expected_scope_updated_at = Some(value);
+        self
+    }
+
+    pub fn monitor_tags(mut self, value: Option<Vec<String>>) -> Self {
+        self.monitor_tags = Some(value);
         self
     }
 
@@ -207,6 +220,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetUpdateAttributes {
                 let mut enforcement: Option<crate::datadogV2::model::AiGatewayBudgetEnforcement> =
                     None;
                 let mut expected_scope_updated_at: Option<String> = None;
+                let mut monitor_tags: Option<Option<Vec<String>>> = None;
                 let mut name: Option<String> = None;
                 let mut reason: Option<String> = None;
                 let mut selector: Option<
@@ -265,6 +279,10 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetUpdateAttributes {
                                 continue;
                             }
                             expected_scope_updated_at =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
+                        "monitor_tags" => {
+                            monitor_tags =
                                 Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
@@ -331,6 +349,7 @@ impl<'de> Deserialize<'de> for AiGatewayBudgetUpdateAttributes {
                     enabled,
                     enforcement,
                     expected_scope_updated_at,
+                    monitor_tags,
                     name,
                     reason,
                     selector,

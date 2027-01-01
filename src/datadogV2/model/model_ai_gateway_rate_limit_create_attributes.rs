@@ -28,6 +28,9 @@ pub struct AiGatewayRateLimitCreateAttributes {
     /// Action taken when request rate exceeds the limit.
     #[serde(rename = "mode")]
     pub mode: Option<crate::datadogV2::model::AiGatewayRateLimitMode>,
+    /// Tags added to the Datadog monitor that alerts on this rate limit as `key:value` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys `managed_by`, `rate_limit_id`, `budget_id`, `aigw_rl_revision` and `aigw_rl_msg` are reserved.
+    #[serde(rename = "monitor_tags")]
+    pub monitor_tags: Option<Vec<String>>,
     /// Rate limit name. Must not be empty.
     #[serde(rename = "name")]
     pub name: String,
@@ -77,6 +80,7 @@ impl AiGatewayRateLimitCreateAttributes {
             cost_microcents_per_minute: None,
             input_tokens_per_minute: None,
             mode: None,
+            monitor_tags: None,
             name,
             output_tokens_per_minute: None,
             requests_per_minute: None,
@@ -102,6 +106,11 @@ impl AiGatewayRateLimitCreateAttributes {
 
     pub fn mode(mut self, value: crate::datadogV2::model::AiGatewayRateLimitMode) -> Self {
         self.mode = Some(value);
+        self
+    }
+
+    pub fn monitor_tags(mut self, value: Vec<String>) -> Self {
+        self.monitor_tags = Some(value);
         self
     }
 
@@ -175,6 +184,7 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitCreateAttributes {
                 let mut cost_microcents_per_minute: Option<Option<i64>> = None;
                 let mut input_tokens_per_minute: Option<Option<i64>> = None;
                 let mut mode: Option<crate::datadogV2::model::AiGatewayRateLimitMode> = None;
+                let mut monitor_tags: Option<Vec<String>> = None;
                 let mut name: Option<String> = None;
                 let mut output_tokens_per_minute: Option<Option<i64>> = None;
                 let mut requests_per_minute: Option<Option<i64>> = None;
@@ -216,6 +226,13 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitCreateAttributes {
                                     _ => {}
                                 }
                             }
+                        }
+                        "monitor_tags" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            monitor_tags =
+                                Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
                         "name" => {
                             name = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
@@ -269,6 +286,7 @@ impl<'de> Deserialize<'de> for AiGatewayRateLimitCreateAttributes {
                     cost_microcents_per_minute,
                     input_tokens_per_minute,
                     mode,
+                    monitor_tags,
                     name,
                     output_tokens_per_minute,
                     requests_per_minute,
