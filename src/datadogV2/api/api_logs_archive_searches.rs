@@ -6,7 +6,6 @@ use flate2::{
     write::{GzEncoder, ZlibEncoder},
     Compression,
 };
-use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -177,14 +176,6 @@ impl LogsArchiveSearchesAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.cancel_archive_search";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.cancel_archive_search' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -272,6 +263,9 @@ impl LogsArchiveSearchesAPI {
     /// After the search completes, use the [Get an Archive Search][1]
     /// endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
     ///
+    /// The request returns `412 Precondition Failed` when the organization has reached the maximum number of running
+    /// Archive Searches, or when the requested rehydration tier is not available for it.
+    ///
     /// [1]: <https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/>
     pub async fn create_archive_search(
         &self,
@@ -304,6 +298,9 @@ impl LogsArchiveSearchesAPI {
     /// After the search completes, use the [Get an Archive Search][1]
     /// endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
     ///
+    /// The request returns `412 Precondition Failed` when the organization has reached the maximum number of running
+    /// Archive Searches, or when the requested rehydration tier is not available for it.
+    ///
     /// [1]: <https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/>
     pub async fn create_archive_search_with_http_info(
         &self,
@@ -314,14 +311,6 @@ impl LogsArchiveSearchesAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.create_archive_search";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.create_archive_search' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -478,14 +467,6 @@ impl LogsArchiveSearchesAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.get_archive_search";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.get_archive_search' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -595,14 +576,6 @@ impl LogsArchiveSearchesAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.list_archive_searches";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.list_archive_searches' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
@@ -720,14 +693,6 @@ impl LogsArchiveSearchesAPI {
     > {
         let local_configuration = &self.config;
         let local_operation_id = "v2.rehydrate_archive_search";
-        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
-            warn!("Using unstable operation {local_operation_id}");
-        } else {
-            let local_error = datadog::UnstableOperationDisabledError {
-                msg: "Operation 'v2.rehydrate_archive_search' is not enabled".to_string(),
-            };
-            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
-        }
 
         let local_client = &self.client;
 
