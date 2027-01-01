@@ -22,6 +22,14 @@ pub struct ObservabilityPipelineDatadogMetricsDestination {
     /// A list of component IDs whose output is used as the input for this component.
     #[serde(rename = "inputs")]
     pub inputs: Vec<String>,
+    /// A list of routing rules that forward matching metrics to Datadog organizations
+    /// using dedicated API keys. Each metric is sent to every route whose `include` query
+    /// it matches. When one or more routes are configured, metrics that match no route are
+    /// dropped and are not sent to the Worker's own organization.
+    /// Requires Observability Pipelines Worker 2.27.0 or later.
+    #[serde(rename = "routes")]
+    pub routes:
+        Option<Vec<crate::datadogV2::model::ObservabilityPipelineDatadogMetricsDestinationRoute>>,
     /// The destination type. The value should always be `datadog_metrics`.
     #[serde(rename = "type")]
     pub type_: crate::datadogV2::model::ObservabilityPipelineDatadogMetricsDestinationType,
@@ -42,6 +50,7 @@ impl ObservabilityPipelineDatadogMetricsDestination {
             buffer: None,
             id,
             inputs,
+            routes: None,
             type_,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
@@ -53,6 +62,14 @@ impl ObservabilityPipelineDatadogMetricsDestination {
         value: crate::datadogV2::model::ObservabilityPipelineBufferOptions,
     ) -> Self {
         self.buffer = Some(value);
+        self
+    }
+
+    pub fn routes(
+        mut self,
+        value: Vec<crate::datadogV2::model::ObservabilityPipelineDatadogMetricsDestinationRoute>,
+    ) -> Self {
+        self.routes = Some(value);
         self
     }
 
@@ -87,6 +104,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineDatadogMetricsDestination {
                 > = None;
                 let mut id: Option<String> = None;
                 let mut inputs: Option<Vec<String>> = None;
+                let mut routes: Option<Vec<crate::datadogV2::model::ObservabilityPipelineDatadogMetricsDestinationRoute>> = None;
                 let mut type_: Option<
                     crate::datadogV2::model::ObservabilityPipelineDatadogMetricsDestinationType,
                 > = None;
@@ -118,6 +136,12 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineDatadogMetricsDestination {
                         "inputs" => {
                             inputs = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                         }
+                        "routes" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            routes = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "type" => {
                             type_ = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
                             if let Some(ref _type_) = type_ {
@@ -144,6 +168,7 @@ impl<'de> Deserialize<'de> for ObservabilityPipelineDatadogMetricsDestination {
                     buffer,
                     id,
                     inputs,
+                    routes,
                     type_,
                     additional_properties,
                     _unparsed,
