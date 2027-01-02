@@ -8,7 +8,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum HistoricalJobFailureReason {
     RULE_CONFIGURATION,
-    QUERY_TOO_EXPENSIVE,
+    QUERY_RESULT_TOO_LARGE,
     INTERNAL_ERROR,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
@@ -17,7 +17,7 @@ impl ToString for HistoricalJobFailureReason {
     fn to_string(&self) -> String {
         match self {
             Self::RULE_CONFIGURATION => String::from("rule_configuration"),
-            Self::QUERY_TOO_EXPENSIVE => String::from("query_too_expensive"),
+            Self::QUERY_RESULT_TOO_LARGE => String::from("query_result_too_large"),
             Self::INTERNAL_ERROR => String::from("internal_error"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
@@ -44,7 +44,7 @@ impl<'de> Deserialize<'de> for HistoricalJobFailureReason {
         let s: String = String::deserialize(deserializer)?;
         Ok(match s.as_str() {
             "rule_configuration" => Self::RULE_CONFIGURATION,
-            "query_too_expensive" => Self::QUERY_TOO_EXPENSIVE,
+            "query_result_too_large" => Self::QUERY_RESULT_TOO_LARGE,
             "internal_error" => Self::INTERNAL_ERROR,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
