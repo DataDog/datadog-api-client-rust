@@ -23,7 +23,7 @@ async fn main() {
                 .query("@type:view AND @session.type:user".to_string())
                 .to("now".to_string()),
         )
-        .group_by(vec![RUMGroupBy::new("@view.time_spent".to_string())
+        .group_by(vec![RUMGroupBy::new("@view.name".to_string())
             .limit(10)
             .total(RUMGroupByTotal::RUMGroupByTotalBoolean(false))])
         .options(RUMQueryOptions::new().timezone("GMT".to_string()))
