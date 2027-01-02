@@ -8,6 +8,7 @@ use flate2::{
     Compression,
 };
 use futures_core::stream::Stream;
+use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -116,6 +117,47 @@ impl ListLLMObsAnnotationQueuesOptionalParams {
     /// Filter annotation queues by queue IDs (comma-separated). Cannot be used together with `projectId`.
     pub fn queue_ids(mut self, value: Vec<String>) -> Self {
         self.queue_ids = Some(value);
+        self
+    }
+}
+
+/// ListLLMObsCustomPricingCatalogOptionalParams is a struct for passing parameters to the method [`AgentObservabilityAPI::list_llm_obs_custom_pricing_catalog`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListLLMObsCustomPricingCatalogOptionalParams {
+    /// Provider to search, such as `openai`.
+    pub provider_id: Option<String>,
+    /// Model to search for. Uses fuzzy matching against catalog model IDs.
+    pub model_id: Option<String>,
+    /// Cursor from `meta.after` of the previous page. A malformed cursor returns `400`.
+    pub page_cursor: Option<String>,
+    /// Maximum number of models to return. Values above 100 are capped at 100.
+    /// If not set, a search returns 25 models, and a request with neither `provider_id`
+    /// nor `model_id` returns the whole catalog in one page.
+    pub page_limit: Option<i64>,
+}
+
+impl ListLLMObsCustomPricingCatalogOptionalParams {
+    /// Provider to search, such as `openai`.
+    pub fn provider_id(mut self, value: String) -> Self {
+        self.provider_id = Some(value);
+        self
+    }
+    /// Model to search for. Uses fuzzy matching against catalog model IDs.
+    pub fn model_id(mut self, value: String) -> Self {
+        self.model_id = Some(value);
+        self
+    }
+    /// Cursor from `meta.after` of the previous page. A malformed cursor returns `400`.
+    pub fn page_cursor(mut self, value: String) -> Self {
+        self.page_cursor = Some(value);
+        self
+    }
+    /// Maximum number of models to return. Values above 100 are capped at 100.
+    /// If not set, a search returns 25 models, and a request with neither `provider_id`
+    /// nor `model_id` returns the whole catalog in one page.
+    pub fn page_limit(mut self, value: i64) -> Self {
+        self.page_limit = Some(value);
         self
     }
 }
@@ -603,6 +645,14 @@ pub enum CreateLLMObsAnnotationQueueInteractionsError {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateLLMObsCustomPricingRuleError is a struct for typed errors of method [`AgentObservabilityAPI::create_llm_obs_custom_pricing_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateLLMObsCustomPricingRuleError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateLLMObsDatasetError is a struct for typed errors of method [`AgentObservabilityAPI::create_llm_obs_dataset`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -695,6 +745,14 @@ pub enum DeleteLLMObsAnnotationsError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeleteLLMObsCustomEvalConfigError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// DeleteLLMObsCustomPricingRuleError is a struct for typed errors of method [`AgentObservabilityAPI::delete_llm_obs_custom_pricing_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteLLMObsCustomPricingRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -847,6 +905,22 @@ pub enum ListLLMObsAnnotationQueuesError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListLLMObsCustomEvalConfigsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListLLMObsCustomPricingCatalogError is a struct for typed errors of method [`AgentObservabilityAPI::list_llm_obs_custom_pricing_catalog`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListLLMObsCustomPricingCatalogError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListLLMObsCustomPricingRulesError is a struct for typed errors of method [`AgentObservabilityAPI::list_llm_obs_custom_pricing_rules`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListLLMObsCustomPricingRulesError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -1079,6 +1153,14 @@ pub enum UpdateLLMObsAnnotationQueueLabelSchemaError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateLLMObsCustomEvalConfigError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateLLMObsCustomPricingRuleError is a struct for typed errors of method [`AgentObservabilityAPI::update_llm_obs_custom_pricing_rule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateLLMObsCustomPricingRuleError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -2061,6 +2143,202 @@ impl AgentObservabilityAPI {
             };
         } else {
             let local_entity: Option<CreateLLMObsAnnotationQueueInteractionsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Create a custom pricing rule. The required fields depend on `rule_type`:
+    ///
+    /// - `multiplier_for_model`: `provider_id`, `model_id`, and `multiplier`.
+    /// - `multiplier_for_provider`: `provider_id` and `multiplier`. `model_id` must not be set.
+    /// - `custom_catalog_rates`: `provider_id`, `model_id`, and at least one rate or tier.
+    /// - `custom_model`: `provider_id`, `model_id`, `non_cached_input_mtok`, and `output_mtok`.
+    ///
+    /// Provider and model IDs are stored lowercase and match catalog IDs regardless of case.
+    /// Catalog rules must name a provider or model in the public pricing catalog. An organization
+    /// can have one rule per provider, model, and service tier, one `multiplier_for_provider` rule
+    /// per provider, and at most 500 rules. Request bodies are limited to 64 KiB.
+    ///
+    /// The response can include `warnings`. For example, a `custom_model` rule whose model the
+    /// catalog already prices under another ID replaces that price, and a `custom_catalog_rates`
+    /// rule that sets base input or output rates without `extra_tiers` on a model with public
+    /// long-context tiers also applies those rates to long-context spans.
+    pub async fn create_llm_obs_custom_pricing_rule(
+        &self,
+        body: crate::datadogV2::model::LLMObsCustomPricingRuleCreateRequest,
+    ) -> Result<
+        crate::datadogV2::model::LLMObsCustomPricingRuleResponse,
+        datadog::Error<CreateLLMObsCustomPricingRuleError>,
+    > {
+        match self
+            .create_llm_obs_custom_pricing_rule_with_http_info(body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Create a custom pricing rule. The required fields depend on `rule_type`:
+    ///
+    /// - `multiplier_for_model`: `provider_id`, `model_id`, and `multiplier`.
+    /// - `multiplier_for_provider`: `provider_id` and `multiplier`. `model_id` must not be set.
+    /// - `custom_catalog_rates`: `provider_id`, `model_id`, and at least one rate or tier.
+    /// - `custom_model`: `provider_id`, `model_id`, `non_cached_input_mtok`, and `output_mtok`.
+    ///
+    /// Provider and model IDs are stored lowercase and match catalog IDs regardless of case.
+    /// Catalog rules must name a provider or model in the public pricing catalog. An organization
+    /// can have one rule per provider, model, and service tier, one `multiplier_for_provider` rule
+    /// per provider, and at most 500 rules. Request bodies are limited to 64 KiB.
+    ///
+    /// The response can include `warnings`. For example, a `custom_model` rule whose model the
+    /// catalog already prices under another ID replaces that price, and a `custom_catalog_rates`
+    /// rule that sets base input or output rates without `extra_tiers` on a model with public
+    /// long-context tiers also applies those rates to long-context spans.
+    pub async fn create_llm_obs_custom_pricing_rule_with_http_info(
+        &self,
+        body: crate::datadogV2::model::LLMObsCustomPricingRuleCreateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::LLMObsCustomPricingRuleResponse>,
+        datadog::Error<CreateLLMObsCustomPricingRuleError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_llm_obs_custom_pricing_rule";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_llm_obs_custom_pricing_rule' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/llm-obs/v1/custom-pricing/rules",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::LLMObsCustomPricingRuleResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateLLMObsCustomPricingRuleError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -3814,6 +4092,108 @@ impl AgentObservabilityAPI {
             })
         } else {
             let local_entity: Option<DeleteLLMObsCustomEvalConfigError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Delete a custom pricing rule. After the rule is deleted, spans are priced at the next matching rule or
+    /// the public rate.
+    pub async fn delete_llm_obs_custom_pricing_rule(
+        &self,
+        rule_id: uuid::Uuid,
+    ) -> Result<(), datadog::Error<DeleteLLMObsCustomPricingRuleError>> {
+        match self
+            .delete_llm_obs_custom_pricing_rule_with_http_info(rule_id)
+            .await
+        {
+            Ok(_) => Ok(()),
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Delete a custom pricing rule. After the rule is deleted, spans are priced at the next matching rule or
+    /// the public rate.
+    pub async fn delete_llm_obs_custom_pricing_rule_with_http_info(
+        &self,
+        rule_id: uuid::Uuid,
+    ) -> Result<datadog::ResponseContent<()>, datadog::Error<DeleteLLMObsCustomPricingRuleError>>
+    {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.delete_llm_obs_custom_pricing_rule";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.delete_llm_obs_custom_pricing_rule' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            rule_id = datadog::urlencode(rule_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::DELETE, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("*/*"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            Ok(datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: None,
+            })
+        } else {
+            let local_entity: Option<DeleteLLMObsCustomPricingRuleError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -6132,6 +6512,286 @@ impl AgentObservabilityAPI {
             };
         } else {
             let local_entity: Option<ListLLMObsCustomEvalConfigsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Search the public pricing catalog for models that a custom pricing rule can name, joined
+    /// with the organization's rules. Each model includes its public pricing tiers, the
+    /// organization's `custom_catalog_rates` or `multiplier_for_model` rule for it (`model_rule`),
+    /// and the organization's `multiplier_for_provider` rule for its provider (`provider_rule`).
+    ///
+    /// Set `provider_id`, `model_id`, or both to search. `model_id` is a fuzzy query, and
+    /// `provider_id` scopes the search to that provider. With neither set, the whole catalog is
+    /// listed. Results are paginated with `page[cursor]` and `page[limit]`.
+    pub async fn list_llm_obs_custom_pricing_catalog(
+        &self,
+        params: ListLLMObsCustomPricingCatalogOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::LLMObsCustomPricingCatalogResponse,
+        datadog::Error<ListLLMObsCustomPricingCatalogError>,
+    > {
+        match self
+            .list_llm_obs_custom_pricing_catalog_with_http_info(params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Search the public pricing catalog for models that a custom pricing rule can name, joined
+    /// with the organization's rules. Each model includes its public pricing tiers, the
+    /// organization's `custom_catalog_rates` or `multiplier_for_model` rule for it (`model_rule`),
+    /// and the organization's `multiplier_for_provider` rule for its provider (`provider_rule`).
+    ///
+    /// Set `provider_id`, `model_id`, or both to search. `model_id` is a fuzzy query, and
+    /// `provider_id` scopes the search to that provider. With neither set, the whole catalog is
+    /// listed. Results are paginated with `page[cursor]` and `page[limit]`.
+    pub async fn list_llm_obs_custom_pricing_catalog_with_http_info(
+        &self,
+        params: ListLLMObsCustomPricingCatalogOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::LLMObsCustomPricingCatalogResponse>,
+        datadog::Error<ListLLMObsCustomPricingCatalogError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_llm_obs_custom_pricing_catalog";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_llm_obs_custom_pricing_catalog' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let provider_id = params.provider_id;
+        let model_id = params.model_id;
+        let page_cursor = params.page_cursor;
+        let page_limit = params.page_limit;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/llm-obs/v1/custom-pricing/catalog",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = provider_id {
+            local_req_builder =
+                local_req_builder.query(&[("provider_id", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = model_id {
+            local_req_builder =
+                local_req_builder.query(&[("model_id", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_cursor {
+            local_req_builder =
+                local_req_builder.query(&[("page[cursor]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_limit {
+            local_req_builder =
+                local_req_builder.query(&[("page[limit]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::LLMObsCustomPricingCatalogResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListLLMObsCustomPricingCatalogError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// List the organization's custom pricing rules. Custom pricing rules replace or scale the
+    /// public model rates that Agent Observability uses to estimate span costs. Each rule includes
+    /// its `status`: `unmatched` rules name a provider or model that is no longer in the public
+    /// pricing catalog, so no span resolves to them.
+    pub async fn list_llm_obs_custom_pricing_rules(
+        &self,
+    ) -> Result<
+        crate::datadogV2::model::LLMObsCustomPricingRulesResponse,
+        datadog::Error<ListLLMObsCustomPricingRulesError>,
+    > {
+        match self
+            .list_llm_obs_custom_pricing_rules_with_http_info()
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// List the organization's custom pricing rules. Custom pricing rules replace or scale the
+    /// public model rates that Agent Observability uses to estimate span costs. Each rule includes
+    /// its `status`: `unmatched` rules name a provider or model that is no longer in the public
+    /// pricing catalog, so no span resolves to them.
+    pub async fn list_llm_obs_custom_pricing_rules_with_http_info(
+        &self,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::LLMObsCustomPricingRulesResponse>,
+        datadog::Error<ListLLMObsCustomPricingRulesError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_llm_obs_custom_pricing_rules";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_llm_obs_custom_pricing_rules' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/llm-obs/v1/custom-pricing/rules",
+            local_configuration.get_operation_host(local_operation_id)
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::LLMObsCustomPricingRulesResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListLLMObsCustomPricingRulesError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -9980,6 +10640,181 @@ impl AgentObservabilityAPI {
             })
         } else {
             let local_entity: Option<UpdateLLMObsCustomEvalConfigError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update a custom pricing rule with a JSON merge patch: a field left out keeps its value, and
+    /// `null` clears it. The merged rule is validated the same way as on create.
+    /// `rule_type`, `provider_id`, `model_id`, and `service_tier` can't change. To change them,
+    /// delete the rule and create a new one. Request bodies are limited to 64 KiB.
+    pub async fn update_llm_obs_custom_pricing_rule(
+        &self,
+        rule_id: uuid::Uuid,
+        body: crate::datadogV2::model::LLMObsCustomPricingRuleUpdateRequest,
+    ) -> Result<
+        crate::datadogV2::model::LLMObsCustomPricingRuleResponse,
+        datadog::Error<UpdateLLMObsCustomPricingRuleError>,
+    > {
+        match self
+            .update_llm_obs_custom_pricing_rule_with_http_info(rule_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update a custom pricing rule with a JSON merge patch: a field left out keeps its value, and
+    /// `null` clears it. The merged rule is validated the same way as on create.
+    /// `rule_type`, `provider_id`, `model_id`, and `service_tier` can't change. To change them,
+    /// delete the rule and create a new one. Request bodies are limited to 64 KiB.
+    pub async fn update_llm_obs_custom_pricing_rule_with_http_info(
+        &self,
+        rule_id: uuid::Uuid,
+        body: crate::datadogV2::model::LLMObsCustomPricingRuleUpdateRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::LLMObsCustomPricingRuleResponse>,
+        datadog::Error<UpdateLLMObsCustomPricingRuleError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_llm_obs_custom_pricing_rule";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_llm_obs_custom_pricing_rule' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            rule_id = datadog::urlencode(rule_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PATCH, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::LLMObsCustomPricingRuleResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateLLMObsCustomPricingRuleError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
