@@ -23,7 +23,7 @@ pub struct OnCallPageDataRelationships {
     /// Links between the Page and other Datadog resources, such as incidents. Always empty when listing Pages.
     #[serde(rename = "links")]
     pub links: Option<crate::datadogV2::model::OnCallPageLinksRelationship>,
-    /// The users responding to the Page.
+    /// Users assigned as responders to the Page. Assignment does not confirm that a notification was delivered.
     #[serde(rename = "responders")]
     pub responders: Option<crate::datadogV2::model::OnCallPageRespondersRelationship>,
     /// The next action scheduled on the Page, such as an escalation.

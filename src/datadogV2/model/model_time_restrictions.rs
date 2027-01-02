@@ -6,7 +6,7 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_with::skip_serializing_none;
 use std::fmt::{self, Formatter};
 
-/// Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level `support_hours` field.
+/// Time windows during which the routing rule can match, expressed as local days and times in `time_zone`. Outside these windows, the rule does not match and routing continues to subsequent rules; the Page is not held by this restriction. This is mutually exclusive with the action-level `support_hours` field.
 #[non_exhaustive]
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -14,7 +14,7 @@ pub struct TimeRestrictions {
     /// Defines the list of time-based restrictions.
     #[serde(rename = "restrictions")]
     pub restrictions: Vec<crate::datadogV2::model::TimeRestriction>,
-    /// Specifies the time zone applicable to the restrictions.
+    /// The IANA time zone for the restriction windows, for example `America/New_York`. The start and end times are local to this time zone.
     #[serde(rename = "time_zone")]
     pub time_zone: String,
     #[serde(flatten)]
