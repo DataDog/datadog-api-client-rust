@@ -11,7 +11,7 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct ViewershipHistorySessionDataAttributes {
-    /// Unique identifier of the RUM event associated with the watched session.
+    /// Event ID sent when the watch was recorded. Sessions on the `replay` track are looked up by session ID, not by this event ID.
     #[serde(rename = "event_id")]
     pub event_id: Option<String>,
     /// Timestamp when the session was last watched by the user.
@@ -20,7 +20,7 @@ pub struct ViewershipHistorySessionDataAttributes {
     /// Raw event data associated with the replay session.
     #[serde(rename = "session_event")]
     pub session_event: Option<std::collections::BTreeMap<String, serde_json::Value>>,
-    /// Replay track identifier indicating which recording track the session belongs to.
+    /// Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Watches recorded without `data_source` are on `replay`.
     #[serde(rename = "track")]
     pub track: Option<String>,
     #[serde(flatten)]

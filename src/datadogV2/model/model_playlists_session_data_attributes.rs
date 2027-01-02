@@ -14,7 +14,7 @@ pub struct PlaylistsSessionDataAttributes {
     /// Raw event data associated with the replay session.
     #[serde(rename = "session_event")]
     pub session_event: Option<std::collections::BTreeMap<String, serde_json::Value>>,
-    /// Replay track identifier indicating which recording track the session belongs to.
+    /// Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Sessions added without `data_source` are on `replay`.
     #[serde(rename = "track")]
     pub track: Option<String>,
     #[serde(flatten)]
