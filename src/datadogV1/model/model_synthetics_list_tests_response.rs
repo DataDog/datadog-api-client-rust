@@ -15,6 +15,10 @@ use std::fmt::{self, Formatter};
 #[skip_serializing_none]
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct SyntheticsListTestsResponse {
+    /// Metadata for paginated responses from the Get the list of all Synthetic tests endpoint.
+    /// The Search Synthetic tests with filters endpoint does not return this metadata.
+    #[serde(rename = "meta")]
+    pub meta: Option<crate::datadogV1::model::SyntheticsListTestsResponseMeta>,
     /// Array of Synthetic tests configuration.
     #[serde(rename = "tests")]
     pub tests: Option<Vec<crate::datadogV1::model::SyntheticsTestDetailsWithoutSteps>>,
@@ -28,10 +32,16 @@ pub struct SyntheticsListTestsResponse {
 impl SyntheticsListTestsResponse {
     pub fn new() -> SyntheticsListTestsResponse {
         SyntheticsListTestsResponse {
+            meta: None,
             tests: None,
             additional_properties: std::collections::BTreeMap::new(),
             _unparsed: false,
         }
+    }
+
+    pub fn meta(mut self, value: crate::datadogV1::model::SyntheticsListTestsResponseMeta) -> Self {
+        self.meta = Some(value);
+        self
     }
 
     pub fn tests(
@@ -74,6 +84,8 @@ impl<'de> Deserialize<'de> for SyntheticsListTestsResponse {
             where
                 M: MapAccess<'a>,
             {
+                let mut meta: Option<crate::datadogV1::model::SyntheticsListTestsResponseMeta> =
+                    None;
                 let mut tests: Option<
                     Vec<crate::datadogV1::model::SyntheticsTestDetailsWithoutSteps>,
                 > = None;
@@ -85,6 +97,12 @@ impl<'de> Deserialize<'de> for SyntheticsListTestsResponse {
 
                 while let Some((k, v)) = map.next_entry::<String, serde_json::Value>()? {
                     match k.as_str() {
+                        "meta" => {
+                            if v.is_null() {
+                                continue;
+                            }
+                            meta = Some(serde_json::from_value(v).map_err(M::Error::custom)?);
+                        }
                         "tests" => {
                             if v.is_null() {
                                 continue;
@@ -100,6 +118,7 @@ impl<'de> Deserialize<'de> for SyntheticsListTestsResponse {
                 }
 
                 let content = SyntheticsListTestsResponse {
+                    meta,
                     tests,
                     additional_properties,
                     _unparsed,
