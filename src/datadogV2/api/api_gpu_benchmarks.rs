@@ -81,12 +81,21 @@ impl CreateGPUBenchmarkSweepOptionalParams {
 pub struct ImportGPUBenchmarkRunOptionalParams {
     /// The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
     pub file: Option<Vec<u8>>,
+    /// The UTC offset of the file's `start_time` and `end_time` when they have none, from `-12:00` to
+    /// `+14:00`. Times with an offset keep it. Defaults to UTC.
+    pub utc_offset: Option<String>,
 }
 
 impl ImportGPUBenchmarkRunOptionalParams {
     /// The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
     pub fn file(mut self, value: Vec<u8>) -> Self {
         self.file = Some(value);
+        self
+    }
+    /// The UTC offset of the file's `start_time` and `end_time` when they have none, from `-12:00` to
+    /// `+14:00`. Times with an offset keep it. Defaults to UTC.
+    pub fn utc_offset(mut self, value: String) -> Self {
+        self.utc_offset = Some(value);
         self
     }
 }
@@ -2697,9 +2706,13 @@ impl GPUBenchmarksAPI {
     /// imported run with a run that was not imported reports `source_changed`, because they were
     /// measured from different networks.
     ///
+    /// AIPerf writes `start_time` and `end_time` in the time zone of the machine that ran it, without an
+    /// offset. Send that time zone's offset, like `+02:00`, as the multipart field `utc_offset`, or the
+    /// times are read as UTC.
+    ///
     /// The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
-    /// request, or ends in the future. An organization can import the same file only once: importing it
-    /// again returns 409.
+    /// request, has a negative or out-of-range value, starts before 2025, or ends in the future. An
+    /// organization can import the same file only once: importing it again returns 409.
     pub async fn import_gpu_benchmark_run(
         &self,
         benchmark_id: uuid::Uuid,
@@ -2734,9 +2747,13 @@ impl GPUBenchmarksAPI {
     /// imported run with a run that was not imported reports `source_changed`, because they were
     /// measured from different networks.
     ///
+    /// AIPerf writes `start_time` and `end_time` in the time zone of the machine that ran it, without an
+    /// offset. Send that time zone's offset, like `+02:00`, as the multipart field `utc_offset`, or the
+    /// times are read as UTC.
+    ///
     /// The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
-    /// request, or ends in the future. An organization can import the same file only once: importing it
-    /// again returns 409.
+    /// request, has a negative or out-of-range value, starts before 2025, or ends in the future. An
+    /// organization can import the same file only once: importing it again returns 409.
     pub async fn import_gpu_benchmark_run_with_http_info(
         &self,
         benchmark_id: uuid::Uuid,
@@ -2758,6 +2775,7 @@ impl GPUBenchmarksAPI {
 
         // unbox and build optional parameters
         let file = params.file;
+        let utc_offset = params.utc_offset;
 
         let local_client = &self.client;
 
@@ -2805,28 +2823,51 @@ impl GPUBenchmarksAPI {
             );
         };
 
-        // build form parameters
-        if let Some(file) = file {
-            let mut local_form = form_data_builder::FormData::new(Vec::new());
-            let cursor = std::io::Cursor::new(file);
-            if let Err(e) = local_form.write_file(
-                "file",
-                cursor,
-                Some("file".as_ref()),
-                "application/octet-stream",
-            ) {
-                return Err(crate::datadog::Error::Io(e));
-            };
-            headers.insert(
-                "Content-Type",
-                local_form.content_type_header().parse().unwrap(),
-            );
-            let form_result = local_form.finish();
-            match form_result {
-                Ok(form) => local_req_builder = local_req_builder.body(form),
-                Err(e) => return Err(crate::datadog::Error::Io(e)),
-            };
-        };
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
 
         local_req_builder = local_req_builder.headers(headers);
         let local_req = local_req_builder.build()?;
