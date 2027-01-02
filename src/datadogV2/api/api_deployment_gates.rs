@@ -8,6 +8,7 @@ use flate2::{
     Compression,
 };
 use futures_core::stream::Stream;
+use log::warn;
 use reqwest::header::{HeaderMap, HeaderValue};
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -106,6 +107,29 @@ impl ListDeploymentGateEvaluationsOptionalParams {
         self
     }
     /// Opaque cursor returned in `meta.page.next_cursor` by the previous page. Invalid cursors return 400.
+    pub fn page_cursor(mut self, value: String) -> Self {
+        self.page_cursor = Some(value);
+        self
+    }
+}
+
+/// ListDeploymentGateFeedbackOptionalParams is a struct for passing parameters to the method [`DeploymentGatesAPI::list_deployment_gate_feedback`]
+#[non_exhaustive]
+#[derive(Clone, Default, Debug)]
+pub struct ListDeploymentGateFeedbackOptionalParams {
+    /// Maximum number of feedback records returned per page.
+    pub page_size: Option<i64>,
+    /// Opaque cursor returned in `meta.page.next_cursor` by the previous page. Invalid cursors return `400 Bad Request`.
+    pub page_cursor: Option<String>,
+}
+
+impl ListDeploymentGateFeedbackOptionalParams {
+    /// Maximum number of feedback records returned per page.
+    pub fn page_size(mut self, value: i64) -> Self {
+        self.page_size = Some(value);
+        self
+    }
+    /// Opaque cursor returned in `meta.page.next_cursor` by the previous page. Invalid cursors return `400 Bad Request`.
     pub fn page_cursor(mut self, value: String) -> Self {
         self.page_cursor = Some(value);
         self
@@ -314,6 +338,15 @@ pub enum CreateDeploymentGateError {
     UnknownValue(serde_json::Value),
 }
 
+/// CreateDeploymentGateEvaluationFeedbackError is a struct for typed errors of method [`DeploymentGatesAPI::create_deployment_gate_evaluation_feedback`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateDeploymentGateEvaluationFeedbackError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// CreateDeploymentRuleError is a struct for typed errors of method [`DeploymentGatesAPI::create_deployment_rule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -396,10 +429,28 @@ pub enum GetDeploymentRuleError {
     UnknownValue(serde_json::Value),
 }
 
+/// ListDeploymentGateEvaluationFeedbackError is a struct for typed errors of method [`DeploymentGatesAPI::list_deployment_gate_evaluation_feedback`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListDeploymentGateEvaluationFeedbackError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// ListDeploymentGateEvaluationsError is a struct for typed errors of method [`DeploymentGatesAPI::list_deployment_gate_evaluations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListDeploymentGateEvaluationsError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// ListDeploymentGateFeedbackError is a struct for typed errors of method [`DeploymentGatesAPI::list_deployment_gate_feedback`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListDeploymentGateFeedbackError {
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
@@ -446,6 +497,15 @@ pub enum UpdateDeploymentGateError {
     HTTPCDGatesNotFoundResponse(crate::datadogV2::model::HTTPCDGatesNotFoundResponse),
     JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
     HTTPCIAppErrors(crate::datadogV2::model::HTTPCIAppErrors),
+    UnknownValue(serde_json::Value),
+}
+
+/// UpdateDeploymentGateEvaluationFeedbackError is a struct for typed errors of method [`DeploymentGatesAPI::update_deployment_gate_evaluation_feedback`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateDeploymentGateEvaluationFeedbackError {
+    JSONAPIErrorResponse(crate::datadogV2::model::JSONAPIErrorResponse),
+    APIErrorResponse(crate::datadogV2::model::APIErrorResponse),
     UnknownValue(serde_json::Value),
 }
 
@@ -684,6 +744,186 @@ impl DeploymentGatesAPI {
             };
         } else {
             let local_entity: Option<CreateDeploymentGateError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Submit feedback (a verdict and an optional comment) on a finished deployment gate evaluation or one of its rule evaluations.
+    /// Omit `rule_evaluation_id` for gate-level feedback. For per-rule feedback, provide the UUID of a rule evaluation that belongs to `{id}`.
+    ///
+    /// Feedback can be submitted only on passed or failed evaluations that are still within retention. Expired or missing evaluations return `404 Not Found`.
+    ///
+    /// Each user may submit at most one feedback record per target (gate evaluation or rule evaluation). If feedback already exists for that target, the endpoint returns `409 Conflict`. Use the feedback UUID in `errors[0].meta.existing_id` to update the existing record instead.
+    pub async fn create_deployment_gate_evaluation_feedback(
+        &self,
+        id: uuid::Uuid,
+        body: crate::datadogV2::model::CreateDeploymentGateEvaluationFeedbackRequest,
+    ) -> Result<
+        crate::datadogV2::model::DeploymentGateFeedbackResponse,
+        datadog::Error<CreateDeploymentGateEvaluationFeedbackError>,
+    > {
+        match self
+            .create_deployment_gate_evaluation_feedback_with_http_info(id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Submit feedback (a verdict and an optional comment) on a finished deployment gate evaluation or one of its rule evaluations.
+    /// Omit `rule_evaluation_id` for gate-level feedback. For per-rule feedback, provide the UUID of a rule evaluation that belongs to `{id}`.
+    ///
+    /// Feedback can be submitted only on passed or failed evaluations that are still within retention. Expired or missing evaluations return `404 Not Found`.
+    ///
+    /// Each user may submit at most one feedback record per target (gate evaluation or rule evaluation). If feedback already exists for that target, the endpoint returns `409 Conflict`. Use the feedback UUID in `errors[0].meta.existing_id` to update the existing record instead.
+    pub async fn create_deployment_gate_evaluation_feedback_with_http_info(
+        &self,
+        id: uuid::Uuid,
+        body: crate::datadogV2::model::CreateDeploymentGateEvaluationFeedbackRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::DeploymentGateFeedbackResponse>,
+        datadog::Error<CreateDeploymentGateEvaluationFeedbackError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.create_deployment_gate_evaluation_feedback";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.create_deployment_gate_evaluation_feedback' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/deployment_gates/evaluations/{id}/feedback",
+            local_configuration.get_operation_host(local_operation_id),
+            id = datadog::urlencode(id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::POST, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::DeploymentGateFeedbackResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<CreateDeploymentGateEvaluationFeedbackError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -1488,6 +1728,132 @@ impl DeploymentGatesAPI {
         }
     }
 
+    /// Returns all feedback records (both gate-level and per-rule) submitted for a specific deployment gate evaluation.
+    /// Each record includes `is_own`, which indicates whether the authenticated user authored that feedback.
+    pub async fn list_deployment_gate_evaluation_feedback(
+        &self,
+        id: uuid::Uuid,
+    ) -> Result<
+        crate::datadogV2::model::DeploymentGateEvaluationFeedbackListResponse,
+        datadog::Error<ListDeploymentGateEvaluationFeedbackError>,
+    > {
+        match self
+            .list_deployment_gate_evaluation_feedback_with_http_info(id)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Returns all feedback records (both gate-level and per-rule) submitted for a specific deployment gate evaluation.
+    /// Each record includes `is_own`, which indicates whether the authenticated user authored that feedback.
+    pub async fn list_deployment_gate_evaluation_feedback_with_http_info(
+        &self,
+        id: uuid::Uuid,
+    ) -> Result<
+        datadog::ResponseContent<
+            crate::datadogV2::model::DeploymentGateEvaluationFeedbackListResponse,
+        >,
+        datadog::Error<ListDeploymentGateEvaluationFeedbackError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_deployment_gate_evaluation_feedback";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_deployment_gate_evaluation_feedback' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/deployment_gates/evaluations/{id}/feedback",
+            local_configuration.get_operation_host(local_operation_id),
+            id = datadog::urlencode(id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<
+                crate::datadogV2::model::DeploymentGateEvaluationFeedbackListResponse,
+            >(&local_content)
+            {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListDeploymentGateEvaluationFeedbackError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
     /// Returns deployment gate evaluations started in a maximum 30-day window (the default is the previous 24 hours).
     /// Results are ordered by start time, newest first.
     /// In-progress state is near-real-time and mutable. Finished state is eventually consistent.
@@ -1703,6 +2069,178 @@ impl DeploymentGatesAPI {
             };
         } else {
             let local_entity: Option<ListDeploymentGateEvaluationsError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Returns a cursor-paginated list of feedback records across evaluations for a configured deployment gate.
+    /// Use `page[cursor]` and `page[size]` query parameters to paginate through results.
+    pub async fn list_deployment_gate_feedback(
+        &self,
+        id: uuid::Uuid,
+        params: ListDeploymentGateFeedbackOptionalParams,
+    ) -> Result<
+        crate::datadogV2::model::DeploymentGateFeedbackListResponse,
+        datadog::Error<ListDeploymentGateFeedbackError>,
+    > {
+        match self
+            .list_deployment_gate_feedback_with_http_info(id, params)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    pub fn list_deployment_gate_feedback_with_pagination(
+        &self,
+        id: uuid::Uuid,
+        mut params: ListDeploymentGateFeedbackOptionalParams,
+    ) -> impl Stream<
+        Item = Result<
+            crate::datadogV2::model::DeploymentGateFeedbackData,
+            datadog::Error<ListDeploymentGateFeedbackError>,
+        >,
+    > + '_ {
+        try_stream! {
+            let mut page_size: i64 = 50;
+            if params.page_size.is_none() {
+                params.page_size = Some(page_size);
+            } else {
+                page_size = params.page_size.unwrap().clone();
+            }
+            loop {
+                let resp = self.list_deployment_gate_feedback( id.clone(),params.clone()).await?;
+
+                let r = resp.data;
+                let count = r.len();
+                for team in r {
+                    yield team;
+                }
+                if count == 0 {
+                    break;
+                }
+                let Some(next_cursor) = resp.meta.page.next_cursor else { break };
+
+                params.page_cursor = Some(next_cursor);
+            }
+        }
+    }
+
+    /// Returns a cursor-paginated list of feedback records across evaluations for a configured deployment gate.
+    /// Use `page[cursor]` and `page[size]` query parameters to paginate through results.
+    pub async fn list_deployment_gate_feedback_with_http_info(
+        &self,
+        id: uuid::Uuid,
+        params: ListDeploymentGateFeedbackOptionalParams,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::DeploymentGateFeedbackListResponse>,
+        datadog::Error<ListDeploymentGateFeedbackError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.list_deployment_gate_feedback";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.list_deployment_gate_feedback' is not enabled".to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        // unbox and build optional parameters
+        let page_size = params.page_size;
+        let page_cursor = params.page_cursor;
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/deployment_gates/{id}/feedback",
+            local_configuration.get_operation_host(local_operation_id),
+            id = datadog::urlencode(id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::GET, local_uri_str.as_str());
+
+        if let Some(ref local_query_param) = page_size {
+            local_req_builder =
+                local_req_builder.query(&[("page[size]", &local_query_param.to_string())]);
+        };
+        if let Some(ref local_query_param) = page_cursor {
+            local_req_builder =
+                local_req_builder.query(&[("page[cursor]", &local_query_param.to_string())]);
+        };
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::DeploymentGateFeedbackListResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<ListDeploymentGateFeedbackError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
@@ -2435,6 +2973,185 @@ impl DeploymentGatesAPI {
             };
         } else {
             let local_entity: Option<UpdateDeploymentGateError> =
+                serde_json::from_str(&local_content).ok();
+            let local_error = datadog::ResponseContent {
+                status: local_status,
+                content: local_content,
+                entity: local_entity,
+            };
+            Err(datadog::Error::ResponseError(local_error))
+        }
+    }
+
+    /// Update an existing deployment gate evaluation feedback record authored by the authenticated user.
+    /// Provide at least one of `verdict` (or legacy `feedback`) or `comment`.
+    /// Omitting `comment` (or passing `null`) preserves the existing comment; passing an empty string clears it.
+    /// Returns `403 Forbidden` if the feedback was authored by a different user.
+    pub async fn update_deployment_gate_evaluation_feedback(
+        &self,
+        id: uuid::Uuid,
+        feedback_id: uuid::Uuid,
+        body: crate::datadogV2::model::UpdateDeploymentGateEvaluationFeedbackRequest,
+    ) -> Result<
+        crate::datadogV2::model::DeploymentGateFeedbackResponse,
+        datadog::Error<UpdateDeploymentGateEvaluationFeedbackError>,
+    > {
+        match self
+            .update_deployment_gate_evaluation_feedback_with_http_info(id, feedback_id, body)
+            .await
+        {
+            Ok(response_content) => {
+                if let Some(e) = response_content.entity {
+                    Ok(e)
+                } else {
+                    Err(datadog::Error::Serde(serde::de::Error::custom(
+                        "response content was None",
+                    )))
+                }
+            }
+            Err(err) => Err(err),
+        }
+    }
+
+    /// Update an existing deployment gate evaluation feedback record authored by the authenticated user.
+    /// Provide at least one of `verdict` (or legacy `feedback`) or `comment`.
+    /// Omitting `comment` (or passing `null`) preserves the existing comment; passing an empty string clears it.
+    /// Returns `403 Forbidden` if the feedback was authored by a different user.
+    pub async fn update_deployment_gate_evaluation_feedback_with_http_info(
+        &self,
+        id: uuid::Uuid,
+        feedback_id: uuid::Uuid,
+        body: crate::datadogV2::model::UpdateDeploymentGateEvaluationFeedbackRequest,
+    ) -> Result<
+        datadog::ResponseContent<crate::datadogV2::model::DeploymentGateFeedbackResponse>,
+        datadog::Error<UpdateDeploymentGateEvaluationFeedbackError>,
+    > {
+        let local_configuration = &self.config;
+        let local_operation_id = "v2.update_deployment_gate_evaluation_feedback";
+        if local_configuration.is_unstable_operation_enabled(local_operation_id) {
+            warn!("Using unstable operation {local_operation_id}");
+        } else {
+            let local_error = datadog::UnstableOperationDisabledError {
+                msg: "Operation 'v2.update_deployment_gate_evaluation_feedback' is not enabled"
+                    .to_string(),
+            };
+            return Err(datadog::Error::UnstableOperationDisabledError(local_error));
+        }
+
+        let local_client = &self.client;
+
+        let local_uri_str = format!(
+            "{}/api/v2/deployment_gates/evaluations/{id}/feedback/{feedback_id}",
+            local_configuration.get_operation_host(local_operation_id),
+            id = datadog::urlencode(id.to_string()),
+            feedback_id = datadog::urlencode(feedback_id.to_string())
+        );
+        let mut local_req_builder =
+            local_client.request(reqwest::Method::PUT, local_uri_str.as_str());
+
+        // build headers
+        let mut headers = HeaderMap::new();
+        headers.insert("Content-Type", HeaderValue::from_static("application/json"));
+        headers.insert("Accept", HeaderValue::from_static("application/json"));
+
+        // build user agent
+        match HeaderValue::from_str(local_configuration.user_agent.as_str()) {
+            Ok(user_agent) => headers.insert(reqwest::header::USER_AGENT, user_agent),
+            Err(e) => {
+                log::warn!("Failed to parse user agent header: {e}, falling back to default");
+                headers.insert(
+                    reqwest::header::USER_AGENT,
+                    HeaderValue::from_static(datadog::DEFAULT_USER_AGENT.as_str()),
+                )
+            }
+        };
+
+        // build auth
+        if let Some(local_key) = local_configuration.auth_keys.get("apiKeyAuth") {
+            headers.insert(
+                "DD-API-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-API-KEY header"),
+            );
+        };
+        if let Some(local_key) = local_configuration.auth_keys.get("appKeyAuth") {
+            headers.insert(
+                "DD-APPLICATION-KEY",
+                HeaderValue::from_str(local_key.key.as_str())
+                    .expect("failed to parse DD-APPLICATION-KEY header"),
+            );
+        };
+
+        // build body parameters
+        let output = Vec::new();
+        let mut ser = serde_json::Serializer::with_formatter(output, datadog::DDFormatter);
+        if body.serialize(&mut ser).is_ok() {
+            if let Some(content_encoding) = headers.get("Content-Encoding") {
+                match content_encoding.to_str().unwrap_or_default() {
+                    "gzip" => {
+                        let mut enc = GzEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    "deflate" => {
+                        let mut enc = ZlibEncoder::new(Vec::new(), Compression::default());
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    #[cfg(feature = "zstd")]
+                    "zstd1" => {
+                        let mut enc = zstd::stream::Encoder::new(Vec::new(), 0).unwrap();
+                        let _ = enc.write_all(ser.into_inner().as_slice());
+                        match enc.finish() {
+                            Ok(buf) => {
+                                local_req_builder = local_req_builder.body(buf);
+                            }
+                            Err(e) => return Err(datadog::Error::Io(e)),
+                        }
+                    }
+                    _ => {
+                        local_req_builder = local_req_builder.body(ser.into_inner());
+                    }
+                }
+            } else {
+                local_req_builder = local_req_builder.body(ser.into_inner());
+            }
+        }
+
+        local_req_builder = local_req_builder.headers(headers);
+        let local_req = local_req_builder.build()?;
+        log::debug!("request content: {:?}", local_req.body());
+        let local_resp = local_client.execute(local_req).await?;
+
+        let local_status = local_resp.status();
+        let local_content = local_resp.text().await?;
+        log::debug!("response content: {}", local_content);
+
+        if !local_status.is_client_error() && !local_status.is_server_error() {
+            match serde_json::from_str::<crate::datadogV2::model::DeploymentGateFeedbackResponse>(
+                &local_content,
+            ) {
+                Ok(e) => {
+                    return Ok(datadog::ResponseContent {
+                        status: local_status,
+                        content: local_content,
+                        entity: Some(e),
+                    })
+                }
+                Err(e) => return Err(datadog::Error::Serde(e)),
+            };
+        } else {
+            let local_entity: Option<UpdateDeploymentGateEvaluationFeedbackError> =
                 serde_json::from_str(&local_content).ok();
             let local_error = datadog::ResponseContent {
                 status: local_status,
