@@ -19,6 +19,7 @@ pub struct SpansAggregateBucketAttributes {
     #[serde(rename = "compute")]
     pub compute: Option<std::collections::BTreeMap<String, serde_json::Value>>,
     /// Not returned by this endpoint. Read the values from `compute` instead.
+    #[deprecated]
     #[serde(rename = "computes")]
     pub computes: Option<
         std::collections::BTreeMap<String, crate::datadogV2::model::SpansAggregateBucketValue>,
@@ -32,6 +33,7 @@ pub struct SpansAggregateBucketAttributes {
 
 impl SpansAggregateBucketAttributes {
     pub fn new() -> SpansAggregateBucketAttributes {
+        #[allow(deprecated)]
         SpansAggregateBucketAttributes {
             by: None,
             compute: None,
@@ -41,16 +43,19 @@ impl SpansAggregateBucketAttributes {
         }
     }
 
+    #[allow(deprecated)]
     pub fn by(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
         self.by = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn compute(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
         self.compute = Some(value);
         self
     }
 
+    #[allow(deprecated)]
     pub fn computes(
         mut self,
         value: std::collections::BTreeMap<
@@ -137,6 +142,7 @@ impl<'de> Deserialize<'de> for SpansAggregateBucketAttributes {
                     }
                 }
 
+                #[allow(deprecated)]
                 let content = SpansAggregateBucketAttributes {
                     by,
                     compute,
