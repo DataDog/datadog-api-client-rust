@@ -415,6 +415,7 @@ impl Default for Configuration {
             ("v2.list_historical_jobs".to_owned(), false),
             ("v2.list_indicators_of_compromise".to_owned(), false),
             ("v2.list_multiple_rulesets".to_owned(), false),
+            ("v2.list_muted_indicators".to_owned(), false),
             (
                 "v2.list_sample_log_generation_subscriptions".to_owned(),
                 false,
