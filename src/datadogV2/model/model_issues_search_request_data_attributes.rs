@@ -18,6 +18,8 @@ pub struct IssuesSearchRequestDataAttributes {
     #[serde(rename = "from")]
     pub from: i64,
     /// The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
+    /// `IMPACTED_ACCOUNTS` and `IMPACTED_USERS` sort by the number of distinct `account.id` or `usr.id` values in the
+    /// issue's errors over the time range.
     #[serde(rename = "order_by")]
     pub order_by: Option<crate::datadogV2::model::IssuesSearchRequestDataAttributesOrderBy>,
     /// Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,

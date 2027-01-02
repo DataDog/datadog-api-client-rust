@@ -12,6 +12,7 @@ pub enum IssuesSearchRequestDataAttributesOrderBy {
     IMPACTED_SESSIONS,
     PRIORITY,
     IMPACTED_ACCOUNTS,
+    IMPACTED_USERS,
     UnparsedObject(crate::datadog::UnparsedObject),
 }
 
@@ -23,6 +24,7 @@ impl ToString for IssuesSearchRequestDataAttributesOrderBy {
             Self::IMPACTED_SESSIONS => String::from("IMPACTED_SESSIONS"),
             Self::PRIORITY => String::from("PRIORITY"),
             Self::IMPACTED_ACCOUNTS => String::from("IMPACTED_ACCOUNTS"),
+            Self::IMPACTED_USERS => String::from("IMPACTED_USERS"),
             Self::UnparsedObject(v) => v.value.to_string(),
         }
     }
@@ -52,6 +54,7 @@ impl<'de> Deserialize<'de> for IssuesSearchRequestDataAttributesOrderBy {
             "IMPACTED_SESSIONS" => Self::IMPACTED_SESSIONS,
             "PRIORITY" => Self::PRIORITY,
             "IMPACTED_ACCOUNTS" => Self::IMPACTED_ACCOUNTS,
+            "IMPACTED_USERS" => Self::IMPACTED_USERS,
             _ => Self::UnparsedObject(crate::datadog::UnparsedObject {
                 value: serde_json::Value::String(s.into()),
             }),
